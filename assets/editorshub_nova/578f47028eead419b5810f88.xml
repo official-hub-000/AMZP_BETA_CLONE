@@ -1,0 +1,617 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<effect id="editorshub.nova.578f47028eead419b5810f88" name="Effect Stylize Glow (NV)" desc="Brilho (bloom) nas partes claras, largo e suave (o Glow do Node Video)." category="color" tags="nodevideo,nv,unity,asset-store,brilho,bloom,glow,color,lighting,editorshub,nova-port" thumb="editorshub_nova/thumb/prontas_nv.effect.nodevideo-effect-stylize-glow.webp">
+  <params>
+    <texture id="inputImg" srcType="content"/>
+    <texture id="pre" srcType="buffer"/>
+    <texture id="ds0" srcType="buffer"/>
+    <texture id="ds1" srcType="buffer"/>
+    <texture id="ds2" srcType="buffer"/>
+    <texture id="ds3" srcType="buffer"/>
+    <texture id="ds4" srcType="buffer"/>
+    <texture id="ds5" srcType="buffer"/>
+    <texture id="ds6" srcType="buffer"/>
+    <texture id="ds7" srcType="buffer"/>
+    <texture id="up0" srcType="buffer"/>
+    <texture id="up1" srcType="buffer"/>
+    <texture id="up2" srcType="buffer"/>
+    <texture id="up3" srcType="buffer"/>
+    <texture id="up4" srcType="buffer"/>
+    <texture id="up5" srcType="buffer"/>
+    <texture id="up6" srcType="buffer"/>
+    <slider id="_BloomScattering" label="Scattering" default="7.0" min="1.0" max="10.0" step="0.01"/>
+    <slider id="_BloomThreshold_x" label="Threshold" default="0.3" min="0.0" max="1.0" step="0.01"/>
+    <slider id="_BloomThreshold_y" label="Threshold Max" default="1.0" min="0.0" max="1.0" step="0.01"/>
+    <slider id="_BloomIntensity" label="Intensity" default="1.0" min="0.0" max="10.0" step="0.01"/>
+    <color id="_glow_color" label="Glow Color" default="#FFFFFFFF" alpha="true"/>
+  </params>
+  <passes>
+    <pass target="pre"/>
+    <pass target="ds0"/>
+    <pass target="ds1"/>
+    <pass target="ds2"/>
+    <pass target="ds3"/>
+    <pass target="ds4"/>
+    <pass target="ds5"/>
+    <pass target="ds6"/>
+    <pass target="ds7"/>
+    <pass target="up6"/>
+    <pass target="up5"/>
+    <pass target="up4"/>
+    <pass target="up3"/>
+    <pass target="up2"/>
+    <pass target="up1"/>
+    <pass target="up0"/>
+    <pass/>
+  </passes>
+  <shader type="fragment" precision="high"><![CDATA[
+#define NV_LEVE 1
+
+vec4 ehNovaSample(sampler2D s, highp vec2 st) {
+    vec4 c = texture2DCv(s, st);
+    return c.a > 0.00001 ? vec4(c.rgb / c.a, c.a) : vec4(0.0);
+}
+vec4 ehNovaSample(sampler2D s, highp vec3 uvw) {
+    vec3 c = clamp(uvw, 0.0, 1.0) * 15.0;
+    float b0 = floor(c.b);
+    float b1 = min(b0 + 1.0, 15.0);
+    vec2 uv0 = vec2((b0 * 16.0 + c.r + 0.5) / 256.0, (c.g + 0.5) / 16.0);
+    vec2 uv1 = vec2((b1 * 16.0 + c.r + 0.5) / 256.0, (c.g + 0.5) / 16.0);
+    return mix(ehNovaSample(s, uv0), ehNovaSample(s, uv1), c.b - b0);
+}
+
+int _nv_min(int a, int b) { return a < b ? a : b; }
+ivec2 _nv_min(ivec2 a, ivec2 b) { return ivec2(a.x < b.x ? a.x : b.x, a.y < b.y ? a.y : b.y); }
+ivec2 _nv_min(ivec2 a, int b) { return ivec2(a.x < b ? a.x : b, a.y < b ? a.y : b); }
+ivec3 _nv_min(ivec3 a, ivec3 b) { return ivec3(a.x < b.x ? a.x : b.x, a.y < b.y ? a.y : b.y, a.z < b.z ? a.z : b.z); }
+ivec3 _nv_min(ivec3 a, int b) { return ivec3(a.x < b ? a.x : b, a.y < b ? a.y : b, a.z < b ? a.z : b); }
+ivec4 _nv_min(ivec4 a, ivec4 b) { return ivec4(a.x < b.x ? a.x : b.x, a.y < b.y ? a.y : b.y, a.z < b.z ? a.z : b.z, a.w < b.w ? a.w : b.w); }
+ivec4 _nv_min(ivec4 a, int b) { return ivec4(a.x < b ? a.x : b, a.y < b ? a.y : b, a.z < b ? a.z : b, a.w < b ? a.w : b); }
+float _nv_min(float a, float b) { return min(a, b); }
+vec2 _nv_min(vec2 a, vec2 b) { return min(a, b); }
+vec2 _nv_min(vec2 a, float b) { return min(a, b); }
+vec3 _nv_min(vec3 a, vec3 b) { return min(a, b); }
+vec3 _nv_min(vec3 a, float b) { return min(a, b); }
+vec4 _nv_min(vec4 a, vec4 b) { return min(a, b); }
+vec4 _nv_min(vec4 a, float b) { return min(a, b); }
+
+int _nv_max(int a, int b) { return a > b ? a : b; }
+ivec2 _nv_max(ivec2 a, ivec2 b) { return ivec2(a.x > b.x ? a.x : b.x, a.y > b.y ? a.y : b.y); }
+ivec2 _nv_max(ivec2 a, int b) { return ivec2(a.x > b ? a.x : b, a.y > b ? a.y : b); }
+ivec3 _nv_max(ivec3 a, ivec3 b) { return ivec3(a.x > b.x ? a.x : b.x, a.y > b.y ? a.y : b.y, a.z > b.z ? a.z : b.z); }
+ivec3 _nv_max(ivec3 a, int b) { return ivec3(a.x > b ? a.x : b, a.y > b ? a.y : b, a.z > b ? a.z : b); }
+ivec4 _nv_max(ivec4 a, ivec4 b) { return ivec4(a.x > b.x ? a.x : b.x, a.y > b.y ? a.y : b.y, a.z > b.z ? a.z : b.z, a.w > b.w ? a.w : b.w); }
+ivec4 _nv_max(ivec4 a, int b) { return ivec4(a.x > b ? a.x : b, a.y > b ? a.y : b, a.z > b ? a.z : b, a.w > b ? a.w : b); }
+float _nv_max(float a, float b) { return max(a, b); }
+vec2 _nv_max(vec2 a, vec2 b) { return max(a, b); }
+vec2 _nv_max(vec2 a, float b) { return max(a, b); }
+vec3 _nv_max(vec3 a, vec3 b) { return max(a, b); }
+vec3 _nv_max(vec3 a, float b) { return max(a, b); }
+vec4 _nv_max(vec4 a, vec4 b) { return max(a, b); }
+vec4 _nv_max(vec4 a, float b) { return max(a, b); }
+
+int _nv_clamp(int x, int lo, int hi) { return x < lo ? lo : (x > hi ? hi : x); }
+ivec2 _nv_clamp(ivec2 x, ivec2 lo, ivec2 hi) { return _nv_min(_nv_max(x, lo), hi); }
+ivec2 _nv_clamp(ivec2 x, int lo, int hi) { return _nv_min(_nv_max(x, lo), hi); }
+ivec3 _nv_clamp(ivec3 x, ivec3 lo, ivec3 hi) { return _nv_min(_nv_max(x, lo), hi); }
+ivec3 _nv_clamp(ivec3 x, int lo, int hi) { return _nv_min(_nv_max(x, lo), hi); }
+ivec4 _nv_clamp(ivec4 x, ivec4 lo, ivec4 hi) { return _nv_min(_nv_max(x, lo), hi); }
+ivec4 _nv_clamp(ivec4 x, int lo, int hi) { return _nv_min(_nv_max(x, lo), hi); }
+float _nv_clamp(float x, float lo, float hi) { return clamp(x, lo, hi); }
+vec2 _nv_clamp(vec2 x, vec2 lo, vec2 hi) { return clamp(x, lo, hi); }
+vec2 _nv_clamp(vec2 x, float lo, float hi) { return clamp(x, lo, hi); }
+vec3 _nv_clamp(vec3 x, vec3 lo, vec3 hi) { return clamp(x, lo, hi); }
+vec3 _nv_clamp(vec3 x, float lo, float hi) { return clamp(x, lo, hi); }
+vec4 _nv_clamp(vec4 x, vec4 lo, vec4 hi) { return clamp(x, lo, hi); }
+vec4 _nv_clamp(vec4 x, float lo, float hi) { return clamp(x, lo, hi); }
+
+int _nv_abs(int x) { return x < 0 ? -x : x; }
+ivec2 _nv_abs(ivec2 x) { return ivec2(_nv_abs(x.x), _nv_abs(x.y)); }
+ivec3 _nv_abs(ivec3 x) { return ivec3(_nv_abs(x.x), _nv_abs(x.y), _nv_abs(x.z)); }
+ivec4 _nv_abs(ivec4 x) { return ivec4(_nv_abs(x.x), _nv_abs(x.y), _nv_abs(x.z), _nv_abs(x.w)); }
+float _nv_abs(float x) { return abs(x); }
+vec2 _nv_abs(vec2 x) { return abs(x); }
+vec3 _nv_abs(vec3 x) { return abs(x); }
+vec4 _nv_abs(vec4 x) { return abs(x); }
+
+float _nv_mix(float a, float b, float t) { return mix(a, b, t); }
+float _nv_mix(float a, float b, bool t) { return t ? b : a; }
+int _nv_mix(int a, int b, bool t) { return t ? b : a; }
+bool _nv_mix(bool a, bool b, bool t) { return t ? b : a; }
+vec2 _nv_mix(vec2 a, vec2 b, float t) { return mix(a, b, t); }
+vec2 _nv_mix(vec2 a, vec2 b, vec2 t) { return mix(a, b, t); }
+vec2 _nv_mix(vec2 a, vec2 b, bvec2 t) { return vec2(t.x ? b.x : a.x, t.y ? b.y : a.y); }
+vec2 _nv_mix(vec2 a, vec2 b, bool t) { return t ? b : a; }
+ivec2 _nv_mix(ivec2 a, ivec2 b, bvec2 t) { return ivec2(t.x ? b.x : a.x, t.y ? b.y : a.y); }
+ivec2 _nv_mix(ivec2 a, ivec2 b, bool t) { return t ? b : a; }
+vec3 _nv_mix(vec3 a, vec3 b, float t) { return mix(a, b, t); }
+vec3 _nv_mix(vec3 a, vec3 b, vec3 t) { return mix(a, b, t); }
+vec3 _nv_mix(vec3 a, vec3 b, bvec3 t) { return vec3(t.x ? b.x : a.x, t.y ? b.y : a.y, t.z ? b.z : a.z); }
+vec3 _nv_mix(vec3 a, vec3 b, bool t) { return t ? b : a; }
+ivec3 _nv_mix(ivec3 a, ivec3 b, bvec3 t) { return ivec3(t.x ? b.x : a.x, t.y ? b.y : a.y, t.z ? b.z : a.z); }
+ivec3 _nv_mix(ivec3 a, ivec3 b, bool t) { return t ? b : a; }
+vec4 _nv_mix(vec4 a, vec4 b, float t) { return mix(a, b, t); }
+vec4 _nv_mix(vec4 a, vec4 b, vec4 t) { return mix(a, b, t); }
+vec4 _nv_mix(vec4 a, vec4 b, bvec4 t) { return vec4(t.x ? b.x : a.x, t.y ? b.y : a.y, t.z ? b.z : a.z, t.w ? b.w : a.w); }
+vec4 _nv_mix(vec4 a, vec4 b, bool t) { return t ? b : a; }
+ivec4 _nv_mix(ivec4 a, ivec4 b, bvec4 t) { return ivec4(t.x ? b.x : a.x, t.y ? b.y : a.y, t.z ? b.z : a.z, t.w ? b.w : a.w); }
+ivec4 _nv_mix(ivec4 a, ivec4 b, bool t) { return t ? b : a; }
+
+vec4 fragColor;
+
+vec2 nvUV;    
+vec3 nvLinear(vec3 c) { return _nv_mix(c / 12.92, pow((c + 0.055) / 1.055, vec3(2.4)), step(0.04045, c)); }
+vec3 nvGama(vec3 c) { return _nv_mix(c * 12.92, 1.055 * pow(c, vec3(1.0 / 2.4)) - 0.055, step(0.0031308, c)); }
+ 
+vec4 nvCor(vec4 c) { return vec4(nvLinear(c.rgb), c.a); }
+vec4 nvEntrada() { vec4 c = ehNovaSample(inputImg.texture, acScreenNorm); return vec4(nvLinear(c.rgb) * c.a, c.a); }
+ 
+ 
+ 
+vec4 nvSaida(vec4 p) {
+    p = _nv_mix(vec4(0.0), _nv_min(p, vec4(1.0)), greaterThanEqual(p, vec4(0.0)));
+    float a = _nv_max(p.a, _nv_max(p.r, _nv_max(p.g, p.b)));
+    return a > 0.0 ? vec4(nvGama(p.rgb / a), a) : vec4(0.0);
+}
+ 
+#define _use_inner_mask 0
+#define _b_clip_mask 0
+#define _show_inner_mask 0
+ 
+ 
+ 
+ 
+float nvLogh() { vec2 t = floor(vec2(ivec2(_nv_max(pre.size, vec2(1.0)))) / 2.0); return _nv_clamp(_BloomScattering, 1.0, 10.0) + log2(_nv_max(t.x, t.y)) - 10.0; }
+int nvN() { return _nv_clamp(int(floor(nvLogh())), 1, 7); }
+float nvSpread() { float l = nvLogh(); return l > 1.0 ? l + 0.5 - floor(l) : 0.5; }
+#define _BloomSpread nvSpread()
+ 
+#define _BloomThreshold vec2(_BloomThreshold_x, _BloomThreshold_y)
+
+ 
+vec4 p0_x0;
+vec4 p0_x1;
+vec4 p0_x2;
+vec4 p0_x3;
+vec4 p0_x4;
+vec4 p0_x5;
+vec4 p0_x6;
+vec4 p0_x7;
+vec4 p0_x8;
+vec4 p0_x9;
+vec4 p0_x10;
+vec4 p0_x11;
+vec4 p0_x12;
+float p0_x15;
+float p0_x40;
+void p0_main()
+{
+    p0_x0.xy = (-(1.0 / vec2(ivec2(_nv_max(pre.size, vec2(1.0))))).xy) * vec2(0.0, 0.899999976) + nvUV.xy;
+    p0_x0 = ehNovaSample(pre.texture, p0_x0.xy);
+    p0_x1 = (1.0 / vec2(ivec2(_nv_max(pre.size, vec2(1.0))))).xyxy * vec4(-0.899999976, -0.899999976, 0.899999976, -0.899999976) + nvUV.xyxy;
+    p0_x2 = ehNovaSample(pre.texture, p0_x1.xy);
+    p0_x1 = ehNovaSample(pre.texture, p0_x1.zw);
+    p0_x3.xy = (-(1.0 / vec2(ivec2(_nv_max(pre.size, vec2(1.0))))).xy) * vec2(0.899999976, 0.0) + nvUV.xy;
+    p0_x3 = ehNovaSample(pre.texture, p0_x3.xy);
+    p0_x4 = ehNovaSample(pre.texture, nvUV.xy);
+    p0_x5 = p0_x3 + p0_x4;
+    p0_x2 = p0_x2 + p0_x5;
+    p0_x2 = p0_x0 + p0_x2;
+    p0_x5 = (1.0 / vec2(ivec2(_nv_max(pre.size, vec2(1.0))))).xyxy * vec4(0.899999976, 0.899999976, -1.45000005, 0.449999988) + nvUV.xyxy;
+    p0_x6 = ehNovaSample(pre.texture, p0_x5.xy);
+    p0_x5 = ehNovaSample(pre.texture, p0_x5.zw);
+    p0_x7 = (1.0 / vec2(ivec2(_nv_max(pre.size, vec2(1.0))))).xyxy * vec4(-0.899999976, 0.899999976, 0.0, 0.899999976) + nvUV.xyxy;
+    p0_x8 = ehNovaSample(pre.texture, p0_x7.zw);
+    p0_x7 = ehNovaSample(pre.texture, p0_x7.xy);
+    p0_x7 = p0_x8 + p0_x7;
+    p0_x6 = p0_x6 + p0_x8;
+    p0_x6 = p0_x4 + p0_x6;
+    p0_x3 = p0_x3 + p0_x7;
+    p0_x3 = p0_x4 + p0_x3;
+    p0_x3 = p0_x3 * vec4(0.0208333004, 0.0208333004, 0.0208333004, 0.0208333004);
+    p0_x7 = (1.0 / vec2(ivec2(_nv_max(pre.size, vec2(1.0))))).xyxy * vec4(1.45000005, 0.449999988, 0.899999976, 0.0) + nvUV.xyxy;
+    p0_x8 = ehNovaSample(pre.texture, p0_x7.zw);
+    p0_x7 = ehNovaSample(pre.texture, p0_x7.xy);
+    p0_x6 = p0_x6 + p0_x8;
+    p0_x4 = p0_x4 + p0_x8;
+    p0_x0 = p0_x0 + p0_x4;
+    p0_x0 = p0_x1 + p0_x0;
+    p0_x1 = (1.0 / vec2(ivec2(_nv_max(pre.size, vec2(1.0))))).xyxy * vec4(-0.449999988, 0.449999988, 0.449999988, 0.449999988) + nvUV.xyxy;
+    p0_x4 = ehNovaSample(pre.texture, p0_x1.xy);
+    p0_x1 = ehNovaSample(pre.texture, p0_x1.zw);
+    p0_x8 = p0_x1 + p0_x4;
+    p0_x9 = (1.0 / vec2(ivec2(_nv_max(pre.size, vec2(1.0))))).xyxy * vec4(-1.45000005, -0.449999988, -0.449999988, -0.449999988) + nvUV.xyxy;
+    p0_x10 = ehNovaSample(pre.texture, p0_x9.zw);
+    p0_x9 = ehNovaSample(pre.texture, p0_x9.xy);
+    p0_x8 = p0_x8 + p0_x10;
+    p0_x11 = (1.0 / vec2(ivec2(_nv_max(pre.size, vec2(1.0))))).xyxy * vec4(0.449999988, -0.449999988, 1.45000005, -0.449999988) + nvUV.xyxy;
+    p0_x12 = ehNovaSample(pre.texture, p0_x11.xy);
+    p0_x11 = ehNovaSample(pre.texture, p0_x11.zw);
+    p0_x8 = p0_x8 + p0_x12;
+    p0_x3 = p0_x8 * vec4(0.0833332986, 0.0833332986, 0.0833332986, 0.0833332986) + p0_x3;
+    p0_x3 = p0_x6 * vec4(0.0208333004, 0.0208333004, 0.0208333004, 0.0208333004) + p0_x3;
+    p0_x2 = p0_x2 * vec4(0.0208333004, 0.0208333004, 0.0208333004, 0.0208333004) + p0_x3;
+    p0_x0 = p0_x0 * vec4(0.0208333004, 0.0208333004, 0.0208333004, 0.0208333004) + p0_x2;
+    p0_x2 = (1.0 / vec2(ivec2(_nv_max(pre.size, vec2(1.0))))).xyxy * vec4(-1.45000005, 1.45000005, -0.449999988, 1.45000005) + nvUV.xyxy;
+    p0_x3 = ehNovaSample(pre.texture, p0_x2.xy);
+    p0_x2 = ehNovaSample(pre.texture, p0_x2.zw);
+    p0_x3 = p0_x2 + p0_x3;
+    p0_x3 = p0_x5 + p0_x3;
+    p0_x5 = p0_x4 + p0_x5;
+    p0_x5 = p0_x9 + p0_x5;
+    p0_x6 = p0_x10 + p0_x9;
+    p0_x5 = p0_x10 + p0_x5;
+    p0_x9 = p0_x10 + p0_x12;
+    p0_x3 = p0_x4 + p0_x3;
+    p0_x0 = p0_x3 * vec4(0.00923329964, 0.00923329964, 0.00923329964, 0.00923329964) + p0_x0;
+    p0_x3 = (1.0 / vec2(ivec2(_nv_max(pre.size, vec2(1.0))))).xyxy * vec4(0.449999988, 1.45000005, 1.45000005, 1.45000005) + nvUV.xyxy;
+    p0_x10 = ehNovaSample(pre.texture, p0_x3.xy);
+    p0_x3 = ehNovaSample(pre.texture, p0_x3.zw);
+    p0_x3 = p0_x3 + p0_x10;
+    p0_x2 = p0_x2 + p0_x10;
+    p0_x2 = p0_x4 + p0_x2;
+    p0_x2 = p0_x1 + p0_x2;
+    p0_x0 = p0_x2 * vec4(0.00923329964, 0.00923329964, 0.00923329964, 0.00923329964) + p0_x0;
+    p0_x2 = p0_x1 + p0_x3;
+    p0_x1 = p0_x7 + p0_x1;
+    p0_x2 = p0_x7 + p0_x2;
+    p0_x0 = p0_x2 * vec4(0.00923329964, 0.00923329964, 0.00923329964, 0.00923329964) + p0_x0;
+    p0_x0 = p0_x5 * vec4(0.00923329964, 0.00923329964, 0.00923329964, 0.00923329964) + p0_x0;
+    p0_x0 = p0_x8 * vec4(0.00923329964, 0.00923329964, 0.00923329964, 0.00923329964) + p0_x0;
+    p0_x1 = p0_x12 + p0_x1;
+    p0_x2 = p0_x11 + p0_x12;
+    p0_x1 = p0_x11 + p0_x1;
+    p0_x0 = p0_x1 * vec4(0.00923329964, 0.00923329964, 0.00923329964, 0.00923329964) + p0_x0;
+    p0_x1 = (1.0 / vec2(ivec2(_nv_max(pre.size, vec2(1.0))))).xyxy * vec4(-1.45000005, -1.45000005, -0.449999988, -1.45000005) + nvUV.xyxy;
+    p0_x3 = ehNovaSample(pre.texture, p0_x1.xy);
+    p0_x1 = ehNovaSample(pre.texture, p0_x1.zw);
+    p0_x3 = p0_x3 + p0_x6;
+    p0_x3 = p0_x1 + p0_x3;
+    p0_x1 = p0_x1 + p0_x9;
+    p0_x0 = p0_x3 * vec4(0.00923329964, 0.00923329964, 0.00923329964, 0.00923329964) + p0_x0;
+    p0_x3 = (1.0 / vec2(ivec2(_nv_max(pre.size, vec2(1.0))))).xyxy * vec4(0.449999988, -1.45000005, 1.45000005, -1.45000005) + nvUV.xyxy;
+    p0_x4 = ehNovaSample(pre.texture, p0_x3.xy);
+    p0_x3 = ehNovaSample(pre.texture, p0_x3.zw);
+    p0_x1 = p0_x1 + p0_x4;
+    p0_x2 = p0_x2 + p0_x4;
+    p0_x2 = p0_x3 + p0_x2;
+    p0_x0 = p0_x1 * vec4(0.00923329964, 0.00923329964, 0.00923329964, 0.00923329964) + p0_x0;
+    p0_x0 = p0_x2 * vec4(0.00923329964, 0.00923329964, 0.00923329964, 0.00923329964) + p0_x0;
+    p0_x1.x = dot(p0_x0.xyz, p0_x0.xyz);
+    p0_x1.x = inversesqrt(p0_x1.x);
+    p0_x1.xyz = p0_x0.xyz * p0_x1.xxx;
+    p0_x1.xyz = p0_x1.xyz * _BloomThreshold.yyy;
+    p0_x2.xyz = _nv_max(p0_x0.xyz, vec3(0.0, 0.0, 0.0));
+    p0_x1.xyz = _nv_min(p0_x1.xyz, p0_x2.xyz);
+    p0_x1.xyz = p0_x1.xyz * vec3(0.908999979, 0.908999979, 0.908999979);
+    p0_x40 = _nv_max(p0_x1.z, p0_x1.y);
+    p0_x40 = _nv_max(p0_x40, p0_x1.x);
+    p0_x2.x = p0_x40 + (-_BloomThreshold.x);
+    p0_x40 = _nv_max(p0_x40, 9.99999975e-05);
+    p0_x15 = p0_x2.x + 9.99999975e-05;
+    p0_x15 = _nv_max(p0_x15, 0.0);
+    p0_x15 = _nv_min(p0_x15, 0.000199999995);
+    p0_x15 = p0_x15 * p0_x15;
+    p0_x15 = p0_x15 * 2000.00012;
+    p0_x2.x = _nv_max(p0_x2.x, p0_x15);
+    p0_x1.xyz = p0_x1.xyz * p0_x2.xxx;
+    p0_x1.xyz = p0_x1.xyz / vec3(p0_x40);
+    p0_x0.xyz = _nv_max(p0_x1.xyz, vec3(0.0, 0.0, 0.0));
+    fragColor = p0_x0 * nvCor(_glow_color);
+    return;
+}
+
+ 
+vec4 p1_x0;
+vec4 p1_x1;
+vec4 p1_x2;
+vec4 p1_x3;
+vec4 p1_x4;
+vec4 p1_x5;
+vec4 p1_x6;
+vec4 p1_x7;
+vec4 p1_x8;
+vec4 p1_x9;
+vec4 p1_x10;
+vec4 p1_x11;
+vec4 p1_x12;
+void p1_main(sampler2D _BloomTex, vec2 _nvsz_BloomTex) {
+    p1_x0.xy = (-(1.0 / vec2(ivec2(_nv_max(_nvsz_BloomTex, vec2(1.0))))).xy) * vec2(0.0, 0.899999976) + nvUV.xy;
+    p1_x0 = ehNovaSample(_BloomTex, p1_x0.xy);
+    p1_x1 = (1.0 / vec2(ivec2(_nv_max(_nvsz_BloomTex, vec2(1.0))))).xyxy * vec4(-0.899999976, -0.899999976, 0.899999976, -0.899999976) + nvUV.xyxy;
+    p1_x2 = ehNovaSample(_BloomTex, p1_x1.xy);
+    p1_x1 = ehNovaSample(_BloomTex, p1_x1.zw);
+    p1_x3.xy = (-(1.0 / vec2(ivec2(_nv_max(_nvsz_BloomTex, vec2(1.0))))).xy) * vec2(0.899999976, 0.0) + nvUV.xy;
+    p1_x3 = ehNovaSample(_BloomTex, p1_x3.xy);
+    p1_x4 = ehNovaSample(_BloomTex, nvUV.xy);
+    p1_x5 = p1_x3 + p1_x4;
+    p1_x2 = p1_x2 + p1_x5;
+    p1_x2 = p1_x0 + p1_x2;
+    p1_x5 = (1.0 / vec2(ivec2(_nv_max(_nvsz_BloomTex, vec2(1.0))))).xyxy * vec4(0.899999976, 0.899999976, -1.45000005, 0.449999988) + nvUV.xyxy;
+    p1_x6 = ehNovaSample(_BloomTex, p1_x5.xy);
+    p1_x5 = ehNovaSample(_BloomTex, p1_x5.zw);
+    p1_x7 = (1.0 / vec2(ivec2(_nv_max(_nvsz_BloomTex, vec2(1.0))))).xyxy * vec4(-0.899999976, 0.899999976, 0.0, 0.899999976) + nvUV.xyxy;
+    p1_x8 = ehNovaSample(_BloomTex, p1_x7.zw);
+    p1_x7 = ehNovaSample(_BloomTex, p1_x7.xy);
+    p1_x7 = p1_x8 + p1_x7;
+    p1_x6 = p1_x6 + p1_x8;
+    p1_x6 = p1_x4 + p1_x6;
+    p1_x3 = p1_x3 + p1_x7;
+    p1_x3 = p1_x4 + p1_x3;
+    p1_x3 = p1_x3 * vec4(0.0208333004, 0.0208333004, 0.0208333004, 0.0208333004);
+    p1_x7 = (1.0 / vec2(ivec2(_nv_max(_nvsz_BloomTex, vec2(1.0))))).xyxy * vec4(1.45000005, 0.449999988, 0.899999976, 0.0) + nvUV.xyxy;
+    p1_x8 = ehNovaSample(_BloomTex, p1_x7.zw);
+    p1_x7 = ehNovaSample(_BloomTex, p1_x7.xy);
+    p1_x6 = p1_x6 + p1_x8;
+    p1_x4 = p1_x4 + p1_x8;
+    p1_x0 = p1_x0 + p1_x4;
+    p1_x0 = p1_x1 + p1_x0;
+    p1_x1 = (1.0 / vec2(ivec2(_nv_max(_nvsz_BloomTex, vec2(1.0))))).xyxy * vec4(-0.449999988, 0.449999988, 0.449999988, 0.449999988) + nvUV.xyxy;
+    p1_x4 = ehNovaSample(_BloomTex, p1_x1.xy);
+    p1_x1 = ehNovaSample(_BloomTex, p1_x1.zw);
+    p1_x8 = p1_x1 + p1_x4;
+    p1_x9 = (1.0 / vec2(ivec2(_nv_max(_nvsz_BloomTex, vec2(1.0))))).xyxy * vec4(-1.45000005, -0.449999988, -0.449999988, -0.449999988) + nvUV.xyxy;
+    p1_x10 = ehNovaSample(_BloomTex, p1_x9.zw);
+    p1_x9 = ehNovaSample(_BloomTex, p1_x9.xy);
+    p1_x8 = p1_x8 + p1_x10;
+    p1_x11 = (1.0 / vec2(ivec2(_nv_max(_nvsz_BloomTex, vec2(1.0))))).xyxy * vec4(0.449999988, -0.449999988, 1.45000005, -0.449999988) + nvUV.xyxy;
+    p1_x12 = ehNovaSample(_BloomTex, p1_x11.xy);
+    p1_x11 = ehNovaSample(_BloomTex, p1_x11.zw);
+    p1_x8 = p1_x8 + p1_x12;
+    p1_x3 = p1_x8 * vec4(0.0833332986, 0.0833332986, 0.0833332986, 0.0833332986) + p1_x3;
+    p1_x3 = p1_x6 * vec4(0.0208333004, 0.0208333004, 0.0208333004, 0.0208333004) + p1_x3;
+    p1_x2 = p1_x2 * vec4(0.0208333004, 0.0208333004, 0.0208333004, 0.0208333004) + p1_x3;
+    p1_x0 = p1_x0 * vec4(0.0208333004, 0.0208333004, 0.0208333004, 0.0208333004) + p1_x2;
+    p1_x2 = (1.0 / vec2(ivec2(_nv_max(_nvsz_BloomTex, vec2(1.0))))).xyxy * vec4(-1.45000005, 1.45000005, -0.449999988, 1.45000005) + nvUV.xyxy;
+    p1_x3 = ehNovaSample(_BloomTex, p1_x2.xy);
+    p1_x2 = ehNovaSample(_BloomTex, p1_x2.zw);
+    p1_x3 = p1_x2 + p1_x3;
+    p1_x3 = p1_x5 + p1_x3;
+    p1_x5 = p1_x4 + p1_x5;
+    p1_x5 = p1_x9 + p1_x5;
+    p1_x6 = p1_x10 + p1_x9;
+    p1_x5 = p1_x10 + p1_x5;
+    p1_x9 = p1_x10 + p1_x12;
+    p1_x3 = p1_x4 + p1_x3;
+    p1_x0 = p1_x3 * vec4(0.00923329964, 0.00923329964, 0.00923329964, 0.00923329964) + p1_x0;
+    p1_x3 = (1.0 / vec2(ivec2(_nv_max(_nvsz_BloomTex, vec2(1.0))))).xyxy * vec4(0.449999988, 1.45000005, 1.45000005, 1.45000005) + nvUV.xyxy;
+    p1_x10 = ehNovaSample(_BloomTex, p1_x3.xy);
+    p1_x3 = ehNovaSample(_BloomTex, p1_x3.zw);
+    p1_x3 = p1_x3 + p1_x10;
+    p1_x2 = p1_x2 + p1_x10;
+    p1_x2 = p1_x4 + p1_x2;
+    p1_x2 = p1_x1 + p1_x2;
+    p1_x0 = p1_x2 * vec4(0.00923329964, 0.00923329964, 0.00923329964, 0.00923329964) + p1_x0;
+    p1_x2 = p1_x1 + p1_x3;
+    p1_x1 = p1_x7 + p1_x1;
+    p1_x2 = p1_x7 + p1_x2;
+    p1_x0 = p1_x2 * vec4(0.00923329964, 0.00923329964, 0.00923329964, 0.00923329964) + p1_x0;
+    p1_x0 = p1_x5 * vec4(0.00923329964, 0.00923329964, 0.00923329964, 0.00923329964) + p1_x0;
+    p1_x0 = p1_x8 * vec4(0.00923329964, 0.00923329964, 0.00923329964, 0.00923329964) + p1_x0;
+    p1_x1 = p1_x12 + p1_x1;
+    p1_x2 = p1_x11 + p1_x12;
+    p1_x1 = p1_x11 + p1_x1;
+    p1_x0 = p1_x1 * vec4(0.00923329964, 0.00923329964, 0.00923329964, 0.00923329964) + p1_x0;
+    p1_x1 = (1.0 / vec2(ivec2(_nv_max(_nvsz_BloomTex, vec2(1.0))))).xyxy * vec4(-1.45000005, -1.45000005, -0.449999988, -1.45000005) + nvUV.xyxy;
+    p1_x3 = ehNovaSample(_BloomTex, p1_x1.xy);
+    p1_x1 = ehNovaSample(_BloomTex, p1_x1.zw);
+    p1_x3 = p1_x3 + p1_x6;
+    p1_x3 = p1_x1 + p1_x3;
+    p1_x1 = p1_x1 + p1_x9;
+    p1_x0 = p1_x3 * vec4(0.00923329964, 0.00923329964, 0.00923329964, 0.00923329964) + p1_x0;
+    p1_x3 = (1.0 / vec2(ivec2(_nv_max(_nvsz_BloomTex, vec2(1.0))))).xyxy * vec4(0.449999988, -1.45000005, 1.45000005, -1.45000005) + nvUV.xyxy;
+    p1_x4 = ehNovaSample(_BloomTex, p1_x3.xy);
+    p1_x3 = ehNovaSample(_BloomTex, p1_x3.zw);
+    p1_x1 = p1_x1 + p1_x4;
+    p1_x2 = p1_x2 + p1_x4;
+    p1_x2 = p1_x3 + p1_x2;
+    p1_x0 = p1_x1 * vec4(0.00923329964, 0.00923329964, 0.00923329964, 0.00923329964) + p1_x0;
+    fragColor = p1_x2 * vec4(0.00923329964, 0.00923329964, 0.00923329964, 0.00923329964) + p1_x0;
+    return;
+}
+
+ 
+vec4 p2_x0;
+vec4 p2_x1;
+vec4 p2_x2;
+vec4 p2_x3;
+vec4 p2_x4;
+vec4 p2_x5;
+vec2 p2_x14;
+void p2_main(sampler2D _BloomTex, vec2 _nvsz_BloomTex, sampler2D _HigherMipBloomTex) {
+    p2_x0.xy = (1.0 / vec2(ivec2(_nv_max(_nvsz_BloomTex, vec2(1.0))))).xy * vec2(vec2(_BloomSpread, _BloomSpread)) + nvUV.xy;
+    p2_x0 = ehNovaSample(_BloomTex, p2_x0.xy);
+    p2_x1.xy = (-(1.0 / vec2(ivec2(_nv_max(_nvsz_BloomTex, vec2(1.0))))).xy) * vec2(vec2(_BloomSpread, _BloomSpread)) + nvUV.xy;
+    p2_x1 = ehNovaSample(_BloomTex, p2_x1.xy);
+    p2_x2 = ehNovaSample(_BloomTex, nvUV.xy);
+    p2_x3.xy = vec2(vec2(_BloomSpread, _BloomSpread)) * (1.0 / vec2(ivec2(_nv_max(_nvsz_BloomTex, vec2(1.0))))).xy;
+    p2_x4 = (-p2_x3.xyxy) * vec4(0.0, 1.0, 1.0, 0.0) + nvUV.xyxy;
+    p2_x5 = ehNovaSample(_BloomTex, p2_x4.xy);
+    p2_x4 = ehNovaSample(_BloomTex, p2_x4.zw);
+    p2_x5 = p2_x5 * vec4(0.0799999982, 0.0799999982, 0.0799999982, 0.0799999982);
+    p2_x2 = p2_x2 * vec4(0.159999996, 0.159999996, 0.159999996, 0.159999996) + p2_x5;
+    p2_x2 = p2_x4 * vec4(0.0799999982, 0.0799999982, 0.0799999982, 0.0799999982) + p2_x2;
+    p2_x4 = p2_x3.xyxy * vec4(1.0, 0.0, 0.0, 1.0) + nvUV.xyxy;
+    p2_x5 = ehNovaSample(_BloomTex, p2_x4.xy);
+    p2_x4 = ehNovaSample(_BloomTex, p2_x4.zw);
+    p2_x2 = p2_x5 * vec4(0.0799999982, 0.0799999982, 0.0799999982, 0.0799999982) + p2_x2;
+    p2_x2 = p2_x4 * vec4(0.0799999982, 0.0799999982, 0.0799999982, 0.0799999982) + p2_x2;
+    p2_x1 = p2_x1 * vec4(0.0399999991, 0.0399999991, 0.0399999991, 0.0399999991) + p2_x2;
+    p2_x2 = p2_x3.xyxy * vec4(1.0, -1.0, -1.0, 1.0) + nvUV.xyxy;
+    p2_x4 = ehNovaSample(_BloomTex, p2_x2.xy);
+    p2_x2 = ehNovaSample(_BloomTex, p2_x2.zw);
+    p2_x1 = p2_x4 * vec4(0.0399999991, 0.0399999991, 0.0399999991, 0.0399999991) + p2_x1;
+    p2_x1 = p2_x2 * vec4(0.0399999991, 0.0399999991, 0.0399999991, 0.0399999991) + p2_x1;
+    p2_x0 = p2_x0 * vec4(0.0399999991, 0.0399999991, 0.0399999991, 0.0399999991) + p2_x1;
+    p2_x1 = p2_x3.xyxy * vec4(0.0, 2.0, 2.0, 0.0) + nvUV.xyxy;
+    p2_x2 = ehNovaSample(_BloomTex, p2_x1.xy);
+    p2_x1 = ehNovaSample(_BloomTex, p2_x1.zw);
+    p2_x0 = p2_x2 * vec4(0.0399999991, 0.0399999991, 0.0399999991, 0.0399999991) + p2_x0;
+    p2_x0 = p2_x1 * vec4(0.0399999991, 0.0399999991, 0.0399999991, 0.0399999991) + p2_x0;
+    p2_x1 = p2_x3.xyxy * vec4(0.0, -2.0, -2.0, 0.0) + nvUV.xyxy;
+    p2_x2 = ehNovaSample(_BloomTex, p2_x1.xy);
+    p2_x1 = ehNovaSample(_BloomTex, p2_x1.zw);
+    p2_x0 = p2_x2 * vec4(0.0399999991, 0.0399999991, 0.0399999991, 0.0399999991) + p2_x0;
+    p2_x0 = p2_x1 * vec4(0.0399999991, 0.0399999991, 0.0399999991, 0.0399999991) + p2_x0;
+    p2_x1 = p2_x3.xyxy * vec4(-2.0, 1.0, -1.0, 2.0) + nvUV.xyxy;
+    p2_x2 = ehNovaSample(_BloomTex, p2_x1.xy);
+    p2_x1 = ehNovaSample(_BloomTex, p2_x1.zw);
+    p2_x0 = p2_x2 * vec4(0.0199999996, 0.0199999996, 0.0199999996, 0.0199999996) + p2_x0;
+    p2_x0 = p2_x1 * vec4(0.0199999996, 0.0199999996, 0.0199999996, 0.0199999996) + p2_x0;
+    p2_x1 = p2_x3.xyxy * vec4(1.0, 2.0, 2.0, 1.0) + nvUV.xyxy;
+    p2_x2 = ehNovaSample(_BloomTex, p2_x1.xy);
+    p2_x1 = ehNovaSample(_BloomTex, p2_x1.zw);
+    p2_x0 = p2_x2 * vec4(0.0199999996, 0.0199999996, 0.0199999996, 0.0199999996) + p2_x0;
+    p2_x0 = p2_x1 * vec4(0.0199999996, 0.0199999996, 0.0199999996, 0.0199999996) + p2_x0;
+    p2_x1 = p2_x3.xyxy * vec4(2.0, -1.0, 1.0, -2.0) + nvUV.xyxy;
+    p2_x2 = ehNovaSample(_BloomTex, p2_x1.xy);
+    p2_x1 = ehNovaSample(_BloomTex, p2_x1.zw);
+    p2_x0 = p2_x2 * vec4(0.0199999996, 0.0199999996, 0.0199999996, 0.0199999996) + p2_x0;
+    p2_x0 = p2_x1 * vec4(0.0199999996, 0.0199999996, 0.0199999996, 0.0199999996) + p2_x0;
+    p2_x1 = p2_x3.xyxy * vec4(-1.0, -2.0, -2.0, -1.0) + nvUV.xyxy;
+    p2_x2 = ehNovaSample(_BloomTex, p2_x1.xy);
+    p2_x1 = ehNovaSample(_BloomTex, p2_x1.zw);
+    p2_x0 = p2_x2 * vec4(0.0199999996, 0.0199999996, 0.0199999996, 0.0199999996) + p2_x0;
+    p2_x0 = p2_x1 * vec4(0.0199999996, 0.0199999996, 0.0199999996, 0.0199999996) + p2_x0;
+    p2_x1 = p2_x3.xyxy * vec4(-2.0, 2.0, 2.0, -2.0) + nvUV.xyxy;
+    p2_x2 = ehNovaSample(_BloomTex, p2_x1.xy);
+    p2_x1 = ehNovaSample(_BloomTex, p2_x1.zw);
+    p2_x0 = p2_x2 * vec4(0.00999999978, 0.00999999978, 0.00999999978, 0.00999999978) + p2_x0;
+    p2_x2.xy = p2_x3.xy * vec2(2.0, 2.0) + nvUV.xy;
+    p2_x14.xy = p2_x3.xy * vec2(-2.0, -2.0) + nvUV.xy;
+    p2_x3 = ehNovaSample(_BloomTex, p2_x14.xy);
+    p2_x2 = ehNovaSample(_BloomTex, p2_x2.xy);
+    p2_x0 = p2_x2 * vec4(0.00999999978, 0.00999999978, 0.00999999978, 0.00999999978) + p2_x0;
+    p2_x0 = p2_x1 * vec4(0.00999999978, 0.00999999978, 0.00999999978, 0.00999999978) + p2_x0;
+    p2_x0 = p2_x3 * vec4(0.00999999978, 0.00999999978, 0.00999999978, 0.00999999978) + p2_x0;
+    p2_x1 = ehNovaSample(_HigherMipBloomTex, nvUV.xy);
+    fragColor = p2_x0 + p2_x1;
+    return;
+}
+
+ 
+vec4 p3_x0;
+vec4 p3_x1;
+vec4 p3_x2;
+bvec2 p3_xb2;
+vec4 p3_x3;
+vec4 p3_x4;
+vec4 p3_x5;
+vec2 p3_x12;
+void p3_main(sampler2D _BloomTex, vec2 _nvsz_BloomTex) {
+    p3_x0.xy = vec2(vec2(_BloomSpread, _BloomSpread)) * (1.0 / vec2(ivec2(_nv_max(_nvsz_BloomTex, vec2(1.0))))).xy;
+    p3_x1 = ehNovaSample(_BloomTex, nvUV.xy);
+    p3_x2 = (-p3_x0.xyxy) * vec4(0.0, 1.0, 1.0, 0.0) + nvUV.xyxy;
+    p3_x3 = ehNovaSample(_BloomTex, p3_x2.xy);
+    p3_x3 = p3_x3 * vec4(0.0799999982, 0.0799999982, 0.0799999982, 0.0799999982);
+    p3_x1 = p3_x1 * vec4(0.159999996, 0.159999996, 0.159999996, 0.159999996) + p3_x3;
+    p3_x2 = ehNovaSample(_BloomTex, p3_x2.zw);
+    p3_x1 = p3_x2 * vec4(0.0799999982, 0.0799999982, 0.0799999982, 0.0799999982) + p3_x1;
+    p3_x2 = p3_x0.xyxy * vec4(1.0, 0.0, 0.0, 1.0) + nvUV.xyxy;
+    p3_x3 = ehNovaSample(_BloomTex, p3_x2.xy);
+    p3_x1 = p3_x3 * vec4(0.0799999982, 0.0799999982, 0.0799999982, 0.0799999982) + p3_x1;
+    p3_x2 = ehNovaSample(_BloomTex, p3_x2.zw);
+    p3_x1 = p3_x2 * vec4(0.0799999982, 0.0799999982, 0.0799999982, 0.0799999982) + p3_x1;
+    p3_x12.xy = (-(1.0 / vec2(ivec2(_nv_max(_nvsz_BloomTex, vec2(1.0))))).xy) * vec2(vec2(_BloomSpread, _BloomSpread)) + nvUV.xy;
+    p3_x2 = ehNovaSample(_BloomTex, p3_x12.xy);
+    p3_x1 = p3_x2 * vec4(0.0399999991, 0.0399999991, 0.0399999991, 0.0399999991) + p3_x1;
+    p3_x2 = p3_x0.xyxy * vec4(1.0, -1.0, -1.0, 1.0) + nvUV.xyxy;
+    p3_x3 = ehNovaSample(_BloomTex, p3_x2.xy);
+    p3_x1 = p3_x3 * vec4(0.0399999991, 0.0399999991, 0.0399999991, 0.0399999991) + p3_x1;
+    p3_x2 = ehNovaSample(_BloomTex, p3_x2.zw);
+    p3_x1 = p3_x2 * vec4(0.0399999991, 0.0399999991, 0.0399999991, 0.0399999991) + p3_x1;
+    p3_x12.xy = (1.0 / vec2(ivec2(_nv_max(_nvsz_BloomTex, vec2(1.0))))).xy * vec2(vec2(_BloomSpread, _BloomSpread)) + nvUV.xy;
+    p3_x2 = ehNovaSample(_BloomTex, p3_x12.xy);
+    p3_x1 = p3_x2 * vec4(0.0399999991, 0.0399999991, 0.0399999991, 0.0399999991) + p3_x1;
+    p3_x2 = p3_x0.xyxy * vec4(0.0, 2.0, 2.0, 0.0) + nvUV.xyxy;
+    p3_x3 = ehNovaSample(_BloomTex, p3_x2.xy);
+    p3_x1 = p3_x3 * vec4(0.0399999991, 0.0399999991, 0.0399999991, 0.0399999991) + p3_x1;
+    p3_x2 = ehNovaSample(_BloomTex, p3_x2.zw);
+    p3_x1 = p3_x2 * vec4(0.0399999991, 0.0399999991, 0.0399999991, 0.0399999991) + p3_x1;
+    p3_x2 = p3_x0.xyxy * vec4(0.0, -2.0, -2.0, 0.0) + nvUV.xyxy;
+    p3_x3 = ehNovaSample(_BloomTex, p3_x2.xy);
+    p3_x1 = p3_x3 * vec4(0.0399999991, 0.0399999991, 0.0399999991, 0.0399999991) + p3_x1;
+    p3_x2 = ehNovaSample(_BloomTex, p3_x2.zw);
+    p3_x1 = p3_x2 * vec4(0.0399999991, 0.0399999991, 0.0399999991, 0.0399999991) + p3_x1;
+    p3_x2 = p3_x0.xyxy * vec4(-2.0, 1.0, -1.0, 2.0) + nvUV.xyxy;
+    p3_x3 = ehNovaSample(_BloomTex, p3_x2.xy);
+    p3_x1 = p3_x3 * vec4(0.0199999996, 0.0199999996, 0.0199999996, 0.0199999996) + p3_x1;
+    p3_x2 = ehNovaSample(_BloomTex, p3_x2.zw);
+    p3_x1 = p3_x2 * vec4(0.0199999996, 0.0199999996, 0.0199999996, 0.0199999996) + p3_x1;
+    p3_x2 = p3_x0.xyxy * vec4(1.0, 2.0, 2.0, 1.0) + nvUV.xyxy;
+    p3_x3 = ehNovaSample(_BloomTex, p3_x2.xy);
+    p3_x1 = p3_x3 * vec4(0.0199999996, 0.0199999996, 0.0199999996, 0.0199999996) + p3_x1;
+    p3_x2 = ehNovaSample(_BloomTex, p3_x2.zw);
+    p3_x1 = p3_x2 * vec4(0.0199999996, 0.0199999996, 0.0199999996, 0.0199999996) + p3_x1;
+    p3_x2 = p3_x0.xyxy * vec4(2.0, -1.0, 1.0, -2.0) + nvUV.xyxy;
+    p3_x3 = ehNovaSample(_BloomTex, p3_x2.xy);
+    p3_x1 = p3_x3 * vec4(0.0199999996, 0.0199999996, 0.0199999996, 0.0199999996) + p3_x1;
+    p3_x2 = ehNovaSample(_BloomTex, p3_x2.zw);
+    p3_x1 = p3_x2 * vec4(0.0199999996, 0.0199999996, 0.0199999996, 0.0199999996) + p3_x1;
+    p3_x2 = p3_x0.xyxy * vec4(-1.0, -2.0, -2.0, -1.0) + nvUV.xyxy;
+    p3_x3 = ehNovaSample(_BloomTex, p3_x2.xy);
+    p3_x1 = p3_x3 * vec4(0.0199999996, 0.0199999996, 0.0199999996, 0.0199999996) + p3_x1;
+    p3_x2 = ehNovaSample(_BloomTex, p3_x2.zw);
+    p3_x1 = p3_x2 * vec4(0.0199999996, 0.0199999996, 0.0199999996, 0.0199999996) + p3_x1;
+    p3_x2 = p3_x0.xyxy * vec4(-2.0, 2.0, 2.0, -2.0) + nvUV.xyxy;
+    p3_x3 = ehNovaSample(_BloomTex, p3_x2.xy);
+    p3_x1 = p3_x3 * vec4(0.00999999978, 0.00999999978, 0.00999999978, 0.00999999978) + p3_x1;
+    p3_x12.xy = p3_x0.xy * vec2(2.0, 2.0) + nvUV.xy;
+    p3_x3 = ehNovaSample(_BloomTex, p3_x12.xy);
+    p3_x1 = p3_x3 * vec4(0.00999999978, 0.00999999978, 0.00999999978, 0.00999999978) + p3_x1;
+    p3_x2 = ehNovaSample(_BloomTex, p3_x2.zw);
+    p3_x1 = p3_x2 * vec4(0.00999999978, 0.00999999978, 0.00999999978, 0.00999999978) + p3_x1;
+    p3_x0.xy = p3_x0.xy * vec2(-2.0, -2.0) + nvUV.xy;
+    p3_x0 = ehNovaSample(_BloomTex, p3_x0.xy);
+    p3_x0 = p3_x0 * vec4(0.00999999978, 0.00999999978, 0.00999999978, 0.00999999978) + p3_x1;
+    p3_x1 = ehNovaSample(pre.texture, nvUV.xy);
+    p3_x0 = p3_x0 * vec4(vec4(_BloomIntensity, _BloomIntensity, _BloomIntensity, _BloomIntensity)) + p3_x1;
+    if(int(_use_inner_mask) != 0) {
+        p3_xb2.xy = equal(ivec4(int(_show_inner_mask), int(_b_clip_mask), int(_show_inner_mask), int(_show_inner_mask)), ivec4(1, 1, 0, 0)).xy;
+        p3_x3 = (p3_xb2.x) ? vec4(1.0, 0.0, 1.0, 1.0) : p3_x0;
+        p3_x4 = ehNovaSample(pre.texture, nvUV.xy);
+        p3_x5 = (-p3_x4) + vec4(1.0, 1.0, 1.0, 1.0);
+        p3_x1 = p3_x1 * p3_x5;
+        p3_x1 = p3_x3 * p3_x4 + p3_x1;
+        p3_x2.x = p3_x4.x * p3_x1.w;
+        fragColor.w = (p3_xb2.y) ? p3_x2.x : p3_x1.w;
+        fragColor.xyz = p3_x1.xyz;
+    } else {
+        fragColor = p3_x0;
+    }
+    return;
+}
+
+void ehNovaMain()
+{
+    nvUV = acScreenNorm;
+    if (acPass == 0) { fragColor = nvEntrada(); return; }
+    if (acPass == 1) { p0_main(); return; }
+    if (acPass == 2) { if (1 > nvN()) { fragColor = vec4(0.0); return; } p1_main(ds0.texture, ds0.size); return; }
+    if (acPass == 3) { if (2 > nvN()) { fragColor = vec4(0.0); return; } p1_main(ds1.texture, ds1.size); return; }
+    if (acPass == 4) { if (3 > nvN()) { fragColor = vec4(0.0); return; } p1_main(ds2.texture, ds2.size); return; }
+    if (acPass == 5) { if (4 > nvN()) { fragColor = vec4(0.0); return; } p1_main(ds3.texture, ds3.size); return; }
+    if (acPass == 6) { if (5 > nvN()) { fragColor = vec4(0.0); return; } p1_main(ds4.texture, ds4.size); return; }
+    if (acPass == 7) { if (6 > nvN()) { fragColor = vec4(0.0); return; } p1_main(ds5.texture, ds5.size); return; }
+    if (acPass == 8) { if (7 > nvN()) { fragColor = vec4(0.0); return; } p1_main(ds6.texture, ds6.size); return; }
+    if (acPass == 9) { if (7 > nvN()) { fragColor = vec4(0.0); return; } p2_main(ds7.texture, ds7.size, ds6.texture); return; }
+    if (acPass == 10) { int n = nvN(); if (6 > n) { fragColor = vec4(0.0); return; } if (6 == n) p2_main(ds6.texture, ds6.size, ds5.texture); else p2_main(up6.texture, up6.size, ds5.texture); return; }
+    if (acPass == 11) { int n = nvN(); if (5 > n) { fragColor = vec4(0.0); return; } if (5 == n) p2_main(ds5.texture, ds5.size, ds4.texture); else p2_main(up5.texture, up5.size, ds4.texture); return; }
+    if (acPass == 12) { int n = nvN(); if (4 > n) { fragColor = vec4(0.0); return; } if (4 == n) p2_main(ds4.texture, ds4.size, ds3.texture); else p2_main(up4.texture, up4.size, ds3.texture); return; }
+    if (acPass == 13) { int n = nvN(); if (3 > n) { fragColor = vec4(0.0); return; } if (3 == n) p2_main(ds3.texture, ds3.size, ds2.texture); else p2_main(up3.texture, up3.size, ds2.texture); return; }
+    if (acPass == 14) { int n = nvN(); if (2 > n) { fragColor = vec4(0.0); return; } if (2 == n) p2_main(ds2.texture, ds2.size, ds1.texture); else p2_main(up2.texture, up2.size, ds1.texture); return; }
+    if (acPass == 15) { int n = nvN(); if (1 > n) { fragColor = vec4(0.0); return; } if (1 == n) p2_main(ds1.texture, ds1.size, ds0.texture); else p2_main(up1.texture, up1.size, ds0.texture); return; }
+    if (acPass == 16) { p3_main(up0.texture, up0.size); fragColor = nvSaida(fragColor); return; }
+    fragColor = vec4(0.0);
+}
+    
+void main() {
+    
+    fragColor = vec4(0.0);
+    
+    ehNovaMain();
+    vec4 c = fragColor;
+    gl_FragColor = vec4(c.rgb * c.a, c.a);
+}
+
+  ]]></shader>
+</effect>

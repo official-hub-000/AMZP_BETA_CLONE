@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<effect id="editorshub.nova.026dcc43982d438db2870097" name="Move Along Path (legacy)" desc="Alight Motion's old Move Along Path, from projects made before its current version." category="distortion" tags="mover,caminho,move along path,alight motion,distortion,warp,editorshub,nova-port">
+  <params>
+    <texture id="inputImg" srcType="content"/>
+    <spinner id="progress" label="Progress" default="0.0" min="0.0" max="1.0" step="0.001" type="percent"/>
+    <spinner id="angle" label="Orientation" default="0.0" min="-1800.0" max="1800.0" step="1.0" type="angle"/>
+    <switch id="tangent" label="Tangent" default="true"/>
+    <spinner id="inset" label="Inset/Outset" default="0.0" min="-500.0" max="500.0" step="1.0"/>
+    <point id="offset" label="Offset" default="0.0,0.0" type="layer" min="-9999.0,-9999.0" max="9999.0,9999.0" step="1.0,1.0"/>
+  </params>
+  <shader type="fragment" precision="high"><![CDATA[
+void main() {
+    float w = sin(acTime * 2.0 * 6.2831853);
+    float rad = angle * 0.01745329;
+    vec2 delta = vec2(cos(rad), sin(rad)) * (w * 25.0) / max(acPreviewSize, vec2(1.0));
+    vec2 uv = acScreenNorm - delta;
+    if (uv.x < 0.0 || uv.x > 1.0 || uv.y < 0.0 || uv.y > 1.0) {
+        gl_FragColor = vec4(0.0);
+    } else {
+        gl_FragColor = texture2DCv(inputImg.texture, uv);
+    }
+}
+  ]]></shader>
+</effect>

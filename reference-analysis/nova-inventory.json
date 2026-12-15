@@ -1,0 +1,232 @@
+{
+  "app": "nova",
+  "dex": [
+    {
+      "path": ".local/reference_recovery/nova/dex/classes.dex",
+      "bytes": 12199448
+    },
+    {
+      "path": ".local/reference_recovery/nova/dex/classes2.dex",
+      "bytes": 13414216
+    }
+  ],
+  "libraries": [
+    {
+      "path": ".local/reference_recovery/nova/native/lib/arm64-v8a/libHookApplication.so",
+      "abi": "arm64-v8a",
+      "bytes": 57344,
+      "sha256": "240846197ea01138264fdab0d6f6d59cddc48d9912e0ec2dba583c78a742be9b",
+      "format": "ELF",
+      "machine": "EM_AARCH64",
+      "definedFunctionSymbols": 1
+    },
+    {
+      "path": ".local/reference_recovery/nova/native/lib/arm64-v8a/libPhantomPatcher.so",
+      "abi": "arm64-v8a",
+      "bytes": 1192984,
+      "sha256": "9d328eeab6e0e95ac0902adc2c1a0ca06609864f6851e3be087d7c48bf707bc6",
+      "format": "ELF",
+      "machine": "EM_AARCH64",
+      "definedFunctionSymbols": 432
+    },
+    {
+      "path": ".local/reference_recovery/nova/native/lib/arm64-v8a/libSignatureKiller.so",
+      "abi": "arm64-v8a",
+      "bytes": 268672,
+      "sha256": "00a986bed2bc6ed2efd321ea41e6e89ecf28ee8c80fdda0fbdfadde1b9ab835c",
+      "format": "ELF",
+      "machine": "EM_AARCH64",
+      "definedFunctionSymbols": 92
+    },
+    {
+      "path": ".local/reference_recovery/nova/native/lib/arm64-v8a/libandroidx.graphics.path.so",
+      "abi": "arm64-v8a",
+      "bytes": 10096,
+      "sha256": "41e9a793c43a0f4fddb19e33f346bace464f30f888ba7b9eaf96294ea115bfb6",
+      "format": "ELF",
+      "machine": "EM_AARCH64",
+      "definedFunctionSymbols": 1
+    },
+    {
+      "path": ".local/reference_recovery/nova/native/lib/arm64-v8a/libc++_shared.so",
+      "abi": "arm64-v8a",
+      "bytes": 1292896,
+      "sha256": "92ee8da641b969254cc8723f64aa115d36c8ffa87115e38bc9cb89e3eefee839",
+      "format": "ELF",
+      "machine": "EM_AARCH64",
+      "definedFunctionSymbols": 1582
+    },
+    {
+      "path": ".local/reference_recovery/nova/native/lib/arm64-v8a/libdiscord_partner_sdk.so",
+      "abi": "arm64-v8a",
+      "bytes": 8645792,
+      "sha256": "3ea9205cbab2074209ca7658187b50b748226657c7b5ba8266e435a1dfee7095",
+      "format": "ELF",
+      "machine": "EM_AARCH64",
+      "definedFunctionSymbols": 1131
+    },
+    {
+      "path": ".local/reference_recovery/nova/native/lib/arm64-v8a/libnova_discord.so",
+      "abi": "arm64-v8a",
+      "bytes": 381008,
+      "sha256": "c4afb14a651028c86c1c2649b1b1a564491a9de96d7168702b62bf96e131b750",
+      "format": "ELF",
+      "machine": "EM_AARCH64",
+      "definedFunctionSymbols": 897
+    },
+    {
+      "path": ".local/reference_recovery/nova/native/lib/arm64-v8a/libonnxruntime.so",
+      "abi": "arm64-v8a",
+      "bytes": 27985944,
+      "sha256": "850f897a50d369b3305582244210f5649be9cfeb193c5807fba14146301616c7",
+      "format": "ELF",
+      "machine": "EM_AARCH64",
+      "definedFunctionSymbols": 3
+    },
+    {
+      "path": ".local/reference_recovery/nova/native/lib/arm64-v8a/libonnxruntime4j_jni.so",
+      "abi": "arm64-v8a",
+      "bytes": 83208,
+      "sha256": "f86f2a5f56b907e4a25d67febc422ec13f5a265d36665f50e2808de6e4a515b6",
+      "format": "ELF",
+      "machine": "EM_AARCH64",
+      "definedFunctionSymbols": 208
+    },
+    {
+      "path": ".local/reference_recovery/nova/native/lib/arm64-v8a/libpython.so",
+      "abi": "arm64-v8a",
+      "bytes": 4384,
+      "sha256": "58ba29cfc5a6d88281c07b2b480fb1d8cce1b78f280b002347f792cfd9cf5901",
+      "format": "ELF",
+      "machine": "EM_AARCH64",
+      "definedFunctionSymbols": 1
+    },
+    {
+      "path": ".local/reference_recovery/nova/native/lib/arm64-v8a/libpython.zip.so",
+      "abi": "arm64-v8a",
+      "bytes": 14305904,
+      "sha256": "7edecb6c9bd3a94456168d44911d8aea9f917bedef90c320a29500d92ac3eb62",
+      "format": "ZIP",
+      "machine": null,
+      "definedFunctionSymbols": 0
+    },
+    {
+      "path": ".local/reference_recovery/nova/native/lib/arm64-v8a/libqjs.so",
+      "abi": "arm64-v8a",
+      "bytes": 916104,
+      "sha256": "a0fe160a8cd76eec34132f945664856e96687d701e3b1ff28dff44ea1fad13bc",
+      "format": "ELF",
+      "machine": "EM_AARCH64",
+      "definedFunctionSymbols": 263
+    },
+    {
+      "path": ".local/reference_recovery/nova/native/lib/armeabi-v7a/libHookApplication.so",
+      "abi": "armeabi-v7a",
+      "bytes": 47448,
+      "sha256": "9dd53af06b2c6b53e08f9ebcfa54f1d6ab2b281fdf9162c69481875e373445f5",
+      "format": "ELF",
+      "machine": "EM_ARM",
+      "definedFunctionSymbols": 1
+    },
+    {
+      "path": ".local/reference_recovery/nova/native/lib/armeabi-v7a/libPhantomPatcher.so",
+      "abi": "armeabi-v7a",
+      "bytes": 745568,
+      "sha256": "4bc18bae6e9392d3a4a0b9b76811f3a0f60088998bf6def09a7b798dc75ba72c",
+      "format": "ELF",
+      "machine": "EM_ARM",
+      "definedFunctionSymbols": 465
+    },
+    {
+      "path": ".local/reference_recovery/nova/native/lib/armeabi-v7a/libSignatureKiller.so",
+      "abi": "armeabi-v7a",
+      "bytes": 143804,
+      "sha256": "23a79f22a4c71b35aa039d5f84264bfff47b0ec08b32b902dc6dda9c0fc02d11",
+      "format": "ELF",
+      "machine": "EM_ARM",
+      "definedFunctionSymbols": 94
+    },
+    {
+      "path": ".local/reference_recovery/nova/native/lib/armeabi-v7a/libandroidx.graphics.path.so",
+      "abi": "armeabi-v7a",
+      "bytes": 7252,
+      "sha256": "41399eba6fc2a60f6f14642375c1824f3cf25eb8fec7397d753730a3ceda3e2b",
+      "format": "ELF",
+      "machine": "EM_ARM",
+      "definedFunctionSymbols": 1
+    },
+    {
+      "path": ".local/reference_recovery/nova/native/lib/armeabi-v7a/libc++_shared.so",
+      "abi": "armeabi-v7a",
+      "bytes": 872872,
+      "sha256": "37d4ffc8c166bd8e670971985bc888e89279c771fcbf90ec70a592ad9645c9d7",
+      "format": "ELF",
+      "machine": "EM_ARM",
+      "definedFunctionSymbols": 1583
+    },
+    {
+      "path": ".local/reference_recovery/nova/native/lib/armeabi-v7a/libdiscord_partner_sdk.so",
+      "abi": "armeabi-v7a",
+      "bytes": 5524992,
+      "sha256": "f3d15e9fb954fceb4e73d7b0e1c16a6807b79f1a7df20c7eb3acb0388fea210f",
+      "format": "ELF",
+      "machine": "EM_ARM",
+      "definedFunctionSymbols": 1139
+    },
+    {
+      "path": ".local/reference_recovery/nova/native/lib/armeabi-v7a/libnova_discord.so",
+      "abi": "armeabi-v7a",
+      "bytes": 239740,
+      "sha256": "17f07bed2bdc3f14d081f94ab5d68cf88710a87caa82e33f9377c208aca192da",
+      "format": "ELF",
+      "machine": "EM_ARM",
+      "definedFunctionSymbols": 897
+    },
+    {
+      "path": ".local/reference_recovery/nova/native/lib/armeabi-v7a/libonnxruntime.so",
+      "abi": "armeabi-v7a",
+      "bytes": 20008548,
+      "sha256": "4f401f1e9a53f40cc1078a9721de23dc05b48bef4ecd0fbf93f34e3885e6ff9b",
+      "format": "ELF",
+      "machine": "EM_ARM",
+      "definedFunctionSymbols": 3
+    },
+    {
+      "path": ".local/reference_recovery/nova/native/lib/armeabi-v7a/libonnxruntime4j_jni.so",
+      "abi": "armeabi-v7a",
+      "bytes": 54880,
+      "sha256": "1ff3ad61bc8549361651058bc7722323dbe9b0959f2868df7a96a9cdd0841771",
+      "format": "ELF",
+      "machine": "EM_ARM",
+      "definedFunctionSymbols": 208
+    },
+    {
+      "path": ".local/reference_recovery/nova/native/lib/armeabi-v7a/libpython.so",
+      "abi": "armeabi-v7a",
+      "bytes": 3016,
+      "sha256": "33fb8c0fd0a6c2b0d8178f68c05c4d62e09d30d49455ec65ce3a4edb52fa74d0",
+      "format": "ELF",
+      "machine": "EM_ARM",
+      "definedFunctionSymbols": 1
+    },
+    {
+      "path": ".local/reference_recovery/nova/native/lib/armeabi-v7a/libpython.zip.so",
+      "abi": "armeabi-v7a",
+      "bytes": 12822487,
+      "sha256": "4d860f1434442c69f128279705806916def2b323d1b43b7fa6ada7dfab0a0571",
+      "format": "ZIP",
+      "machine": null,
+      "definedFunctionSymbols": 0
+    },
+    {
+      "path": ".local/reference_recovery/nova/native/lib/armeabi-v7a/libqjs.so",
+      "abi": "armeabi-v7a",
+      "bytes": 634624,
+      "sha256": "f0358430cd1377d77bc44378ce7223418648d4ad3986fc750477127bc220d9ab",
+      "format": "ELF",
+      "machine": "EM_ARM",
+      "definedFunctionSymbols": 263
+    }
+  ],
+  "nativeDecompilationComplete": false
+}

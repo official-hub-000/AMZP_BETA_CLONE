@@ -8576,6 +8576,8 @@
 
     move-result v6
 
+    const/4 v6, 0x1
+
     iput-boolean v6, v5, Lcom/nextmotion/kdbu;->dark:Z
 
     const v6, 0x13717
@@ -8592,7 +8594,7 @@
 
     if-eqz v7, :cond_0
 
-    const v7, -0xe9e9ea
+    const v7, -0xedeae6
 
     goto :goto_0
 
@@ -8660,7 +8662,7 @@
 
     new-array v7, v3, [Ljava/lang/Object;
 
-    const v9, -0xccc8b0
+    const v9, -0xd9d3ca
 
     invoke-static {v9}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
 
@@ -8683,7 +8685,7 @@
     goto :goto_3
 
     :cond_3
-    const v7, -0xccc8b0
+    const v7, -0xd9d3ca
 
     :goto_3
     iput v7, v5, Lcom/nextmotion/kdbu;->wjn:I
@@ -11820,6 +11822,8 @@
     const v8, 0xcb12
 
     invoke-static {v8, v7, v6}, Lnp/protect/ۣ۟ۡ۟ۧ;->n(ILjava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;
+
+    invoke-static {v7}, Lcom/nextmotion/EditorsHubAuxiliaryScreens;->browser(Landroid/app/Dialog;)V
 
     new-array v6, v4, [Ljava/lang/Object;
 

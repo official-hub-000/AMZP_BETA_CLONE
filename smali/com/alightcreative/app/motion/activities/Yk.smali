@@ -1717,7 +1717,7 @@
 
     move-result-object v0
 
-    invoke-virtual {v0}, Landroid/app/Dialog;->show()V
+    invoke-static {v0}, Lcom/nextmotion/EditorsHubDialogs;->show(Landroid/app/Dialog;)V
 
     sget-object v0, Lkotlin/Unit;->INSTANCE:Lkotlin/Unit;
 
@@ -3920,7 +3920,7 @@
 
     move-result-object v0
 
-    invoke-virtual {v0}, Landroid/app/Dialog;->show()V
+    invoke-static {v0}, Lcom/nextmotion/EditorsHubDialogs;->show(Landroid/app/Dialog;)V
 
     :cond_1a
     invoke-interface/range {p4 .. p4}, LhqP/h$xfY;->hUw()V

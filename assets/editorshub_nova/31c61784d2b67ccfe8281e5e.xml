@@ -1,0 +1,407 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<effect id="editorshub.nova.31c61784d2b67ccfe8281e5e" name="Bump Map" desc="Uses a height map to model bumps or perturbations in the surface of the layer, then applies simulated lighting and shading." category="color" tags="lighting,texture, raster, membersOnly,color,lighting,editorshub,nova-port" thumb="editorshub_nova/thumb/thumb_bumpmap.webp">
+  <params>
+    <texture id="inputImg" srcType="content"/>
+    <texture id="comp" srcType="comp"/>
+    <texture id="bumpmap_a" srcType="image" src="editorshub_nova/tex/testimg.png"/>
+    <texture id="bumpmap_b" srcType="image" src="editorshub_nova/tex/testimg.png"/>
+    <selector id="imgNo" label="Bump map" style="dropdown" default="2">
+      <choice value="0" label="Layer Luminance"/>
+      <choice value="1" label="Background Luminance"/>
+      <choice value="2" label="Preset - Canvas"/>
+      <choice value="3" label="Preset - Leather"/>
+      <choice value="4" label="Preset - Mud"/>
+      <choice value="5" label="Preset - Parchment"/>
+      <choice value="6" label="Preset - Wood"/>
+      <choice value="7" label="Preset - Weave"/>
+    </selector>
+    <selector id="texNo" label="Fill" style="dropdown" default="1">
+      <choice value="1" label="Layer"/>
+      <choice value="0" label="Background"/>
+      <choice value="2" label="Color"/>
+    </selector>
+    <color id="texColor" label="Fill Color" default="#FF88CCEE" alpha="true"/>
+    <switch id="mirror" label="Mirror" default="false"/>
+    <spinner id="texScale" label="Scale" default="1.0" min="0.001" max="10.0" step="0.01"/>
+    <spinner id="texStretch" label="Stretch" default="0.0" min="-10.0" max="10.0" step="0.01"/>
+    <spinner id="texAngle" label="Angle" default="0.0" min="-3600.0" max="3600.0" step="0.1" type="angle"/>
+    <spinner id="texCrop" label="Crop" default="1.0" min="0.01" max="2.0" step="0.001"/>
+    <point id="texOffset" label="Offset" default="0.5,0.5" type="layer"/>
+    <section text="Light Source"/>
+    <selector id="shadingType" label="Shading" style="dropdown" default="1">
+      <choice value="1" label="Point Light"/>
+      <choice value="2" label="Directional Light"/>
+    </selector>
+    <spinner id="lightIntensity" label="Intensity" default="1.0" min="0.0" max="2.0" step="0.001" type="percent"/>
+    <spinner id="shine" label="Shine" default="0.8" min="0.0" max="1.0" step="0.01"/>
+    <spinner id="spec" label="Specularity" default="30.0" min="1.0" max="150.0" step="0.5"/>
+    <spinner id="ambient" label="Ambient" default="0.6" min="0.0" max="1.0" step="0.01"/>
+    <color id="lightColor" label="Color" default="#FFFFFFFF" alpha="false"/>
+    <color id="shineColor" label="Shine" default="#FFFFFFFF" alpha="false"/>
+    <point id="lightDir" label="Direction" default="75,-75" type="layer"/>
+    <spinner id="lightDepth" label="Elevation" default="600.0" min="0.0" max="1000.0" step="0.5"/>
+    <section text="Surface"/>
+    <spinner id="height" label="Height" default="0.1" min="-1.0" max="1.0" step="0.01" type="percent"/>
+    <spinner id="smoothing" label="Smoothing" default="1.0" min="1.0" max="10.0" step="0.01"/>
+  </params>
+  <shader type="fragment" precision="high"><![CDATA[
+#define NV_LEVE 1
+
+int _nv_min(int a, int b) { return a < b ? a : b; }
+ivec2 _nv_min(ivec2 a, ivec2 b) { return ivec2(a.x < b.x ? a.x : b.x, a.y < b.y ? a.y : b.y); }
+ivec2 _nv_min(ivec2 a, int b) { return ivec2(a.x < b ? a.x : b, a.y < b ? a.y : b); }
+ivec3 _nv_min(ivec3 a, ivec3 b) { return ivec3(a.x < b.x ? a.x : b.x, a.y < b.y ? a.y : b.y, a.z < b.z ? a.z : b.z); }
+ivec3 _nv_min(ivec3 a, int b) { return ivec3(a.x < b ? a.x : b, a.y < b ? a.y : b, a.z < b ? a.z : b); }
+ivec4 _nv_min(ivec4 a, ivec4 b) { return ivec4(a.x < b.x ? a.x : b.x, a.y < b.y ? a.y : b.y, a.z < b.z ? a.z : b.z, a.w < b.w ? a.w : b.w); }
+ivec4 _nv_min(ivec4 a, int b) { return ivec4(a.x < b ? a.x : b, a.y < b ? a.y : b, a.z < b ? a.z : b, a.w < b ? a.w : b); }
+float _nv_min(float a, float b) { return min(a, b); }
+vec2 _nv_min(vec2 a, vec2 b) { return min(a, b); }
+vec2 _nv_min(vec2 a, float b) { return min(a, b); }
+vec3 _nv_min(vec3 a, vec3 b) { return min(a, b); }
+vec3 _nv_min(vec3 a, float b) { return min(a, b); }
+vec4 _nv_min(vec4 a, vec4 b) { return min(a, b); }
+vec4 _nv_min(vec4 a, float b) { return min(a, b); }
+
+int _nv_max(int a, int b) { return a > b ? a : b; }
+ivec2 _nv_max(ivec2 a, ivec2 b) { return ivec2(a.x > b.x ? a.x : b.x, a.y > b.y ? a.y : b.y); }
+ivec2 _nv_max(ivec2 a, int b) { return ivec2(a.x > b ? a.x : b, a.y > b ? a.y : b); }
+ivec3 _nv_max(ivec3 a, ivec3 b) { return ivec3(a.x > b.x ? a.x : b.x, a.y > b.y ? a.y : b.y, a.z > b.z ? a.z : b.z); }
+ivec3 _nv_max(ivec3 a, int b) { return ivec3(a.x > b ? a.x : b, a.y > b ? a.y : b, a.z > b ? a.z : b); }
+ivec4 _nv_max(ivec4 a, ivec4 b) { return ivec4(a.x > b.x ? a.x : b.x, a.y > b.y ? a.y : b.y, a.z > b.z ? a.z : b.z, a.w > b.w ? a.w : b.w); }
+ivec4 _nv_max(ivec4 a, int b) { return ivec4(a.x > b ? a.x : b, a.y > b ? a.y : b, a.z > b ? a.z : b, a.w > b ? a.w : b); }
+float _nv_max(float a, float b) { return max(a, b); }
+vec2 _nv_max(vec2 a, vec2 b) { return max(a, b); }
+vec2 _nv_max(vec2 a, float b) { return max(a, b); }
+vec3 _nv_max(vec3 a, vec3 b) { return max(a, b); }
+vec3 _nv_max(vec3 a, float b) { return max(a, b); }
+vec4 _nv_max(vec4 a, vec4 b) { return max(a, b); }
+vec4 _nv_max(vec4 a, float b) { return max(a, b); }
+
+int _nv_clamp(int x, int lo, int hi) { return x < lo ? lo : (x > hi ? hi : x); }
+ivec2 _nv_clamp(ivec2 x, ivec2 lo, ivec2 hi) { return _nv_min(_nv_max(x, lo), hi); }
+ivec2 _nv_clamp(ivec2 x, int lo, int hi) { return _nv_min(_nv_max(x, lo), hi); }
+ivec3 _nv_clamp(ivec3 x, ivec3 lo, ivec3 hi) { return _nv_min(_nv_max(x, lo), hi); }
+ivec3 _nv_clamp(ivec3 x, int lo, int hi) { return _nv_min(_nv_max(x, lo), hi); }
+ivec4 _nv_clamp(ivec4 x, ivec4 lo, ivec4 hi) { return _nv_min(_nv_max(x, lo), hi); }
+ivec4 _nv_clamp(ivec4 x, int lo, int hi) { return _nv_min(_nv_max(x, lo), hi); }
+float _nv_clamp(float x, float lo, float hi) { return clamp(x, lo, hi); }
+vec2 _nv_clamp(vec2 x, vec2 lo, vec2 hi) { return clamp(x, lo, hi); }
+vec2 _nv_clamp(vec2 x, float lo, float hi) { return clamp(x, lo, hi); }
+vec3 _nv_clamp(vec3 x, vec3 lo, vec3 hi) { return clamp(x, lo, hi); }
+vec3 _nv_clamp(vec3 x, float lo, float hi) { return clamp(x, lo, hi); }
+vec4 _nv_clamp(vec4 x, vec4 lo, vec4 hi) { return clamp(x, lo, hi); }
+vec4 _nv_clamp(vec4 x, float lo, float hi) { return clamp(x, lo, hi); }
+
+int _nv_abs(int x) { return x < 0 ? -x : x; }
+ivec2 _nv_abs(ivec2 x) { return ivec2(_nv_abs(x.x), _nv_abs(x.y)); }
+ivec3 _nv_abs(ivec3 x) { return ivec3(_nv_abs(x.x), _nv_abs(x.y), _nv_abs(x.z)); }
+ivec4 _nv_abs(ivec4 x) { return ivec4(_nv_abs(x.x), _nv_abs(x.y), _nv_abs(x.z), _nv_abs(x.w)); }
+float _nv_abs(float x) { return abs(x); }
+vec2 _nv_abs(vec2 x) { return abs(x); }
+vec3 _nv_abs(vec3 x) { return abs(x); }
+vec4 _nv_abs(vec4 x) { return abs(x); }
+
+float _nv_mix(float a, float b, float t) { return mix(a, b, t); }
+float _nv_mix(float a, float b, bool t) { return t ? b : a; }
+int _nv_mix(int a, int b, bool t) { return t ? b : a; }
+bool _nv_mix(bool a, bool b, bool t) { return t ? b : a; }
+vec2 _nv_mix(vec2 a, vec2 b, float t) { return mix(a, b, t); }
+vec2 _nv_mix(vec2 a, vec2 b, vec2 t) { return mix(a, b, t); }
+vec2 _nv_mix(vec2 a, vec2 b, bvec2 t) { return vec2(t.x ? b.x : a.x, t.y ? b.y : a.y); }
+vec2 _nv_mix(vec2 a, vec2 b, bool t) { return t ? b : a; }
+ivec2 _nv_mix(ivec2 a, ivec2 b, bvec2 t) { return ivec2(t.x ? b.x : a.x, t.y ? b.y : a.y); }
+ivec2 _nv_mix(ivec2 a, ivec2 b, bool t) { return t ? b : a; }
+vec3 _nv_mix(vec3 a, vec3 b, float t) { return mix(a, b, t); }
+vec3 _nv_mix(vec3 a, vec3 b, vec3 t) { return mix(a, b, t); }
+vec3 _nv_mix(vec3 a, vec3 b, bvec3 t) { return vec3(t.x ? b.x : a.x, t.y ? b.y : a.y, t.z ? b.z : a.z); }
+vec3 _nv_mix(vec3 a, vec3 b, bool t) { return t ? b : a; }
+ivec3 _nv_mix(ivec3 a, ivec3 b, bvec3 t) { return ivec3(t.x ? b.x : a.x, t.y ? b.y : a.y, t.z ? b.z : a.z); }
+ivec3 _nv_mix(ivec3 a, ivec3 b, bool t) { return t ? b : a; }
+vec4 _nv_mix(vec4 a, vec4 b, float t) { return mix(a, b, t); }
+vec4 _nv_mix(vec4 a, vec4 b, vec4 t) { return mix(a, b, t); }
+vec4 _nv_mix(vec4 a, vec4 b, bvec4 t) { return vec4(t.x ? b.x : a.x, t.y ? b.y : a.y, t.z ? b.z : a.z, t.w ? b.w : a.w); }
+vec4 _nv_mix(vec4 a, vec4 b, bool t) { return t ? b : a; }
+ivec4 _nv_mix(ivec4 a, ivec4 b, bvec4 t) { return ivec4(t.x ? b.x : a.x, t.y ? b.y : a.y, t.z ? b.z : a.z, t.w ? b.w : a.w); }
+ivec4 _nv_mix(ivec4 a, ivec4 b, bool t) { return t ? b : a; }
+
+const vec3 luminanceWeighting = vec3(0.2126, 0.7152, 0.0722);
+
+        float lighting(vec3 p, vec3 n) {
+            vec3 lightPos = vec3(lightDir.x/2.0, -lightDir.y/2.0, lightDepth*2.0) / 1000.0;
+            vec3 l = normalize(lightPos-p);
+            return dot(n,l);
+        }
+
+        float directionalLighting(vec3 p, vec3 n) {
+            vec3 lightPos = vec3(lightDir.x/2.0, -lightDir.y/2.0, lightDepth*2.0) / 1000.0;
+            vec3 l = normalize(lightPos);
+            return dot(n,l);
+        }
+
+        vec4 applyShading(vec4 texColor, vec3 p, vec3 n, float d ) {
+            vec4 result = vec4(0.);
+            float a = smoothstep(30.0,9.,d);
+            a *= smoothstep(0.3,0.2,n.z);
+            if( shadingType == 0 ) {                 
+                result = texColor * a;
+            } else if( shadingType == 1 ) {          
+                float l = lighting(p,n);
+                vec3 tc = texColor.rgb;
+                vec3 surface = tc * ambient + tc * lightColor.rgb * l * (1.-ambient);
+                surface *= lightIntensity;
+                float s = _nv_abs(pow(l,spec));
+                surface = _nv_mix(surface*(1.-shine*0.1),shineColor.rgb,shine*s);
+                result = vec4(surface, texColor.a); 
+            } else if( shadingType == 2 ) {          
+                float l = directionalLighting(p,n);
+                vec3 tc = texColor.rgb;
+                vec3 surface = tc * ambient + tc * lightColor.rgb * l * (1.-ambient);
+                surface *= lightIntensity;
+                float s = _nv_abs(pow(l,spec));
+                surface = _nv_mix(surface*(1.-shine*0.1),shineColor.rgb,shine*s);
+                result = vec4(surface, texColor.a); 
+            } else if( shadingType == 3 ) {          
+                result = vec4( (n/2.)+0.5, 1. ) * a;
+            } else if( shadingType == 4 ) {          
+                result = vec4( (n/2.)+0.5, 1. ) * a;
+            } else if( shadingType == 5 ) {          
+                result = vec4( (n/2.)+0.5, 1. ) * a;
+            }
+
+            return result;
+        }
+
+        vec2 mapTexture( vec2 texCoord, float rate ) {
+            float texRad = texAngle * 0.0174533;
+            float texCos = cos(texRad);
+            float texSin = sin(texRad);
+            mat2 texRot = mat2( texCos, -texSin, texSin, texCos );
+
+            float texTwirl = 0.0;
+             
+
+            float texTwirlRad = texTwirl * 0.0174533;
+            float texTwirlCos = cos(texTwirlRad);
+            float texTwirlSin = sin(texTwirlRad);
+            mat2 texTwirlRot = mat2( texTwirlCos, -texTwirlSin, texTwirlSin, texTwirlCos );
+
+            vec2 texScaleVec = vec2(texScale,texScale);
+
+            if( texStretch > 0.0 ) {
+                texScaleVec.x *= 1.0 + texStretch;
+            } else if( texStretch < 0.0 ) {
+                texScaleVec.y *= 1.0 - texStretch;
+            }
+
+            texCoord -= texOffset * vec2(1.0,-1.0) / 1000.0;
+            texCoord -= 0.5;
+            texCoord.x *= rate;
+            texCoord *= texRot;
+            texCoord.x /= rate;
+            texCoord /= texScaleVec;
+            texCoord += 0.5;
+             
+             
+             
+
+            texCoord -= 0.5;
+            texCoord = texCoord * (1.-5./acScreenSize);
+             
+            texCoord *= texTwirlRot;
+            texCoord += 0.5;
+            return texCoord;
+        }
+
+        void main() {
+
+            vec2 st = acScreenNorm;
+            vec2 fragSize;
+            float curHeight = 0.0;
+            float left = 0.0;
+            float right = 0.0;
+            float top = 0.0;
+            float bottom = 0.0;
+            vec2 gradient = vec2(0,0);
+
+            if(imgNo == 0) {
+                 
+                st = mapTexture(st, acScreenSize.x / acScreenSize.y);
+                st = (vec4(st.xy, 0, 1)*acScreenToLayer).xy;
+                if( mirror ) {
+                    st = _nv_abs(mod(st,2.0)-1.0);
+                } else {
+                    st = mod(st, 1.);
+                }
+                st = mod(st, 1.);
+                st = (vec4(st.xy, 0,1)*acLayerToScreen).xy;
+                st -= acLayerCenterNorm;
+                st *= texCrop;
+                st += acLayerCenterNorm;
+                 
+                fragSize = vec2(1.)/getTexSize(inputImg.size) * smoothing;
+                curHeight = length(texture2DCv(inputImg.texture, st).xyz*luminanceWeighting);
+                left = length(texture2DCv(inputImg.texture, vec2(st.x - fragSize.x, st.y) ).xyz*luminanceWeighting);
+                right = length(texture2DCv(inputImg.texture, vec2(st.x + fragSize.x, st.y) ).xyz*luminanceWeighting);
+                top = length(texture2DCv(inputImg.texture, vec2(st.x, st.y + fragSize.y) ).xyz*luminanceWeighting);
+                bottom = length(texture2DCv(inputImg.texture, vec2(st.x, st.y - fragSize.y) ).xyz*luminanceWeighting);
+            } else if(imgNo == 1) {
+                 
+                st = mapTexture(st, acScreenSize.x / acScreenSize.y);
+                if( mirror ) {
+                    st = _nv_abs(mod(st,2.0)-1.0);
+                } else {
+                    st = mod(st, 1.);
+                }
+                st = mod(st, 1.);
+                st -= acLayerCenterNorm;
+                st *= texCrop;
+                st += acLayerCenterNorm;
+                 
+                fragSize = vec2(1.)/getTexSize(comp.size) * smoothing;
+                curHeight = length(texture2DCv(comp.texture, st).xyz*luminanceWeighting);
+                left = length(texture2DCv(comp.texture, vec2(st.x - fragSize.x, st.y) ).xyz*luminanceWeighting);
+                right = length(texture2DCv(comp.texture, vec2(st.x + fragSize.x, st.y) ).xyz*luminanceWeighting);
+                top = length(texture2DCv(comp.texture, vec2(st.x, st.y + fragSize.y) ).xyz*luminanceWeighting);
+                bottom = length(texture2DCv(comp.texture, vec2(st.x, st.y - fragSize.y) ).xyz*luminanceWeighting);
+            } else if(imgNo == 2) { 
+                st = (vec4(st.xy, 0, 1)*acScreenToLayer).xy;
+                st.x *= (acLayerSize.x / bumpmap_b.size.x);
+                st.y *= (acLayerSize.y / bumpmap_b.size.y);
+                st = mapTexture(st, 1.0);
+                if( mirror ) {
+                    st = _nv_abs(mod(st,2.0)-1.0);
+                } else {
+                    st = mod(st, 1.);
+                }
+                fragSize = vec2(1.)/bumpmap_b.size * smoothing;
+                curHeight = texture2D(bumpmap_b.texture, st).g;
+                left = texture2D(bumpmap_b.texture, vec2(st.x - fragSize.x, st.y)).g;
+                right = texture2D(bumpmap_b.texture, vec2(st.x + fragSize.x, st.y)).g;
+                top = texture2D(bumpmap_b.texture, vec2(st.x, st.y + fragSize.y)).g;
+                bottom = texture2D(bumpmap_b.texture, vec2(st.x, st.y - fragSize.y)).g;
+            } else if(imgNo == 3) { 
+                st = (vec4(st.xy, 0, 1)*acScreenToLayer).xy;
+                st.x *= (acLayerSize.x / bumpmap_b.size.x);
+                st.y *= (acLayerSize.y / bumpmap_b.size.y);
+                st = mapTexture(st, 1.0);
+                if( mirror ) {
+                    st = _nv_abs(mod(st,2.0)-1.0);
+                } else {
+                    st = mod(st, 1.);
+                }
+                fragSize = vec2(1.)/bumpmap_b.size * smoothing;
+                curHeight = texture2D(bumpmap_b.texture, st).r;
+                left = texture2D(bumpmap_b.texture, vec2(st.x - fragSize.x, st.y) ).r;
+                right = texture2D(bumpmap_b.texture, vec2(st.x + fragSize.x, st.y) ).r;
+                top = texture2D(bumpmap_b.texture, vec2(st.x, st.y + fragSize.y) ).r;
+                bottom = texture2D(bumpmap_b.texture, vec2(st.x, st.y - fragSize.y) ).r;
+            } else if(imgNo == 4) { 
+                st = (vec4(st.xy, 0, 1)*acScreenToLayer).xy;
+                st.x *= (acLayerSize.x / bumpmap_a.size.x);
+                st.y *= (acLayerSize.y / bumpmap_a.size.y);
+                st = mapTexture(st, 1.0);
+                if( mirror ) {
+                    st = _nv_abs(mod(st,2.0)-1.0);
+                } else {
+                    st = mod(st, 1.);
+                }
+                fragSize = vec2(1.)/bumpmap_a.size * smoothing;
+                curHeight = texture2D(bumpmap_a.texture, st).b;
+                left = texture2D(bumpmap_a.texture, vec2(st.x - fragSize.x, st.y) ).b;
+                right = texture2D(bumpmap_a.texture, vec2(st.x + fragSize.x, st.y) ).b;
+                top = texture2D(bumpmap_a.texture, vec2(st.x, st.y + fragSize.y) ).b;
+                bottom = texture2D(bumpmap_a.texture, vec2(st.x, st.y - fragSize.y) ).b;
+            } else if(imgNo == 5) {  
+                st = (vec4(st.xy, 0, 1)*acScreenToLayer).xy;
+                st.x *= (acLayerSize.x / bumpmap_a.size.x);
+                st.y *= (acLayerSize.y / bumpmap_a.size.y);
+                st = mapTexture(st, 1.0);
+                if( mirror ) {
+                    st = _nv_abs(mod(st,2.0)-1.0);
+                } else {
+                    st = mod(st, 1.);
+                }
+                fragSize = vec2(1.)/bumpmap_a.size * smoothing;
+                curHeight = texture2D(bumpmap_a.texture, st).g;
+                left = texture2D(bumpmap_a.texture, vec2(st.x - fragSize.x, st.y) ).g;
+                right = texture2D(bumpmap_a.texture, vec2(st.x + fragSize.x, st.y) ).g;
+                top = texture2D(bumpmap_a.texture, vec2(st.x, st.y + fragSize.y) ).g;
+                bottom = texture2D(bumpmap_a.texture, vec2(st.x, st.y - fragSize.y) ).g;
+            } else if(imgNo == 6) { 
+                st = (vec4(st.xy, 0, 1)*acScreenToLayer).xy;
+                st.x *= (acLayerSize.x / bumpmap_a.size.x);
+                st.y *= (acLayerSize.y / bumpmap_a.size.y);
+                st = mapTexture(st, 1.0);
+                if( mirror ) {
+                    st = _nv_abs(mod(st,2.0)-1.0);
+                } else {
+                    st = mod(st, 1.);
+                }
+                fragSize = vec2(1.)/bumpmap_a.size * smoothing;
+                curHeight = texture2D(bumpmap_a.texture, st).r;
+                left = texture2D(bumpmap_a.texture, vec2(st.x - fragSize.x, st.y) ).r;
+                right = texture2D(bumpmap_a.texture, vec2(st.x + fragSize.x, st.y) ).r;
+                top = texture2D(bumpmap_a.texture, vec2(st.x, st.y + fragSize.y) ).r;
+                bottom = texture2D(bumpmap_a.texture, vec2(st.x, st.y - fragSize.y) ).r;
+            }
+            else if(imgNo == 7) {  
+                st = (vec4(st.xy, 0, 1)*acScreenToLayer).xy;
+                st.x *= (acLayerSize.x / bumpmap_b.size.x);
+                st.y *= (acLayerSize.y / bumpmap_b.size.y);
+                st = mapTexture(st, 1.0);
+                if( mirror ) {
+                    st = _nv_abs(mod(st,2.0)-1.0);
+                } else {
+                    st = mod(st, 1.);
+                }
+                fragSize = vec2(1.)/bumpmap_b.size * smoothing;
+                curHeight = texture2D(bumpmap_b.texture, st).b;
+                left = texture2D(bumpmap_b.texture, vec2(st.x - fragSize.x, st.y) ).b;
+                right = texture2D(bumpmap_b.texture, vec2(st.x + fragSize.x, st.y) ).b;
+                top = texture2D(bumpmap_b.texture, vec2(st.x, st.y + fragSize.y) ).b;
+                bottom = texture2D(bumpmap_b.texture, vec2(st.x, st.y - fragSize.y) ).b;
+            }
+            gradient = normalize(vec2((right - left) / (2.*fragSize.x), (top - bottom) / (2.*fragSize.y)));
+
+            float adjHeight = height / 10.0;
+            curHeight *= adjHeight;
+            left *= adjHeight;
+            right *= adjHeight;
+            top *= adjHeight;
+            bottom *= adjHeight;
+
+            vec3 va = normalize(vec3(fragSize.x*2.0,0.0,right-left));
+            vec3 vb = normalize(vec3(0.0,fragSize.y*2.0,top-bottom));
+            vec3 n = normalize(cross(va,vb));
+
+            vec4 baseColor;
+            if(texNo == 0) {
+                baseColor = texture2DCv(comp.texture, acScreenNorm);
+            } else if(texNo == 1) {
+                baseColor = texture2DCv(inputImg.texture, acScreenNorm);
+            } else {
+                baseColor = texColor;
+            }
+
+            baseColor = applyShading(baseColor,vec3(acScreenNorm.x - 0.5, acScreenNorm.y - 0.5, curHeight), n, 1.0);
+            float alpha = texture2DCv(inputImg.texture, acScreenNorm).a;
+            vec4 result = baseColor*alpha;
+            if(acShowGuides)
+            {
+                vec2 ld = acScreenNorm - (acLayerCenterNorm+vec2(lightDir.x/2.0, -lightDir.y/2.0)/1000.0);
+                ld.x *= acScreenSize.x / acScreenSize.y;
+                vec4 lightColor= vec4(0.,0.,0.,1.);
+                float lightSize = 0.02;
+                float lightIntensity = 0.5;
+                result = _nv_mix(result,lightColor,lightIntensity * smoothstep(0., .05, _nv_max(0.,lightSize-length(ld))*(1.0/lightSize)));
+                lightColor= vec4(1.,1.,1.,1.);
+                lightSize = 0.01;
+                lightIntensity = 1.0;
+                result = _nv_mix(result,lightColor,lightIntensity * smoothstep(0., .05, _nv_max(0.,lightSize-length(ld))*(1.0/lightSize)));
+            }
+            gl_FragColor = result;
+
+        }
+
+  ]]></shader>
+</effect>

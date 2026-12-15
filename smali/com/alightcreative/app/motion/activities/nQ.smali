@@ -4712,7 +4712,7 @@
 
     move-result-object v1
 
-    invoke-virtual {v1}, Landroid/app/Dialog;->show()V
+    invoke-static {v1}, Lcom/nextmotion/EditorsHubDialogs;->show(Landroid/app/Dialog;)V
 
     goto/16 :goto_80
 

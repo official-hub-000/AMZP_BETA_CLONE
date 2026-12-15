@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<effect id="editorshub.nova.37dafed4932e176fe8785674" name="Free Palette Color" desc="Copy some unique color combinations" category="stylize" tags="drawing,drawing,editorshub,nova-port" thumb="editorshub_nova/thumb/thumb_SKEXNXX_pelet.webp">
+  <params>
+    <texture id="inputImg" srcType="content"/>
+    <section text="Choose The Color And Click +"/>
+    <color id="color35" label="Color 1" default="#FF1E2239" alpha="true"/>
+    <color id="color36" label="Color 2" default="#FF00FFA8" alpha="true"/>
+    <section text=""/>
+    <color id="colora" label="Color 1" default="#FF684C41" alpha="true"/>
+    <color id="colorb" label="Color 2" default="#FF4FA3A5" alpha="true"/>
+    <color id="colorc" label="Color 3" default="#FFFDAE38" alpha="true"/>
+    <color id="colord" label="Color 4" default="#FFF75435" alpha="true"/>
+    <section text=""/>
+    <color id="colore" label="Color 1" default="#FFFFE3B3" alpha="true"/>
+    <color id="colorf" label="Color 2" default="#FFFFC973" alpha="true"/>
+    <color id="colorg" label="Color 3" default="#FF30A0E0" alpha="true"/>
+    <color id="colorh" label="Color 4" default="#FF006BB9" alpha="true"/>
+    <section text=""/>
+    <color id="colori" label="Color 1" default="#FFED6B5B" alpha="true"/>
+    <color id="colorj" label="Color 2" default="#FF3A3E59" alpha="true"/>
+    <color id="colork" label="Color 3" default="#FFF9AC66" alpha="true"/>
+    <color id="colorl" label="Color 4" default="#FFECE6CE" alpha="true"/>
+    <section text=""/>
+    <color id="colorm" label="Color 1" default="#FFFB948F" alpha="true"/>
+    <color id="colorn" label="Color 2" default="#FFF2CAC8" alpha="true"/>
+    <color id="coloro" label="Color 3" default="#FFC36B84" alpha="true"/>
+    <color id="colorp" label="Color 4" default="#FFFEBB75" alpha="true"/>
+    <section text=""/>
+    <color id="color12" label="Color 1" default="#FFFFF8E8" alpha="true"/>
+    <color id="color13" label="Color 2" default="#FFFBD580" alpha="true"/>
+    <color id="color14" label="Color 3" default="#FFD52941" alpha="true"/>
+    <color id="color15" label="Color 4" default="#FF9A0C34" alpha="true"/>
+    <section text=""/>
+    <color id="color16" label="Color 1" default="#FF272F42" alpha="true"/>
+    <color id="color6" label="Color 2" default="#FF979CB3" alpha="true"/>
+    <color id="color7" label="Color 3" default="#FFF12E3C" alpha="true"/>
+    <section text=""/>
+    <color id="color8" label="Color 1" default="#FF246A72" alpha="true"/>
+    <color id="color9" label="Color 2" default="#FF368F8B" alpha="true"/>
+    <color id="color10" label="Color 3" default="#FFF4DFC4" alpha="true"/>
+    <color id="color11" label="Color 4" default="#FFDEBEA9" alpha="true"/>
+    <section text=""/>
+    <color id="color17" label="Color 1" default="#FF1FBF55" alpha="true"/>
+    <color id="color18" label="Color 2" default="#FF0C4F6C" alpha="true"/>
+    <color id="color19" label="Color 3" default="#FF01BAF0" alpha="true"/>
+    <color id="color20" label="Color 4" default="#FF757575" alpha="true"/>
+    <section text=""/>
+    <color id="color21" label="Color 1" default="#FF462737" alpha="true"/>
+    <color id="color22" label="Color 2" default="#FFF7B924" alpha="true"/>
+    <color id="color23" label="Color 3" default="#FFE78627" alpha="true"/>
+    <section text=""/>
+    <color id="color24" label="Color 1" default="#FF494675" alpha="true"/>
+    <color id="color27" label="Color 2" default="#FF79799D" alpha="true"/>
+    <color id="color25" label="Color 3" default="#FFFFC114" alpha="true"/>
+    <color id="color26" label="Color 4" default="#FFFFD454" alpha="true"/>
+    <section text=""/>
+    <color id="color28" label="Color 1" default="#FFFFB6A3" alpha="true"/>
+    <color id="color29" label="Color 2" default="#FFF5D7CC" alpha="true"/>
+    <color id="color30" label="Color 3" default="#FF4E4E4A" alpha="true"/>
+    <section text=""/>
+    <color id="color31" label="Color 1" default="#FFFA6A80" alpha="true"/>
+    <color id="color32" label="Color 2" default="#FFFF304F" alpha="true"/>
+    <color id="color33" label="Color 3" default="#FF518CE7" alpha="true"/>
+    <color id="color34" label="Color 4" default="#FF00FFFF" alpha="true"/>
+    <section text="𝐌o𝐝 𝐁𝐲 𝐒𝐲a𝐦𝐣a𝐢 𝐃𝐭𝐳"/>
+  </params>
+  <shader type="fragment" precision="high"><![CDATA[
+void main() {
+    gl_FragColor = texture2DCv(inputImg.texture, acScreenNorm);
+}
+  ]]></shader>
+</effect>

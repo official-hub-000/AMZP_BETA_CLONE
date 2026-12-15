@@ -1,0 +1,224 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<effect id="editorshub.nova.4d85b0f5358c040b62cacdd6" name="Bevel + Light Sweep" desc="Static inner bevel from alpha with directional light sweep (official AM style)" category="stylize" tags="bevel,light,sweep,inner,glow,drawing,editorshub,nova-port" thumb="editorshub_nova/thumb/thumb_lightsweap.webp">
+  <params>
+    <texture id="inputImg" srcType="content"/>
+    <section text="Sweep Placement"/>
+    <point id="center" label="Center" default="960,540" type="layer"/>
+    <spinner id="directionDeg" label="Direction (deg)" default="-30.0" min="-180.0" max="180.0" step="0.1"/>
+    <section text="Bevel"/>
+    <selector id="shape" label="Shape" style="dropdown" default="0">
+      <choice value="0" label="Sharp"/>
+    </selector>
+    <spinner id="edgeThickness" label="Edge Thickness" default="4.0" min="0.0" max="2000.0" step="0.1"/>
+    <spinner id="edgeIntensity" label="Edge Intensity" default="50.0" min="0.0" max="2000.0" step="0.5"/>
+    <section text="Sweep"/>
+    <spinner id="widthPx" label="Width (px)" default="50.0" min="1.0" max="400.0" step="1.0"/>
+    <spinner id="sweepIntensity" label="Sweep Intensity" default="25.0" min="0.0" max="200.0" step="0.5"/>
+    <color id="lightColor" label="Light Color" default="#FFFFFFFF" alpha="false"/>
+    <selector id="lightReception" label="Light Reception" style="dropdown" default="0">
+      <choice value="0" label="Add"/>
+      <choice value="1" label="Screen"/>
+    </selector>
+    <section text="Rim Light"/>
+    <spinner id="rimWidthPx" label="Rim Width (px)" default="6.0" min="1.0" max="100.0" step="0.5"/>
+    <spinner id="rimIntensity" label="Rim Intensity" default="35.0" min="0.0" max="400.0" step="0.5"/>
+    <color id="rimColor" label="Rim Color" default="#FFFFFFFF" alpha="false"/>
+    <selector id="rimReception" label="Rim Reception" style="dropdown" default="0">
+      <choice value="0" label="Add"/>
+      <choice value="1" label="Screen"/>
+    </selector>
+    <spinner id="rimAngleDeg" label="Rim Angle (deg)" default="0.0" min="-180.0" max="180.0" step="0.5" type="angle"/>
+    <section text="Inner Light"/>
+    <spinner id="innerWidthPx" label="Inner Width (px)" default="20.0" min="1.0" max="400.0" step="1.0"/>
+    <spinner id="innerIntensity" label="Inner Intensity" default="20.0" min="0.0" max="400.0" step="0.5"/>
+    <color id="innerColor" label="Inner Color" default="#FFFFFFFF" alpha="false"/>
+    <selector id="innerReception" label="Inner Reception" style="dropdown" default="1">
+      <choice value="0" label="Add"/>
+      <choice value="1" label="Screen"/>
+    </selector>
+    <section text="Output"/>
+    <spinner id="alpha" label="Alpha" default="1.0" min="0.0" max="1.0" step="0.01" type="percent"/>
+  </params>
+  <shader type="fragment" precision="high"><![CDATA[
+#define NV_LEVE 1
+
+int _nv_min(int a, int b) { return a < b ? a : b; }
+ivec2 _nv_min(ivec2 a, ivec2 b) { return ivec2(a.x < b.x ? a.x : b.x, a.y < b.y ? a.y : b.y); }
+ivec2 _nv_min(ivec2 a, int b) { return ivec2(a.x < b ? a.x : b, a.y < b ? a.y : b); }
+ivec3 _nv_min(ivec3 a, ivec3 b) { return ivec3(a.x < b.x ? a.x : b.x, a.y < b.y ? a.y : b.y, a.z < b.z ? a.z : b.z); }
+ivec3 _nv_min(ivec3 a, int b) { return ivec3(a.x < b ? a.x : b, a.y < b ? a.y : b, a.z < b ? a.z : b); }
+ivec4 _nv_min(ivec4 a, ivec4 b) { return ivec4(a.x < b.x ? a.x : b.x, a.y < b.y ? a.y : b.y, a.z < b.z ? a.z : b.z, a.w < b.w ? a.w : b.w); }
+ivec4 _nv_min(ivec4 a, int b) { return ivec4(a.x < b ? a.x : b, a.y < b ? a.y : b, a.z < b ? a.z : b, a.w < b ? a.w : b); }
+float _nv_min(float a, float b) { return min(a, b); }
+vec2 _nv_min(vec2 a, vec2 b) { return min(a, b); }
+vec2 _nv_min(vec2 a, float b) { return min(a, b); }
+vec3 _nv_min(vec3 a, vec3 b) { return min(a, b); }
+vec3 _nv_min(vec3 a, float b) { return min(a, b); }
+vec4 _nv_min(vec4 a, vec4 b) { return min(a, b); }
+vec4 _nv_min(vec4 a, float b) { return min(a, b); }
+
+int _nv_max(int a, int b) { return a > b ? a : b; }
+ivec2 _nv_max(ivec2 a, ivec2 b) { return ivec2(a.x > b.x ? a.x : b.x, a.y > b.y ? a.y : b.y); }
+ivec2 _nv_max(ivec2 a, int b) { return ivec2(a.x > b ? a.x : b, a.y > b ? a.y : b); }
+ivec3 _nv_max(ivec3 a, ivec3 b) { return ivec3(a.x > b.x ? a.x : b.x, a.y > b.y ? a.y : b.y, a.z > b.z ? a.z : b.z); }
+ivec3 _nv_max(ivec3 a, int b) { return ivec3(a.x > b ? a.x : b, a.y > b ? a.y : b, a.z > b ? a.z : b); }
+ivec4 _nv_max(ivec4 a, ivec4 b) { return ivec4(a.x > b.x ? a.x : b.x, a.y > b.y ? a.y : b.y, a.z > b.z ? a.z : b.z, a.w > b.w ? a.w : b.w); }
+ivec4 _nv_max(ivec4 a, int b) { return ivec4(a.x > b ? a.x : b, a.y > b ? a.y : b, a.z > b ? a.z : b, a.w > b ? a.w : b); }
+float _nv_max(float a, float b) { return max(a, b); }
+vec2 _nv_max(vec2 a, vec2 b) { return max(a, b); }
+vec2 _nv_max(vec2 a, float b) { return max(a, b); }
+vec3 _nv_max(vec3 a, vec3 b) { return max(a, b); }
+vec3 _nv_max(vec3 a, float b) { return max(a, b); }
+vec4 _nv_max(vec4 a, vec4 b) { return max(a, b); }
+vec4 _nv_max(vec4 a, float b) { return max(a, b); }
+
+int _nv_clamp(int x, int lo, int hi) { return x < lo ? lo : (x > hi ? hi : x); }
+ivec2 _nv_clamp(ivec2 x, ivec2 lo, ivec2 hi) { return _nv_min(_nv_max(x, lo), hi); }
+ivec2 _nv_clamp(ivec2 x, int lo, int hi) { return _nv_min(_nv_max(x, lo), hi); }
+ivec3 _nv_clamp(ivec3 x, ivec3 lo, ivec3 hi) { return _nv_min(_nv_max(x, lo), hi); }
+ivec3 _nv_clamp(ivec3 x, int lo, int hi) { return _nv_min(_nv_max(x, lo), hi); }
+ivec4 _nv_clamp(ivec4 x, ivec4 lo, ivec4 hi) { return _nv_min(_nv_max(x, lo), hi); }
+ivec4 _nv_clamp(ivec4 x, int lo, int hi) { return _nv_min(_nv_max(x, lo), hi); }
+float _nv_clamp(float x, float lo, float hi) { return clamp(x, lo, hi); }
+vec2 _nv_clamp(vec2 x, vec2 lo, vec2 hi) { return clamp(x, lo, hi); }
+vec2 _nv_clamp(vec2 x, float lo, float hi) { return clamp(x, lo, hi); }
+vec3 _nv_clamp(vec3 x, vec3 lo, vec3 hi) { return clamp(x, lo, hi); }
+vec3 _nv_clamp(vec3 x, float lo, float hi) { return clamp(x, lo, hi); }
+vec4 _nv_clamp(vec4 x, vec4 lo, vec4 hi) { return clamp(x, lo, hi); }
+vec4 _nv_clamp(vec4 x, float lo, float hi) { return clamp(x, lo, hi); }
+
+int _nv_abs(int x) { return x < 0 ? -x : x; }
+ivec2 _nv_abs(ivec2 x) { return ivec2(_nv_abs(x.x), _nv_abs(x.y)); }
+ivec3 _nv_abs(ivec3 x) { return ivec3(_nv_abs(x.x), _nv_abs(x.y), _nv_abs(x.z)); }
+ivec4 _nv_abs(ivec4 x) { return ivec4(_nv_abs(x.x), _nv_abs(x.y), _nv_abs(x.z), _nv_abs(x.w)); }
+float _nv_abs(float x) { return abs(x); }
+vec2 _nv_abs(vec2 x) { return abs(x); }
+vec3 _nv_abs(vec3 x) { return abs(x); }
+vec4 _nv_abs(vec4 x) { return abs(x); }
+
+float _nv_mix(float a, float b, float t) { return mix(a, b, t); }
+float _nv_mix(float a, float b, bool t) { return t ? b : a; }
+int _nv_mix(int a, int b, bool t) { return t ? b : a; }
+bool _nv_mix(bool a, bool b, bool t) { return t ? b : a; }
+vec2 _nv_mix(vec2 a, vec2 b, float t) { return mix(a, b, t); }
+vec2 _nv_mix(vec2 a, vec2 b, vec2 t) { return mix(a, b, t); }
+vec2 _nv_mix(vec2 a, vec2 b, bvec2 t) { return vec2(t.x ? b.x : a.x, t.y ? b.y : a.y); }
+vec2 _nv_mix(vec2 a, vec2 b, bool t) { return t ? b : a; }
+ivec2 _nv_mix(ivec2 a, ivec2 b, bvec2 t) { return ivec2(t.x ? b.x : a.x, t.y ? b.y : a.y); }
+ivec2 _nv_mix(ivec2 a, ivec2 b, bool t) { return t ? b : a; }
+vec3 _nv_mix(vec3 a, vec3 b, float t) { return mix(a, b, t); }
+vec3 _nv_mix(vec3 a, vec3 b, vec3 t) { return mix(a, b, t); }
+vec3 _nv_mix(vec3 a, vec3 b, bvec3 t) { return vec3(t.x ? b.x : a.x, t.y ? b.y : a.y, t.z ? b.z : a.z); }
+vec3 _nv_mix(vec3 a, vec3 b, bool t) { return t ? b : a; }
+ivec3 _nv_mix(ivec3 a, ivec3 b, bvec3 t) { return ivec3(t.x ? b.x : a.x, t.y ? b.y : a.y, t.z ? b.z : a.z); }
+ivec3 _nv_mix(ivec3 a, ivec3 b, bool t) { return t ? b : a; }
+vec4 _nv_mix(vec4 a, vec4 b, float t) { return mix(a, b, t); }
+vec4 _nv_mix(vec4 a, vec4 b, vec4 t) { return mix(a, b, t); }
+vec4 _nv_mix(vec4 a, vec4 b, bvec4 t) { return vec4(t.x ? b.x : a.x, t.y ? b.y : a.y, t.z ? b.z : a.z, t.w ? b.w : a.w); }
+vec4 _nv_mix(vec4 a, vec4 b, bool t) { return t ? b : a; }
+ivec4 _nv_mix(ivec4 a, ivec4 b, bvec4 t) { return ivec4(t.x ? b.x : a.x, t.y ? b.y : a.y, t.z ? b.z : a.z, t.w ? b.w : a.w); }
+ivec4 _nv_mix(ivec4 a, ivec4 b, bool t) { return t ? b : a; }
+
+const float PI = 3.141592653589793;
+
+    void main(){
+      vec2 uv = acScreenNorm;
+      vec4 src = texture2DCv(inputImg.texture, uv);
+
+       
+      vec2 texel = 1.0 / getTexSize(inputImg.size);
+
+       
+      float a_t = texture2DCv(inputImg.texture, uv + vec2(0.0,  texel.y)).a;
+      float a_b = texture2DCv(inputImg.texture, uv + vec2(0.0, -texel.y)).a;
+      float a_r = texture2DCv(inputImg.texture, uv + vec2( texel.x, 0.0)).a;
+      float a_l = texture2DCv(inputImg.texture, uv + vec2(-texel.x, 0.0)).a;
+      vec2 grad = vec2(a_r - a_l, a_t - a_b);
+      float edgeStrength = length(grad);
+
+       
+      float bevelAngle = radians(135.0);
+      vec2 lightDir = normalize(vec2(cos(bevelAngle), sin(bevelAngle)));
+      float lighting = dot(normalize(grad + 1e-6), lightDir);
+
+       
+      float thickness = edgeThickness * 0.01;  
+      float bevelMask = smoothstep(0.0, thickness + 1e-6, edgeStrength);
+
+      float softness = 0.5;
+      float powExp = 1.0 + (1.0 - softness) * 4.0;
+      float highlight = pow(_nv_max(0.0,  lighting), powExp);
+      float shadow    = pow(_nv_max(0.0, -lighting), powExp);
+
+      float edgeGain = edgeIntensity / 100.0;
+      vec3 beveled = src.rgb;
+      beveled = _nv_mix(beveled, vec3(1.0), highlight * bevelMask * edgeGain);
+      beveled = _nv_mix(beveled, vec3(0.0), shadow    * bevelMask * edgeGain);
+
+       
+      vec2 centerPx = center;  
+      vec2 centerUV = centerPx / acScreenSize;  
+      vec2 p = uv - centerUV;
+       
+      p.x *= acScreenSize.x / _nv_max(acScreenSize.y, 1.0);
+      float ang = radians(directionDeg);
+      vec2 dir = vec2(cos(ang), sin(ang));
+      vec2 nrm = vec2(-dir.y, dir.x);
+
+      float width = widthPx / _nv_max(acScreenSize.y, 1.0);  
+      float d = _nv_abs(dot(p, nrm));
+
+       
+      float beam = pow(1.0 - smoothstep(0.0, width, d), 8.0);
+      float glow = (1.0 - smoothstep(0.0, width * 5.0, d)) * 0.4;
+      float sweep = (beam + glow) * (sweepIntensity / 25.0);
+
+       
+      sweep += bevelMask * beam * 2.0;
+
+       
+      vec3 sweepCol = lightColor.rgb * sweep;
+      vec3 outRGB;
+      if(int(lightReception)==0){
+         
+        outRGB = beveled + sweepCol;
+      } else {
+         
+        outRGB = 1.0 - (1.0 - beveled) * (1.0 - sweepCol);
+      }
+
+       
+      vec2 n = normalize(grad + 1e-6);
+      float rimWidth = rimWidthPx / _nv_max(acScreenSize.y, 1.0);
+      float rang = radians(rimAngleDeg);
+      vec2 rn = vec2(cos(rang) * n.x - sin(rang) * n.y, sin(rang) * n.x + cos(rang) * n.y);
+      float a_in_rim = texture2DCv(inputImg.texture, uv - rn * rimWidth).a;
+      float rimBand = _nv_clamp(src.a - a_in_rim, 0.0, 1.0);
+       
+      rimBand = smoothstep(0.0, 0.6, rimBand);
+      vec3 rimCol = rimColor.rgb * rimBand * (rimIntensity / 100.0);
+      if(int(rimReception)==0){
+        outRGB += rimCol;
+      } else {
+        outRGB = 1.0 - (1.0 - outRGB) * (1.0 - rimCol);
+      }
+
+       
+      float innerWidth = innerWidthPx / _nv_max(acScreenSize.y, 1.0);
+      float a_in_inner = texture2DCv(inputImg.texture, uv - n * innerWidth).a;
+      float innerBand = _nv_clamp(src.a - a_in_inner, 0.0, 1.0);
+       
+      innerBand = 1.0 - exp(-innerBand * 3.0);
+      vec3 innerCol = innerColor.rgb * innerBand * (innerIntensity / 100.0);
+      if(int(innerReception)==0){
+        outRGB += innerCol;
+      } else {
+        outRGB = 1.0 - (1.0 - outRGB) * (1.0 - innerCol);
+      }
+
+      float aOut = src.a * alpha;
+      gl_FragColor = vec4(outRGB, 1.0) * aOut;
+    }
+
+  ]]></shader>
+</effect>

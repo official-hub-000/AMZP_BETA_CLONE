@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<effect id="editorshub.nova.b6e3cdb27d21f0902b1f6199" name="Spin" desc="Automatically spins the layer at a given speed." category="transform" tags="trasform,auto,propAdjust,parenting,camera,transform,editorshub,nova-port" thumb="editorshub_nova/thumb/thumb_spin.webp" auto-transform="true">
+  <params>
+    <spinner id="rpm" label="RPM" default="60.0" min="-3600.0" max="3600.0" step="1.0" type="rpm"/>
+  </params>
+  <script><![CDATA[
+
+
+        function animate(env,el,p) {
+            el.transform.angle += p.rpm;
+            return el;
+        }
+
+    
+  ]]></script>
+</effect>

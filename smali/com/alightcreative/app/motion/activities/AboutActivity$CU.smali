@@ -407,7 +407,7 @@
 
     iget-object v1, p0, Lcom/alightcreative/app/motion/activities/AboutActivity$CU;->cD:Lcom/alightcreative/app/motion/activities/AboutActivity;
 
-    invoke-virtual {v0}, Landroid/app/Dialog;->show()V
+    invoke-static {v0}, Lcom/nextmotion/EditorsHubDialogs;->show(Landroid/app/Dialog;)V
 
     const/4 v2, -0x1
 

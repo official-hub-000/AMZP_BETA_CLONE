@@ -1,0 +1,11 @@
+{
+  "npmDistribution": "jadx-mcp@1.4.1",
+  "integrity": "sha512-oQPI9wCMwO+VHeSphNJ/FcCWZZMPuzYIDBnrNeg5RrrdwZwJk+G2H7rMJvDbiBfOiV6k0zrNy0/7o9xCtroELQ==",
+  "integrityVerified": true,
+  "scriptsExecuted": false,
+  "extractedJars": 1,
+  "jarSha256": "8f246e83f37a18259ca60a5fab6acc23af972445c02afde8ca867317a57b08f6",
+  "reportedVersion": "dev",
+  "entryPoint": "Direct JadxArgs/JadxDecompiler API via ModernJadxRunner; MCP server not started",
+  "compilerAnnotationProcessing": "disabled with -proc:none"
+}

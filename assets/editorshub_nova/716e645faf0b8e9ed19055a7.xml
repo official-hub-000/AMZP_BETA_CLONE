@@ -1,0 +1,252 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<effect id="editorshub.nova.716e645faf0b8e9ed19055a7" name="Hue/Saturation (AE)" desc="After Effects' Hue/Saturation: master hue, saturation and lightness, per color (Reds, Yellows...) and Colorize." category="color" tags="hue,saturation,matiz,saturacao,saturação,luminosidade,lightness,colorize,colorir,cor,after effects,reds,yellows,greens,cyans,blues,magentas,cc,color,lighting,editorshub,nova-port" thumb="editorshub_nova/thumb/prontas_nova.effect.aehuesat.webp">
+  <params>
+    <texture id="inputImg" srcType="content"/>
+    <spinner id="masterHue" label="Master Hue" default="0.0" min="-360.0" max="360.0" step="1.0" type="angle"/>
+    <slider id="masterSaturation" label="Master Saturation" default="0.0" min="-100.0" max="100.0" step="1.0"/>
+    <slider id="masterLightness" label="Master Lightness" default="0.0" min="-100.0" max="100.0" step="1.0"/>
+    <switch id="colorize" label="Colorize" default="false"/>
+    <spinner id="colorizeHue" label="Colorize Hue" default="0.0" min="0.0" max="360.0" step="1.0" type="angle"/>
+    <slider id="colorizeSaturation" label="Colorize Saturation" default="25.0" min="0.0" max="100.0" step="1.0"/>
+    <slider id="colorizeLightness" label="Colorize Lightness" default="0.0" min="-100.0" max="100.0" step="1.0"/>
+    <spinner id="redsHue" label="Red Hue" default="0.0" min="-360.0" max="360.0" step="1.0" type="angle"/>
+    <slider id="redsSaturation" label="Red Saturation" default="0.0" min="-100.0" max="100.0" step="1.0"/>
+    <slider id="redsLightness" label="Red Lightness" default="0.0" min="-100.0" max="100.0" step="1.0"/>
+    <slider id="redsRange0" label="Range: ramp start" default="315.0" min="0.0" max="360.0" step="1.0"/>
+    <slider id="redsRange1" label="Range: full start" default="345.0" min="0.0" max="360.0" step="1.0"/>
+    <slider id="redsRange2" label="Range: full end" default="15.0" min="0.0" max="360.0" step="1.0"/>
+    <slider id="redsRange3" label="Range: ramp end" default="45.0" min="0.0" max="360.0" step="1.0"/>
+    <spinner id="yellowsHue" label="Yellow Hue" default="0.0" min="-360.0" max="360.0" step="1.0" type="angle"/>
+    <slider id="yellowsSaturation" label="Yellow Saturation" default="0.0" min="-100.0" max="100.0" step="1.0"/>
+    <slider id="yellowsLightness" label="Yellow Lightness" default="0.0" min="-100.0" max="100.0" step="1.0"/>
+    <slider id="yellowsRange0" label="Range: ramp start" default="15.0" min="0.0" max="360.0" step="1.0"/>
+    <slider id="yellowsRange1" label="Range: full start" default="45.0" min="0.0" max="360.0" step="1.0"/>
+    <slider id="yellowsRange2" label="Range: full end" default="75.0" min="0.0" max="360.0" step="1.0"/>
+    <slider id="yellowsRange3" label="Range: ramp end" default="105.0" min="0.0" max="360.0" step="1.0"/>
+    <spinner id="greensHue" label="Green Hue" default="0.0" min="-360.0" max="360.0" step="1.0" type="angle"/>
+    <slider id="greensSaturation" label="Green Saturation" default="0.0" min="-100.0" max="100.0" step="1.0"/>
+    <slider id="greensLightness" label="Green Lightness" default="0.0" min="-100.0" max="100.0" step="1.0"/>
+    <slider id="greensRange0" label="Range: ramp start" default="75.0" min="0.0" max="360.0" step="1.0"/>
+    <slider id="greensRange1" label="Range: full start" default="105.0" min="0.0" max="360.0" step="1.0"/>
+    <slider id="greensRange2" label="Range: full end" default="135.0" min="0.0" max="360.0" step="1.0"/>
+    <slider id="greensRange3" label="Range: ramp end" default="165.0" min="0.0" max="360.0" step="1.0"/>
+    <spinner id="cyansHue" label="Cyan Hue" default="0.0" min="-360.0" max="360.0" step="1.0" type="angle"/>
+    <slider id="cyansSaturation" label="Cyan Saturation" default="0.0" min="-100.0" max="100.0" step="1.0"/>
+    <slider id="cyansLightness" label="Cyan Lightness" default="0.0" min="-100.0" max="100.0" step="1.0"/>
+    <slider id="cyansRange0" label="Range: ramp start" default="135.0" min="0.0" max="360.0" step="1.0"/>
+    <slider id="cyansRange1" label="Range: full start" default="165.0" min="0.0" max="360.0" step="1.0"/>
+    <slider id="cyansRange2" label="Range: full end" default="195.0" min="0.0" max="360.0" step="1.0"/>
+    <slider id="cyansRange3" label="Range: ramp end" default="225.0" min="0.0" max="360.0" step="1.0"/>
+    <spinner id="bluesHue" label="Blue Hue" default="0.0" min="-360.0" max="360.0" step="1.0" type="angle"/>
+    <slider id="bluesSaturation" label="Blue Saturation" default="0.0" min="-100.0" max="100.0" step="1.0"/>
+    <slider id="bluesLightness" label="Blue Lightness" default="0.0" min="-100.0" max="100.0" step="1.0"/>
+    <slider id="bluesRange0" label="Range: ramp start" default="195.0" min="0.0" max="360.0" step="1.0"/>
+    <slider id="bluesRange1" label="Range: full start" default="225.0" min="0.0" max="360.0" step="1.0"/>
+    <slider id="bluesRange2" label="Range: full end" default="255.0" min="0.0" max="360.0" step="1.0"/>
+    <slider id="bluesRange3" label="Range: ramp end" default="285.0" min="0.0" max="360.0" step="1.0"/>
+    <spinner id="magentasHue" label="Magenta Hue" default="0.0" min="-360.0" max="360.0" step="1.0" type="angle"/>
+    <slider id="magentasSaturation" label="Magenta Saturation" default="0.0" min="-100.0" max="100.0" step="1.0"/>
+    <slider id="magentasLightness" label="Magenta Lightness" default="0.0" min="-100.0" max="100.0" step="1.0"/>
+    <slider id="magentasRange0" label="Range: ramp start" default="255.0" min="0.0" max="360.0" step="1.0"/>
+    <slider id="magentasRange1" label="Range: full start" default="285.0" min="0.0" max="360.0" step="1.0"/>
+    <slider id="magentasRange2" label="Range: full end" default="315.0" min="0.0" max="360.0" step="1.0"/>
+    <slider id="magentasRange3" label="Range: ramp end" default="345.0" min="0.0" max="360.0" step="1.0"/>
+  </params>
+  <shader type="fragment" precision="high"><![CDATA[
+#define NV_LEVE 1
+
+vec4 ehNovaSample(sampler2D s, highp vec2 st) {
+    vec4 c = texture2DCv(s, st);
+    return c.a > 0.00001 ? vec4(c.rgb / c.a, c.a) : vec4(0.0);
+}
+vec4 ehNovaSample(sampler2D s, highp vec3 uvw) {
+    vec3 c = clamp(uvw, 0.0, 1.0) * 15.0;
+    float b0 = floor(c.b);
+    float b1 = min(b0 + 1.0, 15.0);
+    vec2 uv0 = vec2((b0 * 16.0 + c.r + 0.5) / 256.0, (c.g + 0.5) / 16.0);
+    vec2 uv1 = vec2((b1 * 16.0 + c.r + 0.5) / 256.0, (c.g + 0.5) / 16.0);
+    return mix(ehNovaSample(s, uv0), ehNovaSample(s, uv1), c.b - b0);
+}
+
+int _nv_min(int a, int b) { return a < b ? a : b; }
+ivec2 _nv_min(ivec2 a, ivec2 b) { return ivec2(a.x < b.x ? a.x : b.x, a.y < b.y ? a.y : b.y); }
+ivec2 _nv_min(ivec2 a, int b) { return ivec2(a.x < b ? a.x : b, a.y < b ? a.y : b); }
+ivec3 _nv_min(ivec3 a, ivec3 b) { return ivec3(a.x < b.x ? a.x : b.x, a.y < b.y ? a.y : b.y, a.z < b.z ? a.z : b.z); }
+ivec3 _nv_min(ivec3 a, int b) { return ivec3(a.x < b ? a.x : b, a.y < b ? a.y : b, a.z < b ? a.z : b); }
+ivec4 _nv_min(ivec4 a, ivec4 b) { return ivec4(a.x < b.x ? a.x : b.x, a.y < b.y ? a.y : b.y, a.z < b.z ? a.z : b.z, a.w < b.w ? a.w : b.w); }
+ivec4 _nv_min(ivec4 a, int b) { return ivec4(a.x < b ? a.x : b, a.y < b ? a.y : b, a.z < b ? a.z : b, a.w < b ? a.w : b); }
+float _nv_min(float a, float b) { return min(a, b); }
+vec2 _nv_min(vec2 a, vec2 b) { return min(a, b); }
+vec2 _nv_min(vec2 a, float b) { return min(a, b); }
+vec3 _nv_min(vec3 a, vec3 b) { return min(a, b); }
+vec3 _nv_min(vec3 a, float b) { return min(a, b); }
+vec4 _nv_min(vec4 a, vec4 b) { return min(a, b); }
+vec4 _nv_min(vec4 a, float b) { return min(a, b); }
+
+int _nv_max(int a, int b) { return a > b ? a : b; }
+ivec2 _nv_max(ivec2 a, ivec2 b) { return ivec2(a.x > b.x ? a.x : b.x, a.y > b.y ? a.y : b.y); }
+ivec2 _nv_max(ivec2 a, int b) { return ivec2(a.x > b ? a.x : b, a.y > b ? a.y : b); }
+ivec3 _nv_max(ivec3 a, ivec3 b) { return ivec3(a.x > b.x ? a.x : b.x, a.y > b.y ? a.y : b.y, a.z > b.z ? a.z : b.z); }
+ivec3 _nv_max(ivec3 a, int b) { return ivec3(a.x > b ? a.x : b, a.y > b ? a.y : b, a.z > b ? a.z : b); }
+ivec4 _nv_max(ivec4 a, ivec4 b) { return ivec4(a.x > b.x ? a.x : b.x, a.y > b.y ? a.y : b.y, a.z > b.z ? a.z : b.z, a.w > b.w ? a.w : b.w); }
+ivec4 _nv_max(ivec4 a, int b) { return ivec4(a.x > b ? a.x : b, a.y > b ? a.y : b, a.z > b ? a.z : b, a.w > b ? a.w : b); }
+float _nv_max(float a, float b) { return max(a, b); }
+vec2 _nv_max(vec2 a, vec2 b) { return max(a, b); }
+vec2 _nv_max(vec2 a, float b) { return max(a, b); }
+vec3 _nv_max(vec3 a, vec3 b) { return max(a, b); }
+vec3 _nv_max(vec3 a, float b) { return max(a, b); }
+vec4 _nv_max(vec4 a, vec4 b) { return max(a, b); }
+vec4 _nv_max(vec4 a, float b) { return max(a, b); }
+
+int _nv_clamp(int x, int lo, int hi) { return x < lo ? lo : (x > hi ? hi : x); }
+ivec2 _nv_clamp(ivec2 x, ivec2 lo, ivec2 hi) { return _nv_min(_nv_max(x, lo), hi); }
+ivec2 _nv_clamp(ivec2 x, int lo, int hi) { return _nv_min(_nv_max(x, lo), hi); }
+ivec3 _nv_clamp(ivec3 x, ivec3 lo, ivec3 hi) { return _nv_min(_nv_max(x, lo), hi); }
+ivec3 _nv_clamp(ivec3 x, int lo, int hi) { return _nv_min(_nv_max(x, lo), hi); }
+ivec4 _nv_clamp(ivec4 x, ivec4 lo, ivec4 hi) { return _nv_min(_nv_max(x, lo), hi); }
+ivec4 _nv_clamp(ivec4 x, int lo, int hi) { return _nv_min(_nv_max(x, lo), hi); }
+float _nv_clamp(float x, float lo, float hi) { return clamp(x, lo, hi); }
+vec2 _nv_clamp(vec2 x, vec2 lo, vec2 hi) { return clamp(x, lo, hi); }
+vec2 _nv_clamp(vec2 x, float lo, float hi) { return clamp(x, lo, hi); }
+vec3 _nv_clamp(vec3 x, vec3 lo, vec3 hi) { return clamp(x, lo, hi); }
+vec3 _nv_clamp(vec3 x, float lo, float hi) { return clamp(x, lo, hi); }
+vec4 _nv_clamp(vec4 x, vec4 lo, vec4 hi) { return clamp(x, lo, hi); }
+vec4 _nv_clamp(vec4 x, float lo, float hi) { return clamp(x, lo, hi); }
+
+int _nv_abs(int x) { return x < 0 ? -x : x; }
+ivec2 _nv_abs(ivec2 x) { return ivec2(_nv_abs(x.x), _nv_abs(x.y)); }
+ivec3 _nv_abs(ivec3 x) { return ivec3(_nv_abs(x.x), _nv_abs(x.y), _nv_abs(x.z)); }
+ivec4 _nv_abs(ivec4 x) { return ivec4(_nv_abs(x.x), _nv_abs(x.y), _nv_abs(x.z), _nv_abs(x.w)); }
+float _nv_abs(float x) { return abs(x); }
+vec2 _nv_abs(vec2 x) { return abs(x); }
+vec3 _nv_abs(vec3 x) { return abs(x); }
+vec4 _nv_abs(vec4 x) { return abs(x); }
+
+float _nv_mix(float a, float b, float t) { return mix(a, b, t); }
+float _nv_mix(float a, float b, bool t) { return t ? b : a; }
+int _nv_mix(int a, int b, bool t) { return t ? b : a; }
+bool _nv_mix(bool a, bool b, bool t) { return t ? b : a; }
+vec2 _nv_mix(vec2 a, vec2 b, float t) { return mix(a, b, t); }
+vec2 _nv_mix(vec2 a, vec2 b, vec2 t) { return mix(a, b, t); }
+vec2 _nv_mix(vec2 a, vec2 b, bvec2 t) { return vec2(t.x ? b.x : a.x, t.y ? b.y : a.y); }
+vec2 _nv_mix(vec2 a, vec2 b, bool t) { return t ? b : a; }
+ivec2 _nv_mix(ivec2 a, ivec2 b, bvec2 t) { return ivec2(t.x ? b.x : a.x, t.y ? b.y : a.y); }
+ivec2 _nv_mix(ivec2 a, ivec2 b, bool t) { return t ? b : a; }
+vec3 _nv_mix(vec3 a, vec3 b, float t) { return mix(a, b, t); }
+vec3 _nv_mix(vec3 a, vec3 b, vec3 t) { return mix(a, b, t); }
+vec3 _nv_mix(vec3 a, vec3 b, bvec3 t) { return vec3(t.x ? b.x : a.x, t.y ? b.y : a.y, t.z ? b.z : a.z); }
+vec3 _nv_mix(vec3 a, vec3 b, bool t) { return t ? b : a; }
+ivec3 _nv_mix(ivec3 a, ivec3 b, bvec3 t) { return ivec3(t.x ? b.x : a.x, t.y ? b.y : a.y, t.z ? b.z : a.z); }
+ivec3 _nv_mix(ivec3 a, ivec3 b, bool t) { return t ? b : a; }
+vec4 _nv_mix(vec4 a, vec4 b, float t) { return mix(a, b, t); }
+vec4 _nv_mix(vec4 a, vec4 b, vec4 t) { return mix(a, b, t); }
+vec4 _nv_mix(vec4 a, vec4 b, bvec4 t) { return vec4(t.x ? b.x : a.x, t.y ? b.y : a.y, t.z ? b.z : a.z, t.w ? b.w : a.w); }
+vec4 _nv_mix(vec4 a, vec4 b, bool t) { return t ? b : a; }
+ivec4 _nv_mix(ivec4 a, ivec4 b, bvec4 t) { return ivec4(t.x ? b.x : a.x, t.y ? b.y : a.y, t.z ? b.z : a.z, t.w ? b.w : a.w); }
+ivec4 _nv_mix(ivec4 a, ivec4 b, bool t) { return t ? b : a; }
+
+vec4 fragColor;
+
+float _nv_arr_FATOR_1(int _idx) { int _i = _idx < 0 ? 0 : (_idx >= 201 ? 200 : _idx); return (_i <= 100 ? ((_i <= 50 ? ((_i <= 25 ? ((_i <= 12 ? ((_i <= 6 ? ((_i <= 3 ? ((_i <= 1 ? ((_i <= 0 ? (0.0) : (3.0))) : ((_i <= 2 ? (6.0) : (8.0))))) : ((_i <= 5 ? ((_i <= 4 ? (11.0) : (13.0))) : (16.0))))) : ((_i <= 9 ? ((_i <= 8 ? ((_i <= 7 ? (18.0) : (21.0))) : (24.0))) : ((_i <= 11 ? ((_i <= 10 ? (26.0) : (29.0))) : (31.0))))))) : ((_i <= 19 ? ((_i <= 16 ? ((_i <= 14 ? ((_i <= 13 ? (34.0) : (36.0))) : ((_i <= 15 ? (39.0) : (41.0))))) : ((_i <= 18 ? ((_i <= 17 ? (44.0) : (47.0))) : (49.0))))) : ((_i <= 22 ? ((_i <= 21 ? ((_i <= 20 ? (52.0) : (54.0))) : (57.0))) : ((_i <= 24 ? ((_i <= 23 ? (59.0) : (62.0))) : (64.0))))))))) : ((_i <= 38 ? ((_i <= 32 ? ((_i <= 29 ? ((_i <= 27 ? ((_i <= 26 ? (67.0) : (70.0))) : ((_i <= 28 ? (72.0) : (75.0))))) : ((_i <= 31 ? ((_i <= 30 ? (77.0) : (80.0))) : (82.0))))) : ((_i <= 35 ? ((_i <= 34 ? ((_i <= 33 ? (85.0) : (88.0))) : (90.0))) : ((_i <= 37 ? ((_i <= 36 ? (93.0) : (95.0))) : (98.0))))))) : ((_i <= 44 ? ((_i <= 41 ? ((_i <= 40 ? ((_i <= 39 ? (100.0) : (103.0))) : (105.0))) : ((_i <= 43 ? ((_i <= 42 ? (108.0) : (111.0))) : (113.0))))) : ((_i <= 47 ? ((_i <= 46 ? ((_i <= 45 ? (116.0) : (118.0))) : (121.0))) : ((_i <= 49 ? ((_i <= 48 ? (123.0) : (126.0))) : (128.0))))))))))) : ((_i <= 75 ? ((_i <= 63 ? ((_i <= 57 ? ((_i <= 54 ? ((_i <= 52 ? ((_i <= 51 ? (131.0) : (134.0))) : ((_i <= 53 ? (136.0) : (139.0))))) : ((_i <= 56 ? ((_i <= 55 ? (141.0) : (144.0))) : (146.0))))) : ((_i <= 60 ? ((_i <= 59 ? ((_i <= 58 ? (149.0) : (152.0))) : (154.0))) : ((_i <= 62 ? ((_i <= 61 ? (157.0) : (159.0))) : (162.0))))))) : ((_i <= 69 ? ((_i <= 66 ? ((_i <= 65 ? ((_i <= 64 ? (164.0) : (167.0))) : (169.0))) : ((_i <= 68 ? ((_i <= 67 ? (172.0) : (175.0))) : (177.0))))) : ((_i <= 72 ? ((_i <= 71 ? ((_i <= 70 ? (180.0) : (182.0))) : (185.0))) : ((_i <= 74 ? ((_i <= 73 ? (187.0) : (190.0))) : (192.0))))))))) : ((_i <= 88 ? ((_i <= 82 ? ((_i <= 79 ? ((_i <= 77 ? ((_i <= 76 ? (195.0) : (198.0))) : ((_i <= 78 ? (200.0) : (203.0))))) : ((_i <= 81 ? ((_i <= 80 ? (205.0) : (208.0))) : (210.0))))) : ((_i <= 85 ? ((_i <= 84 ? ((_i <= 83 ? (213.0) : (216.0))) : (218.0))) : ((_i <= 87 ? ((_i <= 86 ? (221.0) : (223.0))) : (226.0))))))) : ((_i <= 94 ? ((_i <= 91 ? ((_i <= 90 ? ((_i <= 89 ? (228.0) : (231.0))) : (233.0))) : ((_i <= 93 ? ((_i <= 92 ? (236.0) : (239.0))) : (241.0))))) : ((_i <= 97 ? ((_i <= 96 ? ((_i <= 95 ? (244.0) : (246.0))) : (249.0))) : ((_i <= 99 ? ((_i <= 98 ? (251.0) : (254.0))) : (256.0))))))))))))) : ((_i <= 150 ? ((_i <= 125 ? ((_i <= 113 ? ((_i <= 107 ? ((_i <= 104 ? ((_i <= 102 ? ((_i <= 101 ? (258.0) : (261.0))) : ((_i <= 103 ? (263.0) : (266.0))))) : ((_i <= 106 ? ((_i <= 105 ? (268.0) : (272.0))) : (274.0))))) : ((_i <= 110 ? ((_i <= 109 ? ((_i <= 108 ? (277.0) : (280.0))) : (283.0))) : ((_i <= 112 ? ((_i <= 111 ? (286.0) : (290.0))) : (294.0))))))) : ((_i <= 119 ? ((_i <= 116 ? ((_i <= 115 ? ((_i <= 114 ? (296.0) : (300.0))) : (303.0))) : ((_i <= 118 ? ((_i <= 117 ? (307.0) : (310.0))) : (315.0))))) : ((_i <= 122 ? ((_i <= 121 ? ((_i <= 120 ? (318.0) : (323.0))) : (326.0))) : ((_i <= 124 ? ((_i <= 123 ? (331.0) : (334.0))) : (340.0))))))))) : ((_i <= 138 ? ((_i <= 132 ? ((_i <= 129 ? ((_i <= 127 ? ((_i <= 126 ? (345.0) : (349.0))) : ((_i <= 128 ? (354.0) : (358.0))))) : ((_i <= 131 ? ((_i <= 130 ? (364.0) : (368.0))) : (375.0))))) : ((_i <= 135 ? ((_i <= 134 ? ((_i <= 133 ? (379.0) : (386.0))) : (390.0))) : ((_i <= 137 ? ((_i <= 136 ? (398.0) : (402.0))) : (410.0))))))) : ((_i <= 144 ? ((_i <= 141 ? ((_i <= 140 ? ((_i <= 139 ? (418.0) : (423.0))) : (432.0))) : ((_i <= 143 ? ((_i <= 142 ? (438.0) : (447.0))) : (453.0))))) : ((_i <= 147 ? ((_i <= 146 ? ((_i <= 145 ? (462.0) : (469.0))) : (480.0))) : ((_i <= 149 ? ((_i <= 148 ? (487.0) : (498.0))) : (510.0))))))))))) : ((_i <= 175 ? ((_i <= 163 ? ((_i <= 157 ? ((_i <= 154 ? ((_i <= 152 ? ((_i <= 151 ? (518.0) : (530.0))) : ((_i <= 153 ? (539.0) : (553.0))))) : ((_i <= 156 ? ((_i <= 155 ? (562.0) : (577.0))) : (588.0))))) : ((_i <= 160 ? ((_i <= 159 ? ((_i <= 158 ? (604.0) : (615.0))) : (633.0))) : ((_i <= 162 ? ((_i <= 161 ? (646.0) : (666.0))) : (687.0))))))) : ((_i <= 169 ? ((_i <= 166 ? ((_i <= 165 ? ((_i <= 164 ? (701.0) : (725.0))) : (741.0))) : ((_i <= 168 ? ((_i <= 167 ? (768.0) : (786.0))) : (816.0))))) : ((_i <= 172 ? ((_i <= 171 ? ((_i <= 170 ? (836.0) : (870.0))) : (894.0))) : ((_i <= 174 ? ((_i <= 173 ? (932.0) : (960.0))) : (1004.0))))))))) : ((_i <= 188 ? ((_i <= 182 ? ((_i <= 179 ? ((_i <= 177 ? ((_i <= 176 ? (1052.0) : (1088.0))) : ((_i <= 178 ? (1145.0) : (1186.0))))) : ((_i <= 181 ? ((_i <= 180 ? (1255.0) : (1305.0))) : (1388.0))))) : ((_i <= 185 ? ((_i <= 184 ? ((_i <= 183 ? (1450.0) : (1554.0))) : (1632.0))) : ((_i <= 187 ? ((_i <= 186 ? (1764.0) : (1865.0))) : (2040.0))))))) : ((_i <= 194 ? ((_i <= 191 ? ((_i <= 190 ? ((_i <= 189 ? (2251.0) : (2417.0))) : (2720.0))) : ((_i <= 193 ? ((_i <= 192 ? (2967.0) : (3435.0))) : (3840.0))))) : ((_i <= 197 ? ((_i <= 196 ? ((_i <= 195 ? (4662.0) : (5440.0))) : (7253.0))) : ((_i <= 199 ? ((_i <= 198 ? (9325.0) : (16320.0))) : (65280.0)))))))))))))); }
+
+
+float fator(float v) {
+    float x = _nv_clamp(v + 100.0, 0.0, 200.0);
+    int i = _nv_min(int(floor(x)), 199);
+    return _nv_mix(_nv_arr_FATOR_1(int(i)), _nv_arr_FATOR_1(int(i + 1)), x - float(i)) / 256.0;
+}
+
+ 
+vec3 paraHsl(vec3 c) {
+    float mx = _nv_max(c.r, _nv_max(c.g, c.b)), mn = _nv_min(c.r, _nv_min(c.g, c.b)), d = mx - mn;
+    float l = 0.5 * (mx + mn);
+    if (d <= 0.0) return vec3(0.0, 0.0, l);
+    float s = d / (l <= 0.5 ? _nv_max(mx + mn, 1e-9) : _nv_max(2.0 - mx - mn, 1e-9));
+    float h = mx == c.r ? mod((c.g - c.b) / d, 6.0) : (mx == c.g ? (c.b - c.r) / d + 2.0 : (c.r - c.g) / d + 4.0);
+    return vec3(h / 6.0, s, l);
+}
+
+float canalDoHsl(float p, float q, float t) {
+    t = fract(t);
+    if (t < 1.0 / 6.0) return p + (q - p) * 6.0 * t;
+    if (t < 0.5) return q;
+    if (t < 2.0 / 3.0) return p + (q - p) * (2.0 / 3.0 - t) * 6.0;
+    return p;
+}
+
+vec3 deHsl(vec3 hsl) {
+    float q = hsl.z <= 0.5 ? hsl.z * (1.0 + hsl.y) : hsl.z + hsl.y - hsl.z * hsl.y;
+    float p = 2.0 * hsl.z - q;
+    return vec3(canalDoHsl(p, q, hsl.x + 1.0 / 3.0), canalDoHsl(p, q, hsl.x), canalDoHsl(p, q, hsl.x - 1.0 / 3.0));
+}
+
+ 
+vec3 clarear(vec3 c, float v) {
+    return v >= 0.0 ? c + (1.0 - c) * v : c * (1.0 + v);
+}
+
+ 
+float ponto(float g) {
+    return floor(g * 1540.0 / 360.0 + 0.5) * 360.0 / 1536.0;
+}
+
+ 
+float peso(float hg, vec4 faixa) {
+    float a = ponto(faixa.x);
+    float x = mod(hg - a, 360.0);
+    float b = mod(ponto(faixa.y) - a, 360.0), c = mod(ponto(faixa.z) - a, 360.0), d = mod(ponto(faixa.w) - a, 360.0);
+    if (x >= d) return 0.0;
+    if (x < b) return _nv_clamp(x / _nv_max(b, 1e-6), 0.0, 1.0);
+    if (x > c) return _nv_clamp((d - x) / _nv_max(d - c, 1e-6), 0.0, 1.0);
+    return 1.0;
+}
+
+ 
+void somar(float hg, vec4 faixa, vec3 hsl, inout vec3 soma) {
+    if (hsl == vec3(0.0)) return;
+    float w = peso(hg, faixa);
+    soma += w * vec3(hsl.x / 360.0, hsl.z / 100.0, fator(hsl.y) - 1.0);
+}
+
+void ehNovaMain() {
+    vec4 cor = ehNovaSample(inputImg.texture, acScreenNorm);
+    vec3 c = cor.rgb;
+    if (colorize) {
+        float l = paraHsl(clarear(c, colorizeLightness / 100.0)).z;
+        fragColor = vec4(deHsl(vec3(colorizeHue / 360.0, _nv_clamp(colorizeSaturation / 100.0, 0.0, 1.0), l)), cor.a);
+        return;
+    }
+     
+    vec3 hsl0 = paraHsl(c);
+    if (hsl0.y > 0.0) {
+        float hg = hsl0.x * 360.0;
+        vec3 soma = vec3(0.0);
+        somar(hg, vec4(redsRange0, redsRange1, redsRange2, redsRange3), vec3(redsHue, redsSaturation, redsLightness), soma);
+        somar(hg, vec4(yellowsRange0, yellowsRange1, yellowsRange2, yellowsRange3), vec3(yellowsHue, yellowsSaturation, yellowsLightness), soma);
+        somar(hg, vec4(greensRange0, greensRange1, greensRange2, greensRange3), vec3(greensHue, greensSaturation, greensLightness), soma);
+        somar(hg, vec4(cyansRange0, cyansRange1, cyansRange2, cyansRange3), vec3(cyansHue, cyansSaturation, cyansLightness), soma);
+        somar(hg, vec4(bluesRange0, bluesRange1, bluesRange2, bluesRange3), vec3(bluesHue, bluesSaturation, bluesLightness), soma);
+        somar(hg, vec4(magentasRange0, magentasRange1, magentasRange2, magentasRange3), vec3(magentasHue, magentasSaturation, magentasLightness), soma);
+        if (soma != vec3(0.0)) {
+            float mx = _nv_max(c.r, _nv_max(c.g, c.b)), mn = _nv_min(c.r, _nv_min(c.g, c.b));
+             
+            c = soma.y >= 0.0 ? c + (mx - c) * soma.y : c - (c - mn) * (-soma.y);
+            vec3 h = paraHsl(c);
+            c = deHsl(vec3(h.x + soma.x, _nv_clamp(h.y * _nv_max(1.0 + soma.z, 0.0), 0.0, 1.0), h.z));
+        }
+    }
+    vec3 h = paraHsl(clarear(c, masterLightness / 100.0));
+    fragColor = vec4(_nv_clamp(deHsl(vec3(h.x + masterHue / 360.0, _nv_clamp(h.y * fator(masterSaturation), 0.0, 1.0), h.z)), 0.0, 1.0), cor.a);
+}
+
+void main() {
+    
+    fragColor = vec4(0.0);
+    
+    ehNovaMain();
+    vec4 c = fragColor;
+    gl_FragColor = vec4(c.rgb * c.a, c.a);
+}
+
+  ]]></shader>
+</effect>

@@ -1304,7 +1304,7 @@
 
     if-nez p0, :cond_0
 
-    invoke-virtual {p1}, Landroid/app/Dialog;->show()V
+    invoke-static {p1}, Lcom/nextmotion/EditorsHubDialogs;->show(Landroid/app/Dialog;)V
 
     :cond_0
     return-void

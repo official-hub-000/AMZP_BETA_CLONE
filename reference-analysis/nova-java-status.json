@@ -1,0 +1,32 @@
+{
+  "app": "nova",
+  "tool": "JADX 1.1.0",
+  "jobs": {
+    "classes.dex": {
+      "status": "finished_with_errors",
+      "startedEpoch": 1797181924.1586485,
+      "inputSha256": "efea454a650ba68e0caa23841f106b0f84be2db5feccde1f52fc76fd44336938",
+      "output": ".local/reference_recovery/nova/java/classes",
+      "exitCode": 0,
+      "reportedJadxErrors": 86,
+      "errorLogEntries": 5,
+      "javaFiles": 7584,
+      "endedEpoch": 1797181995.0214348,
+      "checkpoint": "reference-checkpoints/nova-java-classes.zip"
+    },
+    "classes2.dex": {
+      "status": "finished_with_errors",
+      "startedEpoch": 1797181996.3586302,
+      "inputSha256": "2bc561372d76f22c3c45bf477321d4aee604134d694ee5c791b45f0fc98fff3a",
+      "output": ".local/reference_recovery/nova/java/classes2",
+      "exitCode": 0,
+      "reportedJadxErrors": 94,
+      "errorLogEntries": 4,
+      "javaFiles": 6711,
+      "endedEpoch": 1797182049.5210266,
+      "checkpoint": "reference-checkpoints/nova-java-classes2.zip"
+    }
+  },
+  "fullRecoveryVerified": false,
+  "queueState": "all_dex_attempts_finished"
+}

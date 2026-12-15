@@ -1,0 +1,2826 @@
+[
+  {
+    "component": "EditorsHubAbout",
+    "control_expression": "setContentDescription(",
+    "static_arguments": "EditorsHub",
+    "line": 29,
+    "source_path": "toolchain_local/studio/EditorsHubAbout.java",
+    "status": "Owned source control; runtime not tested; loops/dynamic labels not expanded here"
+  },
+  {
+    "component": "EditorsHubAbout",
+    "control_expression": "button(",
+    "static_arguments": "System details & original notices | info_circle",
+    "line": 41,
+    "source_path": "toolchain_local/studio/EditorsHubAbout.java",
+    "status": "Owned source control; runtime not tested; loops/dynamic labels not expanded here"
+  },
+  {
+    "component": "EditorsHubAbout",
+    "control_expression": "button(",
+    "static_arguments": "Interface font licenses | doc_text",
+    "line": 42,
+    "source_path": "toolchain_local/studio/EditorsHubAbout.java",
+    "status": "Owned source control; runtime not tested; loops/dynamic labels not expanded here"
+  },
+  {
+    "component": "EditorsHubAbout",
+    "control_expression": "icon(",
+    "static_arguments": "chevron_right",
+    "line": 61,
+    "source_path": "toolchain_local/studio/EditorsHubAbout.java",
+    "status": "Owned source control; runtime not tested; loops/dynamic labels not expanded here"
+  },
+  {
+    "component": "EditorsHubAuxiliaryScreens",
+    "control_expression": "setContentDescription(",
+    "static_arguments": "EditorsHub",
+    "line": 28,
+    "source_path": "toolchain_local/studio/EditorsHubAuxiliaryScreens.java",
+    "status": "Owned source control; runtime not tested; loops/dynamic labels not expanded here"
+  },
+  {
+    "component": "EditorsHubChoice",
+    "control_expression": "icon(",
+    "static_arguments": "chevron_down",
+    "line": 31,
+    "source_path": "toolchain_local/studio/EditorsHubChoice.java",
+    "status": "Owned source control; runtime not tested; loops/dynamic labels not expanded here"
+  },
+  {
+    "component": "EditorsHubEditorBar",
+    "control_expression": "setContentDescription(",
+    "static_arguments": "Preview quality",
+    "line": 25,
+    "source_path": "toolchain_local/studio/EditorsHubEditorBar.java",
+    "status": "Owned source control; runtime not tested; loops/dynamic labels not expanded here"
+  },
+  {
+    "component": "EditorsHubEditorBar",
+    "control_expression": "setContentDescription(",
+    "static_arguments": "Workspace tools",
+    "line": 37,
+    "source_path": "toolchain_local/studio/EditorsHubEditorBar.java",
+    "status": "Owned source control; runtime not tested; loops/dynamic labels not expanded here"
+  },
+  {
+    "component": "EditorsHubEditorBar",
+    "control_expression": "action(",
+    "static_arguments": "Project settings",
+    "line": 61,
+    "source_path": "toolchain_local/studio/EditorsHubEditorBar.java",
+    "status": "Owned source control; runtime not tested; loops/dynamic labels not expanded here"
+  },
+  {
+    "component": "EditorsHubEditorBar",
+    "control_expression": "action(",
+    "static_arguments": "Import photo, audio or video",
+    "line": 62,
+    "source_path": "toolchain_local/studio/EditorsHubEditorBar.java",
+    "status": "Owned source control; runtime not tested; loops/dynamic labels not expanded here"
+  },
+  {
+    "component": "EditorsHubEditorBar",
+    "control_expression": "action(",
+    "static_arguments": "Add layer",
+    "line": 63,
+    "source_path": "toolchain_local/studio/EditorsHubEditorBar.java",
+    "status": "Owned source control; runtime not tested; loops/dynamic labels not expanded here"
+  },
+  {
+    "component": "EditorsHubEditorBar",
+    "control_expression": "action(",
+    "static_arguments": "Export",
+    "line": 64,
+    "source_path": "toolchain_local/studio/EditorsHubEditorBar.java",
+    "status": "Owned source control; runtime not tested; loops/dynamic labels not expanded here"
+  },
+  {
+    "component": "EditorsHubFxBrowser",
+    "control_expression": "icon(",
+    "static_arguments": "xmark",
+    "line": 39,
+    "source_path": "toolchain_local/studio/EditorsHubFxBrowser.java",
+    "status": "Owned source control; runtime not tested; loops/dynamic labels not expanded here"
+  },
+  {
+    "component": "EditorsHubFxBrowser",
+    "control_expression": "setContentDescription(",
+    "static_arguments": "Close catalogue",
+    "line": 39,
+    "source_path": "toolchain_local/studio/EditorsHubFxBrowser.java",
+    "status": "Owned source control; runtime not tested; loops/dynamic labels not expanded here"
+  },
+  {
+    "component": "EditorsHubFxBrowser",
+    "control_expression": "setHint(",
+    "static_arguments": "Search filters and effects",
+    "line": 41,
+    "source_path": "toolchain_local/studio/EditorsHubFxBrowser.java",
+    "status": "Owned source control; runtime not tested; loops/dynamic labels not expanded here"
+  },
+  {
+    "component": "EditorsHubFxBrowser",
+    "control_expression": "setContentDescription(",
+    "static_arguments": "Search catalogue",
+    "line": 41,
+    "source_path": "toolchain_local/studio/EditorsHubFxBrowser.java",
+    "status": "Owned source control; runtime not tested; loops/dynamic labels not expanded here"
+  },
+  {
+    "component": "EditorsHubFxBrowser",
+    "control_expression": "setContentDescription(",
+    "static_arguments": "Toggle animated example thumbnails",
+    "line": 43,
+    "source_path": "toolchain_local/studio/EditorsHubFxBrowser.java",
+    "status": "Owned source control; runtime not tested; loops/dynamic labels not expanded here"
+  },
+  {
+    "component": "EditorsHubImports",
+    "control_expression": "setHint(",
+    "static_arguments": "https://alight.link/...",
+    "line": 30,
+    "source_path": "toolchain_local/studio/EditorsHubImports.java",
+    "status": "Owned source control; runtime not tested; loops/dynamic labels not expanded here"
+  },
+  {
+    "component": "EditorsHubLabsLayout",
+    "control_expression": "setContentDescription(",
+    "static_arguments": "Choose object color",
+    "line": 58,
+    "source_path": "toolchain_local/studio/EditorsHubLabsLayout.java",
+    "status": "Owned source control; runtime not tested; loops/dynamic labels not expanded here"
+  },
+  {
+    "component": "EditorsHubLabsLayout",
+    "control_expression": "setContentDescription(",
+    "static_arguments": "Toggle object visibility",
+    "line": 73,
+    "source_path": "toolchain_local/studio/EditorsHubLabsLayout.java",
+    "status": "Owned source control; runtime not tested; loops/dynamic labels not expanded here"
+  },
+  {
+    "component": "EditorsHubLabsLayout",
+    "control_expression": "setContentDescription(",
+    "static_arguments": "Delete object",
+    "line": 74,
+    "source_path": "toolchain_local/studio/EditorsHubLabsLayout.java",
+    "status": "Owned source control; runtime not tested; loops/dynamic labels not expanded here"
+  },
+  {
+    "component": "EditorsHubLabsLayout",
+    "control_expression": "setContentDescription(",
+    "static_arguments": "Show or hide native draggable axis controls",
+    "line": 99,
+    "source_path": "toolchain_local/studio/EditorsHubLabsLayout.java",
+    "status": "Owned source control; runtime not tested; loops/dynamic labels not expanded here"
+  },
+  {
+    "component": "EditorsHubLabsMenus",
+    "control_expression": "action(",
+    "static_arguments": "3D Text",
+    "line": 11,
+    "source_path": "toolchain_local/studio/EditorsHubLabsMenus.java",
+    "status": "Owned source control; runtime not tested; loops/dynamic labels not expanded here"
+  },
+  {
+    "component": "EditorsHubLabsMenus",
+    "control_expression": "action(",
+    "static_arguments": "Camera",
+    "line": 12,
+    "source_path": "toolchain_local/studio/EditorsHubLabsMenus.java",
+    "status": "Owned source control; runtime not tested; loops/dynamic labels not expanded here"
+  },
+  {
+    "component": "EditorsHubLabsRoutes",
+    "control_expression": "action(",
+    "static_arguments": "Select camera | Open the camera already in this scene",
+    "line": 14,
+    "source_path": "toolchain_local/studio/EditorsHubLabsRoutes.java",
+    "status": "Owned source control; runtime not tested; loops/dynamic labels not expanded here"
+  },
+  {
+    "component": "EditorsHubLabsRoutes",
+    "control_expression": "action(",
+    "static_arguments": "Add camera | Create a camera with the native 3D engine",
+    "line": 15,
+    "source_path": "toolchain_local/studio/EditorsHubLabsRoutes.java",
+    "status": "Owned source control; runtime not tested; loops/dynamic labels not expanded here"
+  },
+  {
+    "component": "EditorsHubNativeSurface",
+    "control_expression": "setContentDescription(",
+    "static_arguments": "Object color",
+    "line": 35,
+    "source_path": "toolchain_local/studio/EditorsHubNativeSurface.java",
+    "status": "Owned source control; runtime not tested; loops/dynamic labels not expanded here"
+  },
+  {
+    "component": "EditorsHubNewMediaActivity",
+    "control_expression": "icon(",
+    "static_arguments": "music_note",
+    "line": 49,
+    "source_path": "toolchain_local/studio/EditorsHubNewMediaActivity.java",
+    "status": "Owned source control; runtime not tested; loops/dynamic labels not expanded here"
+  },
+  {
+    "component": "EditorsHubNewMediaActivity",
+    "control_expression": "setContentDescription(",
+    "static_arguments": "Choose audio file from your device",
+    "line": 49,
+    "source_path": "toolchain_local/studio/EditorsHubNewMediaActivity.java",
+    "status": "Owned source control; runtime not tested; loops/dynamic labels not expanded here"
+  },
+  {
+    "component": "EditorsHubNewMediaActivity",
+    "control_expression": "button(",
+    "static_arguments": "Choose a different file",
+    "line": 52,
+    "source_path": "toolchain_local/studio/EditorsHubNewMediaActivity.java",
+    "status": "Owned source control; runtime not tested; loops/dynamic labels not expanded here"
+  },
+  {
+    "component": "EditorsHubNewMediaActivity",
+    "control_expression": "button(",
+    "static_arguments": "Remove audio file",
+    "line": 53,
+    "source_path": "toolchain_local/studio/EditorsHubNewMediaActivity.java",
+    "status": "Owned source control; runtime not tested; loops/dynamic labels not expanded here"
+  },
+  {
+    "component": "EditorsHubNewMediaActivity",
+    "control_expression": "button(",
+    "static_arguments": "Open audio editor",
+    "line": 55,
+    "source_path": "toolchain_local/studio/EditorsHubNewMediaActivity.java",
+    "status": "Owned source control; runtime not tested; loops/dynamic labels not expanded here"
+  },
+  {
+    "component": "EditorsHubNewMediaActivity",
+    "control_expression": "setContentDescription(",
+    "static_arguments": "Background HEX color",
+    "line": 67,
+    "source_path": "toolchain_local/studio/EditorsHubNewMediaActivity.java",
+    "status": "Owned source control; runtime not tested; loops/dynamic labels not expanded here"
+  },
+  {
+    "component": "EditorsHubNewMediaActivity",
+    "control_expression": "button(",
+    "static_arguments": "Create photo",
+    "line": 70,
+    "source_path": "toolchain_local/studio/EditorsHubNewMediaActivity.java",
+    "status": "Owned source control; runtime not tested; loops/dynamic labels not expanded here"
+  },
+  {
+    "component": "EditorsHubNewMediaActivity",
+    "control_expression": "button(",
+    "static_arguments": "Choose another starting point",
+    "line": 72,
+    "source_path": "toolchain_local/studio/EditorsHubNewMediaActivity.java",
+    "status": "Owned source control; runtime not tested; loops/dynamic labels not expanded here"
+  },
+  {
+    "component": "EditorsHubNewMediaActivity",
+    "control_expression": "icon(",
+    "static_arguments": "chevron_right",
+    "line": 102,
+    "source_path": "toolchain_local/studio/EditorsHubNewMediaActivity.java",
+    "status": "Owned source control; runtime not tested; loops/dynamic labels not expanded here"
+  },
+  {
+    "component": "EditorsHubPhotoActivity",
+    "control_expression": "action(",
+    "static_arguments": "Saved on this device",
+    "line": 53,
+    "source_path": "toolchain_local/studio/EditorsHubPhotoActivity.java",
+    "status": "Owned source control; runtime not tested; loops/dynamic labels not expanded here"
+  },
+  {
+    "component": "EditorsHubPhotoActivity",
+    "control_expression": "icon(",
+    "static_arguments": "xmark | Close photo editor",
+    "line": 63,
+    "source_path": "toolchain_local/studio/EditorsHubPhotoActivity.java",
+    "status": "Owned source control; runtime not tested; loops/dynamic labels not expanded here"
+  },
+  {
+    "component": "EditorsHubPhotoActivity",
+    "control_expression": "icon(",
+    "static_arguments": "arrow_uturn_left | Undo photo edit",
+    "line": 64,
+    "source_path": "toolchain_local/studio/EditorsHubPhotoActivity.java",
+    "status": "Owned source control; runtime not tested; loops/dynamic labels not expanded here"
+  },
+  {
+    "component": "EditorsHubPhotoActivity",
+    "control_expression": "icon(",
+    "static_arguments": "arrow_uturn_right | Redo photo edit",
+    "line": 64,
+    "source_path": "toolchain_local/studio/EditorsHubPhotoActivity.java",
+    "status": "Owned source control; runtime not tested; loops/dynamic labels not expanded here"
+  },
+  {
+    "component": "EditorsHubPhotoActivity",
+    "control_expression": "icon(",
+    "static_arguments": "arrow_down_doc | Export PNG image",
+    "line": 67,
+    "source_path": "toolchain_local/studio/EditorsHubPhotoActivity.java",
+    "status": "Owned source control; runtime not tested; loops/dynamic labels not expanded here"
+  },
+  {
+    "component": "EditorsHubPhotoActivity",
+    "control_expression": "icon(",
+    "static_arguments": "arrow_right | Apply current photo tool",
+    "line": 68,
+    "source_path": "toolchain_local/studio/EditorsHubPhotoActivity.java",
+    "status": "Owned source control; runtime not tested; loops/dynamic labels not expanded here"
+  },
+  {
+    "component": "EditorsHubPhotoActivity",
+    "control_expression": "button(",
+    "static_arguments": "Try opening again",
+    "line": 122,
+    "source_path": "toolchain_local/studio/EditorsHubPhotoActivity.java",
+    "status": "Owned source control; runtime not tested; loops/dynamic labels not expanded here"
+  },
+  {
+    "component": "EditorsHubPhotoActivity",
+    "control_expression": "button(",
+    "static_arguments": "Close",
+    "line": 122,
+    "source_path": "toolchain_local/studio/EditorsHubPhotoActivity.java",
+    "status": "Owned source control; runtime not tested; loops/dynamic labels not expanded here"
+  },
+  {
+    "component": "EditorsHubPhotoActivity",
+    "control_expression": "button(",
+    "static_arguments": "‹  Cancel",
+    "line": 126,
+    "source_path": "toolchain_local/studio/EditorsHubPhotoActivity.java",
+    "status": "Owned source control; runtime not tested; loops/dynamic labels not expanded here"
+  },
+  {
+    "component": "EditorsHubPhotoActivity",
+    "control_expression": "button(",
+    "static_arguments": "Apply ✓",
+    "line": 126,
+    "source_path": "toolchain_local/studio/EditorsHubPhotoActivity.java",
+    "status": "Owned source control; runtime not tested; loops/dynamic labels not expanded here"
+  },
+  {
+    "component": "EditorsHubPhotoActivity",
+    "control_expression": "tile(",
+    "static_arguments": "slider_horizontal_3 | Tools",
+    "line": 132,
+    "source_path": "toolchain_local/studio/EditorsHubPhotoActivity.java",
+    "status": "Owned source control; runtime not tested; loops/dynamic labels not expanded here"
+  },
+  {
+    "component": "EditorsHubPhotoActivity",
+    "control_expression": "tile(",
+    "static_arguments": "sparkles | Effects",
+    "line": 133,
+    "source_path": "toolchain_local/studio/EditorsHubPhotoActivity.java",
+    "status": "Owned source control; runtime not tested; loops/dynamic labels not expanded here"
+  },
+  {
+    "component": "EditorsHubPhotoActivity",
+    "control_expression": "tile(",
+    "static_arguments": "textformat | Text",
+    "line": 134,
+    "source_path": "toolchain_local/studio/EditorsHubPhotoActivity.java",
+    "status": "Owned source control; runtime not tested; loops/dynamic labels not expanded here"
+  },
+  {
+    "component": "EditorsHubPhotoActivity",
+    "control_expression": "tile(",
+    "static_arguments": "photo_on_rectangle | Add photo",
+    "line": 135,
+    "source_path": "toolchain_local/studio/EditorsHubPhotoActivity.java",
+    "status": "Owned source control; runtime not tested; loops/dynamic labels not expanded here"
+  },
+  {
+    "component": "EditorsHubPhotoActivity",
+    "control_expression": "tile(",
+    "static_arguments": "resize | Fit",
+    "line": 136,
+    "source_path": "toolchain_local/studio/EditorsHubPhotoActivity.java",
+    "status": "Owned source control; runtime not tested; loops/dynamic labels not expanded here"
+  },
+  {
+    "component": "EditorsHubPhotoActivity",
+    "control_expression": "tile(",
+    "static_arguments": "paintbrush | Draw",
+    "line": 137,
+    "source_path": "toolchain_local/studio/EditorsHubPhotoActivity.java",
+    "status": "Owned source control; runtime not tested; loops/dynamic labels not expanded here"
+  },
+  {
+    "component": "EditorsHubPhotoActivity",
+    "control_expression": "tile(",
+    "static_arguments": "square_on_circle | Shape",
+    "line": 138,
+    "source_path": "toolchain_local/studio/EditorsHubPhotoActivity.java",
+    "status": "Owned source control; runtime not tested; loops/dynamic labels not expanded here"
+  },
+  {
+    "component": "EditorsHubPhotoActivity",
+    "control_expression": "tile(",
+    "static_arguments": "viewfinder | Shape mask",
+    "line": 139,
+    "source_path": "toolchain_local/studio/EditorsHubPhotoActivity.java",
+    "status": "Owned source control; runtime not tested; loops/dynamic labels not expanded here"
+  },
+  {
+    "component": "EditorsHubPhotoActivity",
+    "control_expression": "tile(",
+    "static_arguments": "square | Border",
+    "line": 140,
+    "source_path": "toolchain_local/studio/EditorsHubPhotoActivity.java",
+    "status": "Owned source control; runtime not tested; loops/dynamic labels not expanded here"
+  },
+  {
+    "component": "EditorsHubPhotoActivity",
+    "control_expression": "tile(",
+    "static_arguments": "captions_bubble | Callout",
+    "line": 141,
+    "source_path": "toolchain_local/studio/EditorsHubPhotoActivity.java",
+    "status": "Owned source control; runtime not tested; loops/dynamic labels not expanded here"
+  },
+  {
+    "component": "EditorsHubPhotoActivity",
+    "control_expression": "option(",
+    "static_arguments": "crop | Crop | Drag the crop rectangle or choose an aspect ratio",
+    "line": 146,
+    "source_path": "toolchain_local/studio/EditorsHubPhotoActivity.java",
+    "status": "Owned source control; runtime not tested; loops/dynamic labels not expanded here"
+  },
+  {
+    "component": "EditorsHubPhotoActivity",
+    "control_expression": "option(",
+    "static_arguments": "slider_horizontal_3 | Adjust | Brightness, contrast and saturation",
+    "line": 147,
+    "source_path": "toolchain_local/studio/EditorsHubPhotoActivity.java",
+    "status": "Owned source control; runtime not tested; loops/dynamic labels not expanded here"
+  },
+  {
+    "component": "EditorsHubPhotoActivity",
+    "control_expression": "option(",
+    "static_arguments": "loop | Rotate 90° | Rotate clockwise",
+    "line": 148,
+    "source_path": "toolchain_local/studio/EditorsHubPhotoActivity.java",
+    "status": "Owned source control; runtime not tested; loops/dynamic labels not expanded here"
+  },
+  {
+    "component": "EditorsHubPhotoActivity",
+    "control_expression": "option(",
+    "static_arguments": "move | Flip horizontal | Mirror the photo",
+    "line": 149,
+    "source_path": "toolchain_local/studio/EditorsHubPhotoActivity.java",
+    "status": "Owned source control; runtime not tested; loops/dynamic labels not expanded here"
+  },
+  {
+    "component": "EditorsHubPhotoActivity",
+    "control_expression": "option(",
+    "static_arguments": "move | Flip vertical | Turn the image upside down",
+    "line": 150,
+    "source_path": "toolchain_local/studio/EditorsHubPhotoActivity.java",
+    "status": "Owned source control; runtime not tested; loops/dynamic labels not expanded here"
+  },
+  {
+    "component": "EditorsHubPhotoActivity",
+    "control_expression": "option(",
+    "static_arguments": "arrow_up_left_arrow_down_right | Resize | Set output dimensions, up to 2048 px",
+    "line": 151,
+    "source_path": "toolchain_local/studio/EditorsHubPhotoActivity.java",
+    "status": "Owned source control; runtime not tested; loops/dynamic labels not expanded here"
+  },
+  {
+    "component": "EditorsHubPhotoActivity",
+    "control_expression": "slider(",
+    "static_arguments": "Brightness",
+    "line": 160,
+    "source_path": "toolchain_local/studio/EditorsHubPhotoActivity.java",
+    "status": "Owned source control; runtime not tested; loops/dynamic labels not expanded here"
+  },
+  {
+    "component": "EditorsHubPhotoActivity",
+    "control_expression": "slider(",
+    "static_arguments": "Contrast",
+    "line": 161,
+    "source_path": "toolchain_local/studio/EditorsHubPhotoActivity.java",
+    "status": "Owned source control; runtime not tested; loops/dynamic labels not expanded here"
+  },
+  {
+    "component": "EditorsHubPhotoActivity",
+    "control_expression": "slider(",
+    "static_arguments": "Saturation",
+    "line": 162,
+    "source_path": "toolchain_local/studio/EditorsHubPhotoActivity.java",
+    "status": "Owned source control; runtime not tested; loops/dynamic labels not expanded here"
+  },
+  {
+    "component": "EditorsHubPhotoActivity",
+    "control_expression": "setHint(",
+    "static_arguments": "Type your text",
+    "line": 188,
+    "source_path": "toolchain_local/studio/EditorsHubPhotoActivity.java",
+    "status": "Owned source control; runtime not tested; loops/dynamic labels not expanded here"
+  },
+  {
+    "component": "EditorsHubPhotoActivity",
+    "control_expression": "action(",
+    "static_arguments": "Use text",
+    "line": 189,
+    "source_path": "toolchain_local/studio/EditorsHubPhotoActivity.java",
+    "status": "Owned source control; runtime not tested; loops/dynamic labels not expanded here"
+  },
+  {
+    "component": "EditorsHubPhotoActivity",
+    "control_expression": "button(",
+    "static_arguments": "Edit text",
+    "line": 197,
+    "source_path": "toolchain_local/studio/EditorsHubPhotoActivity.java",
+    "status": "Owned source control; runtime not tested; loops/dynamic labels not expanded here"
+  },
+  {
+    "component": "EditorsHubPhotoActivity",
+    "control_expression": "button(",
+    "static_arguments": "Font",
+    "line": 197,
+    "source_path": "toolchain_local/studio/EditorsHubPhotoActivity.java",
+    "status": "Owned source control; runtime not tested; loops/dynamic labels not expanded here"
+  },
+  {
+    "component": "EditorsHubPhotoActivity",
+    "control_expression": "button(",
+    "static_arguments": "Stroke",
+    "line": 197,
+    "source_path": "toolchain_local/studio/EditorsHubPhotoActivity.java",
+    "status": "Owned source control; runtime not tested; loops/dynamic labels not expanded here"
+  },
+  {
+    "component": "EditorsHubPhotoActivity",
+    "control_expression": "button(",
+    "static_arguments": "Shadow",
+    "line": 197,
+    "source_path": "toolchain_local/studio/EditorsHubPhotoActivity.java",
+    "status": "Owned source control; runtime not tested; loops/dynamic labels not expanded here"
+  },
+  {
+    "component": "EditorsHubPhotoActivity",
+    "control_expression": "button(",
+    "static_arguments": "Color",
+    "line": 198,
+    "source_path": "toolchain_local/studio/EditorsHubPhotoActivity.java",
+    "status": "Owned source control; runtime not tested; loops/dynamic labels not expanded here"
+  },
+  {
+    "component": "EditorsHubPhotoActivity",
+    "control_expression": "button(",
+    "static_arguments": "Rotate +15°",
+    "line": 199,
+    "source_path": "toolchain_local/studio/EditorsHubPhotoActivity.java",
+    "status": "Owned source control; runtime not tested; loops/dynamic labels not expanded here"
+  },
+  {
+    "component": "EditorsHubPhotoActivity",
+    "control_expression": "slider(",
+    "static_arguments": "Size",
+    "line": 200,
+    "source_path": "toolchain_local/studio/EditorsHubPhotoActivity.java",
+    "status": "Owned source control; runtime not tested; loops/dynamic labels not expanded here"
+  },
+  {
+    "component": "EditorsHubPhotoActivity",
+    "control_expression": "slider(",
+    "static_arguments": "Opacity",
+    "line": 201,
+    "source_path": "toolchain_local/studio/EditorsHubPhotoActivity.java",
+    "status": "Owned source control; runtime not tested; loops/dynamic labels not expanded here"
+  },
+  {
+    "component": "EditorsHubPhotoActivity",
+    "control_expression": "button(",
+    "static_arguments": "Color",
+    "line": 207,
+    "source_path": "toolchain_local/studio/EditorsHubPhotoActivity.java",
+    "status": "Owned source control; runtime not tested; loops/dynamic labels not expanded here"
+  },
+  {
+    "component": "EditorsHubPhotoActivity",
+    "control_expression": "button(",
+    "static_arguments": "Marker",
+    "line": 207,
+    "source_path": "toolchain_local/studio/EditorsHubPhotoActivity.java",
+    "status": "Owned source control; runtime not tested; loops/dynamic labels not expanded here"
+  },
+  {
+    "component": "EditorsHubPhotoActivity",
+    "control_expression": "button(",
+    "static_arguments": "Dotted",
+    "line": 207,
+    "source_path": "toolchain_local/studio/EditorsHubPhotoActivity.java",
+    "status": "Owned source control; runtime not tested; loops/dynamic labels not expanded here"
+  },
+  {
+    "component": "EditorsHubPhotoActivity",
+    "control_expression": "button(",
+    "static_arguments": "Eraser",
+    "line": 207,
+    "source_path": "toolchain_local/studio/EditorsHubPhotoActivity.java",
+    "status": "Owned source control; runtime not tested; loops/dynamic labels not expanded here"
+  },
+  {
+    "component": "EditorsHubPhotoActivity",
+    "control_expression": "button(",
+    "static_arguments": "Clear strokes",
+    "line": 207,
+    "source_path": "toolchain_local/studio/EditorsHubPhotoActivity.java",
+    "status": "Owned source control; runtime not tested; loops/dynamic labels not expanded here"
+  },
+  {
+    "component": "EditorsHubPhotoActivity",
+    "control_expression": "slider(",
+    "static_arguments": "Brush width",
+    "line": 208,
+    "source_path": "toolchain_local/studio/EditorsHubPhotoActivity.java",
+    "status": "Owned source control; runtime not tested; loops/dynamic labels not expanded here"
+  },
+  {
+    "component": "EditorsHubPhotoActivity",
+    "control_expression": "slider(",
+    "static_arguments": "Brush opacity",
+    "line": 209,
+    "source_path": "toolchain_local/studio/EditorsHubPhotoActivity.java",
+    "status": "Owned source control; runtime not tested; loops/dynamic labels not expanded here"
+  },
+  {
+    "component": "EditorsHubPhotoActivity",
+    "control_expression": "button(",
+    "static_arguments": "Color",
+    "line": 211,
+    "source_path": "toolchain_local/studio/EditorsHubPhotoActivity.java",
+    "status": "Owned source control; runtime not tested; loops/dynamic labels not expanded here"
+  },
+  {
+    "component": "EditorsHubPhotoActivity",
+    "control_expression": "slider(",
+    "static_arguments": "Border width",
+    "line": 211,
+    "source_path": "toolchain_local/studio/EditorsHubPhotoActivity.java",
+    "status": "Owned source control; runtime not tested; loops/dynamic labels not expanded here"
+  },
+  {
+    "component": "EditorsHubPhotoActivity",
+    "control_expression": "slider(",
+    "static_arguments": "Opacity",
+    "line": 211,
+    "source_path": "toolchain_local/studio/EditorsHubPhotoActivity.java",
+    "status": "Owned source control; runtime not tested; loops/dynamic labels not expanded here"
+  },
+  {
+    "component": "EditorsHubPhotoActivity",
+    "control_expression": "action(",
+    "static_arguments": "Choose background color",
+    "line": 215,
+    "source_path": "toolchain_local/studio/EditorsHubPhotoActivity.java",
+    "status": "Owned source control; runtime not tested; loops/dynamic labels not expanded here"
+  },
+  {
+    "component": "EditorsHubPhotoActivity",
+    "control_expression": "action(",
+    "static_arguments": "Transparent background",
+    "line": 216,
+    "source_path": "toolchain_local/studio/EditorsHubPhotoActivity.java",
+    "status": "Owned source control; runtime not tested; loops/dynamic labels not expanded here"
+  },
+  {
+    "component": "EditorsHubPhotoActivity",
+    "control_expression": "action(",
+    "static_arguments": "Resize | Maximum 2048 px per side; original draft remains in undo history",
+    "line": 223,
+    "source_path": "toolchain_local/studio/EditorsHubPhotoActivity.java",
+    "status": "Owned source control; runtime not tested; loops/dynamic labels not expanded here"
+  },
+  {
+    "component": "EditorsHubPhotoActivity",
+    "control_expression": "button(",
+    "static_arguments": "●",
+    "line": 229,
+    "source_path": "toolchain_local/studio/EditorsHubPhotoActivity.java",
+    "status": "Owned source control; runtime not tested; loops/dynamic labels not expanded here"
+  },
+  {
+    "component": "EditorsHubPhotoActivity",
+    "control_expression": "setHint(",
+    "static_arguments": "#RRGGBB",
+    "line": 231,
+    "source_path": "toolchain_local/studio/EditorsHubPhotoActivity.java",
+    "status": "Owned source control; runtime not tested; loops/dynamic labels not expanded here"
+  },
+  {
+    "component": "EditorsHubPhotoActivity",
+    "control_expression": "action(",
+    "static_arguments": "Use HEX color",
+    "line": 232,
+    "source_path": "toolchain_local/studio/EditorsHubPhotoActivity.java",
+    "status": "Owned source control; runtime not tested; loops/dynamic labels not expanded here"
+  },
+  {
+    "component": "EditorsHubPhotoActivity",
+    "control_expression": "action(",
+    "static_arguments": "Discard preview | Your last applied edit stays saved",
+    "line": 252,
+    "source_path": "toolchain_local/studio/EditorsHubPhotoActivity.java",
+    "status": "Owned source control; runtime not tested; loops/dynamic labels not expanded here"
+  },
+  {
+    "component": "EditorsHubPhotoActivity",
+    "control_expression": "action(",
+    "static_arguments": "Keep editing",
+    "line": 252,
+    "source_path": "toolchain_local/studio/EditorsHubPhotoActivity.java",
+    "status": "Owned source control; runtime not tested; loops/dynamic labels not expanded here"
+  },
+  {
+    "component": "EditorsHubPhotoActivity",
+    "control_expression": "setContentDescription(",
+    "static_arguments": "Photo canvas. Drag overlays to move; pinch to resize. Crop corners resize the crop selection.",
+    "line": 279,
+    "source_path": "toolchain_local/studio/EditorsHubPhotoActivity.java",
+    "status": "Owned source control; runtime not tested; loops/dynamic labels not expanded here"
+  },
+  {
+    "component": "EditorsHubPreferences",
+    "control_expression": "icon(",
+    "static_arguments": "chevron_right",
+    "line": 98,
+    "source_path": "toolchain_local/studio/EditorsHubPreferences.java",
+    "status": "Owned source control; runtime not tested; loops/dynamic labels not expanded here"
+  },
+  {
+    "component": "EditorsHubPreferences",
+    "control_expression": "segmentRow(",
+    "static_arguments": "Aspect ratio",
+    "line": 107,
+    "source_path": "toolchain_local/studio/EditorsHubPreferences.java",
+    "status": "Owned source control; runtime not tested; loops/dynamic labels not expanded here"
+  },
+  {
+    "component": "EditorsHubPreferences",
+    "control_expression": "segmentRow(",
+    "static_arguments": "Resolution",
+    "line": 113,
+    "source_path": "toolchain_local/studio/EditorsHubPreferences.java",
+    "status": "Owned source control; runtime not tested; loops/dynamic labels not expanded here"
+  },
+  {
+    "component": "EditorsHubPreferences",
+    "control_expression": "segmentRow(",
+    "static_arguments": "Frames per second",
+    "line": 116,
+    "source_path": "toolchain_local/studio/EditorsHubPreferences.java",
+    "status": "Owned source control; runtime not tested; loops/dynamic labels not expanded here"
+  },
+  {
+    "component": "EditorsHubProjectLibrary",
+    "control_expression": "button(",
+    "static_arguments": "Sort",
+    "line": 63,
+    "source_path": "toolchain_local/studio/EditorsHubProjectLibrary.java",
+    "status": "Owned source control; runtime not tested; loops/dynamic labels not expanded here"
+  },
+  {
+    "component": "EditorsHubProjectLibrary",
+    "control_expression": "button(",
+    "static_arguments": "+  New project",
+    "line": 65,
+    "source_path": "toolchain_local/studio/EditorsHubProjectLibrary.java",
+    "status": "Owned source control; runtime not tested; loops/dynamic labels not expanded here"
+  },
+  {
+    "component": "EditorsHubProjectLibrary",
+    "control_expression": "button(",
+    "static_arguments": "Import",
+    "line": 66,
+    "source_path": "toolchain_local/studio/EditorsHubProjectLibrary.java",
+    "status": "Owned source control; runtime not tested; loops/dynamic labels not expanded here"
+  },
+  {
+    "component": "EditorsHubProjectLibrary",
+    "control_expression": "setHint(",
+    "static_arguments": "Search projects",
+    "line": 69,
+    "source_path": "toolchain_local/studio/EditorsHubProjectLibrary.java",
+    "status": "Owned source control; runtime not tested; loops/dynamic labels not expanded here"
+  },
+  {
+    "component": "EditorsHubProjectLibrary",
+    "control_expression": "setContentDescription(",
+    "static_arguments": "Search projects by title",
+    "line": 69,
+    "source_path": "toolchain_local/studio/EditorsHubProjectLibrary.java",
+    "status": "Owned source control; runtime not tested; loops/dynamic labels not expanded here"
+  },
+  {
+    "component": "EditorsHubProjectLibrary",
+    "control_expression": "button(",
+    "static_arguments": "More project options",
+    "line": 85,
+    "source_path": "toolchain_local/studio/EditorsHubProjectLibrary.java",
+    "status": "Owned source control; runtime not tested; loops/dynamic labels not expanded here"
+  },
+  {
+    "component": "EditorsHubProjectLibrary",
+    "control_expression": "setContentDescription(",
+    "static_arguments": "Project options: sort, filter, create and import without leaving Projects",
+    "line": 86,
+    "source_path": "toolchain_local/studio/EditorsHubProjectLibrary.java",
+    "status": "Owned source control; runtime not tested; loops/dynamic labels not expanded here"
+  },
+  {
+    "component": "EditorsHubProjectLibrary",
+    "control_expression": "button(",
+    "static_arguments": "Home",
+    "line": 88,
+    "source_path": "toolchain_local/studio/EditorsHubProjectLibrary.java",
+    "status": "Owned source control; runtime not tested; loops/dynamic labels not expanded here"
+  },
+  {
+    "component": "EditorsHubProjectLibrary",
+    "control_expression": "button(",
+    "static_arguments": "Projects",
+    "line": 89,
+    "source_path": "toolchain_local/studio/EditorsHubProjectLibrary.java",
+    "status": "Owned source control; runtime not tested; loops/dynamic labels not expanded here"
+  },
+  {
+    "component": "EditorsHubProjectLibrary",
+    "control_expression": "button(",
+    "static_arguments": "Tools",
+    "line": 90,
+    "source_path": "toolchain_local/studio/EditorsHubProjectLibrary.java",
+    "status": "Owned source control; runtime not tested; loops/dynamic labels not expanded here"
+  },
+  {
+    "component": "EditorsHubProjectLibrary",
+    "control_expression": "button(",
+    "static_arguments": "Settings",
+    "line": 91,
+    "source_path": "toolchain_local/studio/EditorsHubProjectLibrary.java",
+    "status": "Owned source control; runtime not tested; loops/dynamic labels not expanded here"
+  },
+  {
+    "component": "EditorsHubProjectLibrary",
+    "control_expression": "option(",
+    "static_arguments": "slider_horizontal_3 | Sort projects | Recently modified, oldest first or name",
+    "line": 123,
+    "source_path": "toolchain_local/studio/EditorsHubProjectLibrary.java",
+    "status": "Owned source control; runtime not tested; loops/dynamic labels not expanded here"
+  },
+  {
+    "component": "EditorsHubProjectLibrary",
+    "control_expression": "option(",
+    "static_arguments": "plus | New project | Choose project settings",
+    "line": 129,
+    "source_path": "toolchain_local/studio/EditorsHubProjectLibrary.java",
+    "status": "Owned source control; runtime not tested; loops/dynamic labels not expanded here"
+  },
+  {
+    "component": "EditorsHubProjectLibrary",
+    "control_expression": "option(",
+    "static_arguments": "arrow_down_doc | Import project | Import a project ZIP or link",
+    "line": 130,
+    "source_path": "toolchain_local/studio/EditorsHubProjectLibrary.java",
+    "status": "Owned source control; runtime not tested; loops/dynamic labels not expanded here"
+  },
+  {
+    "component": "EditorsHubProjectLibrary",
+    "control_expression": "action(",
+    "static_arguments": "Back to project actions",
+    "line": 138,
+    "source_path": "toolchain_local/studio/EditorsHubProjectLibrary.java",
+    "status": "Owned source control; runtime not tested; loops/dynamic labels not expanded here"
+  },
+  {
+    "component": "EditorsHubProjectLibrary",
+    "control_expression": "option(",
+    "static_arguments": "play_fill | Open | Continue editing this project",
+    "line": 146,
+    "source_path": "toolchain_local/studio/EditorsHubProjectLibrary.java",
+    "status": "Owned source control; runtime not tested; loops/dynamic labels not expanded here"
+  },
+  {
+    "component": "EditorsHubProjectLibrary",
+    "control_expression": "option(",
+    "static_arguments": "square_on_square | Duplicate | Create a separate copy",
+    "line": 147,
+    "source_path": "toolchain_local/studio/EditorsHubProjectLibrary.java",
+    "status": "Owned source control; runtime not tested; loops/dynamic labels not expanded here"
+  },
+  {
+    "component": "EditorsHubProjectLibrary",
+    "control_expression": "option(",
+    "static_arguments": "info_circle | Project details | Dimensions, frame rate and last modified",
+    "line": 148,
+    "source_path": "toolchain_local/studio/EditorsHubProjectLibrary.java",
+    "status": "Owned source control; runtime not tested; loops/dynamic labels not expanded here"
+  },
+  {
+    "component": "EditorsHubProjectLibrary",
+    "control_expression": "action(",
+    "static_arguments": "Delete project | Confirmation required",
+    "line": 149,
+    "source_path": "toolchain_local/studio/EditorsHubProjectLibrary.java",
+    "status": "Owned source control; runtime not tested; loops/dynamic labels not expanded here"
+  },
+  {
+    "component": "EditorsHubProjectLibrary",
+    "control_expression": "action(",
+    "static_arguments": "Continue to delete",
+    "line": 155,
+    "source_path": "toolchain_local/studio/EditorsHubProjectLibrary.java",
+    "status": "Owned source control; runtime not tested; loops/dynamic labels not expanded here"
+  },
+  {
+    "component": "EditorsHubProjectLibrary",
+    "control_expression": "action(",
+    "static_arguments": "Keep project",
+    "line": 156,
+    "source_path": "toolchain_local/studio/EditorsHubProjectLibrary.java",
+    "status": "Owned source control; runtime not tested; loops/dynamic labels not expanded here"
+  },
+  {
+    "component": "EditorsHubProjectRow",
+    "control_expression": "icon(",
+    "static_arguments": "ellipsis",
+    "line": 40,
+    "source_path": "toolchain_local/studio/EditorsHubProjectRow.java",
+    "status": "Owned source control; runtime not tested; loops/dynamic labels not expanded here"
+  },
+  {
+    "component": "EditorsHubSheet",
+    "control_expression": "icon(",
+    "static_arguments": "xmark",
+    "line": 31,
+    "source_path": "toolchain_local/studio/EditorsHubSheet.java",
+    "status": "Owned source control; runtime not tested; loops/dynamic labels not expanded here"
+  },
+  {
+    "component": "EditorsHubSheet",
+    "control_expression": "icon(",
+    "static_arguments": "chevron_right",
+    "line": 66,
+    "source_path": "toolchain_local/studio/EditorsHubSheet.java",
+    "status": "Owned source control; runtime not tested; loops/dynamic labels not expanded here"
+  },
+  {
+    "component": "EditorsHubStudio",
+    "control_expression": "setContentDescription(",
+    "static_arguments": "Recent projects. Open project library",
+    "line": 225,
+    "source_path": "toolchain_local/studio/EditorsHubStudio.java",
+    "status": "Owned source control; runtime not tested; loops/dynamic labels not expanded here"
+  },
+  {
+    "component": "EditorsHubStudio",
+    "control_expression": "setHint(",
+    "static_arguments": "Search projects",
+    "line": 228,
+    "source_path": "toolchain_local/studio/EditorsHubStudio.java",
+    "status": "Owned source control; runtime not tested; loops/dynamic labels not expanded here"
+  },
+  {
+    "component": "EditorsHubStudio",
+    "control_expression": "setContentDescription(",
+    "static_arguments": "Search projects",
+    "line": 228,
+    "source_path": "toolchain_local/studio/EditorsHubStudio.java",
+    "status": "Owned source control; runtime not tested; loops/dynamic labels not expanded here"
+  },
+  {
+    "component": "EditorsHubStudio",
+    "control_expression": "setContentDescription(",
+    "static_arguments": "EditorsHub",
+    "line": 254,
+    "source_path": "toolchain_local/studio/EditorsHubStudio.java",
+    "status": "Owned source control; runtime not tested; loops/dynamic labels not expanded here"
+  },
+  {
+    "component": "EditorsHubStudio",
+    "control_expression": "option(",
+    "static_arguments": "videocam | Video | Create a video or motion design",
+    "line": 411,
+    "source_path": "toolchain_local/studio/EditorsHubStudio.java",
+    "status": "Owned source control; runtime not tested; loops/dynamic labels not expanded here"
+  },
+  {
+    "component": "EditorsHubStudio",
+    "control_expression": "option(",
+    "static_arguments": "waveform | Audio | Edit music, voice and sound",
+    "line": 412,
+    "source_path": "toolchain_local/studio/EditorsHubStudio.java",
+    "status": "Owned source control; runtime not tested; loops/dynamic labels not expanded here"
+  },
+  {
+    "component": "EditorsHubStudio",
+    "control_expression": "option(",
+    "static_arguments": "photo | Photo | Edit a photo or create a canvas",
+    "line": 413,
+    "source_path": "toolchain_local/studio/EditorsHubStudio.java",
+    "status": "Owned source control; runtime not tested; loops/dynamic labels not expanded here"
+  },
+  {
+    "component": "EditorsHubToolDirectory",
+    "control_expression": "setHint(",
+    "static_arguments": "Search all tools",
+    "line": 73,
+    "source_path": "toolchain_local/studio/EditorsHubToolDirectory.java",
+    "status": "Owned source control; runtime not tested; loops/dynamic labels not expanded here"
+  },
+  {
+    "component": "EditorsHubToolDirectory",
+    "control_expression": "setContentDescription(",
+    "static_arguments": "Search available tools",
+    "line": 73,
+    "source_path": "toolchain_local/studio/EditorsHubToolDirectory.java",
+    "status": "Owned source control; runtime not tested; loops/dynamic labels not expanded here"
+  },
+  {
+    "component": "EditorsHubToolRoutes",
+    "control_expression": "action(",
+    "static_arguments": "Open a project | This tool uses your project's layers. Open a project, then choose \"+title+\" from the editor's Tools menu.",
+    "line": 32,
+    "source_path": "toolchain_local/studio/EditorsHubToolRoutes.java",
+    "status": "Owned source control; runtime not tested; loops/dynamic labels not expanded here"
+  },
+  {
+    "component": "EditorsHubToolRoutes",
+    "control_expression": "action(",
+    "static_arguments": "Add mark at playhead",
+    "line": 78,
+    "source_path": "toolchain_local/studio/EditorsHubToolRoutes.java",
+    "status": "Owned source control; runtime not tested; loops/dynamic labels not expanded here"
+  },
+  {
+    "component": "EditorsHubWorkspace",
+    "control_expression": "setContentDescription(",
+    "static_arguments": "Back to Home",
+    "line": 39,
+    "source_path": "toolchain_local/studio/EditorsHubWorkspace.java",
+    "status": "Owned source control; runtime not tested; loops/dynamic labels not expanded here"
+  },
+  {
+    "component": "EditorsHubWorkspace",
+    "control_expression": "setHint(",
+    "static_arguments": "Paste a link",
+    "line": 43,
+    "source_path": "toolchain_local/studio/EditorsHubWorkspace.java",
+    "status": "Owned source control; runtime not tested; loops/dynamic labels not expanded here"
+  },
+  {
+    "component": "EditorsHubWorkspace",
+    "control_expression": "primary(",
+    "static_arguments": "arrow_down | Download",
+    "line": 44,
+    "source_path": "toolchain_local/studio/EditorsHubWorkspace.java",
+    "status": "Owned source control; runtime not tested; loops/dynamic labels not expanded here"
+  },
+  {
+    "component": "EditorsHubWorkspace",
+    "control_expression": "item(",
+    "static_arguments": "link | Import template via link | Alight links and project packages",
+    "line": 47,
+    "source_path": "toolchain_local/studio/EditorsHubWorkspace.java",
+    "status": "Owned source control; runtime not tested; loops/dynamic labels not expanded here"
+  },
+  {
+    "component": "EditorsHubWorkspace",
+    "control_expression": "item(",
+    "static_arguments": "waveform | SFX browser | Search, categories and trending sounds",
+    "line": 48,
+    "source_path": "toolchain_local/studio/EditorsHubWorkspace.java",
+    "status": "Owned source control; runtime not tested; loops/dynamic labels not expanded here"
+  },
+  {
+    "component": "EditorsHubWorkspace",
+    "control_expression": "item(",
+    "static_arguments": "textformat | Font browser | Import fonts and browse font sources",
+    "line": 49,
+    "source_path": "toolchain_local/studio/EditorsHubWorkspace.java",
+    "status": "Owned source control; runtime not tested; loops/dynamic labels not expanded here"
+  },
+  {
+    "component": "EditorsHubWorkspace",
+    "control_expression": "primary(",
+    "static_arguments": "plus | Import media",
+    "line": 52,
+    "source_path": "toolchain_local/studio/EditorsHubWorkspace.java",
+    "status": "Owned source control; runtime not tested; loops/dynamic labels not expanded here"
+  },
+  {
+    "component": "EditorsHubWorkspace",
+    "control_expression": "item(",
+    "static_arguments": "doc_on_doc | Import project or package | XML · ZIP · RAR · project package",
+    "line": 62,
+    "source_path": "toolchain_local/studio/EditorsHubWorkspace.java",
+    "status": "Owned source control; runtime not tested; loops/dynamic labels not expanded here"
+  },
+  {
+    "component": "EditorsHubWorkspace",
+    "control_expression": "item(",
+    "static_arguments": "folder_fill | Open from files | Photo, audio or video",
+    "line": 63,
+    "source_path": "toolchain_local/studio/EditorsHubWorkspace.java",
+    "status": "Owned source control; runtime not tested; loops/dynamic labels not expanded here"
+  },
+  {
+    "component": "EditorsHubWorkspace",
+    "control_expression": "item(",
+    "static_arguments": "arrow_down_doc",
+    "line": 103,
+    "source_path": "toolchain_local/studio/EditorsHubWorkspace.java",
+    "status": "Owned source control; runtime not tested; loops/dynamic labels not expanded here"
+  },
+  {
+    "component": "EditorsHubAppearance",
+    "control_expression": "String array member (option/category candidate)",
+    "static_arguments": "statusBarBackground",
+    "line": 98,
+    "source_path": "toolchain_local/studio/EditorsHubAppearance.java",
+    "status": "Static option candidate; not an independent feature or runtime proof"
+  },
+  {
+    "component": "EditorsHubAppearance",
+    "control_expression": "String array member (option/category candidate)",
+    "static_arguments": "navigationBarBackground",
+    "line": 98,
+    "source_path": "toolchain_local/studio/EditorsHubAppearance.java",
+    "status": "Static option candidate; not an independent feature or runtime proof"
+  },
+  {
+    "component": "EditorsHubCreation",
+    "control_expression": "String array member (option/category candidate)",
+    "static_arguments": "buttonCancel",
+    "line": 61,
+    "source_path": "toolchain_local/studio/EditorsHubCreation.java",
+    "status": "Static option candidate; not an independent feature or runtime proof"
+  },
+  {
+    "component": "EditorsHubCreation",
+    "control_expression": "String array member (option/category candidate)",
+    "static_arguments": "clearProjectNameButton",
+    "line": 61,
+    "source_path": "toolchain_local/studio/EditorsHubCreation.java",
+    "status": "Static option candidate; not an independent feature or runtime proof"
+  },
+  {
+    "component": "EditorsHubCreation",
+    "control_expression": "String array member (option/category candidate)",
+    "static_arguments": "buttonSizeLink",
+    "line": 61,
+    "source_path": "toolchain_local/studio/EditorsHubCreation.java",
+    "status": "Static option candidate; not an independent feature or runtime proof"
+  },
+  {
+    "component": "EditorsHubCreation",
+    "control_expression": "String array member (option/category candidate)",
+    "static_arguments": "HD 720p",
+    "line": 65,
+    "source_path": "toolchain_local/studio/EditorsHubCreation.java",
+    "status": "Static option candidate; not an independent feature or runtime proof"
+  },
+  {
+    "component": "EditorsHubCreation",
+    "control_expression": "String array member (option/category candidate)",
+    "static_arguments": "Full HD 1080p",
+    "line": 65,
+    "source_path": "toolchain_local/studio/EditorsHubCreation.java",
+    "status": "Static option candidate; not an independent feature or runtime proof"
+  },
+  {
+    "component": "EditorsHubCreation",
+    "control_expression": "String array member (option/category candidate)",
+    "static_arguments": "4K 2160p",
+    "line": 65,
+    "source_path": "toolchain_local/studio/EditorsHubCreation.java",
+    "status": "Static option candidate; not an independent feature or runtime proof"
+  },
+  {
+    "component": "EditorsHubCreation",
+    "control_expression": "String array member (option/category candidate)",
+    "static_arguments": "24 fps",
+    "line": 66,
+    "source_path": "toolchain_local/studio/EditorsHubCreation.java",
+    "status": "Static option candidate; not an independent feature or runtime proof"
+  },
+  {
+    "component": "EditorsHubCreation",
+    "control_expression": "String array member (option/category candidate)",
+    "static_arguments": "30 fps",
+    "line": 66,
+    "source_path": "toolchain_local/studio/EditorsHubCreation.java",
+    "status": "Static option candidate; not an independent feature or runtime proof"
+  },
+  {
+    "component": "EditorsHubCreation",
+    "control_expression": "String array member (option/category candidate)",
+    "static_arguments": "60 fps",
+    "line": 66,
+    "source_path": "toolchain_local/studio/EditorsHubCreation.java",
+    "status": "Static option candidate; not an independent feature or runtime proof"
+  },
+  {
+    "component": "EditorsHubEditorBar",
+    "control_expression": "String array member (option/category candidate)",
+    "static_arguments": "Full",
+    "line": 44,
+    "source_path": "toolchain_local/studio/EditorsHubEditorBar.java",
+    "status": "Static option candidate; not an independent feature or runtime proof"
+  },
+  {
+    "component": "EditorsHubEditorBar",
+    "control_expression": "String array member (option/category candidate)",
+    "static_arguments": "1/2",
+    "line": 44,
+    "source_path": "toolchain_local/studio/EditorsHubEditorBar.java",
+    "status": "Static option candidate; not an independent feature or runtime proof"
+  },
+  {
+    "component": "EditorsHubEditorBar",
+    "control_expression": "String array member (option/category candidate)",
+    "static_arguments": "1/4",
+    "line": 44,
+    "source_path": "toolchain_local/studio/EditorsHubEditorBar.java",
+    "status": "Static option candidate; not an independent feature or runtime proof"
+  },
+  {
+    "component": "EditorsHubEditorBar",
+    "control_expression": "String array member (option/category candidate)",
+    "static_arguments": "1/8",
+    "line": 44,
+    "source_path": "toolchain_local/studio/EditorsHubEditorBar.java",
+    "status": "Static option candidate; not an independent feature or runtime proof"
+  },
+  {
+    "component": "EditorsHubEditorBar",
+    "control_expression": "String array member (option/category candidate)",
+    "static_arguments": "1/12",
+    "line": 44,
+    "source_path": "toolchain_local/studio/EditorsHubEditorBar.java",
+    "status": "Static option candidate; not an independent feature or runtime proof"
+  },
+  {
+    "component": "EditorsHubEditorBar",
+    "control_expression": "String array member (option/category candidate)",
+    "static_arguments": "AUTO",
+    "line": 44,
+    "source_path": "toolchain_local/studio/EditorsHubEditorBar.java",
+    "status": "Static option candidate; not an independent feature or runtime proof"
+  },
+  {
+    "component": "EditorsHubEditorBar",
+    "control_expression": "String array member (option/category candidate)",
+    "static_arguments": "Full",
+    "line": 55,
+    "source_path": "toolchain_local/studio/EditorsHubEditorBar.java",
+    "status": "Static option candidate; not an independent feature or runtime proof"
+  },
+  {
+    "component": "EditorsHubEditorBar",
+    "control_expression": "String array member (option/category candidate)",
+    "static_arguments": "1/2",
+    "line": 55,
+    "source_path": "toolchain_local/studio/EditorsHubEditorBar.java",
+    "status": "Static option candidate; not an independent feature or runtime proof"
+  },
+  {
+    "component": "EditorsHubEditorBar",
+    "control_expression": "String array member (option/category candidate)",
+    "static_arguments": "1/4",
+    "line": 55,
+    "source_path": "toolchain_local/studio/EditorsHubEditorBar.java",
+    "status": "Static option candidate; not an independent feature or runtime proof"
+  },
+  {
+    "component": "EditorsHubEditorBar",
+    "control_expression": "String array member (option/category candidate)",
+    "static_arguments": "1/8",
+    "line": 55,
+    "source_path": "toolchain_local/studio/EditorsHubEditorBar.java",
+    "status": "Static option candidate; not an independent feature or runtime proof"
+  },
+  {
+    "component": "EditorsHubEditorBar",
+    "control_expression": "String array member (option/category candidate)",
+    "static_arguments": "1/12",
+    "line": 55,
+    "source_path": "toolchain_local/studio/EditorsHubEditorBar.java",
+    "status": "Static option candidate; not an independent feature or runtime proof"
+  },
+  {
+    "component": "EditorsHubEditorBar",
+    "control_expression": "String array member (option/category candidate)",
+    "static_arguments": "AUTO",
+    "line": 55,
+    "source_path": "toolchain_local/studio/EditorsHubEditorBar.java",
+    "status": "Static option candidate; not an independent feature or runtime proof"
+  },
+  {
+    "component": "EditorsHubEffectActivity",
+    "control_expression": "String array member (option/category candidate)",
+    "static_arguments": "application/xml",
+    "line": 26,
+    "source_path": "toolchain_local/studio/EditorsHubEffectActivity.java",
+    "status": "Static option candidate; not an independent feature or runtime proof"
+  },
+  {
+    "component": "EditorsHubEffectActivity",
+    "control_expression": "String array member (option/category candidate)",
+    "static_arguments": "text/xml",
+    "line": 26,
+    "source_path": "toolchain_local/studio/EditorsHubEffectActivity.java",
+    "status": "Static option candidate; not an independent feature or runtime proof"
+  },
+  {
+    "component": "EditorsHubEffectActivity",
+    "control_expression": "String array member (option/category candidate)",
+    "static_arguments": "text/plain",
+    "line": 26,
+    "source_path": "toolchain_local/studio/EditorsHubEffectActivity.java",
+    "status": "Static option candidate; not an independent feature or runtime proof"
+  },
+  {
+    "component": "EditorsHubEffectActivity",
+    "control_expression": "String array member (option/category candidate)",
+    "static_arguments": "application/octet-stream",
+    "line": 26,
+    "source_path": "toolchain_local/studio/EditorsHubEffectActivity.java",
+    "status": "Static option candidate; not an independent feature or runtime proof"
+  },
+  {
+    "component": "EditorsHubFilePicker",
+    "control_expression": "String array member (option/category candidate)",
+    "static_arguments": "image/*",
+    "line": 23,
+    "source_path": "toolchain_local/studio/EditorsHubFilePicker.java",
+    "status": "Static option candidate; not an independent feature or runtime proof"
+  },
+  {
+    "component": "EditorsHubFilePicker",
+    "control_expression": "String array member (option/category candidate)",
+    "static_arguments": "video/*",
+    "line": 23,
+    "source_path": "toolchain_local/studio/EditorsHubFilePicker.java",
+    "status": "Static option candidate; not an independent feature or runtime proof"
+  },
+  {
+    "component": "EditorsHubFilePicker",
+    "control_expression": "String array member (option/category candidate)",
+    "static_arguments": "audio/*",
+    "line": 23,
+    "source_path": "toolchain_local/studio/EditorsHubFilePicker.java",
+    "status": "Static option candidate; not an independent feature or runtime proof"
+  },
+  {
+    "component": "EditorsHubFilePicker",
+    "control_expression": "String array member (option/category candidate)",
+    "static_arguments": "application/zip",
+    "line": 26,
+    "source_path": "toolchain_local/studio/EditorsHubFilePicker.java",
+    "status": "Static option candidate; not an independent feature or runtime proof"
+  },
+  {
+    "component": "EditorsHubFilePicker",
+    "control_expression": "String array member (option/category candidate)",
+    "static_arguments": "application/x-zip-compressed",
+    "line": 26,
+    "source_path": "toolchain_local/studio/EditorsHubFilePicker.java",
+    "status": "Static option candidate; not an independent feature or runtime proof"
+  },
+  {
+    "component": "EditorsHubFilePicker",
+    "control_expression": "String array member (option/category candidate)",
+    "static_arguments": "application/x-rar-compressed",
+    "line": 26,
+    "source_path": "toolchain_local/studio/EditorsHubFilePicker.java",
+    "status": "Static option candidate; not an independent feature or runtime proof"
+  },
+  {
+    "component": "EditorsHubFilePicker",
+    "control_expression": "String array member (option/category candidate)",
+    "static_arguments": "application/vnd.rar",
+    "line": 26,
+    "source_path": "toolchain_local/studio/EditorsHubFilePicker.java",
+    "status": "Static option candidate; not an independent feature or runtime proof"
+  },
+  {
+    "component": "EditorsHubFilePicker",
+    "control_expression": "String array member (option/category candidate)",
+    "static_arguments": "application/xml",
+    "line": 27,
+    "source_path": "toolchain_local/studio/EditorsHubFilePicker.java",
+    "status": "Static option candidate; not an independent feature or runtime proof"
+  },
+  {
+    "component": "EditorsHubFilePicker",
+    "control_expression": "String array member (option/category candidate)",
+    "static_arguments": "text/xml",
+    "line": 27,
+    "source_path": "toolchain_local/studio/EditorsHubFilePicker.java",
+    "status": "Static option candidate; not an independent feature or runtime proof"
+  },
+  {
+    "component": "EditorsHubFilePicker",
+    "control_expression": "String array member (option/category candidate)",
+    "static_arguments": "application/octet-stream",
+    "line": 27,
+    "source_path": "toolchain_local/studio/EditorsHubFilePicker.java",
+    "status": "Static option candidate; not an independent feature or runtime proof"
+  },
+  {
+    "component": "EditorsHubFormatModel",
+    "control_expression": "String array member (option/category candidate)",
+    "static_arguments": "aspect16x9",
+    "line": 7,
+    "source_path": "toolchain_local/studio/EditorsHubFormatModel.java",
+    "status": "Static option candidate; not an independent feature or runtime proof"
+  },
+  {
+    "component": "EditorsHubFormatModel",
+    "control_expression": "String array member (option/category candidate)",
+    "static_arguments": "aspect9x16",
+    "line": 7,
+    "source_path": "toolchain_local/studio/EditorsHubFormatModel.java",
+    "status": "Static option candidate; not an independent feature or runtime proof"
+  },
+  {
+    "component": "EditorsHubFormatModel",
+    "control_expression": "String array member (option/category candidate)",
+    "static_arguments": "aspect1x1",
+    "line": 7,
+    "source_path": "toolchain_local/studio/EditorsHubFormatModel.java",
+    "status": "Static option candidate; not an independent feature or runtime proof"
+  },
+  {
+    "component": "EditorsHubFormatModel",
+    "control_expression": "String array member (option/category candidate)",
+    "static_arguments": "aspect4x5",
+    "line": 7,
+    "source_path": "toolchain_local/studio/EditorsHubFormatModel.java",
+    "status": "Static option candidate; not an independent feature or runtime proof"
+  },
+  {
+    "component": "EditorsHubFormatModel",
+    "control_expression": "String array member (option/category candidate)",
+    "static_arguments": "aspect4x3",
+    "line": 7,
+    "source_path": "toolchain_local/studio/EditorsHubFormatModel.java",
+    "status": "Static option candidate; not an independent feature or runtime proof"
+  },
+  {
+    "component": "EditorsHubFormatModel",
+    "control_expression": "String array member (option/category candidate)",
+    "static_arguments": "aspectCustom",
+    "line": 7,
+    "source_path": "toolchain_local/studio/EditorsHubFormatModel.java",
+    "status": "Static option candidate; not an independent feature or runtime proof"
+  },
+  {
+    "component": "EditorsHubFormatModel",
+    "control_expression": "String array member (option/category candidate)",
+    "static_arguments": "16:9",
+    "line": 8,
+    "source_path": "toolchain_local/studio/EditorsHubFormatModel.java",
+    "status": "Static option candidate; not an independent feature or runtime proof"
+  },
+  {
+    "component": "EditorsHubFormatModel",
+    "control_expression": "String array member (option/category candidate)",
+    "static_arguments": "9:16",
+    "line": 8,
+    "source_path": "toolchain_local/studio/EditorsHubFormatModel.java",
+    "status": "Static option candidate; not an independent feature or runtime proof"
+  },
+  {
+    "component": "EditorsHubFormatModel",
+    "control_expression": "String array member (option/category candidate)",
+    "static_arguments": "1:1",
+    "line": 8,
+    "source_path": "toolchain_local/studio/EditorsHubFormatModel.java",
+    "status": "Static option candidate; not an independent feature or runtime proof"
+  },
+  {
+    "component": "EditorsHubFormatModel",
+    "control_expression": "String array member (option/category candidate)",
+    "static_arguments": "4:5",
+    "line": 8,
+    "source_path": "toolchain_local/studio/EditorsHubFormatModel.java",
+    "status": "Static option candidate; not an independent feature or runtime proof"
+  },
+  {
+    "component": "EditorsHubFormatModel",
+    "control_expression": "String array member (option/category candidate)",
+    "static_arguments": "4:3",
+    "line": 8,
+    "source_path": "toolchain_local/studio/EditorsHubFormatModel.java",
+    "status": "Static option candidate; not an independent feature or runtime proof"
+  },
+  {
+    "component": "EditorsHubFormatModel",
+    "control_expression": "String array member (option/category candidate)",
+    "static_arguments": "Custom",
+    "line": 8,
+    "source_path": "toolchain_local/studio/EditorsHubFormatModel.java",
+    "status": "Static option candidate; not an independent feature or runtime proof"
+  },
+  {
+    "component": "EditorsHubFormatModel",
+    "control_expression": "String array member (option/category candidate)",
+    "static_arguments": "YouTube / TV",
+    "line": 9,
+    "source_path": "toolchain_local/studio/EditorsHubFormatModel.java",
+    "status": "Static option candidate; not an independent feature or runtime proof"
+  },
+  {
+    "component": "EditorsHubFormatModel",
+    "control_expression": "String array member (option/category candidate)",
+    "static_arguments": "Reels / TikTok",
+    "line": 9,
+    "source_path": "toolchain_local/studio/EditorsHubFormatModel.java",
+    "status": "Static option candidate; not an independent feature or runtime proof"
+  },
+  {
+    "component": "EditorsHubFormatModel",
+    "control_expression": "String array member (option/category candidate)",
+    "static_arguments": "Feed",
+    "line": 9,
+    "source_path": "toolchain_local/studio/EditorsHubFormatModel.java",
+    "status": "Static option candidate; not an independent feature or runtime proof"
+  },
+  {
+    "component": "EditorsHubFormatModel",
+    "control_expression": "String array member (option/category candidate)",
+    "static_arguments": "Instagram",
+    "line": 9,
+    "source_path": "toolchain_local/studio/EditorsHubFormatModel.java",
+    "status": "Static option candidate; not an independent feature or runtime proof"
+  },
+  {
+    "component": "EditorsHubFormatModel",
+    "control_expression": "String array member (option/category candidate)",
+    "static_arguments": "Standard",
+    "line": 9,
+    "source_path": "toolchain_local/studio/EditorsHubFormatModel.java",
+    "status": "Static option candidate; not an independent feature or runtime proof"
+  },
+  {
+    "component": "EditorsHubFormatModel",
+    "control_expression": "String array member (option/category candidate)",
+    "static_arguments": "Width × height",
+    "line": 9,
+    "source_path": "toolchain_local/studio/EditorsHubFormatModel.java",
+    "status": "Static option candidate; not an independent feature or runtime proof"
+  },
+  {
+    "component": "EditorsHubNativeMenus",
+    "control_expression": "String array member (option/category candidate)",
+    "static_arguments": "Light",
+    "line": 39,
+    "source_path": "toolchain_local/studio/EditorsHubNativeMenus.java",
+    "status": "Static option candidate; not an independent feature or runtime proof"
+  },
+  {
+    "component": "EditorsHubNativeMenus",
+    "control_expression": "String array member (option/category candidate)",
+    "static_arguments": "AMOLED dark",
+    "line": 39,
+    "source_path": "toolchain_local/studio/EditorsHubNativeMenus.java",
+    "status": "Static option candidate; not an independent feature or runtime proof"
+  },
+  {
+    "component": "EditorsHubNativeMenus",
+    "control_expression": "String array member (option/category candidate)",
+    "static_arguments": "Use device setting",
+    "line": 39,
+    "source_path": "toolchain_local/studio/EditorsHubNativeMenus.java",
+    "status": "Static option candidate; not an independent feature or runtime proof"
+  },
+  {
+    "component": "EditorsHubNativeMenus",
+    "control_expression": "String array member (option/category candidate)",
+    "static_arguments": "light",
+    "line": 39,
+    "source_path": "toolchain_local/studio/EditorsHubNativeMenus.java",
+    "status": "Static option candidate; not an independent feature or runtime proof"
+  },
+  {
+    "component": "EditorsHubNativeMenus",
+    "control_expression": "String array member (option/category candidate)",
+    "static_arguments": "dark",
+    "line": 39,
+    "source_path": "toolchain_local/studio/EditorsHubNativeMenus.java",
+    "status": "Static option candidate; not an independent feature or runtime proof"
+  },
+  {
+    "component": "EditorsHubNativeMenus",
+    "control_expression": "String array member (option/category candidate)",
+    "static_arguments": "system",
+    "line": 39,
+    "source_path": "toolchain_local/studio/EditorsHubNativeMenus.java",
+    "status": "Static option candidate; not an independent feature or runtime proof"
+  },
+  {
+    "component": "EditorsHubNewMediaActivity",
+    "control_expression": "String array member (option/category candidate)",
+    "static_arguments": "#ffffff",
+    "line": 69,
+    "source_path": "toolchain_local/studio/EditorsHubNewMediaActivity.java",
+    "status": "Static option candidate; not an independent feature or runtime proof"
+  },
+  {
+    "component": "EditorsHubNewMediaActivity",
+    "control_expression": "String array member (option/category candidate)",
+    "static_arguments": "#12151a",
+    "line": 69,
+    "source_path": "toolchain_local/studio/EditorsHubNewMediaActivity.java",
+    "status": "Static option candidate; not an independent feature or runtime proof"
+  },
+  {
+    "component": "EditorsHubNewMediaActivity",
+    "control_expression": "String array member (option/category candidate)",
+    "static_arguments": "#b8ff3d",
+    "line": 69,
+    "source_path": "toolchain_local/studio/EditorsHubNewMediaActivity.java",
+    "status": "Static option candidate; not an independent feature or runtime proof"
+  },
+  {
+    "component": "EditorsHubNewMediaActivity",
+    "control_expression": "String array member (option/category candidate)",
+    "static_arguments": "#1ed6b1",
+    "line": 69,
+    "source_path": "toolchain_local/studio/EditorsHubNewMediaActivity.java",
+    "status": "Static option candidate; not an independent feature or runtime proof"
+  },
+  {
+    "component": "EditorsHubNewMediaActivity",
+    "control_expression": "String array member (option/category candidate)",
+    "static_arguments": "#7c62ff",
+    "line": 69,
+    "source_path": "toolchain_local/studio/EditorsHubNewMediaActivity.java",
+    "status": "Static option candidate; not an independent feature or runtime proof"
+  },
+  {
+    "component": "EditorsHubNewMediaActivity",
+    "control_expression": "String array member (option/category candidate)",
+    "static_arguments": "#ff6b6b",
+    "line": 69,
+    "source_path": "toolchain_local/studio/EditorsHubNewMediaActivity.java",
+    "status": "Static option candidate; not an independent feature or runtime proof"
+  },
+  {
+    "component": "EditorsHubNewMediaActivity",
+    "control_expression": "String array member (option/category candidate)",
+    "static_arguments": "#ffc53d",
+    "line": 69,
+    "source_path": "toolchain_local/studio/EditorsHubNewMediaActivity.java",
+    "status": "Static option candidate; not an independent feature or runtime proof"
+  },
+  {
+    "component": "EditorsHubNewMediaActivity",
+    "control_expression": "String array member (option/category candidate)",
+    "static_arguments": "#4dd0e1",
+    "line": 69,
+    "source_path": "toolchain_local/studio/EditorsHubNewMediaActivity.java",
+    "status": "Static option candidate; not an independent feature or runtime proof"
+  },
+  {
+    "component": "EditorsHubPhotoActivity",
+    "control_expression": "String array member (option/category candidate)",
+    "static_arguments": "Free",
+    "line": 155,
+    "source_path": "toolchain_local/studio/EditorsHubPhotoActivity.java",
+    "status": "Static option candidate; not an independent feature or runtime proof"
+  },
+  {
+    "component": "EditorsHubPhotoActivity",
+    "control_expression": "String array member (option/category candidate)",
+    "static_arguments": "Square",
+    "line": 155,
+    "source_path": "toolchain_local/studio/EditorsHubPhotoActivity.java",
+    "status": "Static option candidate; not an independent feature or runtime proof"
+  },
+  {
+    "component": "EditorsHubPhotoActivity",
+    "control_expression": "String array member (option/category candidate)",
+    "static_arguments": "3:4",
+    "line": 155,
+    "source_path": "toolchain_local/studio/EditorsHubPhotoActivity.java",
+    "status": "Static option candidate; not an independent feature or runtime proof"
+  },
+  {
+    "component": "EditorsHubPhotoActivity",
+    "control_expression": "String array member (option/category candidate)",
+    "static_arguments": "4:3",
+    "line": 155,
+    "source_path": "toolchain_local/studio/EditorsHubPhotoActivity.java",
+    "status": "Static option candidate; not an independent feature or runtime proof"
+  },
+  {
+    "component": "EditorsHubPhotoActivity",
+    "control_expression": "String array member (option/category candidate)",
+    "static_arguments": "16:9",
+    "line": 155,
+    "source_path": "toolchain_local/studio/EditorsHubPhotoActivity.java",
+    "status": "Static option candidate; not an independent feature or runtime proof"
+  },
+  {
+    "component": "EditorsHubPhotoActivity",
+    "control_expression": "String array member (option/category candidate)",
+    "static_arguments": "9:16",
+    "line": 155,
+    "source_path": "toolchain_local/studio/EditorsHubPhotoActivity.java",
+    "status": "Static option candidate; not an independent feature or runtime proof"
+  },
+  {
+    "component": "EditorsHubPhotoActivity",
+    "control_expression": "String array member (option/category candidate)",
+    "static_arguments": "SIMPLE",
+    "line": 168,
+    "source_path": "toolchain_local/studio/EditorsHubPhotoActivity.java",
+    "status": "Static option candidate; not an independent feature or runtime proof"
+  },
+  {
+    "component": "EditorsHubPhotoActivity",
+    "control_expression": "String array member (option/category candidate)",
+    "static_arguments": "FX",
+    "line": 168,
+    "source_path": "toolchain_local/studio/EditorsHubPhotoActivity.java",
+    "status": "Static option candidate; not an independent feature or runtime proof"
+  },
+  {
+    "component": "EditorsHubPhotoActivity",
+    "control_expression": "String array member (option/category candidate)",
+    "static_arguments": "B&W",
+    "line": 168,
+    "source_path": "toolchain_local/studio/EditorsHubPhotoActivity.java",
+    "status": "Static option candidate; not an independent feature or runtime proof"
+  },
+  {
+    "component": "EditorsHubPhotoActivity",
+    "control_expression": "String array member (option/category candidate)",
+    "static_arguments": "COLORS",
+    "line": 168,
+    "source_path": "toolchain_local/studio/EditorsHubPhotoActivity.java",
+    "status": "Static option candidate; not an independent feature or runtime proof"
+  },
+  {
+    "component": "EditorsHubPhotoActivity",
+    "control_expression": "String array member (option/category candidate)",
+    "static_arguments": "Circle",
+    "line": 192,
+    "source_path": "toolchain_local/studio/EditorsHubPhotoActivity.java",
+    "status": "Static option candidate; not an independent feature or runtime proof"
+  },
+  {
+    "component": "EditorsHubPhotoActivity",
+    "control_expression": "String array member (option/category candidate)",
+    "static_arguments": "Rectangle",
+    "line": 192,
+    "source_path": "toolchain_local/studio/EditorsHubPhotoActivity.java",
+    "status": "Static option candidate; not an independent feature or runtime proof"
+  },
+  {
+    "component": "EditorsHubPhotoActivity",
+    "control_expression": "String array member (option/category candidate)",
+    "static_arguments": "Rounded",
+    "line": 192,
+    "source_path": "toolchain_local/studio/EditorsHubPhotoActivity.java",
+    "status": "Static option candidate; not an independent feature or runtime proof"
+  },
+  {
+    "component": "EditorsHubPhotoActivity",
+    "control_expression": "String array member (option/category candidate)",
+    "static_arguments": "Triangle",
+    "line": 192,
+    "source_path": "toolchain_local/studio/EditorsHubPhotoActivity.java",
+    "status": "Static option candidate; not an independent feature or runtime proof"
+  },
+  {
+    "component": "EditorsHubPhotoActivity",
+    "control_expression": "String array member (option/category candidate)",
+    "static_arguments": "Heart",
+    "line": 192,
+    "source_path": "toolchain_local/studio/EditorsHubPhotoActivity.java",
+    "status": "Static option candidate; not an independent feature or runtime proof"
+  },
+  {
+    "component": "EditorsHubPhotoActivity",
+    "control_expression": "String array member (option/category candidate)",
+    "static_arguments": "Star",
+    "line": 192,
+    "source_path": "toolchain_local/studio/EditorsHubPhotoActivity.java",
+    "status": "Static option candidate; not an independent feature or runtime proof"
+  },
+  {
+    "component": "EditorsHubPhotoActivity",
+    "control_expression": "String array member (option/category candidate)",
+    "static_arguments": "sans-serif",
+    "line": 204,
+    "source_path": "toolchain_local/studio/EditorsHubPhotoActivity.java",
+    "status": "Static option candidate; not an independent feature or runtime proof"
+  },
+  {
+    "component": "EditorsHubPhotoActivity",
+    "control_expression": "String array member (option/category candidate)",
+    "static_arguments": "serif",
+    "line": 204,
+    "source_path": "toolchain_local/studio/EditorsHubPhotoActivity.java",
+    "status": "Static option candidate; not an independent feature or runtime proof"
+  },
+  {
+    "component": "EditorsHubPhotoActivity",
+    "control_expression": "String array member (option/category candidate)",
+    "static_arguments": "monospace",
+    "line": 204,
+    "source_path": "toolchain_local/studio/EditorsHubPhotoActivity.java",
+    "status": "Static option candidate; not an independent feature or runtime proof"
+  },
+  {
+    "component": "EditorsHubPhotoActivity",
+    "control_expression": "String array member (option/category candidate)",
+    "static_arguments": "cursive",
+    "line": 204,
+    "source_path": "toolchain_local/studio/EditorsHubPhotoActivity.java",
+    "status": "Static option candidate; not an independent feature or runtime proof"
+  },
+  {
+    "component": "EditorsHubPhotoActivity",
+    "control_expression": "String array member (option/category candidate)",
+    "static_arguments": "sans-serif-condensed",
+    "line": 204,
+    "source_path": "toolchain_local/studio/EditorsHubPhotoActivity.java",
+    "status": "Static option candidate; not an independent feature or runtime proof"
+  },
+  {
+    "component": "EditorsHubPhotoActivity",
+    "control_expression": "String array member (option/category candidate)",
+    "static_arguments": "Square 1:1",
+    "line": 217,
+    "source_path": "toolchain_local/studio/EditorsHubPhotoActivity.java",
+    "status": "Static option candidate; not an independent feature or runtime proof"
+  },
+  {
+    "component": "EditorsHubPhotoActivity",
+    "control_expression": "String array member (option/category candidate)",
+    "static_arguments": "Portrait 3:4",
+    "line": 217,
+    "source_path": "toolchain_local/studio/EditorsHubPhotoActivity.java",
+    "status": "Static option candidate; not an independent feature or runtime proof"
+  },
+  {
+    "component": "EditorsHubPhotoActivity",
+    "control_expression": "String array member (option/category candidate)",
+    "static_arguments": "Portrait 9:16",
+    "line": 217,
+    "source_path": "toolchain_local/studio/EditorsHubPhotoActivity.java",
+    "status": "Static option candidate; not an independent feature or runtime proof"
+  },
+  {
+    "component": "EditorsHubPhotoActivity",
+    "control_expression": "String array member (option/category candidate)",
+    "static_arguments": "Landscape 4:3",
+    "line": 217,
+    "source_path": "toolchain_local/studio/EditorsHubPhotoActivity.java",
+    "status": "Static option candidate; not an independent feature or runtime proof"
+  },
+  {
+    "component": "EditorsHubPhotoActivity",
+    "control_expression": "String array member (option/category candidate)",
+    "static_arguments": "Landscape 16:9",
+    "line": 217,
+    "source_path": "toolchain_local/studio/EditorsHubPhotoActivity.java",
+    "status": "Static option candidate; not an independent feature or runtime proof"
+  },
+  {
+    "component": "EditorsHubPhotoMath",
+    "control_expression": "String array member (option/category candidate)",
+    "static_arguments": "None",
+    "line": 6,
+    "source_path": "toolchain_local/studio/EditorsHubPhotoMath.java",
+    "status": "Static option candidate; not an independent feature or runtime proof"
+  },
+  {
+    "component": "EditorsHubPhotoMath",
+    "control_expression": "String array member (option/category candidate)",
+    "static_arguments": "Vivid",
+    "line": 6,
+    "source_path": "toolchain_local/studio/EditorsHubPhotoMath.java",
+    "status": "Static option candidate; not an independent feature or runtime proof"
+  },
+  {
+    "component": "EditorsHubPhotoMath",
+    "control_expression": "String array member (option/category candidate)",
+    "static_arguments": "Fade",
+    "line": 6,
+    "source_path": "toolchain_local/studio/EditorsHubPhotoMath.java",
+    "status": "Static option candidate; not an independent feature or runtime proof"
+  },
+  {
+    "component": "EditorsHubPhotoMath",
+    "control_expression": "String array member (option/category candidate)",
+    "static_arguments": "Warm",
+    "line": 6,
+    "source_path": "toolchain_local/studio/EditorsHubPhotoMath.java",
+    "status": "Static option candidate; not an independent feature or runtime proof"
+  },
+  {
+    "component": "EditorsHubPhotoMath",
+    "control_expression": "String array member (option/category candidate)",
+    "static_arguments": "Cool",
+    "line": 6,
+    "source_path": "toolchain_local/studio/EditorsHubPhotoMath.java",
+    "status": "Static option candidate; not an independent feature or runtime proof"
+  },
+  {
+    "component": "EditorsHubPhotoMath",
+    "control_expression": "String array member (option/category candidate)",
+    "static_arguments": "Sepia",
+    "line": 6,
+    "source_path": "toolchain_local/studio/EditorsHubPhotoMath.java",
+    "status": "Static option candidate; not an independent feature or runtime proof"
+  },
+  {
+    "component": "EditorsHubPhotoMath",
+    "control_expression": "String array member (option/category candidate)",
+    "static_arguments": "Mono",
+    "line": 6,
+    "source_path": "toolchain_local/studio/EditorsHubPhotoMath.java",
+    "status": "Static option candidate; not an independent feature or runtime proof"
+  },
+  {
+    "component": "EditorsHubPhotoMath",
+    "control_expression": "String array member (option/category candidate)",
+    "static_arguments": "Noir",
+    "line": 6,
+    "source_path": "toolchain_local/studio/EditorsHubPhotoMath.java",
+    "status": "Static option candidate; not an independent feature or runtime proof"
+  },
+  {
+    "component": "EditorsHubPhotoMath",
+    "control_expression": "String array member (option/category candidate)",
+    "static_arguments": "Invert",
+    "line": 6,
+    "source_path": "toolchain_local/studio/EditorsHubPhotoMath.java",
+    "status": "Static option candidate; not an independent feature or runtime proof"
+  },
+  {
+    "component": "EditorsHubPreferences",
+    "control_expression": "String array member (option/category candidate)",
+    "static_arguments": "On",
+    "line": 48,
+    "source_path": "toolchain_local/studio/EditorsHubPreferences.java",
+    "status": "Static option candidate; not an independent feature or runtime proof"
+  },
+  {
+    "component": "EditorsHubPreferences",
+    "control_expression": "String array member (option/category candidate)",
+    "static_arguments": "Off",
+    "line": 48,
+    "source_path": "toolchain_local/studio/EditorsHubPreferences.java",
+    "status": "Static option candidate; not an independent feature or runtime proof"
+  },
+  {
+    "component": "EditorsHubPreferences",
+    "control_expression": "String array member (option/category candidate)",
+    "static_arguments": "true",
+    "line": 48,
+    "source_path": "toolchain_local/studio/EditorsHubPreferences.java",
+    "status": "Static option candidate; not an independent feature or runtime proof"
+  },
+  {
+    "component": "EditorsHubPreferences",
+    "control_expression": "String array member (option/category candidate)",
+    "static_arguments": "false",
+    "line": 48,
+    "source_path": "toolchain_local/studio/EditorsHubPreferences.java",
+    "status": "Static option candidate; not an independent feature or runtime proof"
+  },
+  {
+    "component": "EditorsHubPreferences",
+    "control_expression": "String array member (option/category candidate)",
+    "static_arguments": "16:9",
+    "line": 107,
+    "source_path": "toolchain_local/studio/EditorsHubPreferences.java",
+    "status": "Static option candidate; not an independent feature or runtime proof"
+  },
+  {
+    "component": "EditorsHubPreferences",
+    "control_expression": "String array member (option/category candidate)",
+    "static_arguments": "9:16",
+    "line": 107,
+    "source_path": "toolchain_local/studio/EditorsHubPreferences.java",
+    "status": "Static option candidate; not an independent feature or runtime proof"
+  },
+  {
+    "component": "EditorsHubPreferences",
+    "control_expression": "String array member (option/category candidate)",
+    "static_arguments": "1:1",
+    "line": 107,
+    "source_path": "toolchain_local/studio/EditorsHubPreferences.java",
+    "status": "Static option candidate; not an independent feature or runtime proof"
+  },
+  {
+    "component": "EditorsHubPreferences",
+    "control_expression": "String array member (option/category candidate)",
+    "static_arguments": "4:5",
+    "line": 107,
+    "source_path": "toolchain_local/studio/EditorsHubPreferences.java",
+    "status": "Static option candidate; not an independent feature or runtime proof"
+  },
+  {
+    "component": "EditorsHubPreferences",
+    "control_expression": "String array member (option/category candidate)",
+    "static_arguments": "16:9",
+    "line": 107,
+    "source_path": "toolchain_local/studio/EditorsHubPreferences.java",
+    "status": "Static option candidate; not an independent feature or runtime proof"
+  },
+  {
+    "component": "EditorsHubPreferences",
+    "control_expression": "String array member (option/category candidate)",
+    "static_arguments": "9:16",
+    "line": 107,
+    "source_path": "toolchain_local/studio/EditorsHubPreferences.java",
+    "status": "Static option candidate; not an independent feature or runtime proof"
+  },
+  {
+    "component": "EditorsHubPreferences",
+    "control_expression": "String array member (option/category candidate)",
+    "static_arguments": "1:1",
+    "line": 107,
+    "source_path": "toolchain_local/studio/EditorsHubPreferences.java",
+    "status": "Static option candidate; not an independent feature or runtime proof"
+  },
+  {
+    "component": "EditorsHubPreferences",
+    "control_expression": "String array member (option/category candidate)",
+    "static_arguments": "4:5",
+    "line": 107,
+    "source_path": "toolchain_local/studio/EditorsHubPreferences.java",
+    "status": "Static option candidate; not an independent feature or runtime proof"
+  },
+  {
+    "component": "EditorsHubPreferences",
+    "control_expression": "String array member (option/category candidate)",
+    "static_arguments": "720p",
+    "line": 110,
+    "source_path": "toolchain_local/studio/EditorsHubPreferences.java",
+    "status": "Static option candidate; not an independent feature or runtime proof"
+  },
+  {
+    "component": "EditorsHubPreferences",
+    "control_expression": "String array member (option/category candidate)",
+    "static_arguments": "1080p",
+    "line": 110,
+    "source_path": "toolchain_local/studio/EditorsHubPreferences.java",
+    "status": "Static option candidate; not an independent feature or runtime proof"
+  },
+  {
+    "component": "EditorsHubPreferences",
+    "control_expression": "String array member (option/category candidate)",
+    "static_arguments": "4K",
+    "line": 110,
+    "source_path": "toolchain_local/studio/EditorsHubPreferences.java",
+    "status": "Static option candidate; not an independent feature or runtime proof"
+  },
+  {
+    "component": "EditorsHubPreferences",
+    "control_expression": "String array member (option/category candidate)",
+    "static_arguments": "720",
+    "line": 110,
+    "source_path": "toolchain_local/studio/EditorsHubPreferences.java",
+    "status": "Static option candidate; not an independent feature or runtime proof"
+  },
+  {
+    "component": "EditorsHubPreferences",
+    "control_expression": "String array member (option/category candidate)",
+    "static_arguments": "1080",
+    "line": 110,
+    "source_path": "toolchain_local/studio/EditorsHubPreferences.java",
+    "status": "Static option candidate; not an independent feature or runtime proof"
+  },
+  {
+    "component": "EditorsHubPreferences",
+    "control_expression": "String array member (option/category candidate)",
+    "static_arguments": "2160",
+    "line": 110,
+    "source_path": "toolchain_local/studio/EditorsHubPreferences.java",
+    "status": "Static option candidate; not an independent feature or runtime proof"
+  },
+  {
+    "component": "EditorsHubPreferences",
+    "control_expression": "String array member (option/category candidate)",
+    "static_arguments": "24",
+    "line": 116,
+    "source_path": "toolchain_local/studio/EditorsHubPreferences.java",
+    "status": "Static option candidate; not an independent feature or runtime proof"
+  },
+  {
+    "component": "EditorsHubPreferences",
+    "control_expression": "String array member (option/category candidate)",
+    "static_arguments": "30",
+    "line": 116,
+    "source_path": "toolchain_local/studio/EditorsHubPreferences.java",
+    "status": "Static option candidate; not an independent feature or runtime proof"
+  },
+  {
+    "component": "EditorsHubPreferences",
+    "control_expression": "String array member (option/category candidate)",
+    "static_arguments": "60",
+    "line": 116,
+    "source_path": "toolchain_local/studio/EditorsHubPreferences.java",
+    "status": "Static option candidate; not an independent feature or runtime proof"
+  },
+  {
+    "component": "EditorsHubPreferences",
+    "control_expression": "String array member (option/category candidate)",
+    "static_arguments": "24",
+    "line": 116,
+    "source_path": "toolchain_local/studio/EditorsHubPreferences.java",
+    "status": "Static option candidate; not an independent feature or runtime proof"
+  },
+  {
+    "component": "EditorsHubPreferences",
+    "control_expression": "String array member (option/category candidate)",
+    "static_arguments": "30",
+    "line": 116,
+    "source_path": "toolchain_local/studio/EditorsHubPreferences.java",
+    "status": "Static option candidate; not an independent feature or runtime proof"
+  },
+  {
+    "component": "EditorsHubPreferences",
+    "control_expression": "String array member (option/category candidate)",
+    "static_arguments": "60",
+    "line": 116,
+    "source_path": "toolchain_local/studio/EditorsHubPreferences.java",
+    "status": "Static option candidate; not an independent feature or runtime proof"
+  },
+  {
+    "component": "EditorsHubPreferences",
+    "control_expression": "String array member (option/category candidate)",
+    "static_arguments": "16:9",
+    "line": 127,
+    "source_path": "toolchain_local/studio/EditorsHubPreferences.java",
+    "status": "Static option candidate; not an independent feature or runtime proof"
+  },
+  {
+    "component": "EditorsHubPreferences",
+    "control_expression": "String array member (option/category candidate)",
+    "static_arguments": "9:16",
+    "line": 127,
+    "source_path": "toolchain_local/studio/EditorsHubPreferences.java",
+    "status": "Static option candidate; not an independent feature or runtime proof"
+  },
+  {
+    "component": "EditorsHubPreferences",
+    "control_expression": "String array member (option/category candidate)",
+    "static_arguments": "1:1",
+    "line": 127,
+    "source_path": "toolchain_local/studio/EditorsHubPreferences.java",
+    "status": "Static option candidate; not an independent feature or runtime proof"
+  },
+  {
+    "component": "EditorsHubPreferences",
+    "control_expression": "String array member (option/category candidate)",
+    "static_arguments": "4:5",
+    "line": 127,
+    "source_path": "toolchain_local/studio/EditorsHubPreferences.java",
+    "status": "Static option candidate; not an independent feature or runtime proof"
+  },
+  {
+    "component": "EditorsHubPreferences",
+    "control_expression": "String array member (option/category candidate)",
+    "static_arguments": "720",
+    "line": 127,
+    "source_path": "toolchain_local/studio/EditorsHubPreferences.java",
+    "status": "Static option candidate; not an independent feature or runtime proof"
+  },
+  {
+    "component": "EditorsHubPreferences",
+    "control_expression": "String array member (option/category candidate)",
+    "static_arguments": "1080",
+    "line": 127,
+    "source_path": "toolchain_local/studio/EditorsHubPreferences.java",
+    "status": "Static option candidate; not an independent feature or runtime proof"
+  },
+  {
+    "component": "EditorsHubPreferences",
+    "control_expression": "String array member (option/category candidate)",
+    "static_arguments": "2160",
+    "line": 127,
+    "source_path": "toolchain_local/studio/EditorsHubPreferences.java",
+    "status": "Static option candidate; not an independent feature or runtime proof"
+  },
+  {
+    "component": "EditorsHubPreferences",
+    "control_expression": "String array member (option/category candidate)",
+    "static_arguments": "24",
+    "line": 127,
+    "source_path": "toolchain_local/studio/EditorsHubPreferences.java",
+    "status": "Static option candidate; not an independent feature or runtime proof"
+  },
+  {
+    "component": "EditorsHubPreferences",
+    "control_expression": "String array member (option/category candidate)",
+    "static_arguments": "30",
+    "line": 127,
+    "source_path": "toolchain_local/studio/EditorsHubPreferences.java",
+    "status": "Static option candidate; not an independent feature or runtime proof"
+  },
+  {
+    "component": "EditorsHubPreferences",
+    "control_expression": "String array member (option/category candidate)",
+    "static_arguments": "60",
+    "line": 127,
+    "source_path": "toolchain_local/studio/EditorsHubPreferences.java",
+    "status": "Static option candidate; not an independent feature or runtime proof"
+  },
+  {
+    "component": "EditorsHubProjectLibrary",
+    "control_expression": "String array member (option/category candidate)",
+    "static_arguments": "All",
+    "line": 75,
+    "source_path": "toolchain_local/studio/EditorsHubProjectLibrary.java",
+    "status": "Static option candidate; not an independent feature or runtime proof"
+  },
+  {
+    "component": "EditorsHubProjectLibrary",
+    "control_expression": "String array member (option/category candidate)",
+    "static_arguments": "Projects",
+    "line": 75,
+    "source_path": "toolchain_local/studio/EditorsHubProjectLibrary.java",
+    "status": "Static option candidate; not an independent feature or runtime proof"
+  },
+  {
+    "component": "EditorsHubProjectLibrary",
+    "control_expression": "String array member (option/category candidate)",
+    "static_arguments": "Elements",
+    "line": 75,
+    "source_path": "toolchain_local/studio/EditorsHubProjectLibrary.java",
+    "status": "Static option candidate; not an independent feature or runtime proof"
+  },
+  {
+    "component": "EditorsHubProjectLibrary",
+    "control_expression": "String array member (option/category candidate)",
+    "static_arguments": "Show all",
+    "line": 124,
+    "source_path": "toolchain_local/studio/EditorsHubProjectLibrary.java",
+    "status": "Static option candidate; not an independent feature or runtime proof"
+  },
+  {
+    "component": "EditorsHubProjectLibrary",
+    "control_expression": "String array member (option/category candidate)",
+    "static_arguments": "Show projects",
+    "line": 124,
+    "source_path": "toolchain_local/studio/EditorsHubProjectLibrary.java",
+    "status": "Static option candidate; not an independent feature or runtime proof"
+  },
+  {
+    "component": "EditorsHubProjectLibrary",
+    "control_expression": "String array member (option/category candidate)",
+    "static_arguments": "Show elements",
+    "line": 124,
+    "source_path": "toolchain_local/studio/EditorsHubProjectLibrary.java",
+    "status": "Static option candidate; not an independent feature or runtime proof"
+  },
+  {
+    "component": "EditorsHubProjectLibrary",
+    "control_expression": "String array member (option/category candidate)",
+    "static_arguments": "Recently modified",
+    "line": 141,
+    "source_path": "toolchain_local/studio/EditorsHubProjectLibrary.java",
+    "status": "Static option candidate; not an independent feature or runtime proof"
+  },
+  {
+    "component": "EditorsHubProjectLibrary",
+    "control_expression": "String array member (option/category candidate)",
+    "static_arguments": "Oldest first",
+    "line": 141,
+    "source_path": "toolchain_local/studio/EditorsHubProjectLibrary.java",
+    "status": "Static option candidate; not an independent feature or runtime proof"
+  },
+  {
+    "component": "EditorsHubProjectLibrary",
+    "control_expression": "String array member (option/category candidate)",
+    "static_arguments": "Name A–Z",
+    "line": 141,
+    "source_path": "toolchain_local/studio/EditorsHubProjectLibrary.java",
+    "status": "Static option candidate; not an independent feature or runtime proof"
+  },
+  {
+    "component": "EditorsHubToolGroups",
+    "control_expression": "String array member (option/category candidate)",
+    "static_arguments": "All",
+    "line": 11,
+    "source_path": "toolchain_local/studio/EditorsHubToolGroups.java",
+    "status": "Static option candidate; not an independent feature or runtime proof"
+  },
+  {
+    "component": "EditorsHubToolGroups",
+    "control_expression": "String array member (option/category candidate)",
+    "static_arguments": "Video",
+    "line": 11,
+    "source_path": "toolchain_local/studio/EditorsHubToolGroups.java",
+    "status": "Static option candidate; not an independent feature or runtime proof"
+  },
+  {
+    "component": "EditorsHubToolGroups",
+    "control_expression": "String array member (option/category candidate)",
+    "static_arguments": "Audio",
+    "line": 11,
+    "source_path": "toolchain_local/studio/EditorsHubToolGroups.java",
+    "status": "Static option candidate; not an independent feature or runtime proof"
+  },
+  {
+    "component": "EditorsHubToolGroups",
+    "control_expression": "String array member (option/category candidate)",
+    "static_arguments": "Photo",
+    "line": 11,
+    "source_path": "toolchain_local/studio/EditorsHubToolGroups.java",
+    "status": "Static option candidate; not an independent feature or runtime proof"
+  },
+  {
+    "component": "EditorsHubToolGroups",
+    "control_expression": "String array member (option/category candidate)",
+    "static_arguments": "Animation",
+    "line": 11,
+    "source_path": "toolchain_local/studio/EditorsHubToolGroups.java",
+    "status": "Static option candidate; not an independent feature or runtime proof"
+  },
+  {
+    "component": "EditorsHubToolGroups",
+    "control_expression": "String array member (option/category candidate)",
+    "static_arguments": "3D",
+    "line": 11,
+    "source_path": "toolchain_local/studio/EditorsHubToolGroups.java",
+    "status": "Static option candidate; not an independent feature or runtime proof"
+  },
+  {
+    "component": "EditorsHubToolGroups",
+    "control_expression": "String array member (option/category candidate)",
+    "static_arguments": "Effects",
+    "line": 11,
+    "source_path": "toolchain_local/studio/EditorsHubToolGroups.java",
+    "status": "Static option candidate; not an independent feature or runtime proof"
+  },
+  {
+    "component": "EditorsHubToolGroups",
+    "control_expression": "String array member (option/category candidate)",
+    "static_arguments": "AMZP Tools",
+    "line": 12,
+    "source_path": "toolchain_local/studio/EditorsHubToolGroups.java",
+    "status": "Static option candidate; not an independent feature or runtime proof"
+  },
+  {
+    "component": "EditorsHubToolGroups",
+    "control_expression": "String array member (option/category candidate)",
+    "static_arguments": "Video",
+    "line": 12,
+    "source_path": "toolchain_local/studio/EditorsHubToolGroups.java",
+    "status": "Static option candidate; not an independent feature or runtime proof"
+  },
+  {
+    "component": "EditorsHubToolGroups",
+    "control_expression": "String array member (option/category candidate)",
+    "static_arguments": "Audio",
+    "line": 12,
+    "source_path": "toolchain_local/studio/EditorsHubToolGroups.java",
+    "status": "Static option candidate; not an independent feature or runtime proof"
+  },
+  {
+    "component": "EditorsHubToolGroups",
+    "control_expression": "String array member (option/category candidate)",
+    "static_arguments": "Photo",
+    "line": 12,
+    "source_path": "toolchain_local/studio/EditorsHubToolGroups.java",
+    "status": "Static option candidate; not an independent feature or runtime proof"
+  },
+  {
+    "component": "EditorsHubToolGroups",
+    "control_expression": "String array member (option/category candidate)",
+    "static_arguments": "Animation",
+    "line": 12,
+    "source_path": "toolchain_local/studio/EditorsHubToolGroups.java",
+    "status": "Static option candidate; not an independent feature or runtime proof"
+  },
+  {
+    "component": "EditorsHubToolGroups",
+    "control_expression": "String array member (option/category candidate)",
+    "static_arguments": "3D",
+    "line": 12,
+    "source_path": "toolchain_local/studio/EditorsHubToolGroups.java",
+    "status": "Static option candidate; not an independent feature or runtime proof"
+  },
+  {
+    "component": "EditorsHubToolGroups",
+    "control_expression": "String array member (option/category candidate)",
+    "static_arguments": "Effects",
+    "line": 12,
+    "source_path": "toolchain_local/studio/EditorsHubToolGroups.java",
+    "status": "Static option candidate; not an independent feature or runtime proof"
+  },
+  {
+    "component": "EditorsHubToolRoutes",
+    "control_expression": "String array member (option/category candidate)",
+    "static_arguments": "AMZP Tools",
+    "line": 20,
+    "source_path": "toolchain_local/studio/EditorsHubToolRoutes.java",
+    "status": "Static option candidate; not an independent feature or runtime proof"
+  },
+  {
+    "component": "EditorsHubToolRoutes",
+    "control_expression": "String array member (option/category candidate)",
+    "static_arguments": "Video Background",
+    "line": 20,
+    "source_path": "toolchain_local/studio/EditorsHubToolRoutes.java",
+    "status": "Static option candidate; not an independent feature or runtime proof"
+  },
+  {
+    "component": "EditorsHubToolRoutes",
+    "control_expression": "String array member (option/category candidate)",
+    "static_arguments": "Beat marking & audio",
+    "line": 20,
+    "source_path": "toolchain_local/studio/EditorsHubToolRoutes.java",
+    "status": "Static option candidate; not an independent feature or runtime proof"
+  },
+  {
+    "component": "EditorsHubToolRoutes",
+    "control_expression": "String array member (option/category candidate)",
+    "static_arguments": "Speed Settings",
+    "line": 20,
+    "source_path": "toolchain_local/studio/EditorsHubToolRoutes.java",
+    "status": "Static option candidate; not an independent feature or runtime proof"
+  },
+  {
+    "component": "EditorsHubToolRoutes",
+    "control_expression": "String array member (option/category candidate)",
+    "static_arguments": "Media Info",
+    "line": 20,
+    "source_path": "toolchain_local/studio/EditorsHubToolRoutes.java",
+    "status": "Static option candidate; not an independent feature or runtime proof"
+  },
+  {
+    "component": "EditorsHubToolRoutes",
+    "control_expression": "String array member (option/category candidate)",
+    "static_arguments": "Preview Quality",
+    "line": 20,
+    "source_path": "toolchain_local/studio/EditorsHubToolRoutes.java",
+    "status": "Static option candidate; not an independent feature or runtime proof"
+  },
+  {
+    "component": "EditorsHubToolRoutes",
+    "control_expression": "String array member (option/category candidate)",
+    "static_arguments": "Custom Effects",
+    "line": 20,
+    "source_path": "toolchain_local/studio/EditorsHubToolRoutes.java",
+    "status": "Static option candidate; not an independent feature or runtime proof"
+  },
+  {
+    "component": "EditorsHubToolRoutes",
+    "control_expression": "String array member (option/category candidate)",
+    "static_arguments": "Beat Maker",
+    "line": 20,
+    "source_path": "toolchain_local/studio/EditorsHubToolRoutes.java",
+    "status": "Static option candidate; not an independent feature or runtime proof"
+  },
+  {
+    "component": "EditorsHubToolRoutes",
+    "control_expression": "String array member (option/category candidate)",
+    "static_arguments": "Audio Keys",
+    "line": 20,
+    "source_path": "toolchain_local/studio/EditorsHubToolRoutes.java",
+    "status": "Static option candidate; not an independent feature or runtime proof"
+  },
+  {
+    "component": "EditorsHubToolRoutes",
+    "control_expression": "String array member (option/category candidate)",
+    "static_arguments": "Audio Link",
+    "line": 20,
+    "source_path": "toolchain_local/studio/EditorsHubToolRoutes.java",
+    "status": "Static option candidate; not an independent feature or runtime proof"
+  },
+  {
+    "component": "EditorsHubToolRoutes",
+    "control_expression": "String array member (option/category candidate)",
+    "static_arguments": "Timeline marks",
+    "line": 20,
+    "source_path": "toolchain_local/studio/EditorsHubToolRoutes.java",
+    "status": "Static option candidate; not an independent feature or runtime proof"
+  },
+  {
+    "component": "EditorsHubToolRoutes",
+    "control_expression": "String array member (option/category candidate)",
+    "static_arguments": "Filters",
+    "line": 20,
+    "source_path": "toolchain_local/studio/EditorsHubToolRoutes.java",
+    "status": "Static option candidate; not an independent feature or runtime proof"
+  },
+  {
+    "component": "EditorsHubToolRoutes",
+    "control_expression": "String array member (option/category candidate)",
+    "static_arguments": "Color Palette",
+    "line": 20,
+    "source_path": "toolchain_local/studio/EditorsHubToolRoutes.java",
+    "status": "Static option candidate; not an independent feature or runtime proof"
+  },
+  {
+    "component": "EditorsHubToolRoutes",
+    "control_expression": "String array member (option/category candidate)",
+    "static_arguments": "Presets",
+    "line": 20,
+    "source_path": "toolchain_local/studio/EditorsHubToolRoutes.java",
+    "status": "Static option candidate; not an independent feature or runtime proof"
+  },
+  {
+    "component": "EditorsHubToolRoutes",
+    "control_expression": "String array member (option/category candidate)",
+    "static_arguments": "Link Null / Camera",
+    "line": 20,
+    "source_path": "toolchain_local/studio/EditorsHubToolRoutes.java",
+    "status": "Static option candidate; not an independent feature or runtime proof"
+  },
+  {
+    "component": "EditorsHubToolRoutes",
+    "control_expression": "String array member (option/category candidate)",
+    "static_arguments": "Shift Keyframes",
+    "line": 20,
+    "source_path": "toolchain_local/studio/EditorsHubToolRoutes.java",
+    "status": "Static option candidate; not an independent feature or runtime proof"
+  },
+  {
+    "component": "EditorsHubToolRoutes",
+    "control_expression": "String array member (option/category candidate)",
+    "static_arguments": "Sequence",
+    "line": 20,
+    "source_path": "toolchain_local/studio/EditorsHubToolRoutes.java",
+    "status": "Static option candidate; not an independent feature or runtime proof"
+  },
+  {
+    "component": "EditorsHubToolRoutes",
+    "control_expression": "String array member (option/category candidate)",
+    "static_arguments": "Duplicate Layers",
+    "line": 20,
+    "source_path": "toolchain_local/studio/EditorsHubToolRoutes.java",
+    "status": "Static option candidate; not an independent feature or runtime proof"
+  },
+  {
+    "component": "EditorsHubToolRoutes",
+    "control_expression": "String array member (option/category candidate)",
+    "static_arguments": "Split Text",
+    "line": 20,
+    "source_path": "toolchain_local/studio/EditorsHubToolRoutes.java",
+    "status": "Static option candidate; not an independent feature or runtime proof"
+  },
+  {
+    "component": "EditorsHubToolRoutes",
+    "control_expression": "String array member (option/category candidate)",
+    "static_arguments": "Reverse Keyframes",
+    "line": 20,
+    "source_path": "toolchain_local/studio/EditorsHubToolRoutes.java",
+    "status": "Static option candidate; not an independent feature or runtime proof"
+  },
+  {
+    "component": "EditorsHubToolRoutes",
+    "control_expression": "String array member (option/category candidate)",
+    "static_arguments": "Adjustment Layer",
+    "line": 20,
+    "source_path": "toolchain_local/studio/EditorsHubToolRoutes.java",
+    "status": "Static option candidate; not an independent feature or runtime proof"
+  },
+  {
+    "component": "EditorsHubToolRoutes",
+    "control_expression": "String array member (option/category candidate)",
+    "static_arguments": "Extend Layer",
+    "line": 20,
+    "source_path": "toolchain_local/studio/EditorsHubToolRoutes.java",
+    "status": "Static option candidate; not an independent feature or runtime proof"
+  },
+  {
+    "component": "EditorsHubToolRoutes",
+    "control_expression": "String array member (option/category candidate)",
+    "static_arguments": "AI Frame Interpolation",
+    "line": 20,
+    "source_path": "toolchain_local/studio/EditorsHubToolRoutes.java",
+    "status": "Static option candidate; not an independent feature or runtime proof"
+  },
+  {
+    "component": "EditorsHubToolRoutes",
+    "control_expression": "String array member (option/category candidate)",
+    "static_arguments": "3D Labs",
+    "line": 20,
+    "source_path": "toolchain_local/studio/EditorsHubToolRoutes.java",
+    "status": "Static option candidate; not an independent feature or runtime proof"
+  },
+  {
+    "component": "EditorsHubToolRoutes",
+    "control_expression": "String array member (option/category candidate)",
+    "static_arguments": "3D Text",
+    "line": 20,
+    "source_path": "toolchain_local/studio/EditorsHubToolRoutes.java",
+    "status": "Static option candidate; not an independent feature or runtime proof"
+  },
+  {
+    "component": "EditorsHubToolRoutes",
+    "control_expression": "String array member (option/category candidate)",
+    "static_arguments": "Camera",
+    "line": 20,
+    "source_path": "toolchain_local/studio/EditorsHubToolRoutes.java",
+    "status": "Static option candidate; not an independent feature or runtime proof"
+  },
+  {
+    "component": "EditorsHubToolRoutes",
+    "control_expression": "String array member (option/category candidate)",
+    "static_arguments": "Materials",
+    "line": 20,
+    "source_path": "toolchain_local/studio/EditorsHubToolRoutes.java",
+    "status": "Static option candidate; not an independent feature or runtime proof"
+  },
+  {
+    "component": "EditorsHubToolRoutes",
+    "control_expression": "String array member (option/category candidate)",
+    "static_arguments": "Textures",
+    "line": 20,
+    "source_path": "toolchain_local/studio/EditorsHubToolRoutes.java",
+    "status": "Static option candidate; not an independent feature or runtime proof"
+  },
+  {
+    "component": "EditorsHubToolRoutes",
+    "control_expression": "String array member (option/category candidate)",
+    "static_arguments": "3D Graph",
+    "line": 20,
+    "source_path": "toolchain_local/studio/EditorsHubToolRoutes.java",
+    "status": "Static option candidate; not an independent feature or runtime proof"
+  },
+  {
+    "component": "EditorsHubToolRoutes",
+    "control_expression": "String array member (option/category candidate)",
+    "static_arguments": "Video Effects",
+    "line": 20,
+    "source_path": "toolchain_local/studio/EditorsHubToolRoutes.java",
+    "status": "Static option candidate; not an independent feature or runtime proof"
+  },
+  {
+    "component": "EditorsHubToolRoutes",
+    "control_expression": "String array member (option/category candidate)",
+    "static_arguments": "Effect Browser",
+    "line": 20,
+    "source_path": "toolchain_local/studio/EditorsHubToolRoutes.java",
+    "status": "Static option candidate; not an independent feature or runtime proof"
+  },
+  {
+    "component": "EditorsHubToolRoutes",
+    "control_expression": "String array member (option/category candidate)",
+    "static_arguments": "Timeline marks",
+    "line": 68,
+    "source_path": "toolchain_local/studio/EditorsHubToolRoutes.java",
+    "status": "Static option candidate; not an independent feature or runtime proof"
+  },
+  {
+    "component": "EditorsHubToolRoutes",
+    "control_expression": "String array member (option/category candidate)",
+    "static_arguments": "Beat Maker",
+    "line": 68,
+    "source_path": "toolchain_local/studio/EditorsHubToolRoutes.java",
+    "status": "Static option candidate; not an independent feature or runtime proof"
+  },
+  {
+    "component": "EditorsHubToolRoutes",
+    "control_expression": "String array member (option/category candidate)",
+    "static_arguments": "Audio Keys",
+    "line": 68,
+    "source_path": "toolchain_local/studio/EditorsHubToolRoutes.java",
+    "status": "Static option candidate; not an independent feature or runtime proof"
+  },
+  {
+    "component": "EditorsHubToolRoutes",
+    "control_expression": "String array member (option/category candidate)",
+    "static_arguments": "Audio Link",
+    "line": 68,
+    "source_path": "toolchain_local/studio/EditorsHubToolRoutes.java",
+    "status": "Static option candidate; not an independent feature or runtime proof"
+  },
+  {
+    "component": "EditorsHubToolRoutes",
+    "control_expression": "String array member (option/category candidate)",
+    "static_arguments": "Place at the playhead · rename · color · visibility",
+    "line": 69,
+    "source_path": "toolchain_local/studio/EditorsHubToolRoutes.java",
+    "status": "Static option candidate; not an independent feature or runtime proof"
+  },
+  {
+    "component": "EditorsHubToolRoutes",
+    "control_expression": "String array member (option/category candidate)",
+    "static_arguments": "Automatic audio analysis · All / Bass / Mid / High",
+    "line": 69,
+    "source_path": "toolchain_local/studio/EditorsHubToolRoutes.java",
+    "status": "Static option candidate; not an independent feature or runtime proof"
+  },
+  {
+    "component": "EditorsHubToolRoutes",
+    "control_expression": "String array member (option/category candidate)",
+    "static_arguments": "Drive numeric effect parameters, not timeline marks",
+    "line": 69,
+    "source_path": "toolchain_local/studio/EditorsHubToolRoutes.java",
+    "status": "Static option candidate; not an independent feature or runtime proof"
+  },
+  {
+    "component": "EditorsHubToolRoutes",
+    "control_expression": "String array member (option/category candidate)",
+    "static_arguments": "Drive transforms and opacity with audio",
+    "line": 69,
+    "source_path": "toolchain_local/studio/EditorsHubToolRoutes.java",
+    "status": "Static option candidate; not an independent feature or runtime proof"
+  },
+  {
+    "component": "EditorsHubToolRoutes",
+    "control_expression": "String array member (option/category candidate)",
+    "static_arguments": "Full",
+    "line": 83,
+    "source_path": "toolchain_local/studio/EditorsHubToolRoutes.java",
+    "status": "Static option candidate; not an independent feature or runtime proof"
+  },
+  {
+    "component": "EditorsHubToolRoutes",
+    "control_expression": "String array member (option/category candidate)",
+    "static_arguments": "1/2",
+    "line": 83,
+    "source_path": "toolchain_local/studio/EditorsHubToolRoutes.java",
+    "status": "Static option candidate; not an independent feature or runtime proof"
+  },
+  {
+    "component": "EditorsHubToolRoutes",
+    "control_expression": "String array member (option/category candidate)",
+    "static_arguments": "1/4",
+    "line": 83,
+    "source_path": "toolchain_local/studio/EditorsHubToolRoutes.java",
+    "status": "Static option candidate; not an independent feature or runtime proof"
+  },
+  {
+    "component": "EditorsHubToolRoutes",
+    "control_expression": "String array member (option/category candidate)",
+    "static_arguments": "1/8",
+    "line": 83,
+    "source_path": "toolchain_local/studio/EditorsHubToolRoutes.java",
+    "status": "Static option candidate; not an independent feature or runtime proof"
+  },
+  {
+    "component": "EditorsHubToolRoutes",
+    "control_expression": "String array member (option/category candidate)",
+    "static_arguments": "1/12",
+    "line": 83,
+    "source_path": "toolchain_local/studio/EditorsHubToolRoutes.java",
+    "status": "Static option candidate; not an independent feature or runtime proof"
+  },
+  {
+    "component": "EditorsHubToolRoutes",
+    "control_expression": "String array member (option/category candidate)",
+    "static_arguments": "AUTO",
+    "line": 83,
+    "source_path": "toolchain_local/studio/EditorsHubToolRoutes.java",
+    "status": "Static option candidate; not an independent feature or runtime proof"
+  },
+  {
+    "component": "EditorsHubWorkspace",
+    "control_expression": "String array member (option/category candidate)",
+    "static_arguments": "All",
+    "line": 54,
+    "source_path": "toolchain_local/studio/EditorsHubWorkspace.java",
+    "status": "Static option candidate; not an independent feature or runtime proof"
+  },
+  {
+    "component": "EditorsHubWorkspace",
+    "control_expression": "String array member (option/category candidate)",
+    "static_arguments": "Video",
+    "line": 54,
+    "source_path": "toolchain_local/studio/EditorsHubWorkspace.java",
+    "status": "Static option candidate; not an independent feature or runtime proof"
+  },
+  {
+    "component": "EditorsHubWorkspace",
+    "control_expression": "String array member (option/category candidate)",
+    "static_arguments": "Audio",
+    "line": 54,
+    "source_path": "toolchain_local/studio/EditorsHubWorkspace.java",
+    "status": "Static option candidate; not an independent feature or runtime proof"
+  },
+  {
+    "component": "EditorsHubWorkspace",
+    "control_expression": "String array member (option/category candidate)",
+    "static_arguments": "Photo",
+    "line": 54,
+    "source_path": "toolchain_local/studio/EditorsHubWorkspace.java",
+    "status": "Static option candidate; not an independent feature or runtime proof"
+  }
+]

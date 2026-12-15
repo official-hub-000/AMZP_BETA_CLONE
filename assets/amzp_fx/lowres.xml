@@ -1,0 +1,15 @@
+<effect id="amzp.vfx.lowres" name="Low Res" desc="Low Res video effect" category="vfx" thumb="thumb/gm_custom_welcome.webp" tags="amzp,vfx">
+<params>
+<texture id="inputImg" srcType="content"/>
+<section text="Low Res"/>
+<spinner id="strength" default="0.70" min="0" max="1" label="Strength" step="0.01"/>
+</params>
+<shader type="fragment" precision="high"><![CDATA[
+vec4 sampleLayer(vec2 uv){ return texture2DCv(inputImg.texture, uv); }
+void main(){
+ vec2 uv = acScreenNorm;
+ float px = mix(600.0, 48.0, strength);
+ vec2 uv2 = (floor(uv * px) + 0.5) / px;
+ gl_FragColor = sampleLayer(uv2);
+}]]></shader>
+</effect>

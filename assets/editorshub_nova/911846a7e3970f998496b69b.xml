@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<effect id="editorshub.nova.911846a7e3970f998496b69b" name="Time Quantization" desc="Causes time to pass in steps, but just for this layer." category="other" tags="time,membersOnly,utility,editorshub,nova-port">
+  <params>
+    <texture id="inputImg" srcType="content"/>
+    <spinner id="stepsPerSecond" label="Steps/sec" default="5.0" min="1.0" max="120.0" step="1.0"/>
+  </params>
+  <shader type="fragment" precision="high"><![CDATA[
+void main() {
+    gl_FragColor = texture2DCv(inputImg.texture, acScreenNorm);
+}
+  ]]></shader>
+</effect>

@@ -1,0 +1,60 @@
+name: Publish EditorsHub v167 signed APK
+
+on:
+  push:
+    branches: [arena/785fb032-amzp-beta-clone]
+    paths: [.github/workflows/publish-v167-apk.yml]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: editorshub-v167-release
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/arena/785fb032-amzp-beta-clone'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Install download helper
+        run: python -m pip install --disable-pip-version-check gdown==5.2.0
+      - name: Download and verify the signed APK
+        run: |
+          gdown 'https://drive.google.com/uc?id=1JwWFlm1Ek4GMQjr_0-RS1OKJ9mz8tMrD' -O AMZP_3dlabs_v167.apk
+          echo 'a6c5efc87de4eb0b41c3072f6bac8173811c9ad86db8829bb51369bcd7743c94  AMZP_3dlabs_v167.apk' | sha256sum --check --strict
+          test "$(stat --format=%s AMZP_3dlabs_v167.apk)" = '94207351'
+      - name: Publish full signed APK
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          cat > release-notes.md <<'NOTES'
+          ## EditorsHub v167 — first dedicated offline photo editor
+
+          Full signed app, not a patch. Update without uninstalling or clearing data.
+          Package com.alightcreative.motioo; version 10.0.1.1-v167; API24+, arm64.
+          Size: 94,207,351 bytes.
+          SHA256: a6c5efc87de4eb0b41c3072f6bac8173811c9ad86db8829bb51369bcd7743c94
+
+          - Removed the explicit legacy-home escape from More project options. The owned themed sheet now handles sort/filter/new/import; project rows retain Open/Duplicate/Delete and show real details.
+          - New project → Photo now opens a dedicated offline photo editor, not another timeline scene. Media-library image taps also open it. Uses the app's dark/light palette and contextual horizontal tool strips.
+          - Crop/rotate/flip/resize, brightness/contrast/saturation, nine real current-photo filter previews, text, added-photo overlays, marker/dotted brush/eraser, basic shapes/shape masks, borders, padded fit backgrounds and speech callouts.
+          - App-private saved photo drafts, browsing/resuming drafts, 8-state undo/redo, and actual PNG export through Android Save Document.
+
+          IMPORTANT LIMITS: first offline pass, not all screenshot tools. Images and PNG export are limited to 2048 px on the longest edge; Apply rasterizes the edit. Not a full-resolution editable multilayer document. Clone/curves/advanced retouch/perspective, larger asset catalogues and other screenshot tools remain pending. AI/server tools are not simulated. Existing video-effect demos are unchanged; real previews here apply to the dedicated photo editor.
+
+          Java compilation, 18 Python source-contract scripts, 9 Java/model shell suites, package integrity/alignment and same-key v2/v3 signature verification passed locally. Native engines/libraries and public resource IDs are preserved.
+          No Android device/emulator was available: photo edit/save/undo/reopen/export and visual/performance acceptance still require phone testing. Source/build checks are not runtime acceptance.
+
+          Reference APK recovery checkpoint 002 was separately backed up privately. Third-party originals and recovered source are NOT included in this APK release. Decompilation is incomplete and workers remain paused after a storage safety guard.
+          See docs/editorshub-v167-build.md for scope, limitations and validation evidence.
+          NOTES
+          if ! gh release view editorshub-v167-full-app >/dev/null 2>&1; then
+            gh release create editorshub-v167-full-app --target "$GITHUB_SHA" --draft --prerelease --title 'EditorsHub v167 — offline photo editor and project options fix' --notes-file release-notes.md
+          fi
+          gh release upload editorshub-v167-full-app AMZP_3dlabs_v167.apk --clobber
+          gh release edit editorshub-v167-full-app --draft=false --prerelease --notes-file release-notes.md
+          gh release view editorshub-v167-full-app --json url,assets

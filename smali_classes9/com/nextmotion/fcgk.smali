@@ -294,6 +294,9 @@
     :try_start_0
     invoke-static {p0}, Lcom/nextmotion/kks;->upd(Landroid/app/Activity;)V
 
+    # [AMZP v60] chain belt: top-bar icons (patcher/download/feedback wave) never injected (v55-proven)
+    return-void
+
     const v0, 0x7f0a0891
 
     invoke-virtual {p0, v0}, Landroid/app/Activity;->findViewById(I)Landroid/view/View;
@@ -27859,7 +27862,7 @@
 
     invoke-static {v3, v0}, Lcom/nextmotion/wcj;->watch(Landroid/app/Dialog;Landroid/app/Activity;)V
 
-    invoke-virtual {v3}, Landroid/app/Dialog;->show()V
+    invoke-static {v3}, Lcom/nextmotion/EditorsHubDialogs;->show(Landroid/app/Dialog;)V
 
     invoke-virtual {v0}, Landroid/content/Context;->getResources()Landroid/content/res/Resources;
 
@@ -27905,6 +27908,8 @@
 
     invoke-virtual {v1, v2, v0}, Landroid/view/Window;->setLayout(II)V
 
+    iget-object v0, p0, Lcom/nextmotion/fcgk;->dialog:Landroid/app/Dialog;
+    invoke-static {v0}, Lcom/nextmotion/EditorsHubDialogs;->style(Landroid/app/Dialog;)V
     return-void
 .end method
 

@@ -73,11 +73,142 @@
 .end method
 
 .method private static final F0(Lcom/alightcreative/app/motion/activities/main/MainActivity;Lygp/cY;Landroidx/activity/qfV;)Lkotlin/Unit;
-    .locals 1
+    .locals 8
 
     const-string v0, "it"
 
     invoke-static {p2, v0}, Lkotlin/jvm/internal/Intrinsics;->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
+
+    # EditorsHub native Home. Retained Projects content stays underneath.
+    sget-object v0, Lygp/cY;->H:Lygp/cY;
+    if-ne p1, v0, :not_studio_home
+    invoke-static {p0}, Lcom/nextmotion/EditorsHubStudio;->show(Landroid/app/Activity;)V
+    sget-object p0, Lkotlin/Unit;->INSTANCE:Lkotlin/Unit;
+    return-object p0
+    :not_studio_home
+
+    sget-object v0, Lygp/cY;->db:Lygp/cY;
+    if-ne p1, v0, :not_studio_projects
+    invoke-static {p0}, Lcom/nextmotion/EditorsHubStudio;->showProjects(Landroid/app/Activity;)V
+    sget-object p0, Lkotlin/Unit;->INSTANCE:Lkotlin/Unit;
+    return-object p0
+    :not_studio_projects
+
+    # [AMZP TOOLS] Labs tab replaced by Tools tab (gear icon) -> opens AmzpToolsPage
+    sget-object v0, Lygp/cY;->LABS:Lygp/cY;
+
+    if-ne p1, v0, :not_labs
+
+    new-instance v0, Landroid/content/Intent;
+
+    const-class v1, Lcom/nextmotion/AmzpToolsPage;
+
+    invoke-direct {v0, p0, v1}, Landroid/content/Intent;-><init>(Landroid/content/Context;Ljava/lang/Class;)V
+
+    const v1, 0x24000000    # FLAG_ACTIVITY_CLEAR_TOP | FLAG_ACTIVITY_SINGLE_TOP
+
+    invoke-virtual {v0, v1}, Landroid/content/Intent;->addFlags(I)Landroid/content/Intent;
+
+    invoke-virtual {p0, v0}, Landroid/app/Activity;->startActivity(Landroid/content/Intent;)V
+
+    # [TAB SWITCH] No activity-opening animation - tools page appears instantly.
+    const/4 v0, 0x0
+
+    const/4 v1, 0x0
+
+    invoke-virtual {p0, v0, v1}, Landroid/app/Activity;->overridePendingTransition(II)V
+
+    sget-object p0, Lkotlin/Unit;->INSTANCE:Lkotlin/Unit;
+
+    return-object p0
+
+    :not_labs
+
+    # [AMZP v51] 3D Labs tab -> LabsHostActivity (beside Projects)
+    sget-object v0, Lygp/cY;->LAB3D:Lygp/cY;
+
+    if-ne p1, v0, :not_3dlabs
+
+    new-instance v0, Landroid/content/Intent;
+
+    const-class v1, Lcom/amzp/labs/LabsHostActivity;
+
+    invoke-direct {v0, p0, v1}, Landroid/content/Intent;-><init>(Landroid/content/Context;Ljava/lang/Class;)V
+
+    const v1, 0x24000000    # FLAG_ACTIVITY_CLEAR_TOP | FLAG_ACTIVITY_SINGLE_TOP
+
+    invoke-virtual {v0, v1}, Landroid/content/Intent;->addFlags(I)Landroid/content/Intent;
+
+    invoke-virtual {p0, v0}, Landroid/app/Activity;->startActivity(Landroid/content/Intent;)V
+
+    const/4 v0, 0x0
+
+    const/4 v1, 0x0
+
+    invoke-virtual {p0, v0, v1}, Landroid/app/Activity;->overridePendingTransition(II)V
+
+    sget-object p0, Lkotlin/Unit;->INSTANCE:Lkotlin/Unit;
+
+    return-object p0
+
+    :not_3dlabs
+
+        # [AMZP v64] Download tab -> the old top-bar download button's popup,
+    # rebuilt at user request (the button itself stays removed): Import
+    # ZIP (system picker -> squ.kp -> official import) and Import
+    # Alight Motion link (paste -> MainActivity.s official link import).
+    sget-object v0, Lygp/cY;->SPACER:Lygp/cY;
+
+    if-ne p1, v0, :not_spacer
+
+    :try_start_dl
+    new-instance v0, Landroid/app/AlertDialog$Builder;
+
+    invoke-direct {v0, p0}, Landroid/app/AlertDialog$Builder;-><init>(Landroid/content/Context;)V
+
+    const-string v1, "Import"
+
+    invoke-virtual {v0, v1}, Landroid/app/AlertDialog$Builder;->setTitle(Ljava/lang/CharSequence;)Landroid/app/AlertDialog$Builder;
+
+    const/4 v1, 0x2
+
+    new-array v1, v1, [Ljava/lang/CharSequence;
+
+    const/4 v2, 0x0
+
+    const-string v3, "Import ZIP"
+
+    aput-object v3, v1, v2
+
+    const/4 v2, 0x1
+
+    const-string v3, "Import Alight Motion link"
+
+    aput-object v3, v1, v2
+
+    new-instance v2, Lcom/amzp/home/DlPick;
+
+    invoke-direct {v2, p0}, Lcom/amzp/home/DlPick;-><init>(Lcom/alightcreative/app/motion/activities/main/MainActivity;)V
+
+    invoke-virtual {v0, v1, v2}, Landroid/app/AlertDialog$Builder;->setItems([Ljava/lang/CharSequence;Landroid/content/DialogInterface$OnClickListener;)Landroid/app/AlertDialog$Builder;
+
+    const-string v1, "Cancel"
+
+    const/4 v2, 0x0
+
+    invoke-virtual {v0, v1, v2}, Landroid/app/AlertDialog$Builder;->setNegativeButton(Ljava/lang/CharSequence;Landroid/content/DialogInterface$OnClickListener;)Landroid/app/AlertDialog$Builder;
+
+    invoke-static {v0}, Lcom/nextmotion/EditorsHubDialogs;->show(Landroid/app/AlertDialog$Builder;)Landroid/app/AlertDialog;
+
+    :try_end_dl
+    .catchall {:try_start_dl .. :try_end_dl} :dl_catch
+    :dl_catch
+    sget-object p0, Lkotlin/Unit;->INSTANCE:Lkotlin/Unit;
+
+    return-object p0
+
+
+    :not_spacer
 
     invoke-virtual {p0, p1}, Lcom/alightcreative/app/motion/activities/main/MainActivity;->K(Lygp/cY;)V
 
@@ -679,10 +810,12 @@
 
     move-result-object v1
 
-    # [TABS FIX] Tutorial and Templates tabs removed from the bottom bar.
-    # Signed-in variant: [Home, Creators, Projects] - fresh variant: [Home, Projects].
+    # [EditorsHub v152] Native Home restored in the second navbar slot.
+    # Projects | Home | centered + | Import | Tools; 3D Labs lives on Home.
+    # HomeCardController.attach syncs the native content to Projects on every
+    # main-screen resume, so the app always opens on the Projects tab.
 
-    const/4 v2, 0x3
+    const/4 v2, 0x2
 
     const/4 v4, 0x1
 
@@ -698,17 +831,32 @@
 
     if-ne v1, v4, :cond_3
 
+    # [AMZP v51] bar = Projects | 3D Labs | Tools
+    # [AMZP v52] bar = Projects | 3D Labs | (FAB gap) | spacer | Tools
+    const/4 v2, 0x4
+
     new-array v1, v2, [Lygp/cY;
 
-    sget-object v2, Lygp/cY;->H:Lygp/cY;
+    sget-object v2, Lygp/cY;->db:Lygp/cY;
 
     aput-object v2, v1, v15
 
-    sget-object v2, Lygp/cY;->T:Lygp/cY;
+    # 3D Labs remains accessible from native Home.
+    sget-object v2, Lygp/cY;->H:Lygp/cY;
 
-    aput-object v2, v1, v4
+    const/4 v3, 0x1
 
-    sget-object v2, Lygp/cY;->db:Lygp/cY;
+    aput-object v2, v1, v3
+
+    sget-object v2, Lygp/cY;->SPACER:Lygp/cY;
+
+    const/4 v3, 0x2
+
+    aput-object v2, v1, v3
+
+    sget-object v2, Lygp/cY;->LABS:Lygp/cY;
+
+    const/4 v3, 0x3
 
     aput-object v2, v1, v3
 
@@ -716,17 +864,34 @@
 
     :cond_3
 
-    const/4 v2, 0x2
+    # [AMZP v51] bar = Projects | 3D Labs | Tools
+    # [AMZP v52] bar = Projects | 3D Labs | (FAB gap) | spacer | Tools
+    const/4 v2, 0x4
 
     new-array v1, v2, [Lygp/cY;
 
-    sget-object v2, Lygp/cY;->H:Lygp/cY;
+    sget-object v2, Lygp/cY;->db:Lygp/cY;
 
     aput-object v2, v1, v15
 
-    sget-object v2, Lygp/cY;->db:Lygp/cY;
+    # 3D Labs remains accessible from native Home.
+    sget-object v2, Lygp/cY;->H:Lygp/cY;
 
-    aput-object v2, v1, v4
+    const/4 v3, 0x1
+
+    aput-object v2, v1, v3
+
+    sget-object v2, Lygp/cY;->SPACER:Lygp/cY;
+
+    const/4 v3, 0x2
+
+    aput-object v2, v1, v3
+
+    sget-object v2, Lygp/cY;->LABS:Lygp/cY;
+
+    const/4 v3, 0x3
+
+    aput-object v2, v1, v3
 
     :goto_1
     iget-object v2, v0, Lcom/alightcreative/app/motion/activities/main/MainActivity$CU;->j:Lcom/alightcreative/app/motion/activities/main/MainActivity;

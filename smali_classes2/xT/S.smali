@@ -274,11 +274,31 @@
 
     move-object/from16 v13, v17
 
-    filled-new-array/range {v0 .. v13}, [LxT/EsR;
+    new-instance v14, LxT/EsR;
+
+    const/16 v15, 0xe9
+
+    sget-object v16, LBf/gmcCustom;->h:LBf/gmcCustom;
+
+    const v17, 0x7f140234
+
+    const v18, 0x7f0806c8
+
+    invoke-static/range {v18 .. v18}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+
+    move-result-object v18
+
+    invoke-direct/range {v14 .. v18}, LxT/EsR;-><init>(ILkotlin/jvm/functions/Function3;ILjava/lang/Integer;)V
+
+    filled-new-array/range {v0 .. v14}, [LxT/EsR;
 
     move-result-object v0
 
     invoke-static {v0}, Lkotlin/collections/CollectionsKt;->listOf([Ljava/lang/Object;)Ljava/util/List;
+
+    move-result-object v0
+
+    invoke-static {v0}, Lcom/nextmotion/EditorsHubNativeCatalog;->categories(Ljava/util/List;)Ljava/util/List;
 
     move-result-object v0
 

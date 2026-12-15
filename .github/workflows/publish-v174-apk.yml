@@ -1,0 +1,66 @@
+name: Publish EditorsHub v174 signed APK
+
+on:
+  push:
+    branches: [arena/785fb032-amzp-beta-clone]
+    paths: [.github/workflows/publish-v174-apk.yml]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: editorshub-v174-release
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/arena/785fb032-amzp-beta-clone'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Install download helper
+        run: python -m pip install --disable-pip-version-check gdown==5.2.0
+      - name: Download and verify the signed APK
+        run: |
+          gdown 'https://drive.google.com/uc?id=1Xmio_nO143yeLaYdv72R6wOJ1YxzJw2f' -O AMZP_3dlabs_v174.apk
+          echo '80c595043e25fc3c6ab170d90c06ca94847bcf22eb00bd155bdecc81733a46a9  AMZP_3dlabs_v174.apk' | sha256sum --check --strict
+          test "$(stat --format=%s AMZP_3dlabs_v174.apk)" = '94186871'
+      - name: Publish full signed APK
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          cat > release-notes.md <<'NOTES'
+          # EditorsHub v174 — v166-based UI repairs and glass styling
+
+          **Built on restored v166, NOT a restoration of v167–v173 workspaces or recorder.** The higher version name only identifies this new repair APK.
+
+          Targeted changes from the supplied screenshots:
+          - Theme the hard-coded black Shape cells and their glyphs together; pair header/eye icons with their backing surface.
+          - Bright text over the default dark timecode badge.
+          - Cover the actual Edit Shape and nested AMZ/native action tiles; preserve real listeners, enabled state and NEW badge.
+          - Recheck cached native paint/state changes before drawing; repair contrast only against known UI surfaces.
+          - Compact the visible layer-actions panel with large-font allowance; preserve the native Add picker allocation.
+          - Hide only the inert legacy SID logo; keep functional editor controls.
+          - Give native project creation an intentional backing below its form, instead of exposing obsolete Home. Give the photo entry Activity a full-window backdrop.
+          - Lightweight frosted-glass-style cards/sheets: tinted gradients, highlight strokes and rounded surfaces. **No live blur, screenshot capture or extra processing worker.**
+          - Avoid toolkit self-routing and use palette-aware native dialog controls.
+
+          A project with no layers legitimately has an empty timeline; a layer with no applied effects may show only Add Effect. This release does not invent content to fill those spaces or claim that still images prove a native processing failure. The advanced native project manager remains available for native folders/selection/export; it was not entirely rewritten.
+
+          All 17 non-package Python and 9 shell/JVM suites passed, including 85 new source contracts and 5,514 new color/glass/layout-model assertions. Full compile/build/ZIP/alignment/v2/v3 signature and packaged call-site validation passed. Only AndroidManifest.xml and classes9.dex differ from v166 outside signatures. All other DEX/resources/assets and 15 native libraries are byte-identical; 14,007 IDs preserved, no added permissions or Activity declarations.
+
+          **No Android device/emulator acceptance:** startup, actual visual/pixel comparison, native tap/edit/save/export, keyboard/cancel/lifecycle, arbitrary patcher-customized colors, performance and upgrade/data compatibility remain untested. This is a focused visual repair, not a claim every reported or backlog feature is finished. User screenshots/private reports are not published.
+
+          Full signed APK: 94,186,871 bytes (~94.2 MB), package com.alightcreative.motioo, 10.0.1.1-v174, API24+/arm64, same signer and code9999999. Back up projects; install over the compatible app. **Do not uninstall or clear data.**
+          SHA256: 80c595043e25fc3c6ab170d90c06ca94847bcf22eb00bd155bdecc81733a46a9
+
+          [Detailed repairs, scope and validation](https://github.com/official-hub-000/AMZP_BETA_CLONE/blob/c7f75e495610bde17174675f22e48a8b0b578124/docs/editorshub-v174-build.md)
+          NOTES
+          if ! gh release view editorshub-v174-v166-glass-repairs >/dev/null 2>&1; then
+            gh release create editorshub-v174-v166-glass-repairs --target "$GITHUB_SHA" --draft --prerelease --title 'EditorsHub v174 — v166-based UI repairs and glass styling' --notes-file release-notes.md
+          fi
+          gh release upload editorshub-v174-v166-glass-repairs AMZP_3dlabs_v174.apk --clobber
+          gh release edit editorshub-v174-v166-glass-repairs --draft=false --prerelease --notes-file release-notes.md
+          gh release view editorshub-v174-v166-glass-repairs --json url,assets

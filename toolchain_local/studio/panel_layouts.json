@@ -1,0 +1,19 @@
+[
+  "res/layout/activity_edit.xml",
+  "res/layout/activity_edit_navbar.xml",
+  "res/layout/activity_edit_selectbar.xml",
+  "res/layout/fragment_element_edit.xml",
+  "res/layout/fragment_element_props.xml",
+  "res/layout/fragment_settings_base.xml",
+  "res/layout/activity_settings.xml",
+  "res/layout/effect_list_popup.xml",
+  "res/layout/effect_list_popup_item.xml",
+  "res/layout/effect_list_popup_page.xml",
+  "res/layout/effect_list_item.xml",
+  "res/layout/effect_list_add.xml",
+  "res/layout/export_list_popup_frag.xml",
+  "res/layout/export_item.xml",
+  "res/layout/export_prepare_dialog.xml",
+  "res/layout/export_progress_dialog.xml",
+  "res/layout/project_settings_fragment.xml"
+]

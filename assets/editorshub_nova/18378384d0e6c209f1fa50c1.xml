@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<effect id="editorshub.nova.18378384d0e6c209f1fa50c1" name="Dream Blur (CapCut)" desc="Dreamy zoom blur with glow." category="blur" tags="capcut,vfx,dream,blur,zoom,sonho,glow,blur,editorshub,nova-port" thumb="editorshub_nova/thumb/prontas_nova.effect.capcut.dream.blur.webp">
+  <params>
+    <texture id="inputImg" srcType="content"/>
+    <slider id="strength" label="Strength" default="0.08" min="0.0" max="0.3" step="0.005"/>
+    <slider id="mistura" label="Mix" default="0.6" min="0.0" max="1.0" step="0.01"/>
+  </params>
+  <shader type="fragment" precision="high"><![CDATA[
+#define NV_LEVE 1
+
+vec4 ehNovaSample(sampler2D s, highp vec2 st) {
+    vec4 c = texture2DCv(s, st);
+    return c.a > 0.00001 ? vec4(c.rgb / c.a, c.a) : vec4(0.0);
+}
+vec4 ehNovaSample(sampler2D s, highp vec3 uvw) {
+    vec3 c = clamp(uvw, 0.0, 1.0) * 15.0;
+    float b0 = floor(c.b);
+    float b1 = min(b0 + 1.0, 15.0);
+    vec2 uv0 = vec2((b0 * 16.0 + c.r + 0.5) / 256.0, (c.g + 0.5) / 16.0);
+    vec2 uv1 = vec2((b1 * 16.0 + c.r + 0.5) / 256.0, (c.g + 0.5) / 16.0);
+    return mix(ehNovaSample(s, uv0), ehNovaSample(s, uv1), c.b - b0);
+}
+
+vec4 fragColor;
+
+void ehNovaMain() {
+    vec2 uv = acScreenNorm;
+    vec4 base = ehNovaSample(inputImg.texture, uv);
+
+    vec4 acc = vec4(0.0);
+    for (int i = 0; i < 12; i++) {
+        float t = float(i) / 12.0;
+        float s = 1.0 - strength * t;
+        acc += ehNovaSample(inputImg.texture, (uv - 0.5) * s + 0.5);
+    }
+    acc /= 12.0;
+
+    vec3 col = 1.0 - (1.0 - base.rgb) * (1.0 - acc.rgb * mistura);
+    fragColor = vec4(col, base.a);
+}
+
+    
+void main() {
+    
+    fragColor = vec4(0.0);
+    
+    ehNovaMain();
+    vec4 c = fragColor;
+    gl_FragColor = vec4(c.rgb * c.a, c.a);
+}
+
+  ]]></shader>
+</effect>

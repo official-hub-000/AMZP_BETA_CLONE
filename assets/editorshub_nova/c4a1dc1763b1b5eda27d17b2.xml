@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<effect id="editorshub.nova.c4a1dc1763b1b5eda27d17b2" name="Point Tunnel" desc="Amazing New Extra FX from the Modder" category="3d" tags="3d,3d,editorshub,nova-port" thumb="editorshub_nova/thumb/thumb_SKEXNXX_point.webp">
+  <params>
+    <tip text="Use Image from media with aspect ration 16:9 to use this effect with optimal"/>
+    <color id="colorfg" label="Color Point" default="#FFFFFFFF" alpha="true"/>
+    <color id="colorbg" label="Color BG" default="#FF000000" alpha="true"/>
+    <selector id="EVOTYPE" label="Evo Mode" style="radio" default="1">
+      <choice value="0" label="OFF"/>
+      <choice value="1" label="FORWARD"/>
+      <choice value="2" label="REVERSE"/>
+    </selector>
+    <spinner id="PROGRESS" label="Progress" default="5.0" min="5.0" max="1000.0" step="0.01" type="percent"/>
+    <switch id="MANUAL" label="Manual Movement" default="false"/>
+    <point id="EVO" label="Movement" default="1.0,1.0" type="layer" min="-50.0,-50.0" max="50,50" step="0.01,0.01"/>
+    <spinner id="TUNNEL_LAYERS" label="Amount" default="45.0" min="-10.0" max="100.0" step="1.0"/>
+    <spinner id="RING_POINTS" label="Rings Point" default="64.0" min="-10.0" max="100.0" step="1.0"/>
+    <spinner id="POINT_SIZE" label="Point Size" default="3.35" min="-10.0" max="100.0" step="0.01"/>
+    <spinner id="scale" label="Scale" default="0.75" min="0.1" max="50.0" step="0.01" type="percent"/>
+    <point id="position" label="Offset" default="0.5,0.5" type="layer"/>
+    <point id="stretch" label="Stretch" default="1.0,1.0" type="layer" min="0.01,0.01" max="10,10" step="0.01,0.01"/>
+    <spinner id="alpha" label="Alpha" default="1.0" min="0.0" max="1.0" step="0.01" type="percent"/>
+    <spinner id="hardness" label="Brightness" default="1.0" min="1.0" max="3.0" step="0.01" type="percent"/>
+    <spinner id="angle" label="Rotate" default="0.0" min="-3600.0" max="3600.0" step="0.5" type="angle"/>
+    <selector id="blendMode" label="Blending Mode" style="radio" default="0">
+      <choice value="0" label="NORMAL"/>
+      <choice value="1" label="MULTIPLY"/>
+      <choice value="2" label="SCREEN"/>
+    </selector>
+    <texture id="inputImg" srcType="content"/>
+    <texture id="xcipher" srcType="buffer"/>
+  </params>
+  <passes>
+    <pass target="xcipher"/>
+    <pass/>
+  </passes>
+  <shader type="fragment" precision="high"><![CDATA[
+#define NV_LEVE 1
+
+void main ()
+    {
+            const vec3 luminance = vec3(0.2126, 0.7152, 0.0722); float phiQuarter = 90.0 * 0.0174533; float enchantDecryption = 8.0; 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+            float keyDecryptSyamjaiDtz = 0.9437783263558636552773779942158097588536773368975365333669932179095447336777;
+            float keyDecryptSec = 0.63558636552773779942158097588536773368975365333669932179095447336777;
+            float keyDecryptThird = 0.73779942158097588536773368975365333669932179095447336777;
+            keyDecryptSyamjaiDtz = 1.0;
+            vec4 DecodingFX = texture2DCv(xcipher.texture,acScreenNorm)*keyDecryptSyamjaiDtz;
+            gl_FragColor = DecodingFX;
+            
+         }
+
+  ]]></shader>
+</effect>

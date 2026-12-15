@@ -4381,6 +4381,12 @@
 
     invoke-static {v0}, LVbv/Xo;->cLW(LVbv/HLZ;)V
 
+    invoke-virtual {p0}, Landroidx/fragment/app/Fragment;->getActivity()Landroidx/fragment/app/MY;
+
+    move-result-object v0
+
+    invoke-static {v0}, Lcom/nextmotion/EditorsHubStudio;->creationClosed(Landroid/app/Activity;)V
+
     const/4 v0, 0x0
 
     iput-object v0, p0, Liq/Sq;->X:LnVu/HLZ;
@@ -4420,6 +4426,8 @@
     invoke-direct {p0}, Liq/Sq;->b9Y()V
 
     invoke-direct {p0}, Liq/Sq;->tEh()V
+
+    invoke-static {p1}, Lcom/nextmotion/EditorsHubCreation;->style(Landroid/view/View;)V
 
     iget-object p1, p0, Liq/Sq;->cv:LVbv/HLZ;
 

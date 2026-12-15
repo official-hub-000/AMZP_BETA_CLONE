@@ -1,0 +1,14 @@
+{
+  "jadxDistribution": "@mishguru/jadx-node@3.1.0",
+  "npmIntegrityVerified": true,
+  "npmIntegrity": "sha512-Q3/hsNEE7uaY6K8oGvHE4ridtx+M7ndBvj98PG6C8l0EKs/DiqATaOFheQ48v07SlhFWZV9/vozQ1XUj7Rs10g==",
+  "scriptsExecuted": false,
+  "jadxVersion": "1.1.0",
+  "modernJadxDownload": "v1.5.7 release redirect blocked by outbound network restrictions",
+  "nativeDecompiler": "angr 9.2.213",
+  "dependencyCompatibilityPins": {
+    "bitstring": "4.3.1",
+    "pycparser": "3.0"
+  },
+  "unicorn": "optional execution engine unavailable; not needed for static CFG/decompilation"
+}

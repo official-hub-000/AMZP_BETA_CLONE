@@ -1,0 +1,52 @@
+{
+  "nativeRowsValidated": 444,
+  "nonemptyPseudocodeOutputs": 435,
+  "checkpointArchivesValidated": [
+    {
+      "path": "reference-checkpoints/aurea-arm64-v8a-libandroidx.graphics.path.so.zip",
+      "bytes": 7583,
+      "sha256": "75467e838038f6e52cca34e81b5deb4443cbf41b8132dc30f08ab8063ab7a7b2"
+    },
+    {
+      "path": "reference-checkpoints/aurea-arm64-v8a-libarcore_sdk_c.so.zip",
+      "bytes": 17932,
+      "sha256": "e5e7819cba3778114ca561d52d2187da552d92e868ebded629d1bf55dfd16825"
+    },
+    {
+      "path": "reference-checkpoints/aurea-arm64-v8a-libimage_processing_util_jni.so.zip",
+      "bytes": 29312,
+      "sha256": "790bd45ac58a57fdf1342996574832776c0113d4d89063bee09f6aeb7994c1a0"
+    },
+    {
+      "path": "reference-checkpoints/aurea-arm64-v8a-libsurface_util_jni.so.zip",
+      "bytes": 2550,
+      "sha256": "95e36f0e874d39b42c16af1e82682b4cfd5010561450d81ab864c56a0504fb27"
+    },
+    {
+      "path": "reference-checkpoints/aurea-java-classes.zip",
+      "bytes": 13055819,
+      "sha256": "52b68a4fa9a1c538cf4c3fb99c451c30389c67a6f8e7a28dfa667b6057531009"
+    },
+    {
+      "path": "reference-checkpoints/picsart-java-classes.zip",
+      "bytes": 8485097,
+      "sha256": "f0e08c8bdf37df80ef9a426736ea15b1898f80377af3ae0c4fc9539e2aae58f8"
+    },
+    {
+      "path": "reference-checkpoints/picsart-java-classes2.zip",
+      "bytes": 466556,
+      "sha256": "fc6b103f7fe6d22efb3e612a7ef53dc4f3df5d5dfc30e6183e5483b8c1085357"
+    },
+    {
+      "path": "reference-checkpoints/picsart-java-classes3.zip",
+      "bytes": 8985100,
+      "sha256": "5514f678637925c6d09dc359b6659a1524555ea8095d150260ad4a6d288eae42"
+    },
+    {
+      "path": "reference-checkpoints/picsart-java-classes4.zip",
+      "bytes": 9259512,
+      "sha256": "9cf4f2336aaa98bf8a198acebadc32d8003ec565a8688f758844c8a67465a241"
+    }
+  ],
+  "checksDoNotVerifyRecoveredCodeCorrectness": true
+}

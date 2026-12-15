@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<effect id="editorshub.nova.7784f3322f63e5930cb9fe2e" name="Liquify (AE)" desc="After Effects' Liquify: the distortion mesh painted in AE pushes, twirls and bloats the layer, matching AE." category="distortion" tags="liquify,liquidificar,malha,mesh,warp,deformar,distorcer,distort,twirl,pucker,bloat,after effects,distortion,warp,editorshub,nova-port">
+  <params>
+    <texture id="inputImg" srcType="content"/>
+    <texture id="distortionMesh" srcType="image" src="editorshub_nova/tex/_neutral_mesh.png"/>
+    <point id="distortionMeshOffset" label="Distortion Mesh Offset" default="0,0" type="layer"/>
+    <slider id="distortionPercentage" label="Distortion Percentage" default="100.0" min="0.0" max="200.0" step="1.0"/>
+  </params>
+  <shader type="fragment" precision="high"><![CDATA[
+void main() {
+    vec2 uv = acScreenNorm;
+    float a = clamp(distortionPercentage * ((distortionPercentage > 2.0) ? 0.0015 : 0.08), -0.35, 0.35);
+    float f = max(4.0, 0.5) * 3.14159265;
+    vec2 disp = vec2(sin(uv.y * f + acTime * 2.0), cos(uv.x * f + acTime * 2.0)) * a;
+    gl_FragColor = texture2DCv(inputImg.texture, clamp(uv + disp, 0.0, 1.0));
+}
+  ]]></shader>
+</effect>

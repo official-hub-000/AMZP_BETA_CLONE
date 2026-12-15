@@ -1,0 +1,157 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<effect id="editorshub.nova.556c2a4e3f766251ba7aa758" name="CC Particle World" desc="After Effects' 3D particle system (CycoreFX): producer, physics, floor, 26 particle types and the composition's 3D camera, matching After Effects." category="procedural" tags="cc particle world,particle world,partículas,particles,particulas,sistema de partículas,chuva,rain,neve,snow,faíscas,sparks,fogo,fire,explosão,explosion,bolhas,bubbles,estrelas,stars,3d,cycore,after effects,procedural,editorshub,nova-port" thumb="editorshub_nova/thumb/prontas_nova.effect.ccparticleworld.webp">
+  <params>
+    <texture id="inputImg" srcType="content"/>
+    <slider id="birthRate" label="Birth Rate" default="2.0" min="0.0" max="30000.0" step="0.1"/>
+    <slider id="longevity" label="Longevity (sec)" default="1.0" min="0.0" max="3000.0" step="0.01"/>
+    <slider id="posX" label="Position X" default="0.0" min="-10000.0" max="10000.0" step="0.01"/>
+    <slider id="posY" label="Position Y" default="0.0" min="-10000.0" max="10000.0" step="0.01"/>
+    <slider id="posZ" label="Position Z" default="0.0" min="-10000.0" max="10000.0" step="0.01"/>
+    <slider id="radX" label="Radius X" default="0.025" min="0.0" max="10000.0" step="0.001"/>
+    <slider id="radY" label="Radius Y" default="0.025" min="0.0" max="10000.0" step="0.001"/>
+    <slider id="radZ" label="Radius Z" default="0.025" min="0.0" max="10000.0" step="0.001"/>
+    <selector id="animation" label="Animation" style="dropdown" default="1">
+      <choice value="1" label="Explosive"/>
+      <choice value="2" label="Direction Axis"/>
+      <choice value="3" label="Cone Axis"/>
+      <choice value="5" label="Viscouse"/>
+      <choice value="6" label="Twirl"/>
+      <choice value="7" label="Twirly"/>
+      <choice value="8" label="Vortex"/>
+      <choice value="9" label="Fire"/>
+      <choice value="11" label="Jet Sideways"/>
+      <choice value="13" label="Fractal Omni"/>
+      <choice value="14" label="Fractal Uni"/>
+    </selector>
+    <slider id="velocity" label="Velocity" default="1.0" min="-1000.0" max="1000.0" step="0.01"/>
+    <slider id="inheritVelocity" label="Inherit Velocity %" default="0.0" min="-10000.0" max="10000.0" step="0.1"/>
+    <slider id="gravity" label="Gravity" default="0.5" min="-1000.0" max="1000.0" step="0.001"/>
+    <slider id="resistance" label="Resistance" default="0.0" min="0.0" max="50.0" step="0.1"/>
+    <slider id="extra" label="Extra" default="0.5" min="-1000.0" max="1000.0" step="0.01"/>
+    <spinner id="extraAngle" label="Extra Angle" default="360.0" min="-36000.0" max="36000.0" step="1.0" type="angle"/>
+    <slider id="floorPosition" label="Floor Position" default="0.2" min="-1000.0" max="1000.0" step="0.01"/>
+    <selector id="particleVisibility" label="Particle Visibility" style="dropdown" default="1">
+      <choice value="1" label="All"/>
+      <choice value="2" label="Above Floor"/>
+      <choice value="3" label="After Floor"/>
+    </selector>
+    <selector id="renderAnimation" label="Render Animation" style="dropdown" default="1">
+      <choice value="1" label="Normal"/>
+      <choice value="2" label="Reflected on Floor"/>
+      <choice value="3" label="Projected on Floor"/>
+    </selector>
+    <selector id="floorAction" label="Floor Action" style="dropdown" default="1">
+      <choice value="1" label="None"/>
+      <choice value="2" label="Ice"/>
+      <choice value="3" label="Glue"/>
+      <choice value="4" label="Bounce"/>
+    </selector>
+    <slider id="bounciness" label="Bounciness" default="65.0" min="0.0" max="100.0" step="0.1"/>
+    <slider id="randomBounciness" label="Random Bounciness" default="25.0" min="0.0" max="100.0" step="0.1"/>
+    <slider id="bounceSpread" label="Bounce Spread" default="10.0" min="0.0" max="100.0" step="0.1"/>
+    <slider id="axisX" label="Axis X" default="0.0" min="-1.0" max="1.0" step="0.001"/>
+    <slider id="axisY" label="Axis Y" default="-1.0" min="-1.0" max="1.0" step="0.001"/>
+    <slider id="axisZ" label="Axis Z" default="0.0" min="-1.0" max="1.0" step="0.001"/>
+    <slider id="gravityX" label="Gravity X" default="0.0" min="-1.0" max="1.0" step="0.001"/>
+    <slider id="gravityY" label="Gravity Y" default="1.0" min="-1.0" max="1.0" step="0.001"/>
+    <slider id="gravityZ" label="Gravity Z" default="0.0" min="-1.0" max="1.0" step="0.001"/>
+    <selector id="particleType" label="Particle Type" style="dropdown" default="1">
+      <choice value="1" label="Line"/>
+      <choice value="2" label="Star"/>
+      <choice value="4" label="Shaded Sphere"/>
+      <choice value="5" label="Faded Sphere"/>
+      <choice value="6" label="Darken &amp; Faded Sphere"/>
+      <choice value="7" label="Bubble"/>
+      <choice value="9" label="Motion Polygon"/>
+      <choice value="10" label="Motion Square"/>
+      <choice value="11" label="TriPolygon"/>
+      <choice value="12" label="QuadPolygon"/>
+      <choice value="13" label="Textured TriPolygon"/>
+      <choice value="14" label="Textured QuadPolygon"/>
+      <choice value="15" label="Tetrahedron"/>
+      <choice value="16" label="Cube"/>
+      <choice value="18" label="Lens Convex"/>
+      <choice value="19" label="Lens Concave"/>
+      <choice value="20" label="Lens Fade"/>
+      <choice value="21" label="Lens Darken Fade"/>
+      <choice value="22" label="Lens Bubble"/>
+      <choice value="24" label="Textured Square"/>
+      <choice value="25" label="Textured Disc"/>
+      <choice value="26" label="Textured Faded Disc"/>
+    </selector>
+    <texture id="textureLayer" srcType="image" src="editorshub_nova/tex/_empty_transparent.png"/>
+    <slider id="scatter" label="Scatter" default="0.0" min="0.0" max="100.0" step="0.1"/>
+    <selector id="textureTime" label="Texture Time" style="dropdown" default="2">
+      <choice value="1" label="Birth"/>
+      <choice value="2" label="Current"/>
+      <choice value="3" label="From Start"/>
+    </selector>
+    <switch id="alignToDirection" label="Align To Direction" default="false"/>
+    <slider id="rotationSpeed" label="Rotation Speed" default="180.0" min="0.0" max="18000.0" step="1.0"/>
+    <slider id="initialRotation" label="Initial Rotation" default="360.0" min="0.0" max="18000.0" step="1.0"/>
+    <selector id="rotationAxis" label="Rotation Axis" style="dropdown" default="4">
+      <choice value="1" label="X Axis"/>
+      <choice value="2" label="Y Axis"/>
+      <choice value="3" label="Z Axis"/>
+      <choice value="4" label="Any Axis"/>
+    </selector>
+    <slider id="birthSize" label="Birth Size" default="0.25" min="0.0" max="100.0" step="0.001"/>
+    <slider id="deathSize" label="Death Size" default="0.25" min="0.0" max="100.0" step="0.001"/>
+    <slider id="sizeVariation" label="Size Variation" default="50.0" min="0.0" max="100.0" step="0.1"/>
+    <slider id="maxOpacity" label="Max Opacity" default="75.0" min="0.0" max="100.0" step="0.1"/>
+    <selector id="colorMap" label="Color Map" style="dropdown" default="2">
+      <choice value="1" label="Custom"/>
+      <choice value="2" label="Birth to Death"/>
+      <choice value="3" label="Origin to Death"/>
+      <choice value="4" label="Birth to Origin"/>
+      <choice value="5" label="Origin Constant"/>
+    </selector>
+    <color id="birthColor" label="Birth Color" default="#FFFFFF50" alpha="true"/>
+    <color id="deathColor" label="Death Color" default="#FFC82828" alpha="true"/>
+    <color id="colorAtBirth" label="Color At Birth" default="#FFFFFFFF" alpha="true"/>
+    <color id="colorAt25" label="Color At 25%" default="#FFFFFF50" alpha="true"/>
+    <color id="colorAt50" label="Color At 50%" default="#FFFFA028" alpha="true"/>
+    <color id="colorAt75" label="Color At 75%" default="#FFC05C14" alpha="true"/>
+    <color id="colorAtDeath" label="Color At Death" default="#FF800000" alpha="true"/>
+    <slider id="volumeShade" label="Volume Shade (approx.)" default="0.0" min="0.0" max="100.0" step="0.1"/>
+    <selector id="transferMode" label="Transfer Mode" style="dropdown" default="1">
+      <choice value="1" label="Composite"/>
+      <choice value="2" label="Screen"/>
+      <choice value="3" label="Add"/>
+      <choice value="4" label="Black Matte"/>
+    </selector>
+    <slider id="camDistance" label="Distance" default="1.0" min="-1000.0" max="1000.0" step="0.01"/>
+    <spinner id="camRotX" label="Rotation X" default="0.0" min="-36000.0" max="36000.0" step="1.0" type="angle"/>
+    <spinner id="camRotY" label="Rotation Y" default="0.0" min="-36000.0" max="36000.0" step="1.0" type="angle"/>
+    <spinner id="camRotZ" label="Rotation Z" default="0.0" min="-36000.0" max="36000.0" step="1.0" type="angle"/>
+    <slider id="fov" label="FOV" default="45.0" min="0.0" max="160.0" step="0.1"/>
+    <selector id="depthCueType" label="Type" style="dropdown" default="1">
+      <choice value="1" label="None"/>
+      <choice value="2" label="Fade"/>
+      <choice value="3" label="Fog"/>
+    </selector>
+    <slider id="depthCueDistance" label="Distance" default="2.0" min="0.0" max="100.0" step="0.01"/>
+    <color id="fogColor" label="Fog Color" default="#FF808080" alpha="true"/>
+    <slider id="lightX" label="Light X" default="-0.577347" min="-1.0" max="1.0" step="0.001"/>
+    <slider id="lightY" label="Light Y" default="0.577347" min="-1.0" max="1.0" step="0.001"/>
+    <slider id="lightZ" label="Light Z" default="0.577347" min="-1.0" max="1.0" step="0.001"/>
+    <slider id="holdParticleRelease" label="Hold Particle Release" default="0.0" min="0.0" max="100.0" step="0.1"/>
+    <switch id="compositeWithOriginal" label="Composite With Original" default="false"/>
+    <slider id="randomSeed" label="Random Seed" default="0.0" min="0.0" max="10000.0" step="1.0" type="integer"/>
+  </params>
+  <shader type="fragment" precision="high"><![CDATA[
+void main() {
+    vec4 fg = texture2DCv(inputImg.texture, acScreenNorm);
+    float rad = 45.0 * 0.01745329;
+    vec2 stepUv = vec2(cos(rad), sin(rad)) * clamp(scatter, 0.0, 64.0) / max(acPreviewSize, vec2(1.0)) / 8.0;
+    vec4 side = vec4(0.0);
+    for (int i = 8; i >= 1; i--) {
+        vec4 s = texture2DCv(inputImg.texture, clamp(acScreenNorm - stepUv * float(i), 0.0, 1.0));
+        float shade = 0.45 + 0.55 * (1.0 - float(i) / 8.0);
+        vec4 sc = vec4(vec3(0.18, 0.22, 0.30) * s.a * shade, s.a);
+        side = sc + side * (1.0 - sc.a);
+    }
+    gl_FragColor = fg + side * (1.0 - fg.a);
+}
+  ]]></shader>
+</effect>

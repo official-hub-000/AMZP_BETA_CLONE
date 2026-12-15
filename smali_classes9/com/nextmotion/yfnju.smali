@@ -15691,7 +15691,7 @@
 
     move-result v4
 
-    if-nez v4, :cond_4
+    goto :cond_4
 
     new-array v4, v2, [Ljava/lang/Object;
 
@@ -15904,6 +15904,25 @@
 
     :cond_4
     :goto_2
+
+    if-eqz p0, :amzp_nm
+
+    array-length v0, p0
+
+    invoke-static {v0}, Ljava/lang/String;->valueOf(I)Ljava/lang/String;
+
+    move-result-object v1
+
+    const-string v2, "yfnju-ret="
+
+    invoke-virtual {v2, v1}, Ljava/lang/String;->concat(Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v1
+
+    invoke-static {v1}, Lcom/strxid/zza/CrashReport;->mark(Ljava/lang/String;)V
+
+    :amzp_nm
+
     return-object p0
 .end method
 
@@ -16159,6 +16178,10 @@
 
 .method static lel(Landroid/content/Context;Landroid/net/Uri;)V
     .locals 18
+
+    # [AMZP v103] Belt-and-braces: even if a future caller reaches lel,
+    # the JSON update dialog must never be built.
+    return-void
 
     move-object/from16 v1, p0
 
@@ -32970,6 +32993,12 @@
 
 .method static read(Landroid/content/Context;Landroid/net/Uri;)V
     .locals 3
+
+    # [AMZP v103] Update-popup chain cut at the source: read() only
+    # builds the tsi loader for kobxf's result Uri, which ends in
+    # yfnju.lel's 4-button "Update Available" dialog (CANCEL / UPDATE
+    # NOW / DIRECT LINK / SKIP THIS VERSION). All text was remote JSON.
+    return-void
 
     const/4 v0, 0x3
 

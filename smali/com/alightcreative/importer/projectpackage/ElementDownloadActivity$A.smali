@@ -127,7 +127,7 @@
 
     move-result-object p0
 
-    invoke-virtual {p0}, Landroid/app/Dialog;->show()V
+    invoke-static {p0}, Lcom/nextmotion/EditorsHubDialogs;->show(Landroid/app/Dialog;)V
 
     sget-object p0, Lkotlin/Unit;->INSTANCE:Lkotlin/Unit;
 

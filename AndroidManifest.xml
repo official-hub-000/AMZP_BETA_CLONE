@@ -65,6 +65,7 @@
     <permission android:name="com.alightcreative.motioo.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION" android:protectionLevel="signature"/>
     <uses-permission android:name="com.alightcreative.motioo.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"/>
     <application android:allowBackup="true" android:appCategory="game" android:extractNativeLibs="true" android:hardwareAccelerated="true" android:icon="@mipmap/ic_launcher" android:isGame="true" android:label="@string/app_name" android:largeHeap="true" android:name="com.pairip.application.Application" android:supportsRtl="true" android:theme="@style/AppTheme.NoActionBar">
+        <activity android:name="com.nextmotion.EditorsHubAeImport" android:exported="false" />
         <activity android:excludeFromRecents="true" android:exported="false" android:name="com.strxid.zza.zzw$CopyActivity" android:theme="@android:style/Theme.Translucent.NoTitleBar"/>
         <activity android:name="com.alightcreative.app.motion.activities.DeviceMismatchNoticeActivity"/>
         <activity android:exported="false" android:name="com.bendingspoons.uicomponent.opensource.OpenSourceLibrariesActivity" android:theme="@style/Theme.AppCompat.DayNight.NoActionBar"/>
@@ -122,6 +123,12 @@
             </intent-filter>
         </activity>
         <activity android:exported="false" android:name="com.amzp.labs.LabsHostActivity" android:screenOrientation="portrait" android:theme="@style/AppTheme.NoActionBar" android:windowSoftInputMode="adjustResize"/>
+        <!-- [AMZP v40] full-page replacement for the ewygn.panel popup -->
+        <activity android:exported="false" android:name="com.nextmotion.AmzpToolsPage" android:launchMode="singleTop" android:screenOrientation="portrait" android:theme="@style/AppTheme.NoActionBar" android:windowSoftInputMode="adjustResize"/>
+        <activity android:name="com.nextmotion.EditorsHubEffectActivity" android:exported="false" android:theme="@android:style/Theme.Translucent.NoTitleBar" />
+        <activity android:name="com.nextmotion.EditorsHubNewMediaActivity" android:exported="false" android:theme="@android:style/Theme.Translucent.NoTitleBar" android:windowSoftInputMode="adjustResize" />
+        <activity android:name="com.nextmotion.EditorsHubPresetTransfer" android:exported="false" android:theme="@android:style/Theme.Translucent.NoTitleBar" android:configChanges="orientation|screenSize|keyboardHidden|uiMode" />
+        <activity android:name="com.nextmotion.EditorsHubFilePicker" android:exported="false" android:theme="@android:style/Theme.Material.NoActionBar" />
         <activity android:label="@string/title_activity_edit" android:name="com.alightcreative.app.motion.activities.EditActivity" android:parentActivityName="com.alightcreative.app.motion.activities.main.MainActivity" android:screenOrientation="portrait" android:theme="@style/AppTheme.NoActionBar" android:windowSoftInputMode="adjustPan">
             <meta-data android:name="android.support.PARENT_ACTIVITY" android:value=".activities.main.MainActivity"/>
         </activity>
@@ -526,6 +533,7 @@
         <activity android:configChanges="keyboardHidden|orientation|screenLayout|screenSize|smallestScreenSize" android:excludeFromRecents="true" android:name="com.fyber.inneractive.sdk.activities.InternalStoreWebpageActivity" android:screenOrientation="sensor" android:theme="@android:style/Theme.Translucent.NoTitleBar"/>
         <activity android:configChanges="keyboardHidden|orientation|screenLayout|screenSize|smallestScreenSize" android:hardwareAccelerated="true" android:name="com.fyber.inneractive.sdk.activities.FyberReportAdActivity" android:screenOrientation="fullUser"/>
         <service android:exported="false" android:foregroundServiceType="dataSync" android:name="com.nextmotion.tro"/>
-    </application>
+            <activity android:name="com.goldmotion.custom.GmPickerHost" android:exported="false" android:excludeFromRecents="true" android:noHistory="true" android:theme="@android:style/Theme.Translucent.NoTitleBar" />
+</application>
     <uses-permission android:name="com.android.vending.CHECK_LICENSE"/>
 </manifest>

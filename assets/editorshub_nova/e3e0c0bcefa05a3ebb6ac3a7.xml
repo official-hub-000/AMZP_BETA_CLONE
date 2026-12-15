@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<effect id="editorshub.nova.e3e0c0bcefa05a3ebb6ac3a7" name="Stroke Color" desc="&quot;Overrides the layer's stroke color.&quot;" category="stylize" tags="drawing,stroke,color,vector,pop,drawing,editorshub,nova-port">
+  <params>
+    <texture id="inputImg" srcType="content"/>
+    <color id="color" label="Color" default="#FF2D1EF6" alpha="false"/>
+  </params>
+  <shader type="fragment" precision="high"><![CDATA[
+void main() {
+    vec4 c = texture2DCv(inputImg.texture, acScreenNorm);
+    gl_FragColor = vec4(color.rgb * c.a, c.a);
+}
+  ]]></shader>
+</effect>

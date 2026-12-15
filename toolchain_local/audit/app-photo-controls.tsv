@@ -1,0 +1,103 @@
+group	control	work	limit_or_note
+Top bar	Close / Android Back	Close the editor, or leave/cancel the active tool as handled by Back.	Committed draft retained; pending preview is not an editable layer.
+Top bar	Undo	Load the preceding committed PNG history state.	Eight states total; unavailable during active tool or worker operation.
+Top bar	Redo	Load the next committed history state.	A new commit discards the redo branch.
+Top bar	Dimensions / draft status	Show current image dimensions and save/busy state.	Status label, not a button.
+Top bar	Export PNG	Open Android create-document picker and save current flattened image.	Apply/cancel active tool first; PNG only.
+Top bar	Arrow / Apply	Commit active preview; on Home, start export.	Every commit flattens to a raster state.
+Home	Tools	Open crop/adjust/rotate/flip/resize menu.	Offline basic raster operations.
+Home	Effects	Open actual-photo filter thumbnail strip.	Nine choices including None.
+Home	Text	Start movable text overlay and text-entry sheet.	Rasterized on Apply.
+Home	Add photo	Choose an image to overlay with Android document picker.	Temporary overlay, not saved editable layer.
+Home	Fit	Open aspect-padding and background-color options.	Does not crop; constrained to 2048 edge.
+Home	Draw	Start pending marker/dotted/eraser strokes.	Separate temporary stroke buffer.
+Home	Shape	Insert a geometric overlay.	Six silhouettes.
+Home	Shape mask	Clip image with a geometric silhouette.	Not semantic subject selection or persistent layer mask.
+Home	Border	Configure raster border.	Width, color and opacity.
+Home	Callout	Start speech-bubble-style text overlay.	Uses text controls; flattened on Apply.
+Tool heading	Cancel	Discard current preview/strokes and return Home.	Committed image unchanged.
+Tool heading	Apply ✓	Render pending tool into new bitmap and save history.	Destroys object-level editability of that applied edit.
+Tools	Crop	Open draggable crop rectangle and aspect choices.	Corner dragging is free, even after preset selection.
+Tools	Adjust	Open brightness/contrast/saturation sliders.	Preview matrix until Apply.
+Tools	Rotate 90°	Rotate full image clockwise and commit.	No arbitrary full-image angle slider.
+Tools	Flip horizontal	Mirror full image left/right and commit.	Different from overlay rotation.
+Tools	Flip vertical	Reflect full image top/bottom and commit.	Raster operation.
+Tools	Resize	Enter output width and height.	Each dimension integer 1–2048; no aspect-lock control.
+Crop	Free	Reset crop rectangle to inset free selection.	Drag inside to move, corners to resize.
+Crop	Square	Initialize a centered 1:1 crop.	Can resize freely afterward.
+Crop	3:4	Initialize a centered portrait 3:4 crop.	Can resize freely afterward.
+Crop	4:3	Initialize a centered landscape 4:3 crop.	Can resize freely afterward.
+Crop	16:9	Initialize a centered widescreen crop.	Can resize freely afterward.
+Crop	9:16	Initialize a centered vertical crop.	Can resize freely afterward.
+Adjust	Brightness	Offset brightness using a color matrix.	Slider 0–200 maps to −1…1, default 0 offset.
+Adjust	Contrast	Scale contrast around the matrix pivot.	Slider 0–200 maps to 0…2, default 1.
+Adjust	Saturation	Scale color saturation.	Slider 0–200 maps to 0…2, default 1.
+Effects	None	Use identity color matrix / no filter.	One of nine choices, not a ninth nonidentity effect.
+Effects	Vivid	Apply stronger color/contrast look.	See PhotoMath matrix for exact coefficients.
+Effects	Fade	Apply softened/faded tonal look.	See PhotoMath matrix for exact coefficients.
+Effects	Warm	Apply warm color matrix.	Not white-balance RAW development.
+Effects	Cool	Apply cool color matrix.	Not white-balance RAW development.
+Effects	Sepia	Apply sepia tone matrix.	Preview uses the open photo.
+Effects	Mono	Apply monochrome matrix.	Preview uses the open photo.
+Effects	Noir	Apply stronger monochrome look.	Preview uses the open photo.
+Effects	Invert	Invert color channels.	Preview uses the open photo.
+Effect category	SIMPLE	Show all nine thumbnail choices.	Category filter only; does not add effects.
+Effect category	FX	Show None, Vivid, Fade, Sepia and Invert.	Category membership is explicit index filtering.
+Effect category	B&W	Show None, Mono and Noir.	Category filter only.
+Effect category	COLORS	Show None, Warm, Cool, Sepia and Invert.	Category filter only.
+Text	Edit text	Open editable text sheet.	Input length capped at 500 characters; max visible lines setting 4.
+Text	Use text	Apply text-entry content to pending text/callout preview.	Does not yet commit the photo.
+Text	Font	Open five system typeface families and weight toggle.	Not a downloadable font catalog in Photo.
+Text	Stroke	Toggle stroked/outlined text rendering.	Basic toggle, not full typography stroke settings.
+Text	Shadow	Toggle text shadow.	Basic toggle, not a layered live style.
+Font	sans-serif	Use Android sans-serif family.	Regular or bold toggle.
+Font	serif	Use Android serif family.	Actual glyph/font fallback determined by Android.
+Font	monospace	Use Android monospace family.	Actual font determined by Android.
+Font	cursive	Use Android cursive family.	Actual font determined by Android.
+Font	sans-serif-condensed	Use Android condensed sans-serif family.	Actual font determined by Android.
+Font	Use bold weight / Use regular weight	Toggle pending text weight.	Dynamic label reflects current weight.
+Overlay	Color	Open color swatches and six-digit HEX entry.	Not shown for shape-mask mode.
+Overlay	Rotate +15°	Rotate current overlay by another 15 degrees.	Wraps around 360 degrees.
+Overlay	Size	Set pending overlay scale.	Slider 0–100 maps to 0.1…1.1 before gesture scaling.
+Overlay	Opacity	Set overlay alpha.	Slider 0–100 maps to 0…1.
+Overlay gesture	Drag	Move pending overlay within the photo view.	Not a persistent layer transform after Apply.
+Overlay gesture	Pinch	Scale pending overlay.	Gesture clamps scale to 0.05…2; touch handling not phone tested.
+Shape / mask	Circle	Use circle geometry for overlay or clipping mask.	Same six-name chooser serves both modes.
+Shape / mask	Rectangle	Use rectangle geometry.	Flattened on Apply.
+Shape / mask	Rounded	Use rounded rectangle geometry.	Flattened on Apply.
+Shape / mask	Triangle	Use triangle geometry.	Flattened on Apply.
+Shape / mask	Heart	Use heart geometry.	Flattened on Apply.
+Shape / mask	Star	Use star geometry.	Flattened on Apply.
+Draw	Color	Choose color for new strokes.	Eight swatches or #RRGGBB.
+Draw	Marker	Select solid stroke drawing.	Not pressure-sensitive painting; at most 500 pending strokes before Apply.
+Draw	Dotted	Select dotted stroke drawing.	Not a general brush-tip library.
+Draw	Eraser	Clear pixels from pending drawing bitmap.	Does not constitute underlying-photo/background removal.
+Draw	Clear strokes	Remove all pending strokes.	Committed photo unchanged until Apply.
+Draw	Brush width	Set width for subsequent strokes.	0–100 slider maps to normalized max(0.002, value/1000); initial 0.018; actual stroke width uses image width.
+Draw	Brush opacity	Set alpha for subsequent strokes.	0–100 slider maps to 0…1.
+Border	Color	Choose border color.	Uses shared color sheet.
+Border	Border width	Set normalized border thickness.	0–150 slider maps to 0…0.15; initial 0.02.
+Border	Opacity	Set border alpha.	0–100 slider maps to 0…1.
+Fit	Choose background color	Open shared color picker before choosing fit ratio.	Solid fill color.
+Fit	Transparent background	Use transparent padding and reopen fit choices.	PNG preserves alpha.
+Fit	Square 1:1	Pad canvas to square without cropping.	2048 maximum edge may downscale content.
+Fit	Portrait 3:4	Pad canvas to portrait 3:4.	2048 maximum edge may downscale content.
+Fit	Portrait 9:16	Pad canvas to vertical 9:16.	2048 maximum edge may downscale content.
+Fit	Landscape 4:3	Pad canvas to landscape 4:3.	2048 maximum edge may downscale content.
+Fit	Landscape 16:9	Pad canvas to widescreen 16:9.	2048 maximum edge may downscale content.
+Resize	Width (px)	Enter desired raster width.	Four-character numeric field; validated 1–2048.
+Resize	Height (px)	Enter desired raster height.	Independent dimensions; may change aspect ratio.
+Resize	Resize action	Resample and commit requested dimensions.	Validation errors shown by message.
+Color	White #FFFFFF	Set active ink to white.	Applies to relevant future preview/strokes/background.
+Color	Black #000000	Set active ink to black.	Shared active ink state.
+Color	Lime #B8FF3D	Set active ink to lime.	Shared active ink state.
+Color	Teal #1ED6B1	Set active ink to teal.	Shared active ink state.
+Color	Purple #7C62FF	Set active ink to purple.	Shared active ink state.
+Color	Red #FF6B6B	Set active ink to red.	Shared active ink state.
+Color	Gold #FFC53D	Set active ink to gold.	Shared active ink state.
+Color	Cyan #4DD0E1	Set active ink to cyan.	Shared active ink state.
+Color	HEX field / Use HEX color	Validate and set a six-digit hexadecimal RGB color.	Requires # followed by exactly six hex digits; no alpha entry.
+Drafts	Saved photo drafts	List valid UUID draft folders by modification time.	Shows date/time; not a complete project library with rename/delete/folders.
+Drafts	Photo · date row	Open selected saved raster draft/history.	App-private files must still exist.
+Recovery UI	Try opening again	Retry loading image/draft after open failure.	Only shown when image could not be loaded.
+Recovery UI	Close	Exit after image-load failure.	Does not repair corrupt draft files.

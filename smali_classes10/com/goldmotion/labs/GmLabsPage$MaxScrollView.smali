@@ -63,6 +63,9 @@
     move-result p2
 
     .line 472
+    invoke-static {p0, p2}, Lcom/nextmotion/EditorsHubLabsLayout;->propertyHeight(Landroid/view/View;I)I
+    move-result p2
+
     invoke-super {p0, p1, p2}, Landroid/widget/ScrollView;->onMeasure(II)V
 
     return-void

@@ -10,7 +10,11 @@
 
 # direct methods
 .method static constructor <clinit>()V
-    .locals 0
+    .locals 1
+
+    const/4 v0, 0x1
+
+    sput-boolean v0, Liy/et;->hUw:Z
 
     return-void
 .end method
@@ -29,6 +33,12 @@
 
 .method private static final E(Landroid/content/Context;Lzh/XSt;LPG/V;LTV/n;LVbv/c;JLcom/google/android/gms/tasks/Task;)Lkotlin/Unit;
     .locals 17
+
+    # [AMZP v124] User-requested update-notice suppression.
+    sget-object v0, Lkotlin/Unit;->INSTANCE:Lkotlin/Unit;
+
+    return-object v0
+
 
     move-object/from16 v1, p0
 
@@ -1075,6 +1085,10 @@
 
 .method public static final l(Landroid/content/Context;LVbv/c;Lzh/XSt;LPG/V;LTV/n;)V
     .locals 35
+
+    # [AMZP v124] User-requested update-notice suppression.
+    return-void
+
 
     move-object/from16 v1, p0
 

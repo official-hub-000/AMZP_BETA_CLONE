@@ -2270,6 +2270,8 @@
 
     check-cast v3, Landroid/app/AlertDialog;
 
+    invoke-static {v3}, Lcom/nextmotion/EditorsHubDialogs;->style(Landroid/app/Dialog;)V
+
     aput-object v3, v0, v2
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_0

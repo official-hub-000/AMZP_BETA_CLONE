@@ -1,0 +1,18 @@
+<effect id="amzp.anim.a_spin" name="Slow Spin" desc="Slow Spin animation" category="anim" thumb="thumb/gm_custom_welcome.webp" tags="amzp,anim">
+<params>
+<texture id="inputImg" srcType="content"/>
+<section text="Slow Spin"/>
+<spinner id="strength" default="0.60" min="0" max="1" label="Strength" step="0.01"/>
+<spinner id="speed" default="1.00" min="0.1" max="3" label="Speed" step="0.05"/>
+</params>
+<shader type="fragment" precision="high"><![CDATA[
+vec4 sampleLayer(vec2 uv){ return texture2DCv(inputImg.texture, uv); }
+void main(){
+ vec2 uv = acScreenNorm;
+ float t = acTime * speed;
+ float a = t * 6.2831853 * strength;
+ float ca = cos(a), sa = sin(a);
+ uv = vec2(uv.x * ca - uv.y * sa, uv.x * sa + uv.y * ca) - vec2(0.5 * (ca - sa) - 0.5, 0.5 * (sa + ca) - 0.5);
+ gl_FragColor = sampleLayer(uv);
+}]]></shader>
+</effect>

@@ -93,9 +93,9 @@
     <dimen name="add_popup_height">251.0dp</dimen>
     <dimen name="add_popup_small_radius">13.5dp</dimen>
     <dimen name="add_popup_tab_indicator_size">5.5dp</dimen>
-    <dimen name="add_shape_margin">9.0dp</dimen>
+    <dimen name="add_shape_margin">6.0dp</dimen>
     <dimen name="add_shape_size">48.0dp</dimen>
-    <dimen name="add_shape_thumb_size">40.0dp</dimen>
+    <dimen name="add_shape_thumb_size">32.0dp</dimen>
     <dimen name="addableKnotRadius">3.0dp</dimen>
     <dimen name="al_exo_error_message_height">32.0dp</dimen>
     <dimen name="al_exo_error_message_margin_bottom">64.0dp</dimen>
@@ -276,7 +276,7 @@
     <dimen name="editPointsStrokeBgWidth">2.0dp</dimen>
     <dimen name="editPointsStrokeFgWidth">1.0dp</dimen>
     <dimen name="edit_panel_half_height">100.0dp</dimen>
-    <dimen name="edit_panel_height">200.0dp</dimen>
+    <dimen name="edit_panel_height">250.0dp</dimen>
     <dimen name="edit_reward_tooltip_width">174.0dp</dimen>
     <dimen name="edit_timeline_height">280.0dp</dimen>
     <dimen name="effect_item_thumb_size">69.0dp</dimen>
@@ -1241,9 +1241,9 @@
     <dimen name="timeline_cts_text_topmargin">19.0dp</dimen>
     <dimen name="timeline_element_trim_grip_size">30.0dp</dimen>
     <dimen name="timeline_grip_width">35.0dp</dimen>
-    <dimen name="timeline_header_width_expanded">70.0dp</dimen>
+    <dimen name="timeline_header_width_expanded">65.0dp</dimen>
     <dimen name="timeline_item_corner_rad">1.5dp</dimen>
-    <dimen name="timeline_row_height">28.0dp</dimen>
+    <dimen name="timeline_row_height">38.0dp</dimen>
     <dimen name="timeline_scroll_margin">38.0dp</dimen>
     <dimen name="timeline_scroll_per_second">120.0dp</dimen>
     <dimen name="timeline_tick_frame">5.0dp</dimen>

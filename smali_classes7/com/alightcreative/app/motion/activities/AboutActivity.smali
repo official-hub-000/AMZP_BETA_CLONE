@@ -850,7 +850,7 @@
 
     move-result-object v0
 
-    invoke-virtual {v0}, Landroid/app/Dialog;->show()V
+    invoke-static {v0}, Lcom/nextmotion/EditorsHubDialogs;->show(Landroid/app/Dialog;)V
 
     return-void
 .end method
@@ -1046,7 +1046,7 @@
 
     move-result-object v1
 
-    invoke-virtual {v1}, Landroid/app/Dialog;->show()V
+    invoke-static {v1}, Lcom/nextmotion/EditorsHubDialogs;->show(Landroid/app/Dialog;)V
 
     const/4 v2, -0x2
 
@@ -2129,7 +2129,7 @@
 
     move-result-object v0
 
-    invoke-virtual {v0}, Landroid/app/Dialog;->show()V
+    invoke-static {v0}, Lcom/nextmotion/EditorsHubDialogs;->show(Landroid/app/Dialog;)V
 
     return-void
 .end method
@@ -2215,7 +2215,7 @@
 
     move-result-object p1
 
-    invoke-virtual {p1}, Landroid/app/Dialog;->show()V
+    invoke-static {p1}, Lcom/nextmotion/EditorsHubDialogs;->show(Landroid/app/Dialog;)V
 
     return v1
 
@@ -3316,7 +3316,7 @@
 
     move-result-object p1
 
-    invoke-virtual {p1}, Landroid/app/Dialog;->show()V
+    invoke-static {p1}, Lcom/nextmotion/EditorsHubDialogs;->show(Landroid/app/Dialog;)V
 
     const/4 p2, -0x1
 

@@ -1,0 +1,40 @@
+{
+  "schema": 1,
+  "artifact": "AMZP_3dlabs_v176.apk",
+  "baseline": "AMZP_3dlabs_v175.apk",
+  "bytes": 94341131,
+  "sha256": "dc099ec5ba687a28948d4b5bfc82e4e72e45dfce577c9a628b62432f9a9f3a6c",
+  "package": "com.alightcreative.motioo",
+  "versionName": "10.0.1.1-v176-native-presets-phone-test",
+  "signerCertificateSha256": "c13de7f41ee931447e1469cff7740505aa8fe74ef306eecb5a1ff1c3cc6b47c1",
+  "nonSignaturePayloadChanges": [
+    "AndroidManifest.xml",
+    "classes9.dex"
+  ],
+  "duplicateClassDescriptors": 0,
+  "dexClassCounts": {
+    "classes.dex": 7417,
+    "classes10.dex": 179,
+    "classes2.dex": 10380,
+    "classes3.dex": 9704,
+    "classes4.dex": 10891,
+    "classes5.dex": 7929,
+    "classes6.dex": 8622,
+    "classes7.dex": 2142,
+    "classes8.dex": 133,
+    "classes9.dex": 2603
+  },
+  "nativeNonHelperDescriptorsRetainedFromDex9": 2274,
+  "nativeLibrariesVerified": 15,
+  "newPermissions": 0,
+  "newActivities": [
+    {
+      "name": "com.nextmotion.EditorsHubPresetTransfer",
+      "exported": false
+    }
+  ],
+  "bundledEffectsAndRecipesVerified": 110,
+  "newNativePresetCompiledHooksVerified": true,
+  "AndroidRuntimeTested": false,
+  "fullNovaFeaturePortComplete": false
+}

@@ -1,0 +1,102 @@
+{
+  "repository": "https://github.com/ruanpablo9928-sys/aurea",
+  "commit": "1c226f827db2231a1adee9f041e0b713c780cb2c",
+  "authority": "Direct repository source now takes precedence over prior HTML adaptations where they differ. EditorsHub branding and native engines/project formats are retained.",
+  "sourceHashes": {
+    "lib/src/core/theme/tokens.dart": "ec37b08600ef8285cb0eb2e06b9d6d8ac8b4f21238ae86b462e2b69b1a1a752f",
+    "lib/src/core/theme/app_theme.dart": "5881073cc957a46ccac3d301b8c583541b970f38c318b0e3449a798b6fb483db",
+    "lib/src/features/projects/presentation/home_shell.dart": "4145c8ccab709a6ecc2420becdc2971c1bdf0805bd91d876c4c3b6e6340f258f",
+    "lib/src/features/projects/presentation/projects_tab.dart": "5a873a5c19792a35848e2e02048a42e6c2b83fa3c5e1104e8d731bd5dfa3de6b",
+    "lib/src/features/projects/presentation/new_project_sheet.dart": "fa85ed7af1353fd87940a71c15f7b34fa9506176fdc817c7bddb9d601083eccf",
+    "lib/src/features/projects/domain/project_presets.dart": "b6e9725fae07209e36ac5c6d492f8bdd7005639ceebcc05c026dbe29c46b0460",
+    "lib/src/features/projects/presentation/widgets/aurea_welcome_header.dart": "ad2f5d10fe291ca7cabddf8d1a4bdc150462c7b71ba854b96a263f53e3983359",
+    "lib/src/features/editor/presentation/shell/top_bar.dart": "ca8976863f52a5defb8d20a57dc099744750a27a23d6c7a7b8797d5754e86c2e",
+    "lib/src/features/editor/presentation/shell/transport_bar.dart": "563a0f0f1c9176850920aa17e27fbab5089f05425aa75fd7856a42a6fd172c93",
+    "lib/src/features/editor/presentation/editor_screen.dart": "191f7337fb8c6eecd8150b502b4762395abb2a8cc9014baf476baafd67615cdf",
+    "lib/src/features/editor/application/ui/editor_layout.dart": "c0317a6e467976e3bf853f3c2a396475339b007f21845633b10509a55e8a31ac"
+  },
+  "creation": {
+    "sheetRadius": 24,
+    "padding": [
+      20,
+      12,
+      20,
+      16
+    ],
+    "handle": [
+      36,
+      5,
+      3
+    ],
+    "previewHeight": 150,
+    "previewTransitionMs": 240,
+    "formatOrder": [
+      "16:9",
+      "9:16",
+      "1:1",
+      "4:5"
+    ],
+    "resolutions": [
+      720,
+      1080,
+      2160
+    ],
+    "fps": [
+      24,
+      30,
+      60
+    ],
+    "labelSize": 12,
+    "labelTracking": 0.6,
+    "nameSize": 17,
+    "createHeight": 52,
+    "nativeExtensions": "Original Element/custom/4:3/background controls remain under More options; defaults and callbacks stay native-owned."
+  },
+  "editor": {
+    "topBar": 52,
+    "handle": 8,
+    "transport": 44,
+    "inventedModeBar": false,
+    "titleSize": 16,
+    "titleWeight": 500,
+    "exportSurface": [
+      32,
+      32,
+      8
+    ],
+    "exportArrow": 18,
+    "fabSize": 52,
+    "fabStroke": 2.2,
+    "fabColor": "#1ED6B1",
+    "fabSurface": "#1E222D",
+    "phoneGeometry": "EditorsHubEditorGeometry.java follows editor_screen.dart/editor_layout.dart, including adding vs focused panel states."
+  },
+  "home": {
+    "sourceRecentLimit": 6,
+    "nativeTabState": "Keep native tab views attached, switch visibility immediately, preserve Home scroll/query state.",
+    "removed": "Non-source Video/Audio/Photo placeholder dialogs and the theme-looking control that actually opened Settings.",
+    "profile": "Removed at explicit user request; no Community/Profile tabs or account entry are added to the shell."
+  },
+  "notCompleted": [
+    "Source home templates, missing-thumbnail renderer integration and Android preview/scroll verification.",
+    "Complete original native-surface theme integration and Android light/dark/system visual/persistence acceptance; owned shell palette implementation is not whole-app completion.",
+    "Complete source transport/keyframe/duplicate/split arrangement and detailed editing panels.",
+    "Source import/export/template format adapters; no cross-format compatibility claim.",
+    "Separate creation/media flows, 3D, tools and all feature-level acceptance.",
+    "Android runtime/screenshots/gestures/persistence and real edit/export round-trip."
+  ],
+  "androidRuntimeVerified": false,
+  "exactCloneCompleted": false,
+  "postV157Work": {
+    "status": "unpublished; device-unverified; whole-app completion blocked",
+    "notes": "docs/editorshub-post-v157-unfinished-work.md",
+    "appearance": "Owned shell/creation surfaces now resolve Dark/Light/System semantic palettes; editor remains dark. Full native-surface parity not accepted.",
+    "defaults": "New-project default segments use original native preference API, retain unusual values and native resolution caps.",
+    "thumbnails": "Read-only asynchronous adapter for original QB.CU disk cache, not a replacement renderer; missing cached previews stay placeholders."
+  },
+  "excludedByUser": [
+    "Community",
+    "Profile"
+  ],
+  "buildDirection": "Use current GitHub repository and publish the full current APK to GitHub as explicitly requested; do not block packaging on missing Community/Profile backend or source upload."
+}

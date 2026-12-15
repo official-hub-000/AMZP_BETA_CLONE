@@ -1,0 +1,276 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<effect id="editorshub.nova.d2ab54f2b13789ae8f2d2e58" name="Toji Skexnxxsplexusparticle" desc="" category="other" tags="utility,editorshub,nova-port">
+  <params>
+    <slider id="ITER" label="Iteration" default="8.0" min="0.0" max="20.0" step="1.0" type="integer"/>
+    <switch id="autop" label="Auto Progress" default="true"/>
+    <switch id="autob" label="Auto Blink" default="true"/>
+    <spinner id="progressb" label="Progress" default="2.0" min="0.0" max="100.0" step="0.01" type="percent"/>
+    <spinner id="progressc" label="Blink" default="1.0" min="0.0" max="100.0" step="0.01" type="percent"/>
+    <switch id="autor" label="Auto Rotation" default="false"/>
+    <switch id="autos" label="Auto Zoom" default="false"/>
+    <spinner id="progressa" label="Evolution" default="4.0" min="0.0" max="100.0" step="0.01" type="percent"/>
+    <spinner id="scale" label="Scale" default="0.5" min="0.2" max="10.0" step="0.01" type="percent"/>
+    <spinner id="angle" label="Rotate" default="0.0" min="-3600.0" max="3600.0" step="0.5" type="angle"/>
+    <point id="position" label="Offset" default="0.5,0.5" type="layer"/>
+    <point id="stretch" label="Stretch" default="1.0,1.0" type="layer" min="0.01,0.01" max="10,10" step="0.01,0.01"/>
+    <spinner id="bright" label="Brightness" default="1.0" min="1.0" max="3.0" step="0.01" type="percent"/>
+    <spinner id="alpha" label="Alpha" default="1.0" min="0.0" max="1.0" step="0.01" type="percent"/>
+    <color id="color1" label="Color BG" default="#FF000000" alpha="true"/>
+    <color id="color2" label="Color FG" default="#FFFFFFFF" alpha="true"/>
+    <selector id="blendMode" label="Blending Mode" style="radio" default="2">
+      <choice value="0" label="NORMAL"/>
+      <choice value="1" label="MULTIPLY"/>
+      <choice value="2" label="SCREEN"/>
+    </selector>
+    <texture id="inputImg" srcType="content"/>
+    <texture id="xcipher" srcType="buffer"/>
+  </params>
+  <passes>
+    <pass target="xcipher"/>
+    <pass/>
+  </passes>
+  <script><![CDATA[
+
+
+        function animate(env,el,p) {
+            let groups = [];
+            groups.push(0);
+            el.shaderGroups = groups;
+            return el;
+        }
+
+    
+  ]]></script>
+  <shader type="fragment" precision="high"><![CDATA[
+#define NV_LEVE 1
+
+int _nv_min(int a, int b) { return a < b ? a : b; }
+ivec2 _nv_min(ivec2 a, ivec2 b) { return ivec2(a.x < b.x ? a.x : b.x, a.y < b.y ? a.y : b.y); }
+ivec2 _nv_min(ivec2 a, int b) { return ivec2(a.x < b ? a.x : b, a.y < b ? a.y : b); }
+ivec3 _nv_min(ivec3 a, ivec3 b) { return ivec3(a.x < b.x ? a.x : b.x, a.y < b.y ? a.y : b.y, a.z < b.z ? a.z : b.z); }
+ivec3 _nv_min(ivec3 a, int b) { return ivec3(a.x < b ? a.x : b, a.y < b ? a.y : b, a.z < b ? a.z : b); }
+ivec4 _nv_min(ivec4 a, ivec4 b) { return ivec4(a.x < b.x ? a.x : b.x, a.y < b.y ? a.y : b.y, a.z < b.z ? a.z : b.z, a.w < b.w ? a.w : b.w); }
+ivec4 _nv_min(ivec4 a, int b) { return ivec4(a.x < b ? a.x : b, a.y < b ? a.y : b, a.z < b ? a.z : b, a.w < b ? a.w : b); }
+float _nv_min(float a, float b) { return min(a, b); }
+vec2 _nv_min(vec2 a, vec2 b) { return min(a, b); }
+vec2 _nv_min(vec2 a, float b) { return min(a, b); }
+vec3 _nv_min(vec3 a, vec3 b) { return min(a, b); }
+vec3 _nv_min(vec3 a, float b) { return min(a, b); }
+vec4 _nv_min(vec4 a, vec4 b) { return min(a, b); }
+vec4 _nv_min(vec4 a, float b) { return min(a, b); }
+
+int _nv_max(int a, int b) { return a > b ? a : b; }
+ivec2 _nv_max(ivec2 a, ivec2 b) { return ivec2(a.x > b.x ? a.x : b.x, a.y > b.y ? a.y : b.y); }
+ivec2 _nv_max(ivec2 a, int b) { return ivec2(a.x > b ? a.x : b, a.y > b ? a.y : b); }
+ivec3 _nv_max(ivec3 a, ivec3 b) { return ivec3(a.x > b.x ? a.x : b.x, a.y > b.y ? a.y : b.y, a.z > b.z ? a.z : b.z); }
+ivec3 _nv_max(ivec3 a, int b) { return ivec3(a.x > b ? a.x : b, a.y > b ? a.y : b, a.z > b ? a.z : b); }
+ivec4 _nv_max(ivec4 a, ivec4 b) { return ivec4(a.x > b.x ? a.x : b.x, a.y > b.y ? a.y : b.y, a.z > b.z ? a.z : b.z, a.w > b.w ? a.w : b.w); }
+ivec4 _nv_max(ivec4 a, int b) { return ivec4(a.x > b ? a.x : b, a.y > b ? a.y : b, a.z > b ? a.z : b, a.w > b ? a.w : b); }
+float _nv_max(float a, float b) { return max(a, b); }
+vec2 _nv_max(vec2 a, vec2 b) { return max(a, b); }
+vec2 _nv_max(vec2 a, float b) { return max(a, b); }
+vec3 _nv_max(vec3 a, vec3 b) { return max(a, b); }
+vec3 _nv_max(vec3 a, float b) { return max(a, b); }
+vec4 _nv_max(vec4 a, vec4 b) { return max(a, b); }
+vec4 _nv_max(vec4 a, float b) { return max(a, b); }
+
+int _nv_clamp(int x, int lo, int hi) { return x < lo ? lo : (x > hi ? hi : x); }
+ivec2 _nv_clamp(ivec2 x, ivec2 lo, ivec2 hi) { return _nv_min(_nv_max(x, lo), hi); }
+ivec2 _nv_clamp(ivec2 x, int lo, int hi) { return _nv_min(_nv_max(x, lo), hi); }
+ivec3 _nv_clamp(ivec3 x, ivec3 lo, ivec3 hi) { return _nv_min(_nv_max(x, lo), hi); }
+ivec3 _nv_clamp(ivec3 x, int lo, int hi) { return _nv_min(_nv_max(x, lo), hi); }
+ivec4 _nv_clamp(ivec4 x, ivec4 lo, ivec4 hi) { return _nv_min(_nv_max(x, lo), hi); }
+ivec4 _nv_clamp(ivec4 x, int lo, int hi) { return _nv_min(_nv_max(x, lo), hi); }
+float _nv_clamp(float x, float lo, float hi) { return clamp(x, lo, hi); }
+vec2 _nv_clamp(vec2 x, vec2 lo, vec2 hi) { return clamp(x, lo, hi); }
+vec2 _nv_clamp(vec2 x, float lo, float hi) { return clamp(x, lo, hi); }
+vec3 _nv_clamp(vec3 x, vec3 lo, vec3 hi) { return clamp(x, lo, hi); }
+vec3 _nv_clamp(vec3 x, float lo, float hi) { return clamp(x, lo, hi); }
+vec4 _nv_clamp(vec4 x, vec4 lo, vec4 hi) { return clamp(x, lo, hi); }
+vec4 _nv_clamp(vec4 x, float lo, float hi) { return clamp(x, lo, hi); }
+
+int _nv_abs(int x) { return x < 0 ? -x : x; }
+ivec2 _nv_abs(ivec2 x) { return ivec2(_nv_abs(x.x), _nv_abs(x.y)); }
+ivec3 _nv_abs(ivec3 x) { return ivec3(_nv_abs(x.x), _nv_abs(x.y), _nv_abs(x.z)); }
+ivec4 _nv_abs(ivec4 x) { return ivec4(_nv_abs(x.x), _nv_abs(x.y), _nv_abs(x.z), _nv_abs(x.w)); }
+float _nv_abs(float x) { return abs(x); }
+vec2 _nv_abs(vec2 x) { return abs(x); }
+vec3 _nv_abs(vec3 x) { return abs(x); }
+vec4 _nv_abs(vec4 x) { return abs(x); }
+
+float _nv_mix(float a, float b, float t) { return mix(a, b, t); }
+float _nv_mix(float a, float b, bool t) { return t ? b : a; }
+int _nv_mix(int a, int b, bool t) { return t ? b : a; }
+bool _nv_mix(bool a, bool b, bool t) { return t ? b : a; }
+vec2 _nv_mix(vec2 a, vec2 b, float t) { return mix(a, b, t); }
+vec2 _nv_mix(vec2 a, vec2 b, vec2 t) { return mix(a, b, t); }
+vec2 _nv_mix(vec2 a, vec2 b, bvec2 t) { return vec2(t.x ? b.x : a.x, t.y ? b.y : a.y); }
+vec2 _nv_mix(vec2 a, vec2 b, bool t) { return t ? b : a; }
+ivec2 _nv_mix(ivec2 a, ivec2 b, bvec2 t) { return ivec2(t.x ? b.x : a.x, t.y ? b.y : a.y); }
+ivec2 _nv_mix(ivec2 a, ivec2 b, bool t) { return t ? b : a; }
+vec3 _nv_mix(vec3 a, vec3 b, float t) { return mix(a, b, t); }
+vec3 _nv_mix(vec3 a, vec3 b, vec3 t) { return mix(a, b, t); }
+vec3 _nv_mix(vec3 a, vec3 b, bvec3 t) { return vec3(t.x ? b.x : a.x, t.y ? b.y : a.y, t.z ? b.z : a.z); }
+vec3 _nv_mix(vec3 a, vec3 b, bool t) { return t ? b : a; }
+ivec3 _nv_mix(ivec3 a, ivec3 b, bvec3 t) { return ivec3(t.x ? b.x : a.x, t.y ? b.y : a.y, t.z ? b.z : a.z); }
+ivec3 _nv_mix(ivec3 a, ivec3 b, bool t) { return t ? b : a; }
+vec4 _nv_mix(vec4 a, vec4 b, float t) { return mix(a, b, t); }
+vec4 _nv_mix(vec4 a, vec4 b, vec4 t) { return mix(a, b, t); }
+vec4 _nv_mix(vec4 a, vec4 b, bvec4 t) { return vec4(t.x ? b.x : a.x, t.y ? b.y : a.y, t.z ? b.z : a.z, t.w ? b.w : a.w); }
+vec4 _nv_mix(vec4 a, vec4 b, bool t) { return t ? b : a; }
+ivec4 _nv_mix(ivec4 a, ivec4 b, bvec4 t) { return ivec4(t.x ? b.x : a.x, t.y ? b.y : a.y, t.z ? b.z : a.z, t.w ? b.w : a.w); }
+ivec4 _nv_mix(ivec4 a, ivec4 b, bool t) { return t ? b : a; }
+
+mat2 rot2m(float a){
+        
+	float s = sin(a);
+	float c = cos(a);
+	
+	return mat2(c, -s, s, c);
+    }
+    
+    vec2 l2s( vec2 v ) {
+        return (vec4(v,0.,1.)*acLayerToScreen).xy;
+    }
+    
+    
+    
+   #define S(a,b,t) smoothstep(a,b,t)
+    
+    float DistLine(vec2 p, vec2 a, vec2 b) {
+        vec2 pa = p-a;
+        vec2 ba = b-a;
+        float t = _nv_clamp(dot(pa, ba)/dot(ba, ba), 0., 1.);
+        return length(pa-ba*t);
+    }
+    
+    float N21(vec2 p) {
+        p = fract(p*vec2(233.34, 851.73));
+        p += dot(p, p+23.45);
+        return fract(p.x*p.y);
+    }
+    
+    vec2 N22(vec2 p) {
+        float n = N21(p);
+        return vec2(n, N21(p+n));
+    }
+    
+    vec2 GetPos (vec2 id, vec2 offs) {
+        float xnxx = autop? progressb + (acTime*2.0) : progressb;
+        vec2 n = N22(id+offs) * xnxx;
+         
+        
+        return offs+sin(n)*.4;
+    }
+    
+    float Line(vec2 p, vec2 a, vec2 b) {
+        float d = DistLine(p,a,b);  
+        float m = S(.03,.01,d);  
+        float d2 = length(a-b);
+        m *= S(1.2, .8, d2)*.5+S(.05,.03, _nv_abs(d2-.75));  
+        return m;
+    }
+    
+    float Layer (vec2 uv) {
+        float m = 0.0;
+        vec2 gv = fract(uv)-.5;
+        vec2 id = floor(uv);
+        
+        vec2 p[9];
+        int i = 0;
+        
+    
+        
+        for (float y=-1.0; y<=1.0;y++) {
+            for (float x=-1.0;x<=1.0;x++) {
+                { if (int(i++) == 0) p[0] = (GetPos(id, vec2(x,y))); else if (int(i++) == 1) p[1] = (GetPos(id, vec2(x,y))); else if (int(i++) == 2) p[2] = (GetPos(id, vec2(x,y))); else if (int(i++) == 3) p[3] = (GetPos(id, vec2(x,y))); else if (int(i++) == 4) p[4] = (GetPos(id, vec2(x,y))); else if (int(i++) == 5) p[5] = (GetPos(id, vec2(x,y))); else if (int(i++) == 6) p[6] = (GetPos(id, vec2(x,y))); else if (int(i++) == 7) p[7] = (GetPos(id, vec2(x,y))); else if (int(i++) == 8) p[8] = (GetPos(id, vec2(x,y))); }
+            }
+        }
+        
+        float t = autob? (progressc+(acTime*0.5))*10.0 : progressc*10.0;
+         
+        for(int i=0; i<9; i++) {
+            m += Line(gv, p[4], (int(i) == 0 ? p[0] : (int(i) == 1 ? p[1] : (int(i) == 2 ? p[2] : (int(i) == 3 ? p[3] : (int(i) == 4 ? p[4] : (int(i) == 5 ? p[5] : (int(i) == 6 ? p[6] : (int(i) == 7 ? p[7] : p[8])))))))));
+            
+            vec2 j = ((int(i) == 0 ? p[0] : (int(i) == 1 ? p[1] : (int(i) == 2 ? p[2] : (int(i) == 3 ? p[3] : (int(i) == 4 ? p[4] : (int(i) == 5 ? p[5] : (int(i) == 6 ? p[6] : (int(i) == 7 ? p[7] : p[8]))))))))-gv)*15.0;
+            float sparkle = 1./dot(j, j);
+            
+            m += sparkle*(sin(t+fract((int(i) == 0 ? p[0] : (int(i) == 1 ? p[1] : (int(i) == 2 ? p[2] : (int(i) == 3 ? p[3] : (int(i) == 4 ? p[4] : (int(i) == 5 ? p[5] : (int(i) == 6 ? p[6] : (int(i) == 7 ? p[7] : p[8])))))))).x)*10.)*.5+.5);
+        }
+        m += Line(gv, p[1], p[3]);
+        m += Line(gv, p[1], p[5]);
+        m += Line(gv, p[5], p[7]);
+        m += Line(gv, p[7], p[3]);
+        
+        return m;
+    }
+     
+        void main() {
+        if( acPass == 0 ) { gl_FragColor = texture2DCv(inputImg.texture, acScreenNorm.st); } else if( acPass==1 ) {
+        vec4 texColor = texture2DCv(inputImg.texture,acScreenNorm);
+        vec4 texColorX = vec4(0.0,0.0,0.0,1.0) * texColor.a;
+       
+        vec2 syamjaidtz;
+        syamjaidtz = ((vec2(acScreenNorm.x,1.0-acScreenNorm.y)*acScreenSize)-acLayerCenter)/acLayerSize;
+        syamjaidtz.y*=acLayerSize.y/acLayerSize.x;
+
+        syamjaidtz /= (2.0*scale);
+        syamjaidtz *= rot2m((autor? angle+(acTime*1.25) : angle)*0.0174533);
+        syamjaidtz += position*vec2(-1.,1.)/500.0;
+        
+        vec2 scaleVec;
+        scaleVec = vec2(scale*stretch.x,scale*stretch.y);
+        syamjaidtz /= scaleVec;
+        
+         
+
+    	vec4 result;
+    	
+    	vec2 uv = syamjaidtz;
+        vec2 mouse = (vec2(0,0)/uv)-.5;
+        float m = 0.0;
+        float t = autos? (progressa+(acTime*0.5))*0.1 : progressa*0.1;
+        
+        float s = sin(t);
+        float c = cos(t);
+        mat2 rot = mat2(c,-s,s,c);
+        
+        if(autor) { uv *= rot; }
+        
+        for (float i=0.0; i<1.0;i+= (21.0 - ITER) ){
+            float z = fract(i+t);
+            float size = _nv_mix(10.,.5,z);
+            float fade = S(0.,.5,z)*S(1.,.8,z);
+            m += Layer(uv*size+i*20.-mouse)*fade;
+        }
+        
+        vec3 col = vec3(m);
+            
+        result = vec4(col,1.0);
+        
+            const vec3 luminanceWeighting = vec3(0.2126, 0.7152, 0.0722);
+            vec4 gradmap;
+            float luminance = dot(result.rgb, luminanceWeighting);
+            gradmap = _nv_mix(color1,color2,luminance)*result.a;
+        
+    	 
+    	vec4 factor = _nv_mix(texColorX,gradmap,1.0);
+    	
+        vec4 resultfinal;
+        if( blendMode==0 ) {                 
+            resultfinal = (factor * bright) * texColor.a;
+        } else if( blendMode==1 ) {          
+            factor *= bright;
+            vec4 c = factor + vec4(1.)*(1.-factor.a);
+            resultfinal = vec4((texColor.rgb/_nv_max(texColor.a,1e-5))*c.rgb,1.0) * texColor.a;
+        } else if( blendMode==2 ) {          
+            factor *= bright;
+            resultfinal = vec4( 1.-((1.-(texColor.rgb/_nv_max(texColor.a,1e-5)))*(1.-factor.rgb)),1.0) * texColor.a;
+        }
+            
+    	gl_FragColor = _nv_mix(texColor, resultfinal, alpha) * texColor.a;
+          }
+        }
+
+  ]]></shader>
+</effect>

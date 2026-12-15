@@ -1,0 +1,1100 @@
+{
+  "app": "lightroom",
+  "dex": [
+    {
+      "path": ".local/reference_recovery/lightroom/dex/classes.dex",
+      "bytes": 7504540
+    },
+    {
+      "path": ".local/reference_recovery/lightroom/dex/classes2.dex",
+      "bytes": 923928
+    },
+    {
+      "path": ".local/reference_recovery/lightroom/dex/classes3.dex",
+      "bytes": 13033448
+    },
+    {
+      "path": ".local/reference_recovery/lightroom/dex/classes4.dex",
+      "bytes": 7145088
+    },
+    {
+      "path": ".local/reference_recovery/lightroom/dex/classes5.dex",
+      "bytes": 9175880
+    },
+    {
+      "path": ".local/reference_recovery/lightroom/dex/classes6.dex",
+      "bytes": 7103196
+    },
+    {
+      "path": ".local/reference_recovery/lightroom/dex/classes7.dex",
+      "bytes": 13756
+    }
+  ],
+  "libraries": [
+    {
+      "path": ".local/reference_recovery/lightroom/native/lib/arm64-v8a/libAdobeGrowthSDK.so",
+      "abi": "arm64-v8a",
+      "bytes": 866160,
+      "sha256": "b724cdf0e08b126f3a21ebba17b90425d1d69c1f49d43256e3b0abdf7231c7d2",
+      "machine": "EM_AARCH64",
+      "definedFunctionSymbols": 3
+    },
+    {
+      "path": ".local/reference_recovery/lightroom/native/lib/arm64-v8a/libLiteRt.so",
+      "abi": "arm64-v8a",
+      "bytes": 5174512,
+      "sha256": "79d9d17a9c76018fb75cdccf7852890b85319620c8a8f4378855530bf36c6218",
+      "machine": "EM_AARCH64",
+      "definedFunctionSymbols": 722
+    },
+    {
+      "path": ".local/reference_recovery/lightroom/native/lib/arm64-v8a/libLiteRtClGlAccelerator.so",
+      "abi": "arm64-v8a",
+      "bytes": 6998704,
+      "sha256": "24bd880de18248a36d6e5ca02e799563ad2b1c6e0c0a26e257f969e817c5c19d",
+      "machine": "EM_AARCH64",
+      "definedFunctionSymbols": 350
+    },
+    {
+      "path": ".local/reference_recovery/lightroom/native/lib/arm64-v8a/libLrAndroid.so",
+      "abi": "arm64-v8a",
+      "bytes": 76156448,
+      "sha256": "51c3376ff06a9ff14851418c5d07c03ce579e7b6f24c6993a67650acb368f90c",
+      "machine": "EM_AARCH64",
+      "definedFunctionSymbols": 47610
+    },
+    {
+      "path": ".local/reference_recovery/lightroom/native/lib/arm64-v8a/libLrmModels.so",
+      "abi": "arm64-v8a",
+      "bytes": 17616,
+      "sha256": "79714c0800e13768552372a283b8d7c51f41f61b9a91514c4c0095e387d85cef",
+      "machine": "EM_AARCH64",
+      "definedFunctionSymbols": 12
+    },
+    {
+      "path": ".local/reference_recovery/lightroom/native/lib/arm64-v8a/libabsl_base.so",
+      "abi": "arm64-v8a",
+      "bytes": 13592,
+      "sha256": "f8b807be62e041cd83ebf0eb52e09a828ccc5274a646cf30c66ae30d6e1f1937",
+      "machine": "EM_AARCH64",
+      "definedFunctionSymbols": 16
+    },
+    {
+      "path": ".local/reference_recovery/lightroom/native/lib/arm64-v8a/libabsl_city.so",
+      "abi": "arm64-v8a",
+      "bytes": 6608,
+      "sha256": "c72aada6b819a405fc5201ceb349bedf017eac3351bf0e77119a3dbe4f87076a",
+      "machine": "EM_AARCH64",
+      "definedFunctionSymbols": 4
+    },
+    {
+      "path": ".local/reference_recovery/lightroom/native/lib/arm64-v8a/libabsl_civil_time.so",
+      "abi": "arm64-v8a",
+      "bytes": 37840,
+      "sha256": "b4908a5c72d1f9b859f70f269f55fa5538c55d9258eedce66c321d86d92ab86c",
+      "machine": "EM_AARCH64",
+      "definedFunctionSymbols": 8
+    },
+    {
+      "path": ".local/reference_recovery/lightroom/native/lib/arm64-v8a/libabsl_cord.so",
+      "abi": "arm64-v8a",
+      "bytes": 105952,
+      "sha256": "351648db479a25cec7864047cd7b80856af9dd5ed96b849ae50e9952c76a2195",
+      "machine": "EM_AARCH64",
+      "definedFunctionSymbols": 87
+    },
+    {
+      "path": ".local/reference_recovery/lightroom/native/lib/arm64-v8a/libabsl_cord_internal.so",
+      "abi": "arm64-v8a",
+      "bytes": 77704,
+      "sha256": "3b7d7a6925975b6e979a43c6793a1422f7d33a832c0bca9e9d21349420789120",
+      "machine": "EM_AARCH64",
+      "definedFunctionSymbols": 47
+    },
+    {
+      "path": ".local/reference_recovery/lightroom/native/lib/arm64-v8a/libabsl_cordz_functions.so",
+      "abi": "arm64-v8a",
+      "bytes": 5776,
+      "sha256": "8a49bba8e1dfa2dc4d447590003ffbc86c570edfd0ce292a56a0bb1a21fa5daf",
+      "machine": "EM_AARCH64",
+      "definedFunctionSymbols": 4
+    },
+    {
+      "path": ".local/reference_recovery/lightroom/native/lib/arm64-v8a/libabsl_cordz_handle.so",
+      "abi": "arm64-v8a",
+      "bytes": 35376,
+      "sha256": "f1529c1ffa7836fe3f4ef6a293196bffcf874853d85ac621d4f41a60b6c2173e",
+      "machine": "EM_AARCH64",
+      "definedFunctionSymbols": 10
+    },
+    {
+      "path": ".local/reference_recovery/lightroom/native/lib/arm64-v8a/libabsl_cordz_info.so",
+      "abi": "arm64-v8a",
+      "bytes": 40952,
+      "sha256": "3801e2083ee7c134cdeb30dd1b0e3386fb80e85d0aaffa2abde1e7abe2cd4cc0",
+      "machine": "EM_AARCH64",
+      "definedFunctionSymbols": 20
+    },
+    {
+      "path": ".local/reference_recovery/lightroom/native/lib/arm64-v8a/libabsl_cordz_sample_token.so",
+      "abi": "arm64-v8a",
+      "bytes": 6840,
+      "sha256": "039335b4a6a20f192d76880cd9b87a0175b010bb6a2380604a82fbff11b11a1c",
+      "machine": "EM_AARCH64",
+      "definedFunctionSymbols": 8
+    },
+    {
+      "path": ".local/reference_recovery/lightroom/native/lib/arm64-v8a/libabsl_crc32c.so",
+      "abi": "arm64-v8a",
+      "bytes": 36296,
+      "sha256": "85e29a15c00a1076a8b0f2de1b36ec51e9bfa605e28064a6dfc34978d0d88f86",
+      "machine": "EM_AARCH64",
+      "definedFunctionSymbols": 16
+    },
+    {
+      "path": ".local/reference_recovery/lightroom/native/lib/arm64-v8a/libabsl_crc_cord_state.so",
+      "abi": "arm64-v8a",
+      "bytes": 43568,
+      "sha256": "3ff3fa508eafad729fa849eae005c898451f0d391dc8b5933bbd023fea73f183",
+      "machine": "EM_AARCH64",
+      "definedFunctionSymbols": 18
+    },
+    {
+      "path": ".local/reference_recovery/lightroom/native/lib/arm64-v8a/libabsl_crc_cpu_detect.so",
+      "abi": "arm64-v8a",
+      "bytes": 4592,
+      "sha256": "040072d7d578ca3fe15e528728e7ef99f4ff309b1b2b8ce8d832f123b9ff27ce",
+      "machine": "EM_AARCH64",
+      "definedFunctionSymbols": 2
+    },
+    {
+      "path": ".local/reference_recovery/lightroom/native/lib/arm64-v8a/libabsl_crc_internal.so",
+      "abi": "arm64-v8a",
+      "bytes": 38000,
+      "sha256": "ee562686eb7c6a84cba374bb87868b0cd0154f0ba19fb180438cbedc8b4274ae",
+      "machine": "EM_AARCH64",
+      "definedFunctionSymbols": 18
+    },
+    {
+      "path": ".local/reference_recovery/lightroom/native/lib/arm64-v8a/libabsl_debugging_internal.so",
+      "abi": "arm64-v8a",
+      "bytes": 14840,
+      "sha256": "cefa3ba35a209a4ea9b37a185c12fd7b4d56a9155365a177ba2a4a582486f2e1",
+      "machine": "EM_AARCH64",
+      "definedFunctionSymbols": 34
+    },
+    {
+      "path": ".local/reference_recovery/lightroom/native/lib/arm64-v8a/libabsl_decode_rust_punycode.so",
+      "abi": "arm64-v8a",
+      "bytes": 5752,
+      "sha256": "99749116db7fdcec935f2bcecdadda04f508116c7457849f28f26dcd69618416",
+      "machine": "EM_AARCH64",
+      "definedFunctionSymbols": 1
+    },
+    {
+      "path": ".local/reference_recovery/lightroom/native/lib/arm64-v8a/libabsl_demangle_internal.so",
+      "abi": "arm64-v8a",
+      "bytes": 73704,
+      "sha256": "36040bf3ba628ebfcf87200fb68912556ae83617c313860c39b1915a8d0dd8d5",
+      "machine": "EM_AARCH64",
+      "definedFunctionSymbols": 2
+    },
+    {
+      "path": ".local/reference_recovery/lightroom/native/lib/arm64-v8a/libabsl_demangle_rust.so",
+      "abi": "arm64-v8a",
+      "bytes": 13192,
+      "sha256": "5db96c9e44251a911369c74c99c22e1f1445ed3d08cffe91eac5b43213238fe0",
+      "machine": "EM_AARCH64",
+      "definedFunctionSymbols": 1
+    },
+    {
+      "path": ".local/reference_recovery/lightroom/native/lib/arm64-v8a/libabsl_die_if_null.so",
+      "abi": "arm64-v8a",
+      "bytes": 7688,
+      "sha256": "112be190b145b832a70cf2dedd8521282936d6f8d648c225e680a47063fa9331",
+      "machine": "EM_AARCH64",
+      "definedFunctionSymbols": 1
+    },
+    {
+      "path": ".local/reference_recovery/lightroom/native/lib/arm64-v8a/libabsl_examine_stack.so",
+      "abi": "arm64-v8a",
+      "bytes": 7552,
+      "sha256": "489af39d99296188481b71f61a17134676449bc2b6d21608f3739707e821ac75",
+      "machine": "EM_AARCH64",
+      "definedFunctionSymbols": 5
+    },
+    {
+      "path": ".local/reference_recovery/lightroom/native/lib/arm64-v8a/libabsl_exponential_biased.so",
+      "abi": "arm64-v8a",
+      "bytes": 7352,
+      "sha256": "f4b867c595df796ae391178946f1d4ee0606c519c091d08e8b923e5cc699b8f8",
+      "machine": "EM_AARCH64",
+      "definedFunctionSymbols": 3
+    },
+    {
+      "path": ".local/reference_recovery/lightroom/native/lib/arm64-v8a/libabsl_failure_signal_handler.so",
+      "abi": "arm64-v8a",
+      "bytes": 36984,
+      "sha256": "b2c1e7c929c809e827866bba001de40d971cf5ed2219f44a804f5a2cf635452c",
+      "machine": "EM_AARCH64",
+      "definedFunctionSymbols": 2
+    },
+    {
+      "path": ".local/reference_recovery/lightroom/native/lib/arm64-v8a/libabsl_flags_commandlineflag.so",
+      "abi": "arm64-v8a",
+      "bytes": 5584,
+      "sha256": "35c0322c6edb78f7d1d2afaab25d38dbd56f841cefcd588a45a1423dcf6b0bd3",
+      "machine": "EM_AARCH64",
+      "definedFunctionSymbols": 3
+    },
+    {
+      "path": ".local/reference_recovery/lightroom/native/lib/arm64-v8a/libabsl_flags_commandlineflag_internal.so",
+      "abi": "arm64-v8a",
+      "bytes": 4776,
+      "sha256": "923188948f5bf2f59b53c1b738e796b9c62ef7b25c0b382c8f3f5087cd3c77bb",
+      "machine": "EM_AARCH64",
+      "definedFunctionSymbols": 3
+    },
+    {
+      "path": ".local/reference_recovery/lightroom/native/lib/arm64-v8a/libabsl_flags_config.so",
+      "abi": "arm64-v8a",
+      "bytes": 49792,
+      "sha256": "ff89696c6156d4195dff4946b8a308104669bc797dfad0e0426bfcff78634f52",
+      "machine": "EM_AARCH64",
+      "definedFunctionSymbols": 9
+    },
+    {
+      "path": ".local/reference_recovery/lightroom/native/lib/arm64-v8a/libabsl_flags_internal.so",
+      "abi": "arm64-v8a",
+      "bytes": 61520,
+      "sha256": "a896e3ddc741c61971ccb794f8087c33a2a48afeb9ea429b69635523d77d427e",
+      "machine": "EM_AARCH64",
+      "definedFunctionSymbols": 49
+    },
+    {
+      "path": ".local/reference_recovery/lightroom/native/lib/arm64-v8a/libabsl_flags_marshalling.so",
+      "abi": "arm64-v8a",
+      "bytes": 56136,
+      "sha256": "16cb081283a387eae61c8d8fc7ccc3dd01201307fa540c74de82f4c273c24b84",
+      "machine": "EM_AARCH64",
+      "definedFunctionSymbols": 39
+    },
+    {
+      "path": ".local/reference_recovery/lightroom/native/lib/arm64-v8a/libabsl_flags_parse.so",
+      "abi": "arm64-v8a",
+      "bytes": 92008,
+      "sha256": "493d5963dd36a74c26d282994d5643e202323ec61b82bc49417b1e5623e180d9",
+      "machine": "EM_AARCH64",
+      "definedFunctionSymbols": 34
+    },
+    {
+      "path": ".local/reference_recovery/lightroom/native/lib/arm64-v8a/libabsl_flags_private_handle_accessor.so",
+      "abi": "arm64-v8a",
+      "bytes": 5576,
+      "sha256": "2433d8f934ee76657593ac30d9e3d314b4d8f5d8113de281db832c79110627a8",
+      "machine": "EM_AARCH64",
+      "definedFunctionSymbols": 7
+    },
+    {
+      "path": ".local/reference_recovery/lightroom/native/lib/arm64-v8a/libabsl_flags_program_name.so",
+      "abi": "arm64-v8a",
+      "bytes": 33136,
+      "sha256": "1d850c58b13b6916b5ad0460e4326bf2f046505cbbeca7b1e64d8f20f673001d",
+      "machine": "EM_AARCH64",
+      "definedFunctionSymbols": 4
+    },
+    {
+      "path": ".local/reference_recovery/lightroom/native/lib/arm64-v8a/libabsl_flags_reflection.so",
+      "abi": "arm64-v8a",
+      "bytes": 64312,
+      "sha256": "7631b69e1a71afb9d25c6c308f85132e18db7de3ddef08dab25ab79e7df83001",
+      "machine": "EM_AARCH64",
+      "definedFunctionSymbols": 30
+    },
+    {
+      "path": ".local/reference_recovery/lightroom/native/lib/arm64-v8a/libabsl_flags_usage.so",
+      "abi": "arm64-v8a",
+      "bytes": 33368,
+      "sha256": "11878074b577e28be9d1a7183c52404fe265499396473ca1a5c6d7dbc71c0c6c",
+      "machine": "EM_AARCH64",
+      "definedFunctionSymbols": 3
+    },
+    {
+      "path": ".local/reference_recovery/lightroom/native/lib/arm64-v8a/libabsl_flags_usage_internal.so",
+      "abi": "arm64-v8a",
+      "bytes": 74176,
+      "sha256": "ee26d9603a2ed74033ea771e228833e5fba45a200f582c3214965f6de72edd54",
+      "machine": "EM_AARCH64",
+      "definedFunctionSymbols": 18
+    },
+    {
+      "path": ".local/reference_recovery/lightroom/native/lib/arm64-v8a/libabsl_graphcycles_internal.so",
+      "abi": "arm64-v8a",
+      "bytes": 47984,
+      "sha256": "51177835501e66f621b0bd8bfe43f334de3e858b9b75801f3b2b2a3e2d9b6eaf",
+      "machine": "EM_AARCH64",
+      "definedFunctionSymbols": 19
+    },
+    {
+      "path": ".local/reference_recovery/lightroom/native/lib/arm64-v8a/libabsl_hash.so",
+      "abi": "arm64-v8a",
+      "bytes": 6544,
+      "sha256": "fe359eae4229ed6504495040bae987496cbdc1e1d222cb0eb7a33c599348c4de",
+      "machine": "EM_AARCH64",
+      "definedFunctionSymbols": 3
+    },
+    {
+      "path": ".local/reference_recovery/lightroom/native/lib/arm64-v8a/libabsl_hashtable_profiler.so",
+      "abi": "arm64-v8a",
+      "bytes": 52344,
+      "sha256": "9e2f5b62d5052ba6a144257d80ef9867a831919c422f6047d52fc0d374b3822f",
+      "machine": "EM_AARCH64",
+      "definedFunctionSymbols": 18
+    },
+    {
+      "path": ".local/reference_recovery/lightroom/native/lib/arm64-v8a/libabsl_hashtablez_sampler.so",
+      "abi": "arm64-v8a",
+      "bytes": 40544,
+      "sha256": "6a6832d01a29125349c51615cd4a6cdfc5263845beba4690231cbf17e73c7928",
+      "machine": "EM_AARCH64",
+      "definedFunctionSymbols": 31
+    },
+    {
+      "path": ".local/reference_recovery/lightroom/native/lib/arm64-v8a/libabsl_int128.so",
+      "abi": "arm64-v8a",
+      "bytes": 40152,
+      "sha256": "c86c0ffeb475c3be971e87ca16ac402d8aebe3a9c33a7dd0cbea821384102194",
+      "machine": "EM_AARCH64",
+      "definedFunctionSymbols": 11
+    },
+    {
+      "path": ".local/reference_recovery/lightroom/native/lib/arm64-v8a/libabsl_kernel_timeout_internal.so",
+      "abi": "arm64-v8a",
+      "bytes": 9416,
+      "sha256": "38c4757c22342891436bfaa3dfa7d35fb85088b43e79f06f5897e13f37ae4ade",
+      "machine": "EM_AARCH64",
+      "definedFunctionSymbols": 13
+    },
+    {
+      "path": ".local/reference_recovery/lightroom/native/lib/arm64-v8a/libabsl_leak_check.so",
+      "abi": "arm64-v8a",
+      "bytes": 4600,
+      "sha256": "1c186d9501285a684c139768fa40a05cf2836584dabd55275b6ee3c4d9abd0a1",
+      "machine": "EM_AARCH64",
+      "definedFunctionSymbols": 9
+    },
+    {
+      "path": ".local/reference_recovery/lightroom/native/lib/arm64-v8a/libabsl_log_entry.so",
+      "abi": "arm64-v8a",
+      "bytes": 37648,
+      "sha256": "f74ab4c072e9cd1e0ae90ebb955d621fad5c11965d5a578fbd81a9bb90e78c57",
+      "machine": "EM_AARCH64",
+      "definedFunctionSymbols": 1
+    },
+    {
+      "path": ".local/reference_recovery/lightroom/native/lib/arm64-v8a/libabsl_log_flags.so",
+      "abi": "arm64-v8a",
+      "bytes": 45528,
+      "sha256": "cef7a349cdd7dd9e9d4b814c61366b1e5df74ba3911a9015475abe958c06ead2",
+      "machine": "EM_AARCH64",
+      "definedFunctionSymbols": 14
+    },
+    {
+      "path": ".local/reference_recovery/lightroom/native/lib/arm64-v8a/libabsl_log_globals.so",
+      "abi": "arm64-v8a",
+      "bytes": 39000,
+      "sha256": "b343e3ceb49c9e5e06ff8c2fead6e9e37ac88536f87e7d333d45ddf7e24fe520",
+      "machine": "EM_AARCH64",
+      "definedFunctionSymbols": 26
+    },
+    {
+      "path": ".local/reference_recovery/lightroom/native/lib/arm64-v8a/libabsl_log_initialize.so",
+      "abi": "arm64-v8a",
+      "bytes": 5520,
+      "sha256": "7dcab8759cf665ce0ad9f6c043fc9b814ce9e95b3fbc3c2383a3b43868dd683b",
+      "machine": "EM_AARCH64",
+      "definedFunctionSymbols": 1
+    },
+    {
+      "path": ".local/reference_recovery/lightroom/native/lib/arm64-v8a/libabsl_log_internal_check_op.so",
+      "abi": "arm64-v8a",
+      "bytes": 50024,
+      "sha256": "843bdefbce32ec823d65034dd0e6e314eb56443d1bd168884ee9c733a6b26ca6",
+      "machine": "EM_AARCH64",
+      "definedFunctionSymbols": 33
+    },
+    {
+      "path": ".local/reference_recovery/lightroom/native/lib/arm64-v8a/libabsl_log_internal_conditions.so",
+      "abi": "arm64-v8a",
+      "bytes": 7328,
+      "sha256": "b48a02ff918a992ee0c4ac66dec8e7e5bf2c9e6b127cd48f6e569b093c7e843e",
+      "machine": "EM_AARCH64",
+      "definedFunctionSymbols": 4
+    },
+    {
+      "path": ".local/reference_recovery/lightroom/native/lib/arm64-v8a/libabsl_log_internal_fnmatch.so",
+      "abi": "arm64-v8a",
+      "bytes": 5016,
+      "sha256": "565bea9b4e48bda7e588625448f1d9fea407268f36123d803125b0777c1b4fe0",
+      "machine": "EM_AARCH64",
+      "definedFunctionSymbols": 1
+    },
+    {
+      "path": ".local/reference_recovery/lightroom/native/lib/arm64-v8a/libabsl_log_internal_format.so",
+      "abi": "arm64-v8a",
+      "bytes": 9248,
+      "sha256": "cebf5c7e568eb5a38859525da8218da363a29539c41e9baa4b68674e3d7309b5",
+      "machine": "EM_AARCH64",
+      "definedFunctionSymbols": 3
+    },
+    {
+      "path": ".local/reference_recovery/lightroom/native/lib/arm64-v8a/libabsl_log_internal_globals.so",
+      "abi": "arm64-v8a",
+      "bytes": 9248,
+      "sha256": "27612b600d68fe5f5b384afc10e9fa3ced4059cd5ea0f2f90e359c1cfdb4fc0e",
+      "machine": "EM_AARCH64",
+      "definedFunctionSymbols": 13
+    },
+    {
+      "path": ".local/reference_recovery/lightroom/native/lib/arm64-v8a/libabsl_log_internal_log_sink_set.so",
+      "abi": "arm64-v8a",
+      "bytes": 41736,
+      "sha256": "559164b3e13ea7151fca61bf9a0f6ea326d5cc1c1d8996df982ae27b3b434485",
+      "machine": "EM_AARCH64",
+      "definedFunctionSymbols": 9
+    },
+    {
+      "path": ".local/reference_recovery/lightroom/native/lib/arm64-v8a/libabsl_log_internal_message.so",
+      "abi": "arm64-v8a",
+      "bytes": 74648,
+      "sha256": "92f878890c363ed0a1b838d6b26ec665e11545eb5fb045bb57afc473b1d75bb4",
+      "machine": "EM_AARCH64",
+      "definedFunctionSymbols": 98
+    },
+    {
+      "path": ".local/reference_recovery/lightroom/native/lib/arm64-v8a/libabsl_log_internal_nullguard.so",
+      "abi": "arm64-v8a",
+      "bytes": 4112,
+      "sha256": "1fe460c633578918b1122e32fa694f89de3748041650eaaa95b8a7ce524c26f3",
+      "machine": "EM_AARCH64",
+      "definedFunctionSymbols": 0
+    },
+    {
+      "path": ".local/reference_recovery/lightroom/native/lib/arm64-v8a/libabsl_log_internal_proto.so",
+      "abi": "arm64-v8a",
+      "bytes": 7520,
+      "sha256": "5585ae461d8cc069576f07aaef70c4a41c16252b8259345be1e78fe3cd2e3cf8",
+      "machine": "EM_AARCH64",
+      "definedFunctionSymbols": 8
+    },
+    {
+      "path": ".local/reference_recovery/lightroom/native/lib/arm64-v8a/libabsl_log_internal_structured_proto.so",
+      "abi": "arm64-v8a",
+      "bytes": 7360,
+      "sha256": "16ed723f23efadc8be59bf67b360168cae7b2714faba5d3d56e9096d7b10634d",
+      "machine": "EM_AARCH64",
+      "definedFunctionSymbols": 1
+    },
+    {
+      "path": ".local/reference_recovery/lightroom/native/lib/arm64-v8a/libabsl_log_severity.so",
+      "abi": "arm64-v8a",
+      "bytes": 31584,
+      "sha256": "58c677d1699b4455d873f6a2a3cc4062dbf4ddeeac82c029aab5d04ab4396f76",
+      "machine": "EM_AARCH64",
+      "definedFunctionSymbols": 3
+    },
+    {
+      "path": ".local/reference_recovery/lightroom/native/lib/arm64-v8a/libabsl_log_sink.so",
+      "abi": "arm64-v8a",
+      "bytes": 5304,
+      "sha256": "506cc8a3c7d31320f329e60ef46af585fba520c484a5dd9a40be1594308d32f0",
+      "machine": "EM_AARCH64",
+      "definedFunctionSymbols": 4
+    },
+    {
+      "path": ".local/reference_recovery/lightroom/native/lib/arm64-v8a/libabsl_malloc_internal.so",
+      "abi": "arm64-v8a",
+      "bytes": 41976,
+      "sha256": "a4304bcab482a199ba9f70dfff25ac2865cb27a5c6f8530bd5dbac372caa1fea",
+      "machine": "EM_AARCH64",
+      "definedFunctionSymbols": 10
+    },
+    {
+      "path": ".local/reference_recovery/lightroom/native/lib/arm64-v8a/libabsl_periodic_sampler.so",
+      "abi": "arm64-v8a",
+      "bytes": 5768,
+      "sha256": "db1593d24d6ed2d22213642d004b7239d5d4e66e7007b23d50e38d059a0b8a54",
+      "machine": "EM_AARCH64",
+      "definedFunctionSymbols": 2
+    },
+    {
+      "path": ".local/reference_recovery/lightroom/native/lib/arm64-v8a/libabsl_poison.so",
+      "abi": "arm64-v8a",
+      "bytes": 5000,
+      "sha256": "ac73c5a9ecbdc8f38127592fd7ba8623eb1ba38cba17bd833aa6cb997a8b6fca",
+      "machine": "EM_AARCH64",
+      "definedFunctionSymbols": 1
+    },
+    {
+      "path": ".local/reference_recovery/lightroom/native/lib/arm64-v8a/libabsl_profile_builder.so",
+      "abi": "arm64-v8a",
+      "bytes": 60928,
+      "sha256": "9277d8bd308b0dfa75182cf00fc92781f09fc9ade283e8405dc9d6c289f2f3ab",
+      "machine": "EM_AARCH64",
+      "definedFunctionSymbols": 33
+    },
+    {
+      "path": ".local/reference_recovery/lightroom/native/lib/arm64-v8a/libabsl_random_distributions.so",
+      "abi": "arm64-v8a",
+      "bytes": 34608,
+      "sha256": "c5aad40d7fcc22e4179dce5cc48371d411ff493a7dd4ec490c71859020462ea0",
+      "machine": "EM_AARCH64",
+      "definedFunctionSymbols": 1
+    },
+    {
+      "path": ".local/reference_recovery/lightroom/native/lib/arm64-v8a/libabsl_random_internal_distribution_test_util.so",
+      "abi": "arm64-v8a",
+      "bytes": 40312,
+      "sha256": "e35c758276c4b1c2da287b58d4c80e7e658130316a51b2ed694346efb9e2acd7",
+      "machine": "EM_AARCH64",
+      "definedFunctionSymbols": 13
+    },
+    {
+      "path": ".local/reference_recovery/lightroom/native/lib/arm64-v8a/libabsl_random_internal_entropy_pool.so",
+      "abi": "arm64-v8a",
+      "bytes": 37032,
+      "sha256": "03d1e13fe600361e2f5317901fa4b4443d652d2849e1ed615edb7b20cd7492ac",
+      "machine": "EM_AARCH64",
+      "definedFunctionSymbols": 3
+    },
+    {
+      "path": ".local/reference_recovery/lightroom/native/lib/arm64-v8a/libabsl_random_internal_platform.so",
+      "abi": "arm64-v8a",
+      "bytes": 8400,
+      "sha256": "1f1373c37916e1d12ea329442e7d4042dc7e6044805dbfbd144a364b6f2ac4d1",
+      "machine": "EM_AARCH64",
+      "definedFunctionSymbols": 0
+    },
+    {
+      "path": ".local/reference_recovery/lightroom/native/lib/arm64-v8a/libabsl_random_internal_randen.so",
+      "abi": "arm64-v8a",
+      "bytes": 29120,
+      "sha256": "d29a7ff9e27a74896726c0c0f248ab251716b880a87ad186902fce51f574f47b",
+      "machine": "EM_AARCH64",
+      "definedFunctionSymbols": 2
+    },
+    {
+      "path": ".local/reference_recovery/lightroom/native/lib/arm64-v8a/libabsl_random_internal_randen_hwaes.so",
+      "abi": "arm64-v8a",
+      "bytes": 4688,
+      "sha256": "dd8c13c5b33d1e0b2e04ea34c1aa51a6d1667f7f8124d0ec83b59234ad8398a6",
+      "machine": "EM_AARCH64",
+      "definedFunctionSymbols": 1
+    },
+    {
+      "path": ".local/reference_recovery/lightroom/native/lib/arm64-v8a/libabsl_random_internal_randen_hwaes_impl.so",
+      "abi": "arm64-v8a",
+      "bytes": 4888,
+      "sha256": "3aa7afe5635198abcfe39c65f9e6ff37da2f0eac7fbe0480b2950507121bdf00",
+      "machine": "EM_AARCH64",
+      "definedFunctionSymbols": 4
+    },
+    {
+      "path": ".local/reference_recovery/lightroom/native/lib/arm64-v8a/libabsl_random_internal_randen_slow.so",
+      "abi": "arm64-v8a",
+      "bytes": 10256,
+      "sha256": "1b0ccac76060c38013b25c5a09eb6e76767f382a25729886f4f443d8366152ee",
+      "machine": "EM_AARCH64",
+      "definedFunctionSymbols": 3
+    },
+    {
+      "path": ".local/reference_recovery/lightroom/native/lib/arm64-v8a/libabsl_random_internal_seed_material.so",
+      "abi": "arm64-v8a",
+      "bytes": 30048,
+      "sha256": "c1e329014eb858f9ec4cd05d91a3720c710fbd1e5bdb082fc9ed02baea580c17",
+      "machine": "EM_AARCH64",
+      "definedFunctionSymbols": 3
+    },
+    {
+      "path": ".local/reference_recovery/lightroom/native/lib/arm64-v8a/libabsl_random_seed_gen_exception.so",
+      "abi": "arm64-v8a",
+      "bytes": 5712,
+      "sha256": "54f407cf449973cf63409e66195c827b52cce7f851c99b35f4e8ea8344b13ae4",
+      "machine": "EM_AARCH64",
+      "definedFunctionSymbols": 5
+    },
+    {
+      "path": ".local/reference_recovery/lightroom/native/lib/arm64-v8a/libabsl_random_seed_sequences.so",
+      "abi": "arm64-v8a",
+      "bytes": 31432,
+      "sha256": "1e606ac06579648ad4f5b4b6bffc8e8a9a810a4e695eed140304e651b8c7093b",
+      "machine": "EM_AARCH64",
+      "definedFunctionSymbols": 1
+    },
+    {
+      "path": ".local/reference_recovery/lightroom/native/lib/arm64-v8a/libabsl_raw_hash_set.so",
+      "abi": "arm64-v8a",
+      "bytes": 26984,
+      "sha256": "cd552ec36b4dfa55de68b75796879673d2ea626dded0e441b894d69e50db8668",
+      "machine": "EM_AARCH64",
+      "definedFunctionSymbols": 23
+    },
+    {
+      "path": ".local/reference_recovery/lightroom/native/lib/arm64-v8a/libabsl_raw_logging_internal.so",
+      "abi": "arm64-v8a",
+      "bytes": 32688,
+      "sha256": "bfa0651866eebf8e9a77fcff562a9f20497e400ff97d5de154e80e170abf44b7",
+      "machine": "EM_AARCH64",
+      "definedFunctionSymbols": 7
+    },
+    {
+      "path": ".local/reference_recovery/lightroom/native/lib/arm64-v8a/libabsl_scoped_set_env.so",
+      "abi": "arm64-v8a",
+      "bytes": 30624,
+      "sha256": "2a38628d32ba78dc2874fa6b611aa52381542e559ded144f3a6f9cf1703cd1f0",
+      "machine": "EM_AARCH64",
+      "definedFunctionSymbols": 4
+    },
+    {
+      "path": ".local/reference_recovery/lightroom/native/lib/arm64-v8a/libabsl_spinlock_wait.so",
+      "abi": "arm64-v8a",
+      "bytes": 30592,
+      "sha256": "b153eb85885650eafc690a0cf6eb4418f113fc4be67c415a20e43341a9555e4d",
+      "machine": "EM_AARCH64",
+      "definedFunctionSymbols": 4
+    },
+    {
+      "path": ".local/reference_recovery/lightroom/native/lib/arm64-v8a/libabsl_stacktrace.so",
+      "abi": "arm64-v8a",
+      "bytes": 8584,
+      "sha256": "2cd6de5f847813daa545f372882886469509191e92b8a19a8b3e52923dffa1fd",
+      "machine": "EM_AARCH64",
+      "definedFunctionSymbols": 10
+    },
+    {
+      "path": ".local/reference_recovery/lightroom/native/lib/arm64-v8a/libabsl_status.so",
+      "abi": "arm64-v8a",
+      "bytes": 63192,
+      "sha256": "319e9ee24f523b0312609ef89979453fe786fb639eec632c6c07a146cef06149",
+      "machine": "EM_AARCH64",
+      "definedFunctionSymbols": 68
+    },
+    {
+      "path": ".local/reference_recovery/lightroom/native/lib/arm64-v8a/libabsl_statusor.so",
+      "abi": "arm64-v8a",
+      "bytes": 40176,
+      "sha256": "c9ad52ff54953ed2ff99d563312d2988a9bc2c63e6b243e59793ae48a2af22bb",
+      "machine": "EM_AARCH64",
+      "definedFunctionSymbols": 17
+    },
+    {
+      "path": ".local/reference_recovery/lightroom/native/lib/arm64-v8a/libabsl_str_format_internal.so",
+      "abi": "arm64-v8a",
+      "bytes": 110616,
+      "sha256": "b0fb4f749b4d7b5129f75c51187b972b26f9de162e8271a5c6ca7c202a98dc0f",
+      "machine": "EM_AARCH64",
+      "definedFunctionSymbols": 100
+    },
+    {
+      "path": ".local/reference_recovery/lightroom/native/lib/arm64-v8a/libabsl_strerror.so",
+      "abi": "arm64-v8a",
+      "bytes": 31064,
+      "sha256": "5371f68c8304cc43c9288b8e61c64798a6942de1223b8c0971b14d7e4597a2de",
+      "machine": "EM_AARCH64",
+      "definedFunctionSymbols": 2
+    },
+    {
+      "path": ".local/reference_recovery/lightroom/native/lib/arm64-v8a/libabsl_string_view.so",
+      "abi": "arm64-v8a",
+      "bytes": 3992,
+      "sha256": "22cf4e22122a04de68439bbd2d6b99f804dd8443501aee84c291b8bd9618a9c8",
+      "machine": "EM_AARCH64",
+      "definedFunctionSymbols": 0
+    },
+    {
+      "path": ".local/reference_recovery/lightroom/native/lib/arm64-v8a/libabsl_strings.so",
+      "abi": "arm64-v8a",
+      "bytes": 132480,
+      "sha256": "058b75c34abd8e588c14c2ede9a42d7901e18f9d839e7b2be915b96ac3f78361",
+      "machine": "EM_AARCH64",
+      "definedFunctionSymbols": 136
+    },
+    {
+      "path": ".local/reference_recovery/lightroom/native/lib/arm64-v8a/libabsl_strings_internal.so",
+      "abi": "arm64-v8a",
+      "bytes": 35360,
+      "sha256": "db42a566288ccbc394fa0c8f8242ec10fd649a9dc93f7b2936989c90866f1295",
+      "machine": "EM_AARCH64",
+      "definedFunctionSymbols": 8
+    },
+    {
+      "path": ".local/reference_recovery/lightroom/native/lib/arm64-v8a/libabsl_symbolize.so",
+      "abi": "arm64-v8a",
+      "bytes": 5272,
+      "sha256": "8a0b4727b03d4935e9dc48ed57a759417e8edb35c389230304e49819fc944b68",
+      "machine": "EM_AARCH64",
+      "definedFunctionSymbols": 7
+    },
+    {
+      "path": ".local/reference_recovery/lightroom/native/lib/arm64-v8a/libabsl_synchronization.so",
+      "abi": "arm64-v8a",
+      "bytes": 80224,
+      "sha256": "0176dce814a927035ce3867f23f50393a16ff43922a04d51fad8e8ae1c1120d6",
+      "machine": "EM_AARCH64",
+      "definedFunctionSymbols": 100
+    },
+    {
+      "path": ".local/reference_recovery/lightroom/native/lib/arm64-v8a/libabsl_throw_delegate.so",
+      "abi": "arm64-v8a",
+      "bytes": 38680,
+      "sha256": "dd515af5860ebf10b6e7caa3283d405a8e3aa3b2985b70f908ebe0fe2513761d",
+      "machine": "EM_AARCH64",
+      "definedFunctionSymbols": 20
+    },
+    {
+      "path": ".local/reference_recovery/lightroom/native/lib/arm64-v8a/libabsl_time.so",
+      "abi": "arm64-v8a",
+      "bytes": 86800,
+      "sha256": "5f18eb818a9b88023adc986e942b59404a96d667fc248eb5dea90d3f487b4124",
+      "machine": "EM_AARCH64",
+      "definedFunctionSymbols": 107
+    },
+    {
+      "path": ".local/reference_recovery/lightroom/native/lib/arm64-v8a/libabsl_time_zone.so",
+      "abi": "arm64-v8a",
+      "bytes": 133176,
+      "sha256": "b5ea8af78dfb06b221f9e7ee887eef1885a1455cd9071cb323a82ba4a7bf9b72",
+      "machine": "EM_AARCH64",
+      "definedFunctionSymbols": 87
+    },
+    {
+      "path": ".local/reference_recovery/lightroom/native/lib/arm64-v8a/libabsl_tracing_internal.so",
+      "abi": "arm64-v8a",
+      "bytes": 4312,
+      "sha256": "47f8d08e577bef81041bf791e3a465da07bcfcbe7cb58be237acfd9b41b89341",
+      "machine": "EM_AARCH64",
+      "definedFunctionSymbols": 4
+    },
+    {
+      "path": ".local/reference_recovery/lightroom/native/lib/arm64-v8a/libabsl_utf8_for_code_point.so",
+      "abi": "arm64-v8a",
+      "bytes": 4200,
+      "sha256": "46f109de0aaa8007933c6646781b5cc6cafdff5a293a1a6dc57041bc1fa6c56f",
+      "machine": "EM_AARCH64",
+      "definedFunctionSymbols": 2
+    },
+    {
+      "path": ".local/reference_recovery/lightroom/native/lib/arm64-v8a/libabsl_vlog_config_internal.so",
+      "abi": "arm64-v8a",
+      "bytes": 48032,
+      "sha256": "e300063e41d49bbc2b278055d1019b3ece96b03105d50035c9cf76bfd8407dd5",
+      "machine": "EM_AARCH64",
+      "definedFunctionSymbols": 18
+    },
+    {
+      "path": ".local/reference_recovery/lightroom/native/lib/arm64-v8a/libadobe_c2pa.so",
+      "abi": "arm64-v8a",
+      "bytes": 15845360,
+      "sha256": "7369ba9bb23ff2e1dcaf3ddb2cfaa7e436ceebfa247b58099a26e09013939634",
+      "machine": "EM_AARCH64",
+      "definedFunctionSymbols": 202
+    },
+    {
+      "path": ".local/reference_recovery/lightroom/native/lib/arm64-v8a/libandroidx.graphics.path.so",
+      "abi": "arm64-v8a",
+      "bytes": 10096,
+      "sha256": "41e9a793c43a0f4fddb19e33f346bace464f30f888ba7b9eaf96294ea115bfb6",
+      "machine": "EM_AARCH64",
+      "definedFunctionSymbols": 1
+    },
+    {
+      "path": ".local/reference_recovery/lightroom/native/lib/arm64-v8a/libbrotlicommon.so",
+      "abi": "arm64-v8a",
+      "bytes": 136680,
+      "sha256": "841ad1f4c1025d072380fa35044044069e2fcfeecde1fd73befbc2171370a6fa",
+      "machine": "EM_AARCH64",
+      "definedFunctionSymbols": 9
+    },
+    {
+      "path": ".local/reference_recovery/lightroom/native/lib/arm64-v8a/libbrotlidec.so",
+      "abi": "arm64-v8a",
+      "bytes": 43560,
+      "sha256": "60ffd1eab088e90873eb823dcf3131be44bf073301c984423eff743d0851341f",
+      "machine": "EM_AARCH64",
+      "definedFunctionSymbols": 13
+    },
+    {
+      "path": ".local/reference_recovery/lightroom/native/lib/arm64-v8a/libbrotlienc.so",
+      "abi": "arm64-v8a",
+      "bytes": 697408,
+      "sha256": "295b550576fff26c5a2e79e94f42d7b645b00c59fdbb6b6e34f55e24f7449066",
+      "machine": "EM_AARCH64",
+      "definedFunctionSymbols": 13
+    },
+    {
+      "path": ".local/reference_recovery/lightroom/native/lib/arm64-v8a/libc++_shared.so",
+      "abi": "arm64-v8a",
+      "bytes": 1253544,
+      "sha256": "b17919df195f29b0a238468c04171b93cedcdffbe0d30cdc634327cf7f7889bc",
+      "machine": "EM_AARCH64",
+      "definedFunctionSymbols": 1585
+    },
+    {
+      "path": ".local/reference_recovery/lightroom/native/lib/arm64-v8a/libcapture.so",
+      "abi": "arm64-v8a",
+      "bytes": 1022008,
+      "sha256": "2a9f80b1d46b7d83937a90b9dbd017fb62bc85e9d9bd0e030643d714f1867bf7",
+      "machine": "EM_AARCH64",
+      "definedFunctionSymbols": 1308
+    },
+    {
+      "path": ".local/reference_recovery/lightroom/native/lib/arm64-v8a/libcore.so",
+      "abi": "arm64-v8a",
+      "bytes": 653288,
+      "sha256": "770c3221f19810aebe4b769b8178696f7000b913e2f018244409a993e50bcad3",
+      "machine": "EM_AARCH64",
+      "definedFunctionSymbols": 805
+    },
+    {
+      "path": ".local/reference_recovery/lightroom/native/lib/arm64-v8a/libcrashlytics-common.so",
+      "abi": "arm64-v8a",
+      "bytes": 864616,
+      "sha256": "2f759a20ed003c50ff4120f7ca3ee56e603bfba6f656fdb617136561bc409ef7",
+      "machine": "EM_AARCH64",
+      "definedFunctionSymbols": 3
+    },
+    {
+      "path": ".local/reference_recovery/lightroom/native/lib/arm64-v8a/libcrashlytics-handler.so",
+      "abi": "arm64-v8a",
+      "bytes": 222056,
+      "sha256": "064bb16f99de2ea43e9c4f5dc3e94f411b96fbed709149b266479774da7f3f7c",
+      "machine": "EM_AARCH64",
+      "definedFunctionSymbols": 2
+    },
+    {
+      "path": ".local/reference_recovery/lightroom/native/lib/arm64-v8a/libcrashlytics-trampoline.so",
+      "abi": "arm64-v8a",
+      "bytes": 4744,
+      "sha256": "908e549f7a9b02f71ea0a4bcb77dfbf8dbc1123378da8fc384582fc7608159be",
+      "machine": "EM_AARCH64",
+      "definedFunctionSymbols": 0
+    },
+    {
+      "path": ".local/reference_recovery/lightroom/native/lib/arm64-v8a/libcrashlytics.so",
+      "abi": "arm64-v8a",
+      "bytes": 231960,
+      "sha256": "d1f4639c66971f821e356e629fcedbba4ad1395ab0e38d0ca3b5070e7283feb7",
+      "machine": "EM_AARCH64",
+      "definedFunctionSymbols": 8
+    },
+    {
+      "path": ".local/reference_recovery/lightroom/native/lib/arm64-v8a/libdatastore_shared_counter.so",
+      "abi": "arm64-v8a",
+      "bytes": 7112,
+      "sha256": "d3e48717c9aa147e0ab21063ba0e8e0211cabf8bf40b222640829519edbf58e1",
+      "machine": "EM_AARCH64",
+      "definedFunctionSymbols": 9
+    },
+    {
+      "path": ".local/reference_recovery/lightroom/native/lib/arm64-v8a/libimaging.so",
+      "abi": "arm64-v8a",
+      "bytes": 751072,
+      "sha256": "bfb87dc25b685702d4833ae9acb917c3c2e1ef8353b6222e75c1a9c22e8e0a82",
+      "machine": "EM_AARCH64",
+      "definedFunctionSymbols": 752
+    },
+    {
+      "path": ".local/reference_recovery/lightroom/native/lib/arm64-v8a/libjniRenderscriptHelper.so",
+      "abi": "arm64-v8a",
+      "bytes": 925744,
+      "sha256": "ba62607b630490ad36c26a1b32ca6a17b6db22dbf946904a17cb40210cf554cf",
+      "machine": "EM_AARCH64",
+      "definedFunctionSymbols": 758
+    },
+    {
+      "path": ".local/reference_recovery/lightroom/native/lib/arm64-v8a/libjxl.so",
+      "abi": "arm64-v8a",
+      "bytes": 2610560,
+      "sha256": "033018c3d89e470e3a79b4ea4c74a6113ce4edddc52205bf483c6fd373762260",
+      "machine": "EM_AARCH64",
+      "definedFunctionSymbols": 108
+    },
+    {
+      "path": ".local/reference_recovery/lightroom/native/lib/arm64-v8a/libjxl_cms.so",
+      "abi": "arm64-v8a",
+      "bytes": 123384,
+      "sha256": "8ae3bcf16df85e482d3d476ae800ad166802e49d4279a0974e5341ed34ffbb1e",
+      "machine": "EM_AARCH64",
+      "definedFunctionSymbols": 1
+    },
+    {
+      "path": ".local/reference_recovery/lightroom/native/lib/arm64-v8a/libjxl_dec.so",
+      "abi": "arm64-v8a",
+      "bytes": 1014656,
+      "sha256": "d8669afe776d8c9d8eeaf84c24f65a9ab6b6caf1e15f20a103e5e61c6baf7def",
+      "machine": "EM_AARCH64",
+      "definedFunctionSymbols": 52
+    },
+    {
+      "path": ".local/reference_recovery/lightroom/native/lib/arm64-v8a/libjxl_threads.so",
+      "abi": "arm64-v8a",
+      "bytes": 16136,
+      "sha256": "a042b6f2c1a9838a9e230445624c610f6d2dafea08fe10050f90d9cfac7cfdf2",
+      "machine": "EM_AARCH64",
+      "definedFunctionSymbols": 9
+    },
+    {
+      "path": ".local/reference_recovery/lightroom/native/lib/arm64-v8a/libkernel.so",
+      "abi": "arm64-v8a",
+      "bytes": 4565032,
+      "sha256": "f4e15e54ee6d0c65cb20b0b1c5c854fe1ecd2b4be7e5dee8e0de60be5eb1d9ce",
+      "machine": "EM_AARCH64",
+      "definedFunctionSymbols": 7372
+    },
+    {
+      "path": ".local/reference_recovery/lightroom/native/lib/arm64-v8a/liblua-rapidjson.so",
+      "abi": "arm64-v8a",
+      "bytes": 374688,
+      "sha256": "3c04361d5d4c266955cf675da603780641d4688ce5edd7210414da04d68f9b3f",
+      "machine": "EM_AARCH64",
+      "definedFunctionSymbols": 356
+    },
+    {
+      "path": ".local/reference_recovery/lightroom/native/lib/arm64-v8a/libmdns_responder.so",
+      "abi": "arm64-v8a",
+      "bytes": 418536,
+      "sha256": "3fb1ea5baf2abe5e668772c68edaf6ac13e00f82c91f0acc55d4d0369f696f8a",
+      "machine": "EM_AARCH64",
+      "definedFunctionSymbols": 338
+    },
+    {
+      "path": ".local/reference_recovery/lightroom/native/lib/arm64-v8a/libmh_core.so",
+      "abi": "arm64-v8a",
+      "bytes": 459976,
+      "sha256": "38efc472282a7c4b9521d3d8408af6d00404ce11a69834ae536db82b32178478",
+      "machine": "EM_AARCH64",
+      "definedFunctionSymbols": 2
+    },
+    {
+      "path": ".local/reference_recovery/lightroom/native/lib/arm64-v8a/libml.so",
+      "abi": "arm64-v8a",
+      "bytes": 900448,
+      "sha256": "4e0df3c1e169deceb94aebc8e873731d6882d10fa5d48dc245602a32fc4bbed1",
+      "machine": "EM_AARCH64",
+      "definedFunctionSymbols": 1145
+    },
+    {
+      "path": ".local/reference_recovery/lightroom/native/lib/arm64-v8a/libopencv_java4.so",
+      "abi": "arm64-v8a",
+      "bytes": 22658424,
+      "sha256": "a9be317ba4d41ce7913817febf25d59c9585e50dfb3acee226f401d2016bf0d6",
+      "machine": "EM_AARCH64",
+      "definedFunctionSymbols": 7250
+    },
+    {
+      "path": ".local/reference_recovery/lightroom/native/lib/arm64-v8a/liboz_client.so",
+      "abi": "arm64-v8a",
+      "bytes": 288224,
+      "sha256": "a684fd63b6db8a1822c8047ad383d913dd3cb76c0da68bd4b38aa4ff02ad6e1c",
+      "machine": "EM_AARCH64",
+      "definedFunctionSymbols": 277
+    },
+    {
+      "path": ".local/reference_recovery/lightroom/native/lib/arm64-v8a/libpairipcore.so",
+      "abi": "arm64-v8a",
+      "bytes": 608896,
+      "sha256": "7d335b2eae2b9b04b327a602ea443ee4d76536092e6cca73fa14c6444b480b20",
+      "machine": "EM_AARCH64",
+      "definedFunctionSymbols": 3
+    },
+    {
+      "path": ".local/reference_recovery/lightroom/native/lib/arm64-v8a/libsharpyuv.so",
+      "abi": "arm64-v8a",
+      "bytes": 22120,
+      "sha256": "419269b902c9116eb8f4e08a626e869773da68586f114e4fcb5ba588db0564c7",
+      "machine": "EM_AARCH64",
+      "definedFunctionSymbols": 7
+    },
+    {
+      "path": ".local/reference_recovery/lightroom/native/lib/arm64-v8a/libvfcommonlib-native-lib.so",
+      "abi": "arm64-v8a",
+      "bytes": 1116352,
+      "sha256": "2a2d760457f7b2bbb4c1e265c929b35475d735a2ea5a7f7aa05082d9d6d58878",
+      "machine": "EM_AARCH64",
+      "definedFunctionSymbols": 1573
+    },
+    {
+      "path": ".local/reference_recovery/lightroom/native/lib/arm64-v8a/libvfexporterlib-native-lib.so",
+      "abi": "arm64-v8a",
+      "bytes": 1646920,
+      "sha256": "3a6409e6af4c31eb8d71e9a46431e7b97b4214abc6bfd063fb74cb435a0aaae6",
+      "machine": "EM_AARCH64",
+      "definedFunctionSymbols": 2057
+    },
+    {
+      "path": ".local/reference_recovery/lightroom/native/lib/arm64-v8a/libvfmetadatareaderlib-native-lib.so",
+      "abi": "arm64-v8a",
+      "bytes": 5657976,
+      "sha256": "d5d31750d3a35f7e40e815a6334bd2f849b55326d922dec0fb6a5a85aaa214c5",
+      "machine": "EM_AARCH64",
+      "definedFunctionSymbols": 6415
+    },
+    {
+      "path": ".local/reference_recovery/lightroom/native/lib/arm64-v8a/libweb.so",
+      "abi": "arm64-v8a",
+      "bytes": 569856,
+      "sha256": "5c93252576a23e9d22f9b3658ba3bfd9c7215eb280dd9e5e315955648637006c",
+      "machine": "EM_AARCH64",
+      "definedFunctionSymbols": 479
+    },
+    {
+      "path": ".local/reference_recovery/lightroom/native/lib/arm64-v8a/libwebp.so",
+      "abi": "arm64-v8a",
+      "bytes": 459064,
+      "sha256": "afb3f6478b41e0662d181ff91c5fd7295e657a3544e7717a356e538bc0d4fc71",
+      "machine": "EM_AARCH64",
+      "definedFunctionSymbols": 85
+    },
+    {
+      "path": ".local/reference_recovery/lightroom/native/lib/arm64-v8a/libwebpdecoder.so",
+      "abi": "arm64-v8a",
+      "bytes": 243760,
+      "sha256": "d5769e180d2e01e891276967dab9ff69e4467edef6e2d0a4dd694f6090bc3e86",
+      "machine": "EM_AARCH64",
+      "definedFunctionSymbols": 45
+    },
+    {
+      "path": ".local/reference_recovery/lightroom/native/lib/arm64-v8a/libwebpdemux.so",
+      "abi": "arm64-v8a",
+      "bytes": 14080,
+      "sha256": "893de2cf502d04713f4f21df14f1f766dee3e04ec3eac6ba7a619f5a081ad312",
+      "machine": "EM_AARCH64",
+      "definedFunctionSymbols": 20
+    },
+    {
+      "path": ".local/reference_recovery/lightroom/native/lib/arm64-v8a/libwebpmux.so",
+      "abi": "arm64-v8a",
+      "bytes": 40088,
+      "sha256": "b07e2c70db376861872dbf8f986bf5e5d2c4fe9619cb706bcf629b9a1de3c069",
+      "machine": "EM_AARCH64",
+      "definedFunctionSymbols": 27
+    },
+    {
+      "path": ".local/reference_recovery/lightroom/native/lib/arm64-v8a/libwfsqlite.so",
+      "abi": "arm64-v8a",
+      "bytes": 1673696,
+      "sha256": "5a1f9f0b03c3c8ee8643b6cdce3c5fdf22ab800af408ec642f28384419736117",
+      "machine": "EM_AARCH64",
+      "definedFunctionSymbols": 404
+    },
+    {
+      "path": ".local/reference_recovery/lightroom/native/lib/arm64-v8a/libyrf.so",
+      "abi": "arm64-v8a",
+      "bytes": 528640,
+      "sha256": "c5a86c02697bf5e21f2c6bb57c263197ba66da28011d7df963930a2f8e6d8c9e",
+      "machine": "EM_AARCH64",
+      "definedFunctionSymbols": 94
+    }
+  ],
+  "nativeDecompilationComplete": false
+}

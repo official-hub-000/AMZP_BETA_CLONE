@@ -1,0 +1,61 @@
+name: Publish EditorsHub v166 signed APK
+
+on:
+  push:
+    branches: [arena/785fb032-amzp-beta-clone]
+    paths: [.github/workflows/publish-v166-apk.yml]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: editorshub-v166-release
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/arena/785fb032-amzp-beta-clone'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Install download helper
+        run: python -m pip install --disable-pip-version-check gdown==5.2.0
+      - name: Download and verify the signed APK
+        run: |
+          gdown 'https://drive.google.com/uc?id=1GMevQVaUiVnfPFp3Zjzf3ttssNbOgHSj' -O AMZP_3dlabs_v166.apk
+          echo '54220092bde87dc6d323527aa854470e219e4019efe67aab71fadbb7f8f79f61  AMZP_3dlabs_v166.apk' | sha256sum --check --strict
+          test "$(stat --format=%s AMZP_3dlabs_v166.apk)" = '94186872'
+      - name: Publish full APK as a GitHub prerelease asset
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          cat > release-notes.md <<'NOTES'
+          ## EditorsHub v166 — full signed app
+
+          Download AMZP_3dlabs_v166.apk below. Full app, not a patch.
+
+          Version 10.0.1.1-v166; package com.alightcreative.motioo; Android API24+, arm64.
+          Size: 94,186,872 bytes.
+          SHA256: 54220092bde87dc6d323527aa854470e219e4019efe67aab71fadbb7f8f79f61
+
+          - Animated filter/effect demo thumbnails on Android 9+, with up to six visible animations; pause while scrolling, on focus loss or through the preview toggle. Older Android/reduced motion uses still previews. These are bundled examples, NOT live renders of the current composition.
+          - Project Open/Duplicate/More actions/Delete and sort now use themed sheets instead of the old owned AlertDialog popup. Delete still requires confirmation and uses the native workflow.
+          - Palette-backed system-bar decor, corrected Home/editor inset ownership, theme-aware sheet controls and cleaner nested editor labels.
+          - Includes v163-v165 automatic Appearance fixes, the v164 startup VerifyError correction, the recycled searchable effect browser and short reduced-motion-aware transitions.
+
+          Java compilation, source/model suites, package integrity/alignment and existing v2/v3 signature verification passed locally. All 230 preview files contain animation; native resource IDs/libraries/engine descriptors are preserved. This workflow verifies the exact APK size/SHA256 again before publishing.
+
+          No Android phone/emulator, measured frame-time profiling, live project-preview implementation, or edit/save/export acceptance was available. This is not confirmation of complete whole-app mockup parity or replacement of every legacy native layout. Community/Profile remain outside the earlier migration scope.
+
+          The APK is decoded/disassembled into resources/smali; that does not recover the original unobfuscated Java/Kotlin/Gradle project. Full source reconstruction/deobfuscation is not complete.
+
+          Back up projects and install as an update WITHOUT uninstalling or clearing app data. See docs/editorshub-v166-build.md for scope and validation details.
+          NOTES
+          if ! gh release view editorshub-v166-full-app >/dev/null 2>&1; then
+            gh release create editorshub-v166-full-app --target "$GITHUB_SHA" --draft --prerelease --title 'EditorsHub v166 — animated demos and UI corrections' --notes-file release-notes.md
+          fi
+          gh release upload editorshub-v166-full-app AMZP_3dlabs_v166.apk --clobber
+          gh release edit editorshub-v166-full-app --draft=false --prerelease --notes-file release-notes.md
+          gh release view editorshub-v166-full-app --json url,assets

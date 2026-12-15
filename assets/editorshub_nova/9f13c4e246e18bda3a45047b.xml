@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<effect id="editorshub.nova.9f13c4e246e18bda3a45047b" name="Solid Matte" desc="Composites the layer on a solid color matte, filling transparent parts of the layer with a solid background color." category="matte" tags="matte,raster,matte,editorshub,nova-port" thumb="editorshub_nova/thumb/thumb_solidmatte.webp">
+  <params>
+    <texture id="inputImg" srcType="content"/>
+    <color id="color" label="Color" default="#FF2D1EF6" alpha="true"/>
+    <spinner id="alpha" label="Alpha" default="1.0" min="0.0" max="1.0" step="0.01" type="percent"/>
+    <switch id="punchout" label="Punch Out" default="false"/>
+    <switch id="screenSpace" label="Screen Space" default="false"/>
+  </params>
+  <shader type="fragment" precision="high"><![CDATA[
+#define NV_LEVE 1
+
+void main() {
+            vec4 frontColor = texture2DCv(inputImg.texture,acScreenNorm);
+            vec4 backColor = color * alpha;
+            if( !screenSpace ) {
+                float insideLayer = step(0.0,acLayerNorm.x) * step(acLayerNorm.x,1.0) * step(0.0,acLayerNorm.y) * step(acLayerNorm.y,1.0);
+                backColor *= insideLayer;
+            }
+            if( punchout ) {
+                gl_FragColor = backColor*(1.-frontColor.a);
+            } else {
+                gl_FragColor = backColor*(1.-frontColor.a)+frontColor;
+            }
+        }
+
+  ]]></shader>
+</effect>

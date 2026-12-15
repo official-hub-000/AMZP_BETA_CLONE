@@ -1,0 +1,43 @@
+{
+  "artifact": "deliverables/AMZP_3dlabs_v167.apk",
+  "bytes": 94207351,
+  "sha256": "a6c5efc87de4eb0b41c3072f6bac8173811c9ad86db8829bb51369bcd7743c94",
+  "dexClassCounts": {
+    "classes.dex": 7417,
+    "classes10.dex": 179,
+    "classes2.dex": 10380,
+    "classes3.dex": 9704,
+    "classes4.dex": 10891,
+    "classes5.dex": 7929,
+    "classes6.dex": 8622,
+    "classes7.dex": 2142,
+    "classes8.dex": 133,
+    "classes9.dex": 2652
+  },
+  "helperClassCount": 378,
+  "duplicateClassDescriptors": 0,
+  "nativeLibrariesVerifiedAgainstSource": 15,
+  "stablePublicResourceIds": 14007,
+  "retainedV162SourceDescriptors": 59423,
+  "removedHelperDescriptors": [
+    "Lcom/nextmotion/EditorsHubAppearance$1;"
+  ],
+  "removedEngineDescriptors": 0,
+  "automaticActivityThemeHooksVerifiedInBuiltDex": 6,
+  "dialogHookVerifiedInBuiltDex": 1,
+  "argumentAssignability": "31 source forwarding arguments plus all 7 packaged theme hooks; exact v163 bad-call mutation rejected",
+  "retiredGlobalColorFiltersVerifiedInBuiltDex": 5,
+  "zipAndAlignment": "pass",
+  "validationScope": "Package/DEX/source/model only. No Android device, emulator, taps, pixel checks or edit/export runtime tests.",
+  "javaTestSuites": 9,
+  "pythonTestSuites": 18,
+  "photoMathAssertions": 1094,
+  "photoSourceContractAssertions": 83,
+  "photoActivityRegistered": true,
+  "signerSha256": "c13de7f41ee931447e1469cff7740505aa8fe74ef306eecb5a1ff1c3cc6b47c1",
+  "signatureSchemes": [
+    "v2",
+    "v3"
+  ],
+  "md5": "9d56b8d98a6447f9c99a240dd9448674"
+}

@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<effect id="editorshub.nova.702a47ae03cdb3fdc04fa3d2" name="Effect Blur Spot Blur (NV)" desc="NodeVideo effect 'NodeVideo/Effect_Blur_spot_blur', decompiled do bundle .unity3d." category="blur" tags="nodevideo,nv,unity,asset-store,blur,editorshub,nova-port" thumb="editorshub_nova/thumb/prontas_nv.effect.nodevideo-effect-blur-spot-blur.webp">
+  <params>
+    <texture id="inputImg" srcType="content"/>
+    <slider id="_intensity" label="Intensity" default="1.0" min="0.0" max="3.0" step="0.01"/>
+    <slider id="_highlight" label="Highlight" default="2.0" min="0.0" max="6.0" step="0.01"/>
+    <slider id="_radius" label="Radius" default="0.6" min="0.0" max="2.0" step="0.01"/>
+    <slider id="_quality" label="Quality" default="1.0" min="0.0" max="2.0" step="0.01"/>
+    <slider id="_enable" label="Enable" default="1.0" min="0.0" max="1.0" step="1.0" type="integer"/>
+    <slider id="_amount" label="Amount" default="2.0" min="0.0" max="4.0" step="0.01"/>
+  </params>
+  <shader type="fragment" precision="high"><![CDATA[
+#define NV_LEVE 1
+
+vec4 ehNovaSample(sampler2D s, highp vec2 st) {
+    vec4 c = texture2DCv(s, st);
+    return c.a > 0.00001 ? vec4(c.rgb / c.a, c.a) : vec4(0.0);
+}
+vec4 ehNovaSample(sampler2D s, highp vec3 uvw) {
+    vec3 c = clamp(uvw, 0.0, 1.0) * 15.0;
+    float b0 = floor(c.b);
+    float b1 = min(b0 + 1.0, 15.0);
+    vec2 uv0 = vec2((b0 * 16.0 + c.r + 0.5) / 256.0, (c.g + 0.5) / 16.0);
+    vec2 uv1 = vec2((b1 * 16.0 + c.r + 0.5) / 256.0, (c.g + 0.5) / 16.0);
+    return mix(ehNovaSample(s, uv0), ehNovaSample(s, uv1), c.b - b0);
+}
+
+#define acTamanhoDaTela max(acScreenSize, vec2(1.0))
+
+vec4 fragColor;
+
+#define _resolution acTamanhoDaTela
+vec4 u_xlat0;
+vec4 u_xlat1;
+vec4 u_xlat2;
+vec4 u_xlat3;
+int u_xlati4;
+vec4 u_xlat5;
+vec4 u_xlat6;
+vec4 u_xlat7;
+float u_xlat8;
+float u_xlat12;
+float u_xlat16;
+float u_xlat20;
+float u_xlat24;
+float u_xlat28;
+bool u_xlatb28;
+void ehNovaMain()
+{
+    u_xlat0.x = _radius * 50.0;
+    u_xlat1 = ehNovaSample(inputImg.texture, acScreenNorm.xy);
+    u_xlat1 = u_xlat1 * u_xlat1;
+    u_xlat8 = _quality / _radius;
+    u_xlat8 = u_xlat8 * 0.100000001;
+    u_xlat8 = float(1.0) / u_xlat8;
+    u_xlat16 = float(1.0) / _amount;
+    u_xlat24 = _intensity + 1.0;
+    u_xlat2 = u_xlat1;
+    u_xlat3.x = float(1.0);
+    u_xlat3.y = float(1.0);
+    u_xlat3.z = float(1.0);
+    u_xlat3.w = float(1.0);
+    u_xlati4 = int(_enable);
+    u_xlat12 = u_xlat8;
+    u_xlat20 = 0.799987733;
+    while(true){
+        u_xlatb28 = u_xlat12>=u_xlat0.x;
+        if(u_xlatb28){break;}
+        u_xlat5.x = sin(u_xlat20);
+        u_xlat6.x = cos(u_xlat20);
+        u_xlat6.y = u_xlat5.x;
+        u_xlat5.xy = u_xlat6.xy / _resolution.xy;
+        u_xlat5.xy = u_xlat5.xy * vec2(u_xlat12) + acScreenNorm.xy;
+        u_xlatb28 = 0<u_xlati4;
+        if(u_xlatb28){
+            u_xlat6 = ehNovaSample(inputImg.texture, u_xlat5.xy);
+        } else {
+            u_xlat5 = ehNovaSample(inputImg.texture, u_xlat5.xy);
+            u_xlat6 = u_xlat5 * u_xlat5;
+        }
+        u_xlat5 = u_xlat6 * vec4(vec4(_highlight, _highlight, _highlight, _highlight));
+        u_xlat6 = log2(u_xlat5);
+        u_xlat6 = vec4(u_xlat16) * u_xlat6;
+        u_xlat6 = exp2(u_xlat6);
+        u_xlat6 = u_xlat6 * vec4(vec4(_radius, _radius, _radius, _radius));
+        u_xlat7 = u_xlat5 * u_xlat6;
+        u_xlat7 = log2(u_xlat7);
+        u_xlat7 = vec4(u_xlat24) * u_xlat7;
+        u_xlat7 = exp2(u_xlat7);
+        u_xlat7 = u_xlat2 + u_xlat7;
+        u_xlat5 = u_xlat5 * u_xlat6 + u_xlat2;
+        u_xlat2 = (bool(u_xlatb28)) ? u_xlat7 : u_xlat5;
+        u_xlat28 = (u_xlatb28) ? _radius : 1.0;
+        u_xlat3 = u_xlat6 * vec4(u_xlat28) + u_xlat3;
+        u_xlat28 = u_xlat8 / u_xlat12;
+        u_xlat12 = u_xlat28 + u_xlat12;
+        u_xlat20 = u_xlat20 + 2.39996314;
+    }
+    u_xlat0 = u_xlat2 / u_xlat3;
+    fragColor = sqrt(u_xlat0);
+    return;
+}
+    
+void main() {
+    
+    fragColor = vec4(0.0);
+    
+    ehNovaMain();
+    vec4 c = fragColor;
+    gl_FragColor = vec4(c.rgb * c.a, c.a);
+}
+
+  ]]></shader>
+</effect>

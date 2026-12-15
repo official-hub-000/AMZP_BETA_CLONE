@@ -1,0 +1,1082 @@
+[
+  {
+    "concept": "EH–001",
+    "family": "Focus",
+    "navigation": "Top tabs",
+    "tools": "Bottom tool dock",
+    "palette": "Moss",
+    "tone": "dark",
+    "scope": "Design selection only. No app changes authorized.",
+    "familyDescription": "A generous preview and quiet controls keep attention on the edit. Best for a clear, approachable everyday workspace."
+  },
+  {
+    "concept": "EH–002",
+    "family": "Focus",
+    "navigation": "Top tabs",
+    "tools": "Right tool inspector",
+    "palette": "Ivory",
+    "tone": "light",
+    "scope": "Design selection only. No app changes authorized.",
+    "familyDescription": "A generous preview and quiet controls keep attention on the edit. Best for a clear, approachable everyday workspace."
+  },
+  {
+    "concept": "EH–003",
+    "family": "Focus",
+    "navigation": "Top tabs",
+    "tools": "Top tool ribbon",
+    "palette": "Cobalt",
+    "tone": "dark",
+    "scope": "Design selection only. No app changes authorized.",
+    "familyDescription": "A generous preview and quiet controls keep attention on the edit. Best for a clear, approachable everyday workspace."
+  },
+  {
+    "concept": "EH–004",
+    "family": "Focus",
+    "navigation": "Top tabs",
+    "tools": "Floating tools",
+    "palette": "Coral",
+    "tone": "light",
+    "scope": "Design selection only. No app changes authorized.",
+    "familyDescription": "A generous preview and quiet controls keep attention on the edit. Best for a clear, approachable everyday workspace."
+  },
+  {
+    "concept": "EH–005",
+    "family": "Focus",
+    "navigation": "Bottom navigation",
+    "tools": "Bottom tool dock",
+    "palette": "Lilac",
+    "tone": "dark",
+    "scope": "Design selection only. No app changes authorized.",
+    "familyDescription": "A generous preview and quiet controls keep attention on the edit. Best for a clear, approachable everyday workspace."
+  },
+  {
+    "concept": "EH–006",
+    "family": "Focus",
+    "navigation": "Bottom navigation",
+    "tools": "Right tool inspector",
+    "palette": "Glacier",
+    "tone": "light",
+    "scope": "Design selection only. No app changes authorized.",
+    "familyDescription": "A generous preview and quiet controls keep attention on the edit. Best for a clear, approachable everyday workspace."
+  },
+  {
+    "concept": "EH–007",
+    "family": "Focus",
+    "navigation": "Bottom navigation",
+    "tools": "Top tool ribbon",
+    "palette": "Ember",
+    "tone": "dark",
+    "scope": "Design selection only. No app changes authorized.",
+    "familyDescription": "A generous preview and quiet controls keep attention on the edit. Best for a clear, approachable everyday workspace."
+  },
+  {
+    "concept": "EH–008",
+    "family": "Focus",
+    "navigation": "Bottom navigation",
+    "tools": "Floating tools",
+    "palette": "Ink",
+    "tone": "dark",
+    "scope": "Design selection only. No app changes authorized.",
+    "familyDescription": "A generous preview and quiet controls keep attention on the edit. Best for a clear, approachable everyday workspace."
+  },
+  {
+    "concept": "EH–009",
+    "family": "Focus",
+    "navigation": "Side rail",
+    "tools": "Bottom tool dock",
+    "palette": "Pearl",
+    "tone": "light",
+    "scope": "Design selection only. No app changes authorized.",
+    "familyDescription": "A generous preview and quiet controls keep attention on the edit. Best for a clear, approachable everyday workspace."
+  },
+  {
+    "concept": "EH–010",
+    "family": "Focus",
+    "navigation": "Side rail",
+    "tools": "Right tool inspector",
+    "palette": "Lagoon",
+    "tone": "dark",
+    "scope": "Design selection only. No app changes authorized.",
+    "familyDescription": "A generous preview and quiet controls keep attention on the edit. Best for a clear, approachable everyday workspace."
+  },
+  {
+    "concept": "EH–011",
+    "family": "Focus",
+    "navigation": "Side rail",
+    "tools": "Top tool ribbon",
+    "palette": "Sunbeam",
+    "tone": "light",
+    "scope": "Design selection only. No app changes authorized.",
+    "familyDescription": "A generous preview and quiet controls keep attention on the edit. Best for a clear, approachable everyday workspace."
+  },
+  {
+    "concept": "EH–012",
+    "family": "Focus",
+    "navigation": "Side rail",
+    "tools": "Floating tools",
+    "palette": "Rose",
+    "tone": "dark",
+    "scope": "Design selection only. No app changes authorized.",
+    "familyDescription": "A generous preview and quiet controls keep attention on the edit. Best for a clear, approachable everyday workspace."
+  },
+  {
+    "concept": "EH–013",
+    "family": "Timeline",
+    "navigation": "Top tabs",
+    "tools": "Bottom tool dock",
+    "palette": "Coral",
+    "tone": "light",
+    "scope": "Design selection only. No app changes authorized.",
+    "familyDescription": "A larger multitrack timeline makes trimming, layering and syncing the center of the experience. Best for detailed video and audio work."
+  },
+  {
+    "concept": "EH–014",
+    "family": "Timeline",
+    "navigation": "Top tabs",
+    "tools": "Right tool inspector",
+    "palette": "Lilac",
+    "tone": "dark",
+    "scope": "Design selection only. No app changes authorized.",
+    "familyDescription": "A larger multitrack timeline makes trimming, layering and syncing the center of the experience. Best for detailed video and audio work."
+  },
+  {
+    "concept": "EH–015",
+    "family": "Timeline",
+    "navigation": "Top tabs",
+    "tools": "Top tool ribbon",
+    "palette": "Glacier",
+    "tone": "light",
+    "scope": "Design selection only. No app changes authorized.",
+    "familyDescription": "A larger multitrack timeline makes trimming, layering and syncing the center of the experience. Best for detailed video and audio work."
+  },
+  {
+    "concept": "EH–016",
+    "family": "Timeline",
+    "navigation": "Top tabs",
+    "tools": "Floating tools",
+    "palette": "Ember",
+    "tone": "dark",
+    "scope": "Design selection only. No app changes authorized.",
+    "familyDescription": "A larger multitrack timeline makes trimming, layering and syncing the center of the experience. Best for detailed video and audio work."
+  },
+  {
+    "concept": "EH–017",
+    "family": "Timeline",
+    "navigation": "Bottom navigation",
+    "tools": "Bottom tool dock",
+    "palette": "Ink",
+    "tone": "dark",
+    "scope": "Design selection only. No app changes authorized.",
+    "familyDescription": "A larger multitrack timeline makes trimming, layering and syncing the center of the experience. Best for detailed video and audio work."
+  },
+  {
+    "concept": "EH–018",
+    "family": "Timeline",
+    "navigation": "Bottom navigation",
+    "tools": "Right tool inspector",
+    "palette": "Pearl",
+    "tone": "light",
+    "scope": "Design selection only. No app changes authorized.",
+    "familyDescription": "A larger multitrack timeline makes trimming, layering and syncing the center of the experience. Best for detailed video and audio work."
+  },
+  {
+    "concept": "EH–019",
+    "family": "Timeline",
+    "navigation": "Bottom navigation",
+    "tools": "Top tool ribbon",
+    "palette": "Lagoon",
+    "tone": "dark",
+    "scope": "Design selection only. No app changes authorized.",
+    "familyDescription": "A larger multitrack timeline makes trimming, layering and syncing the center of the experience. Best for detailed video and audio work."
+  },
+  {
+    "concept": "EH–020",
+    "family": "Timeline",
+    "navigation": "Bottom navigation",
+    "tools": "Floating tools",
+    "palette": "Sunbeam",
+    "tone": "light",
+    "scope": "Design selection only. No app changes authorized.",
+    "familyDescription": "A larger multitrack timeline makes trimming, layering and syncing the center of the experience. Best for detailed video and audio work."
+  },
+  {
+    "concept": "EH–021",
+    "family": "Timeline",
+    "navigation": "Side rail",
+    "tools": "Bottom tool dock",
+    "palette": "Rose",
+    "tone": "dark",
+    "scope": "Design selection only. No app changes authorized.",
+    "familyDescription": "A larger multitrack timeline makes trimming, layering and syncing the center of the experience. Best for detailed video and audio work."
+  },
+  {
+    "concept": "EH–022",
+    "family": "Timeline",
+    "navigation": "Side rail",
+    "tools": "Right tool inspector",
+    "palette": "Moss",
+    "tone": "dark",
+    "scope": "Design selection only. No app changes authorized.",
+    "familyDescription": "A larger multitrack timeline makes trimming, layering and syncing the center of the experience. Best for detailed video and audio work."
+  },
+  {
+    "concept": "EH–023",
+    "family": "Timeline",
+    "navigation": "Side rail",
+    "tools": "Top tool ribbon",
+    "palette": "Ivory",
+    "tone": "light",
+    "scope": "Design selection only. No app changes authorized.",
+    "familyDescription": "A larger multitrack timeline makes trimming, layering and syncing the center of the experience. Best for detailed video and audio work."
+  },
+  {
+    "concept": "EH–024",
+    "family": "Timeline",
+    "navigation": "Side rail",
+    "tools": "Floating tools",
+    "palette": "Cobalt",
+    "tone": "dark",
+    "scope": "Design selection only. No app changes authorized.",
+    "familyDescription": "A larger multitrack timeline makes trimming, layering and syncing the center of the experience. Best for detailed video and audio work."
+  },
+  {
+    "concept": "EH–025",
+    "family": "Inspector",
+    "navigation": "Top tabs",
+    "tools": "Bottom tool dock",
+    "palette": "Ember",
+    "tone": "dark",
+    "scope": "Design selection only. No app changes authorized.",
+    "familyDescription": "The preview and a persistent property inspector share the workspace. Best for color, transforms and parameter-heavy edits."
+  },
+  {
+    "concept": "EH–026",
+    "family": "Inspector",
+    "navigation": "Top tabs",
+    "tools": "Right tool inspector",
+    "palette": "Ink",
+    "tone": "dark",
+    "scope": "Design selection only. No app changes authorized.",
+    "familyDescription": "The preview and a persistent property inspector share the workspace. Best for color, transforms and parameter-heavy edits."
+  },
+  {
+    "concept": "EH–027",
+    "family": "Inspector",
+    "navigation": "Top tabs",
+    "tools": "Top tool ribbon",
+    "palette": "Pearl",
+    "tone": "light",
+    "scope": "Design selection only. No app changes authorized.",
+    "familyDescription": "The preview and a persistent property inspector share the workspace. Best for color, transforms and parameter-heavy edits."
+  },
+  {
+    "concept": "EH–028",
+    "family": "Inspector",
+    "navigation": "Top tabs",
+    "tools": "Floating tools",
+    "palette": "Lagoon",
+    "tone": "dark",
+    "scope": "Design selection only. No app changes authorized.",
+    "familyDescription": "The preview and a persistent property inspector share the workspace. Best for color, transforms and parameter-heavy edits."
+  },
+  {
+    "concept": "EH–029",
+    "family": "Inspector",
+    "navigation": "Bottom navigation",
+    "tools": "Bottom tool dock",
+    "palette": "Sunbeam",
+    "tone": "light",
+    "scope": "Design selection only. No app changes authorized.",
+    "familyDescription": "The preview and a persistent property inspector share the workspace. Best for color, transforms and parameter-heavy edits."
+  },
+  {
+    "concept": "EH–030",
+    "family": "Inspector",
+    "navigation": "Bottom navigation",
+    "tools": "Right tool inspector",
+    "palette": "Rose",
+    "tone": "dark",
+    "scope": "Design selection only. No app changes authorized.",
+    "familyDescription": "The preview and a persistent property inspector share the workspace. Best for color, transforms and parameter-heavy edits."
+  },
+  {
+    "concept": "EH–031",
+    "family": "Inspector",
+    "navigation": "Bottom navigation",
+    "tools": "Top tool ribbon",
+    "palette": "Moss",
+    "tone": "dark",
+    "scope": "Design selection only. No app changes authorized.",
+    "familyDescription": "The preview and a persistent property inspector share the workspace. Best for color, transforms and parameter-heavy edits."
+  },
+  {
+    "concept": "EH–032",
+    "family": "Inspector",
+    "navigation": "Bottom navigation",
+    "tools": "Floating tools",
+    "palette": "Ivory",
+    "tone": "light",
+    "scope": "Design selection only. No app changes authorized.",
+    "familyDescription": "The preview and a persistent property inspector share the workspace. Best for color, transforms and parameter-heavy edits."
+  },
+  {
+    "concept": "EH–033",
+    "family": "Inspector",
+    "navigation": "Side rail",
+    "tools": "Bottom tool dock",
+    "palette": "Cobalt",
+    "tone": "dark",
+    "scope": "Design selection only. No app changes authorized.",
+    "familyDescription": "The preview and a persistent property inspector share the workspace. Best for color, transforms and parameter-heavy edits."
+  },
+  {
+    "concept": "EH–034",
+    "family": "Inspector",
+    "navigation": "Side rail",
+    "tools": "Right tool inspector",
+    "palette": "Coral",
+    "tone": "light",
+    "scope": "Design selection only. No app changes authorized.",
+    "familyDescription": "The preview and a persistent property inspector share the workspace. Best for color, transforms and parameter-heavy edits."
+  },
+  {
+    "concept": "EH–035",
+    "family": "Inspector",
+    "navigation": "Side rail",
+    "tools": "Top tool ribbon",
+    "palette": "Lilac",
+    "tone": "dark",
+    "scope": "Design selection only. No app changes authorized.",
+    "familyDescription": "The preview and a persistent property inspector share the workspace. Best for color, transforms and parameter-heavy edits."
+  },
+  {
+    "concept": "EH–036",
+    "family": "Inspector",
+    "navigation": "Side rail",
+    "tools": "Floating tools",
+    "palette": "Glacier",
+    "tone": "light",
+    "scope": "Design selection only. No app changes authorized.",
+    "familyDescription": "The preview and a persistent property inspector share the workspace. Best for color, transforms and parameter-heavy edits."
+  },
+  {
+    "concept": "EH–037",
+    "family": "Mosaic",
+    "navigation": "Top tabs",
+    "tools": "Bottom tool dock",
+    "palette": "Lagoon",
+    "tone": "dark",
+    "scope": "Design selection only. No app changes authorized.",
+    "familyDescription": "An always-visible media shelf makes importing and swapping footage fast without abandoning the composition."
+  },
+  {
+    "concept": "EH–038",
+    "family": "Mosaic",
+    "navigation": "Top tabs",
+    "tools": "Right tool inspector",
+    "palette": "Sunbeam",
+    "tone": "light",
+    "scope": "Design selection only. No app changes authorized.",
+    "familyDescription": "An always-visible media shelf makes importing and swapping footage fast without abandoning the composition."
+  },
+  {
+    "concept": "EH–039",
+    "family": "Mosaic",
+    "navigation": "Top tabs",
+    "tools": "Top tool ribbon",
+    "palette": "Rose",
+    "tone": "dark",
+    "scope": "Design selection only. No app changes authorized.",
+    "familyDescription": "An always-visible media shelf makes importing and swapping footage fast without abandoning the composition."
+  },
+  {
+    "concept": "EH–040",
+    "family": "Mosaic",
+    "navigation": "Top tabs",
+    "tools": "Floating tools",
+    "palette": "Moss",
+    "tone": "dark",
+    "scope": "Design selection only. No app changes authorized.",
+    "familyDescription": "An always-visible media shelf makes importing and swapping footage fast without abandoning the composition."
+  },
+  {
+    "concept": "EH–041",
+    "family": "Mosaic",
+    "navigation": "Bottom navigation",
+    "tools": "Bottom tool dock",
+    "palette": "Ivory",
+    "tone": "light",
+    "scope": "Design selection only. No app changes authorized.",
+    "familyDescription": "An always-visible media shelf makes importing and swapping footage fast without abandoning the composition."
+  },
+  {
+    "concept": "EH–042",
+    "family": "Mosaic",
+    "navigation": "Bottom navigation",
+    "tools": "Right tool inspector",
+    "palette": "Cobalt",
+    "tone": "dark",
+    "scope": "Design selection only. No app changes authorized.",
+    "familyDescription": "An always-visible media shelf makes importing and swapping footage fast without abandoning the composition."
+  },
+  {
+    "concept": "EH–043",
+    "family": "Mosaic",
+    "navigation": "Bottom navigation",
+    "tools": "Top tool ribbon",
+    "palette": "Coral",
+    "tone": "light",
+    "scope": "Design selection only. No app changes authorized.",
+    "familyDescription": "An always-visible media shelf makes importing and swapping footage fast without abandoning the composition."
+  },
+  {
+    "concept": "EH–044",
+    "family": "Mosaic",
+    "navigation": "Bottom navigation",
+    "tools": "Floating tools",
+    "palette": "Lilac",
+    "tone": "dark",
+    "scope": "Design selection only. No app changes authorized.",
+    "familyDescription": "An always-visible media shelf makes importing and swapping footage fast without abandoning the composition."
+  },
+  {
+    "concept": "EH–045",
+    "family": "Mosaic",
+    "navigation": "Side rail",
+    "tools": "Bottom tool dock",
+    "palette": "Glacier",
+    "tone": "light",
+    "scope": "Design selection only. No app changes authorized.",
+    "familyDescription": "An always-visible media shelf makes importing and swapping footage fast without abandoning the composition."
+  },
+  {
+    "concept": "EH–046",
+    "family": "Mosaic",
+    "navigation": "Side rail",
+    "tools": "Right tool inspector",
+    "palette": "Ember",
+    "tone": "dark",
+    "scope": "Design selection only. No app changes authorized.",
+    "familyDescription": "An always-visible media shelf makes importing and swapping footage fast without abandoning the composition."
+  },
+  {
+    "concept": "EH–047",
+    "family": "Mosaic",
+    "navigation": "Side rail",
+    "tools": "Top tool ribbon",
+    "palette": "Ink",
+    "tone": "dark",
+    "scope": "Design selection only. No app changes authorized.",
+    "familyDescription": "An always-visible media shelf makes importing and swapping footage fast without abandoning the composition."
+  },
+  {
+    "concept": "EH–048",
+    "family": "Mosaic",
+    "navigation": "Side rail",
+    "tools": "Floating tools",
+    "palette": "Pearl",
+    "tone": "light",
+    "scope": "Design selection only. No app changes authorized.",
+    "familyDescription": "An always-visible media shelf makes importing and swapping footage fast without abandoning the composition."
+  },
+  {
+    "concept": "EH–049",
+    "family": "Stage",
+    "navigation": "Top tabs",
+    "tools": "Bottom tool dock",
+    "palette": "Moss",
+    "tone": "dark",
+    "scope": "Design selection only. No app changes authorized.",
+    "familyDescription": "A contained stage separates the composition from editing chrome, with breathing room around the artwork."
+  },
+  {
+    "concept": "EH–050",
+    "family": "Stage",
+    "navigation": "Top tabs",
+    "tools": "Right tool inspector",
+    "palette": "Ivory",
+    "tone": "light",
+    "scope": "Design selection only. No app changes authorized.",
+    "familyDescription": "A contained stage separates the composition from editing chrome, with breathing room around the artwork."
+  },
+  {
+    "concept": "EH–051",
+    "family": "Stage",
+    "navigation": "Top tabs",
+    "tools": "Top tool ribbon",
+    "palette": "Cobalt",
+    "tone": "dark",
+    "scope": "Design selection only. No app changes authorized.",
+    "familyDescription": "A contained stage separates the composition from editing chrome, with breathing room around the artwork."
+  },
+  {
+    "concept": "EH–052",
+    "family": "Stage",
+    "navigation": "Top tabs",
+    "tools": "Floating tools",
+    "palette": "Coral",
+    "tone": "light",
+    "scope": "Design selection only. No app changes authorized.",
+    "familyDescription": "A contained stage separates the composition from editing chrome, with breathing room around the artwork."
+  },
+  {
+    "concept": "EH–053",
+    "family": "Stage",
+    "navigation": "Bottom navigation",
+    "tools": "Bottom tool dock",
+    "palette": "Lilac",
+    "tone": "dark",
+    "scope": "Design selection only. No app changes authorized.",
+    "familyDescription": "A contained stage separates the composition from editing chrome, with breathing room around the artwork."
+  },
+  {
+    "concept": "EH–054",
+    "family": "Stage",
+    "navigation": "Bottom navigation",
+    "tools": "Right tool inspector",
+    "palette": "Glacier",
+    "tone": "light",
+    "scope": "Design selection only. No app changes authorized.",
+    "familyDescription": "A contained stage separates the composition from editing chrome, with breathing room around the artwork."
+  },
+  {
+    "concept": "EH–055",
+    "family": "Stage",
+    "navigation": "Bottom navigation",
+    "tools": "Top tool ribbon",
+    "palette": "Ember",
+    "tone": "dark",
+    "scope": "Design selection only. No app changes authorized.",
+    "familyDescription": "A contained stage separates the composition from editing chrome, with breathing room around the artwork."
+  },
+  {
+    "concept": "EH–056",
+    "family": "Stage",
+    "navigation": "Bottom navigation",
+    "tools": "Floating tools",
+    "palette": "Ink",
+    "tone": "dark",
+    "scope": "Design selection only. No app changes authorized.",
+    "familyDescription": "A contained stage separates the composition from editing chrome, with breathing room around the artwork."
+  },
+  {
+    "concept": "EH–057",
+    "family": "Stage",
+    "navigation": "Side rail",
+    "tools": "Bottom tool dock",
+    "palette": "Pearl",
+    "tone": "light",
+    "scope": "Design selection only. No app changes authorized.",
+    "familyDescription": "A contained stage separates the composition from editing chrome, with breathing room around the artwork."
+  },
+  {
+    "concept": "EH–058",
+    "family": "Stage",
+    "navigation": "Side rail",
+    "tools": "Right tool inspector",
+    "palette": "Lagoon",
+    "tone": "dark",
+    "scope": "Design selection only. No app changes authorized.",
+    "familyDescription": "A contained stage separates the composition from editing chrome, with breathing room around the artwork."
+  },
+  {
+    "concept": "EH–059",
+    "family": "Stage",
+    "navigation": "Side rail",
+    "tools": "Top tool ribbon",
+    "palette": "Sunbeam",
+    "tone": "light",
+    "scope": "Design selection only. No app changes authorized.",
+    "familyDescription": "A contained stage separates the composition from editing chrome, with breathing room around the artwork."
+  },
+  {
+    "concept": "EH–060",
+    "family": "Stage",
+    "navigation": "Side rail",
+    "tools": "Floating tools",
+    "palette": "Rose",
+    "tone": "dark",
+    "scope": "Design selection only. No app changes authorized.",
+    "familyDescription": "A contained stage separates the composition from editing chrome, with breathing room around the artwork."
+  },
+  {
+    "concept": "EH–061",
+    "family": "Deck",
+    "navigation": "Top tabs",
+    "tools": "Bottom tool dock",
+    "palette": "Coral",
+    "tone": "light",
+    "scope": "Design selection only. No app changes authorized.",
+    "familyDescription": "Layered bottom panels bring the timeline and controls into comfortable thumb reach. Best for one-handed mobile editing."
+  },
+  {
+    "concept": "EH–062",
+    "family": "Deck",
+    "navigation": "Top tabs",
+    "tools": "Right tool inspector",
+    "palette": "Lilac",
+    "tone": "dark",
+    "scope": "Design selection only. No app changes authorized.",
+    "familyDescription": "Layered bottom panels bring the timeline and controls into comfortable thumb reach. Best for one-handed mobile editing."
+  },
+  {
+    "concept": "EH–063",
+    "family": "Deck",
+    "navigation": "Top tabs",
+    "tools": "Top tool ribbon",
+    "palette": "Glacier",
+    "tone": "light",
+    "scope": "Design selection only. No app changes authorized.",
+    "familyDescription": "Layered bottom panels bring the timeline and controls into comfortable thumb reach. Best for one-handed mobile editing."
+  },
+  {
+    "concept": "EH–064",
+    "family": "Deck",
+    "navigation": "Top tabs",
+    "tools": "Floating tools",
+    "palette": "Ember",
+    "tone": "dark",
+    "scope": "Design selection only. No app changes authorized.",
+    "familyDescription": "Layered bottom panels bring the timeline and controls into comfortable thumb reach. Best for one-handed mobile editing."
+  },
+  {
+    "concept": "EH–065",
+    "family": "Deck",
+    "navigation": "Bottom navigation",
+    "tools": "Bottom tool dock",
+    "palette": "Ink",
+    "tone": "dark",
+    "scope": "Design selection only. No app changes authorized.",
+    "familyDescription": "Layered bottom panels bring the timeline and controls into comfortable thumb reach. Best for one-handed mobile editing."
+  },
+  {
+    "concept": "EH–066",
+    "family": "Deck",
+    "navigation": "Bottom navigation",
+    "tools": "Right tool inspector",
+    "palette": "Pearl",
+    "tone": "light",
+    "scope": "Design selection only. No app changes authorized.",
+    "familyDescription": "Layered bottom panels bring the timeline and controls into comfortable thumb reach. Best for one-handed mobile editing."
+  },
+  {
+    "concept": "EH–067",
+    "family": "Deck",
+    "navigation": "Bottom navigation",
+    "tools": "Top tool ribbon",
+    "palette": "Lagoon",
+    "tone": "dark",
+    "scope": "Design selection only. No app changes authorized.",
+    "familyDescription": "Layered bottom panels bring the timeline and controls into comfortable thumb reach. Best for one-handed mobile editing."
+  },
+  {
+    "concept": "EH–068",
+    "family": "Deck",
+    "navigation": "Bottom navigation",
+    "tools": "Floating tools",
+    "palette": "Sunbeam",
+    "tone": "light",
+    "scope": "Design selection only. No app changes authorized.",
+    "familyDescription": "Layered bottom panels bring the timeline and controls into comfortable thumb reach. Best for one-handed mobile editing."
+  },
+  {
+    "concept": "EH–069",
+    "family": "Deck",
+    "navigation": "Side rail",
+    "tools": "Bottom tool dock",
+    "palette": "Rose",
+    "tone": "dark",
+    "scope": "Design selection only. No app changes authorized.",
+    "familyDescription": "Layered bottom panels bring the timeline and controls into comfortable thumb reach. Best for one-handed mobile editing."
+  },
+  {
+    "concept": "EH–070",
+    "family": "Deck",
+    "navigation": "Side rail",
+    "tools": "Right tool inspector",
+    "palette": "Moss",
+    "tone": "dark",
+    "scope": "Design selection only. No app changes authorized.",
+    "familyDescription": "Layered bottom panels bring the timeline and controls into comfortable thumb reach. Best for one-handed mobile editing."
+  },
+  {
+    "concept": "EH–071",
+    "family": "Deck",
+    "navigation": "Side rail",
+    "tools": "Top tool ribbon",
+    "palette": "Ivory",
+    "tone": "light",
+    "scope": "Design selection only. No app changes authorized.",
+    "familyDescription": "Layered bottom panels bring the timeline and controls into comfortable thumb reach. Best for one-handed mobile editing."
+  },
+  {
+    "concept": "EH–072",
+    "family": "Deck",
+    "navigation": "Side rail",
+    "tools": "Floating tools",
+    "palette": "Cobalt",
+    "tone": "dark",
+    "scope": "Design selection only. No app changes authorized.",
+    "familyDescription": "Layered bottom panels bring the timeline and controls into comfortable thumb reach. Best for one-handed mobile editing."
+  },
+  {
+    "concept": "EH–073",
+    "family": "Dual",
+    "navigation": "Top tabs",
+    "tools": "Bottom tool dock",
+    "palette": "Ember",
+    "tone": "dark",
+    "scope": "Design selection only. No app changes authorized.",
+    "familyDescription": "Two coordinated preview panes support source/result or before/after review while retaining the shared editing tools."
+  },
+  {
+    "concept": "EH–074",
+    "family": "Dual",
+    "navigation": "Top tabs",
+    "tools": "Right tool inspector",
+    "palette": "Ink",
+    "tone": "dark",
+    "scope": "Design selection only. No app changes authorized.",
+    "familyDescription": "Two coordinated preview panes support source/result or before/after review while retaining the shared editing tools."
+  },
+  {
+    "concept": "EH–075",
+    "family": "Dual",
+    "navigation": "Top tabs",
+    "tools": "Top tool ribbon",
+    "palette": "Pearl",
+    "tone": "light",
+    "scope": "Design selection only. No app changes authorized.",
+    "familyDescription": "Two coordinated preview panes support source/result or before/after review while retaining the shared editing tools."
+  },
+  {
+    "concept": "EH–076",
+    "family": "Dual",
+    "navigation": "Top tabs",
+    "tools": "Floating tools",
+    "palette": "Lagoon",
+    "tone": "dark",
+    "scope": "Design selection only. No app changes authorized.",
+    "familyDescription": "Two coordinated preview panes support source/result or before/after review while retaining the shared editing tools."
+  },
+  {
+    "concept": "EH–077",
+    "family": "Dual",
+    "navigation": "Bottom navigation",
+    "tools": "Bottom tool dock",
+    "palette": "Sunbeam",
+    "tone": "light",
+    "scope": "Design selection only. No app changes authorized.",
+    "familyDescription": "Two coordinated preview panes support source/result or before/after review while retaining the shared editing tools."
+  },
+  {
+    "concept": "EH–078",
+    "family": "Dual",
+    "navigation": "Bottom navigation",
+    "tools": "Right tool inspector",
+    "palette": "Rose",
+    "tone": "dark",
+    "scope": "Design selection only. No app changes authorized.",
+    "familyDescription": "Two coordinated preview panes support source/result or before/after review while retaining the shared editing tools."
+  },
+  {
+    "concept": "EH–079",
+    "family": "Dual",
+    "navigation": "Bottom navigation",
+    "tools": "Top tool ribbon",
+    "palette": "Moss",
+    "tone": "dark",
+    "scope": "Design selection only. No app changes authorized.",
+    "familyDescription": "Two coordinated preview panes support source/result or before/after review while retaining the shared editing tools."
+  },
+  {
+    "concept": "EH–080",
+    "family": "Dual",
+    "navigation": "Bottom navigation",
+    "tools": "Floating tools",
+    "palette": "Ivory",
+    "tone": "light",
+    "scope": "Design selection only. No app changes authorized.",
+    "familyDescription": "Two coordinated preview panes support source/result or before/after review while retaining the shared editing tools."
+  },
+  {
+    "concept": "EH–081",
+    "family": "Dual",
+    "navigation": "Side rail",
+    "tools": "Bottom tool dock",
+    "palette": "Cobalt",
+    "tone": "dark",
+    "scope": "Design selection only. No app changes authorized.",
+    "familyDescription": "Two coordinated preview panes support source/result or before/after review while retaining the shared editing tools."
+  },
+  {
+    "concept": "EH–082",
+    "family": "Dual",
+    "navigation": "Side rail",
+    "tools": "Right tool inspector",
+    "palette": "Coral",
+    "tone": "light",
+    "scope": "Design selection only. No app changes authorized.",
+    "familyDescription": "Two coordinated preview panes support source/result or before/after review while retaining the shared editing tools."
+  },
+  {
+    "concept": "EH–083",
+    "family": "Dual",
+    "navigation": "Side rail",
+    "tools": "Top tool ribbon",
+    "palette": "Lilac",
+    "tone": "dark",
+    "scope": "Design selection only. No app changes authorized.",
+    "familyDescription": "Two coordinated preview panes support source/result or before/after review while retaining the shared editing tools."
+  },
+  {
+    "concept": "EH–084",
+    "family": "Dual",
+    "navigation": "Side rail",
+    "tools": "Floating tools",
+    "palette": "Glacier",
+    "tone": "light",
+    "scope": "Design selection only. No app changes authorized.",
+    "familyDescription": "Two coordinated preview panes support source/result or before/after review while retaining the shared editing tools."
+  },
+  {
+    "concept": "EH–085",
+    "family": "Console",
+    "navigation": "Top tabs",
+    "tools": "Bottom tool dock",
+    "palette": "Lagoon",
+    "tone": "dark",
+    "scope": "Design selection only. No app changes authorized.",
+    "familyDescription": "Compact meters, clear sections and a precise timeline favor information density for experienced creators."
+  },
+  {
+    "concept": "EH–086",
+    "family": "Console",
+    "navigation": "Top tabs",
+    "tools": "Right tool inspector",
+    "palette": "Sunbeam",
+    "tone": "light",
+    "scope": "Design selection only. No app changes authorized.",
+    "familyDescription": "Compact meters, clear sections and a precise timeline favor information density for experienced creators."
+  },
+  {
+    "concept": "EH–087",
+    "family": "Console",
+    "navigation": "Top tabs",
+    "tools": "Top tool ribbon",
+    "palette": "Rose",
+    "tone": "dark",
+    "scope": "Design selection only. No app changes authorized.",
+    "familyDescription": "Compact meters, clear sections and a precise timeline favor information density for experienced creators."
+  },
+  {
+    "concept": "EH–088",
+    "family": "Console",
+    "navigation": "Top tabs",
+    "tools": "Floating tools",
+    "palette": "Moss",
+    "tone": "dark",
+    "scope": "Design selection only. No app changes authorized.",
+    "familyDescription": "Compact meters, clear sections and a precise timeline favor information density for experienced creators."
+  },
+  {
+    "concept": "EH–089",
+    "family": "Console",
+    "navigation": "Bottom navigation",
+    "tools": "Bottom tool dock",
+    "palette": "Ivory",
+    "tone": "light",
+    "scope": "Design selection only. No app changes authorized.",
+    "familyDescription": "Compact meters, clear sections and a precise timeline favor information density for experienced creators."
+  },
+  {
+    "concept": "EH–090",
+    "family": "Console",
+    "navigation": "Bottom navigation",
+    "tools": "Right tool inspector",
+    "palette": "Cobalt",
+    "tone": "dark",
+    "scope": "Design selection only. No app changes authorized.",
+    "familyDescription": "Compact meters, clear sections and a precise timeline favor information density for experienced creators."
+  },
+  {
+    "concept": "EH–091",
+    "family": "Console",
+    "navigation": "Bottom navigation",
+    "tools": "Top tool ribbon",
+    "palette": "Coral",
+    "tone": "light",
+    "scope": "Design selection only. No app changes authorized.",
+    "familyDescription": "Compact meters, clear sections and a precise timeline favor information density for experienced creators."
+  },
+  {
+    "concept": "EH–092",
+    "family": "Console",
+    "navigation": "Bottom navigation",
+    "tools": "Floating tools",
+    "palette": "Lilac",
+    "tone": "dark",
+    "scope": "Design selection only. No app changes authorized.",
+    "familyDescription": "Compact meters, clear sections and a precise timeline favor information density for experienced creators."
+  },
+  {
+    "concept": "EH–093",
+    "family": "Console",
+    "navigation": "Side rail",
+    "tools": "Bottom tool dock",
+    "palette": "Glacier",
+    "tone": "light",
+    "scope": "Design selection only. No app changes authorized.",
+    "familyDescription": "Compact meters, clear sections and a precise timeline favor information density for experienced creators."
+  },
+  {
+    "concept": "EH–094",
+    "family": "Console",
+    "navigation": "Side rail",
+    "tools": "Right tool inspector",
+    "palette": "Ember",
+    "tone": "dark",
+    "scope": "Design selection only. No app changes authorized.",
+    "familyDescription": "Compact meters, clear sections and a precise timeline favor information density for experienced creators."
+  },
+  {
+    "concept": "EH–095",
+    "family": "Console",
+    "navigation": "Side rail",
+    "tools": "Top tool ribbon",
+    "palette": "Ink",
+    "tone": "dark",
+    "scope": "Design selection only. No app changes authorized.",
+    "familyDescription": "Compact meters, clear sections and a precise timeline favor information density for experienced creators."
+  },
+  {
+    "concept": "EH–096",
+    "family": "Console",
+    "navigation": "Side rail",
+    "tools": "Floating tools",
+    "palette": "Pearl",
+    "tone": "light",
+    "scope": "Design selection only. No app changes authorized.",
+    "familyDescription": "Compact meters, clear sections and a precise timeline favor information density for experienced creators."
+  },
+  {
+    "concept": "EH–097",
+    "family": "Editorial",
+    "navigation": "Top tabs",
+    "tools": "Bottom tool dock",
+    "palette": "Moss",
+    "tone": "dark",
+    "scope": "Design selection only. No app changes authorized.",
+    "familyDescription": "Strong typography and a tall, magazine-like preview give projects a more expressive creative-studio character."
+  },
+  {
+    "concept": "EH–098",
+    "family": "Editorial",
+    "navigation": "Top tabs",
+    "tools": "Right tool inspector",
+    "palette": "Ivory",
+    "tone": "light",
+    "scope": "Design selection only. No app changes authorized.",
+    "familyDescription": "Strong typography and a tall, magazine-like preview give projects a more expressive creative-studio character."
+  },
+  {
+    "concept": "EH–099",
+    "family": "Editorial",
+    "navigation": "Top tabs",
+    "tools": "Top tool ribbon",
+    "palette": "Cobalt",
+    "tone": "dark",
+    "scope": "Design selection only. No app changes authorized.",
+    "familyDescription": "Strong typography and a tall, magazine-like preview give projects a more expressive creative-studio character."
+  },
+  {
+    "concept": "EH–100",
+    "family": "Editorial",
+    "navigation": "Top tabs",
+    "tools": "Floating tools",
+    "palette": "Coral",
+    "tone": "light",
+    "scope": "Design selection only. No app changes authorized.",
+    "familyDescription": "Strong typography and a tall, magazine-like preview give projects a more expressive creative-studio character."
+  },
+  {
+    "concept": "EH–101",
+    "family": "Editorial",
+    "navigation": "Bottom navigation",
+    "tools": "Bottom tool dock",
+    "palette": "Lilac",
+    "tone": "dark",
+    "scope": "Design selection only. No app changes authorized.",
+    "familyDescription": "Strong typography and a tall, magazine-like preview give projects a more expressive creative-studio character."
+  },
+  {
+    "concept": "EH–102",
+    "family": "Editorial",
+    "navigation": "Bottom navigation",
+    "tools": "Right tool inspector",
+    "palette": "Glacier",
+    "tone": "light",
+    "scope": "Design selection only. No app changes authorized.",
+    "familyDescription": "Strong typography and a tall, magazine-like preview give projects a more expressive creative-studio character."
+  },
+  {
+    "concept": "EH–103",
+    "family": "Editorial",
+    "navigation": "Bottom navigation",
+    "tools": "Top tool ribbon",
+    "palette": "Ember",
+    "tone": "dark",
+    "scope": "Design selection only. No app changes authorized.",
+    "familyDescription": "Strong typography and a tall, magazine-like preview give projects a more expressive creative-studio character."
+  },
+  {
+    "concept": "EH–104",
+    "family": "Editorial",
+    "navigation": "Bottom navigation",
+    "tools": "Floating tools",
+    "palette": "Ink",
+    "tone": "dark",
+    "scope": "Design selection only. No app changes authorized.",
+    "familyDescription": "Strong typography and a tall, magazine-like preview give projects a more expressive creative-studio character."
+  },
+  {
+    "concept": "EH–105",
+    "family": "Editorial",
+    "navigation": "Side rail",
+    "tools": "Bottom tool dock",
+    "palette": "Pearl",
+    "tone": "light",
+    "scope": "Design selection only. No app changes authorized.",
+    "familyDescription": "Strong typography and a tall, magazine-like preview give projects a more expressive creative-studio character."
+  },
+  {
+    "concept": "EH–106",
+    "family": "Editorial",
+    "navigation": "Side rail",
+    "tools": "Right tool inspector",
+    "palette": "Lagoon",
+    "tone": "dark",
+    "scope": "Design selection only. No app changes authorized.",
+    "familyDescription": "Strong typography and a tall, magazine-like preview give projects a more expressive creative-studio character."
+  },
+  {
+    "concept": "EH–107",
+    "family": "Editorial",
+    "navigation": "Side rail",
+    "tools": "Top tool ribbon",
+    "palette": "Sunbeam",
+    "tone": "light",
+    "scope": "Design selection only. No app changes authorized.",
+    "familyDescription": "Strong typography and a tall, magazine-like preview give projects a more expressive creative-studio character."
+  },
+  {
+    "concept": "EH–108",
+    "family": "Editorial",
+    "navigation": "Side rail",
+    "tools": "Floating tools",
+    "palette": "Rose",
+    "tone": "dark",
+    "scope": "Design selection only. No app changes authorized.",
+    "familyDescription": "Strong typography and a tall, magazine-like preview give projects a more expressive creative-studio character."
+  }
+]

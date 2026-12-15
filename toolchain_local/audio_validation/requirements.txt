@@ -1,0 +1,5 @@
+# Optional independent desktop test only; none of these are Android app dependencies.
+soundfile==0.13.1
+cffi==1.17.1
+pycparser==2.22
+numpy==2.2.6

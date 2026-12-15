@@ -1,0 +1,110 @@
+[
+  {
+    "repository": "artcraft",
+    "sha": "14fefebf386f00bb6bd91ceb43c7067b67a02434",
+    "url": "https://github.com/storytold/artcraft/tree/14fefebf386f00bb6bd91ceb43c7067b67a02434",
+    "tree_truncated": false,
+    "download": {
+      "commit": "14fefebf386f00bb6bd91ceb43c7067b67a02434",
+      "textFilesDownloaded": 5428,
+      "bytes": 19200400,
+      "gitBlobHashesVerified": true
+    }
+  },
+  {
+    "repository": "photocraft",
+    "sha": "f58d30c04719237d61e2cfd0c93938de957e1221",
+    "url": "https://github.com/storytold/photocraft/tree/f58d30c04719237d61e2cfd0c93938de957e1221",
+    "tree_truncated": false,
+    "download": {
+      "commit": "f58d30c04719237d61e2cfd0c93938de957e1221",
+      "textFilesDownloaded": 4652,
+      "bytes": 63753353,
+      "gitBlobHashesVerified": true
+    }
+  },
+  {
+    "repository": "filmcraft",
+    "sha": "0e1cfecc10609d69ad40c926f594897d40a8f4a4",
+    "url": "https://github.com/storytold/filmcraft/tree/0e1cfecc10609d69ad40c926f594897d40a8f4a4",
+    "tree_truncated": false,
+    "download": {
+      "commit": "0e1cfecc10609d69ad40c926f594897d40a8f4a4",
+      "textFilesDownloaded": 1174,
+      "bytes": 20570539,
+      "gitBlobHashesVerified": true
+    }
+  },
+  {
+    "repository": "lightcraft",
+    "sha": "998914f8979cd0840dfc3437c687bc1d99efc6e9",
+    "url": "https://github.com/storytold/lightcraft/tree/998914f8979cd0840dfc3437c687bc1d99efc6e9",
+    "tree_truncated": false,
+    "download": {
+      "commit": "998914f8979cd0840dfc3437c687bc1d99efc6e9",
+      "textFilesDownloaded": 1565,
+      "bytes": 35523413,
+      "gitBlobHashesVerified": true
+    }
+  },
+  {
+    "repository": "vectorcraft",
+    "sha": "20495cdd9a542c6bbcd1d7ddd39cef3de73ff61f",
+    "url": "https://github.com/storytold/vectorcraft/tree/20495cdd9a542c6bbcd1d7ddd39cef3de73ff61f",
+    "tree_truncated": false,
+    "download": {
+      "commit": "20495cdd9a542c6bbcd1d7ddd39cef3de73ff61f",
+      "textFilesDownloaded": 3098,
+      "bytes": 105744975,
+      "gitBlobHashesVerified": true
+    }
+  },
+  {
+    "repository": "effectcraft",
+    "sha": "f57b7a20a1de82cc5533a3659912494ef4b96747",
+    "url": "https://github.com/storytold/effectcraft/tree/f57b7a20a1de82cc5533a3659912494ef4b96747",
+    "tree_truncated": false,
+    "download": {
+      "commit": "f57b7a20a1de82cc5533a3659912494ef4b96747",
+      "textFilesDownloaded": 1595,
+      "bytes": 32267145,
+      "gitBlobHashesVerified": true
+    }
+  },
+  {
+    "repository": "designcraft",
+    "sha": "7fa387ae1b9eedba5841b2a0c772d0ec443930d9",
+    "url": "https://github.com/storytold/designcraft/tree/7fa387ae1b9eedba5841b2a0c772d0ec443930d9",
+    "tree_truncated": false,
+    "download": {
+      "commit": "7fa387ae1b9eedba5841b2a0c772d0ec443930d9",
+      "textFilesDownloaded": 923,
+      "bytes": 23590421,
+      "gitBlobHashesVerified": true
+    }
+  },
+  {
+    "repository": "soundcraft",
+    "sha": "6e3848225d3b61f6ffe892042f491aebc6be5719",
+    "url": "https://github.com/storytold/soundcraft/tree/6e3848225d3b61f6ffe892042f491aebc6be5719",
+    "tree_truncated": false,
+    "download": {
+      "commit": "6e3848225d3b61f6ffe892042f491aebc6be5719",
+      "textFilesDownloaded": 570,
+      "bytes": 7728977,
+      "gitBlobHashesVerified": true
+    }
+  },
+  {
+    "repository": "texturecraft",
+    "sha": "9c352ba017d4df61ca84df8524c4e1855bb18dff",
+    "url": "https://github.com/storytold/texturecraft/tree/9c352ba017d4df61ca84df8524c4e1855bb18dff",
+    "tree_truncated": false,
+    "download": {
+      "commit": "9c352ba017d4df61ca84df8524c4e1855bb18dff",
+      "textFilesDownloaded": 1977,
+      "bytes": 18274411,
+      "gitBlobHashesVerified": true
+    }
+  }
+]

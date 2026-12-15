@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<effect id="editorshub.nova.692cf80c01d8e21897a41135" name="Auto-Shake" desc="Moves the layer randomly over time within specified parameters." category="transform" tags="transform,auto,shake,propAdjust,parenting,camera,transform,editorshub,nova-port" auto-transform="true">
+  <params>
+    <spinner id="mag" label="Magnitude" default="50.0" min="0.0" max="2000.0" step="1.0"/>
+    <spinner id="freq" label="Frequency" default="2.0" min="0.0" max="16.0" step="0.01" type="hz"/>
+    <spinner id="evolution" label="Evolution" default="0.0" min="0.0" max="2000.0" step="0.01"/>
+    <spinner id="seed" label="Seed" default="0.0" min="0.0" max="5.0" step="0.01"/>
+    <spinner id="angle" label="Angle" default="45.0" min="0.0" max="3600.0" step="0.5" type="angle"/>
+    <spinner id="slack" label="Slack" default="0.25" min="0.0" max="1.0" step="0.01" type="percent"/>
+    <spinner id="zshake" label="Z Shake" default="0.0" min="0.0" max="2000.0" step="1.0"/>
+  </params>
+  <script><![CDATA[
+
+
+        function animate(env,el,p) {
+            let absTimeSeconds = env.frame/env.fps;
+            let evolution = p.evolution + p.freq;
+
+            var a = p.angle * (Math.PI / 180);
+            var s = Math.sin(a);
+            var c = Math.cos(a);
+
+            let dx = AM.simplexNoise(evolution, p.seed*49235.319798);
+            let dy = AM.simplexNoise(evolution+7468.329, p.seed*19337.940385);
+            let dz = AM.simplexNoise(evolution+14192.277, p.seed*71401.168533);
+            dx *= p.mag;
+            dy *= p.mag * p.slack;
+            dz *= p.zshake;
+
+            let rx = dx * c - dy * s;
+            let ry = dx * s + dy * c;
+
+            el.transform.location.x += rx;
+            el.transform.location.y += ry;
+            el.transform.location.z += dz;
+            return el;
+        }
+
+    
+  ]]></script>
+</effect>

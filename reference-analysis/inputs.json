@@ -1,0 +1,92 @@
+[
+  {
+    "app": "aurea",
+    "input": ".local/reference_inputs/Aurea_1.1.6.apks",
+    "bytes": 181746430,
+    "sha256": "c4ee9e17d4af35100cf483a0a9ed3159eb749bc6c4c2972bc11d04ab35e27998",
+    "zipIntegrity": "pass",
+    "splitApks": [
+      "base.apk",
+      "split_config.arm64_v8a.apk",
+      "split_config.xxhdpi.apk"
+    ],
+    "nativeLibrariesInOuterApk": 0,
+    "dexFiles": [],
+    "state": "input_verified"
+  },
+  {
+    "app": "lightroom",
+    "input": ".local/reference_inputs/Lightroom_Pro_v11.6.10.apk",
+    "bytes": 260095320,
+    "sha256": "f876cface11b627c6b0db488787be142df9cac5d141b330d16a86fe2524928aa",
+    "zipIntegrity": "pass",
+    "splitApks": [
+      "assets/yrf.apk"
+    ],
+    "nativeLibrariesInOuterApk": 133,
+    "dexFiles": [
+      "classes.dex",
+      "classes2.dex",
+      "classes3.dex",
+      "classes4.dex",
+      "classes5.dex",
+      "classes6.dex",
+      "classes7.dex"
+    ],
+    "state": "input_verified"
+  },
+  {
+    "app": "picsart",
+    "input": ".local/reference_inputs/Picsart v31.2.6 (Premium).apk",
+    "bytes": 78846445,
+    "sha256": "fe4e862401ea5fc0a3706daf8c8f52169426d109d96646de8e0fadf69cae4b18",
+    "zipIntegrity": "pass",
+    "splitApks": [],
+    "nativeLibrariesInOuterApk": 34,
+    "dexFiles": [
+      "classes.dex",
+      "classes2.dex",
+      "classes3.dex",
+      "classes4.dex",
+      "classes5.dex",
+      "classes6.dex",
+      "classes7.dex",
+      "classes8.dex",
+      "classes9.dex"
+    ],
+    "state": "input_verified"
+  },
+  {
+    "app": "nova",
+    "input": ".local/reference_inputs/nova.apk",
+    "bytes": 252108722,
+    "sha256": "839fd7653eb717debd25f4104e27e23be73488ecb5d12f6b1835d99404641553",
+    "zipIntegrity": "pass",
+    "splitApks": [],
+    "nativeLibrariesInOuterApk": 24,
+    "dexFiles": [
+      "classes.dex",
+      "classes2.dex"
+    ],
+    "state": "input_verified"
+  },
+  {
+    "app": "lightroom_nested",
+    "input": ".local/reference_inputs/lightroom-nested.apk",
+    "bytes": 107774170,
+    "sha256": "7bdabfeecd5c0522a552ce6861904d02349924f815a5185e2fe2edfcfea61234",
+    "zipIntegrity": "pass",
+    "parentApp": "lightroom",
+    "sourceEntry": "assets/yrf.apk",
+    "splitApks": [],
+    "dexFiles": [
+      "classes.dex",
+      "classes2.dex",
+      "classes3.dex",
+      "classes4.dex",
+      "classes5.dex",
+      "classes6.dex"
+    ],
+    "state": "input_verified"
+  }
+]

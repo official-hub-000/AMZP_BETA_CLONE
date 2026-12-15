@@ -1,0 +1,79 @@
+{
+  "app": "lightroom_nested",
+  "tool": "JADX 1.1.0",
+  "jobs": {
+    "classes.dex": {
+      "status": "finished_with_errors",
+      "startedEpoch": 1797182125.0888379,
+      "inputSha256": "89b3119f63382c88529b927c367788471da6e40ecfee825e90e220c5e45bd97b",
+      "output": ".local/reference_recovery/lightroom_nested/java/classes",
+      "exitCode": 0,
+      "reportedJadxErrors": 49,
+      "errorLogEntries": 1,
+      "javaFiles": 6682,
+      "endedEpoch": 1797182145.2086532,
+      "checkpoint": "reference-checkpoints/lightroom_nested-java-classes.zip"
+    },
+    "classes2.dex": {
+      "status": "finished",
+      "startedEpoch": 1797182146.1020749,
+      "inputSha256": "7c3a4a38ee378ca6cc1270b8eaad5dba8d00e9080f41bf382e23cc877f7bf677",
+      "output": ".local/reference_recovery/lightroom_nested/java/classes2",
+      "exitCode": 0,
+      "errorLogEntries": 0,
+      "javaFiles": 183,
+      "endedEpoch": 1797182153.6717737,
+      "checkpoint": "reference-checkpoints/lightroom_nested-java-classes2.zip"
+    },
+    "classes3.dex": {
+      "status": "finished_with_errors",
+      "startedEpoch": 1797182153.7292166,
+      "inputSha256": "bb82e87b3fd689cc1c7604a8f76b9c772b6865d946227fdb2e5842a2f3f12796",
+      "output": ".local/reference_recovery/lightroom_nested/java/classes3",
+      "exitCode": 0,
+      "reportedJadxErrors": 10,
+      "errorLogEntries": 1,
+      "javaFiles": 6356,
+      "endedEpoch": 1797182172.3224428,
+      "checkpoint": "reference-checkpoints/lightroom_nested-java-classes3.zip"
+    },
+    "classes4.dex": {
+      "status": "finished_with_errors",
+      "startedEpoch": 1797182173.188752,
+      "inputSha256": "556c75af9911c81ff50073ee61dc0576e441174755ef1608f70c20d4b353566f",
+      "output": ".local/reference_recovery/lightroom_nested/java/classes4",
+      "exitCode": 0,
+      "reportedJadxErrors": 17,
+      "errorLogEntries": 1,
+      "javaFiles": 5280,
+      "endedEpoch": 1797182194.2939308,
+      "checkpoint": "reference-checkpoints/lightroom_nested-java-classes4.zip"
+    },
+    "classes5.dex": {
+      "status": "finished_with_errors",
+      "startedEpoch": 1797182195.0402617,
+      "inputSha256": "fb11f5fa0f54246bfb5dbe3501c746085b5c6bccf2e452f9b8f525e6ebde2889",
+      "output": ".local/reference_recovery/lightroom_nested/java/classes5",
+      "exitCode": 0,
+      "reportedJadxErrors": 17,
+      "errorLogEntries": 2,
+      "javaFiles": 6870,
+      "endedEpoch": 1797182214.878844,
+      "checkpoint": "reference-checkpoints/lightroom_nested-java-classes5.zip"
+    },
+    "classes6.dex": {
+      "status": "finished_with_errors",
+      "startedEpoch": 1797182215.7723923,
+      "inputSha256": "24177eae967d1b32ffbd0cef9bf0c230fb905201e355128a8d2d4f8a89da2f2d",
+      "output": ".local/reference_recovery/lightroom_nested/java/classes6",
+      "exitCode": 0,
+      "reportedJadxErrors": 25,
+      "errorLogEntries": 2,
+      "javaFiles": 6962,
+      "endedEpoch": 1797182249.1429245,
+      "checkpoint": "reference-checkpoints/lightroom_nested-java-classes6.zip"
+    }
+  },
+  "fullRecoveryVerified": false,
+  "queueState": "all_dex_attempts_finished"
+}

@@ -205,7 +205,7 @@
 
     iget-object v0, p0, Lcom/alightcreative/app/motion/activities/pQK;->j:Landroid/app/Dialog;
 
-    invoke-virtual {v0}, Landroid/app/Dialog;->show()V
+    invoke-static {v0}, Lcom/nextmotion/EditorsHubDialogs;->show(Landroid/app/Dialog;)V
 
     return-void
 .end method

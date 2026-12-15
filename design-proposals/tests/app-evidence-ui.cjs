@@ -1,0 +1,47 @@
+/* Current-app fidelity checks. Read-only Android evidence; browser mockup only. */
+const path=require('path'),fs=require('fs'),assert=require('node:assert/strict'),crypto=require('crypto');
+const modules=path.resolve('.local/design_validation/node_modules');
+const {chromium}=require(path.join(modules,'playwright-core'));
+(async()=>{
+ const evidence=JSON.parse(fs.readFileSync('design-proposals/aurea-reference/app-evidence.json'));
+ for(const f of evidence.sourceFiles)assert.equal(crypto.createHash('sha256').update(fs.readFileSync(f.path)).digest('hex'),f.sha256,'Stale app evidence: '+f.path);
+ const native=fs.readFileSync('smali_classes10/com/goldmotion/labs/GmLabsPage.smali','utf8');
+ const nativeAdd=native.match(/\.method private static openAddMenu\([\s\S]*?\.end method/)[0];assert(!/const-string[^\n]*"Light"/.test(nativeAdd));assert(nativeAdd.includes('"Camera"'));assert(nativeAdd.includes('"3D Text"'));
+ const {default:binary}=await import(path.join(modules,'@sparticuz/chromium/build/index.js'));
+ const browser=await chromium.launch({executablePath:await binary.executablePath(),args:binary.args,headless:true});
+ try{
+  const page=await browser.newPage({viewport:{width:390,height:844}});await page.emulateMedia({reducedMotion:'reduce'});const errors=[],failed=[];page.on('pageerror',e=>errors.push(e.message));page.on('response',r=>{if(r.status()>=400)failed.push(r.status()+' '+r.url())});
+  await page.goto('http://127.0.0.1:8092/studio.html?source-fidelity=1');await page.evaluate(()=>document.fonts.ready);
+  const out=path.resolve('.local/design_validation/editorshub');fs.mkdirSync(out,{recursive:true});
+  await page.locator('[data-action="labs"]').click();await page.locator('[data-lab-action="Add"]').click();assert.deepEqual(await page.locator('[data-add-lab]>span:last-child').allTextContents(),evidence.addMenu);assert.equal(await page.locator('[data-add-lab="Light"]').count(),0);await page.screenshot({path:path.join(out,'labs-actual-add.png')});await page.keyboard.press('Escape');
+  // Every native Add choice is available; text requires its text dialog.
+  for(const type of evidence.addMenu){await page.locator('[data-lab-action="Add"]').click();await page.locator('[data-add-lab="'+type+'"]').click();if(type==='3D Text'){await page.locator('#labsTextInput').fill('EditorsHub');await page.locator('#labsTextApply').click()}assert.equal(await page.evaluate(()=>labCurrent().type),type)}
+  assert.equal(await page.locator('.lab-outliner-row').count(),11);assert.equal(await page.locator('.source-labs').getByText('Particles',{exact:true}).count(),0);
+  await page.locator('[data-labs-value="position.0"]').fill('12.5');await page.locator('[data-labs-value="position.0"]').dispatchEvent('change');assert.equal(await page.evaluate(()=>labCurrent().position[0]),12.5);
+  await page.locator('[data-labs-value="rotation.2"]').fill('270');await page.locator('[data-labs-value="rotation.2"]').dispatchEvent('change');assert.equal(await page.evaluate(()=>labCurrent().rotation[2]),270);
+  await page.locator('[data-labs-value="scale.1"]').fill('-2');await page.locator('[data-labs-value="scale.1"]').dispatchEvent('change');assert.equal(await page.evaluate(()=>labCurrent().scale[1]),-2);
+  await page.locator('[data-labs-command="copy"]').click();assert.equal(await page.locator('.lab-outliner-row').count(),12);await page.locator('[data-labs-command="undo"]').click();assert.equal(await page.locator('.lab-outliner-row').count(),11);await page.locator('[data-labs-command="redo"]').click();assert.equal(await page.locator('.lab-outliner-row').count(),12);
+  await page.locator('[data-labs-command="rename"]').click();await page.locator('#labsRename').fill('Camera copy');await page.locator('#labsRenameApply').click();assert.equal(await page.evaluate(()=>labCurrent().name),'Camera copy');
+  await page.locator('[data-labs-command="timeline"]').click();await page.locator('[data-labs-command="add-key"]').click();assert.equal(await page.evaluate(()=>labCurrent().keys.length),1);
+  await page.locator('[data-labs-command="duration"]').click();await page.locator('#labsDuration').fill('601');await page.locator('#labsDurationApply').click();assert(await page.locator('#labsDuration').isVisible());await page.locator('#labsDuration').fill('10');await page.locator('#labsDurationApply').click();assert.equal(await page.evaluate(()=>labsDuration),10);
+  await page.locator('[data-labs-command="preset-Spin"]').click();assert.deepEqual(await page.evaluate(()=>labCurrent().keys.map(k=>[k.time,k.rotation[1]])),[[0,360],[4.5,0]]);
+  await page.locator('[data-labs-command="preset-Rise"]').click();assert.deepEqual(await page.evaluate(()=>labCurrent().keys.map(k=>[k.time,k.position[1]])),[[0,-3],[5,0]]);
+  await page.locator('[data-labs-command="preset-Pop"]').click();assert.deepEqual(await page.evaluate(()=>labCurrent().keys.map(k=>k.time)),[0,2,3]);assert.deepEqual(await page.evaluate(()=>labCurrent().keys[0].scale),[.05,.05,.05]);
+  await page.locator('[data-labs-command="graph"]').click();assert(await page.locator('.lab-graph').isVisible());assert.equal(await page.locator('.lab-graph polyline').count(),3);await page.keyboard.press('Escape');
+  await page.locator('[data-labs-command="pattern"]').click();assert.deepEqual(await page.locator('[data-labs-pick]').allTextContents(),evidence.patterns);await page.locator('[data-labs-pick="5"]').click();assert.equal(await page.evaluate(()=>labCurrent().pattern),'Voronoi');
+  await page.locator('[data-labs-command="material"]').click();for(const [label,key,min,max]of evidence.materialEditor){const input=page.locator('#overlay [data-labs-value="'+key+'"]');assert.equal(await input.getAttribute('min'),String(min));assert.equal(await input.getAttribute('max'),String(max))}await page.keyboard.press('Escape');
+  await page.locator('[data-lab-action="Scene"]').click();assert.equal(await page.locator('#labsLight').getAttribute('max'),'800');await page.locator('#labsLight').fill('175');await page.locator('#labsGrid').uncheck();await page.locator('#labsSceneDone').click();assert.equal(await page.evaluate(()=>labsLight),175);assert.equal(await page.locator('.lab-native-stage .lab-grid').count(),0);
+  await page.locator('[data-lab-action="Export"]').click();assert.deepEqual(await page.locator('[data-labs-export-model]').allTextContents(),evidence.export.models);await page.keyboard.press('Escape');await page.locator('[data-lab-action="Video"]').click();assert.deepEqual(await page.locator('#labsExportRes option').allTextContents(),evidence.export.resolutions);assert.deepEqual(await page.locator('#labsExportFps option').allTextContents(),evidence.export.fps.map(String));await page.keyboard.press('Escape');
+  await page.locator('[data-lab-object="9"]').click();assert.equal(await page.evaluate(()=>labCurrent().type),'3D Text');await page.locator('[data-labs-command="font"]').click();assert.deepEqual((await page.locator('[data-labs-pick]').allTextContents()).slice(0,-1),evidence.fonts);await page.keyboard.press('Escape');assert.equal(await page.locator('[data-labs-value="textSize"]').getAttribute('min'),'0.05');assert.equal(await page.locator('[data-labs-value="textDepth"]').getAttribute('min'),'-1');
+  await page.locator('[data-labs-command="italic"]').click();assert.equal(await page.evaluate(()=>labCurrent().italic),true);
+  await page.screenshot({path:path.join(out,'labs-actual-controls.png'),fullPage:true});
+  for(const width of [320,360,430,768]){await page.setViewportSize({width,height:844});await page.evaluate(()=>nav(8));const overflow=await page.locator('.source-labs').evaluate(e=>e.scrollWidth-e.clientWidth);assert(overflow<=1,'Labs horizontal overflow at '+width+': '+overflow);await page.screenshot({path:path.join(out,'labs-actual-'+width+'.png')})}
+  // No generic feature-configuration fields or invented private utility sliders.
+  await page.evaluate(()=>featureDetail(0));assert.equal(await page.locator('#overlay input,#overlay select').count(),0);await page.keyboard.press('Escape');
+  await page.evaluate(()=>{nav(1);state.toolFilter='';state.toolCategory='3D';render()});assert.equal(await page.locator('.directory-tool[data-open-tool="Lighting"],.directory-tool[data-open-tool="Particles"]').count(),0);
+  await page.evaluate(()=>openTool('AI Upscale'));assert.equal(await page.locator('.context .audit-field').count(),4);assert.deepEqual(await page.locator('.context .audit-field').first().locator('option').allTextContents(),['Choose for preview · native default unresolved','General','Anime']);
+  await page.evaluate(()=>openTool('Custom Effects'));for(const p of evidence.customEffect.parameters.filter(p=>p.type==='spinner')){assert.equal(await page.locator('input[type=range][min="'+Number(p.min)+'"][max="'+Number(p.max)+'"][step="'+Number(p.step)+'"]').count()>0,true,p.label)}
+  await page.evaluate(()=>nav(0));await page.screenshot({path:path.join(out,'home-source-corrected.png')});assert.deepEqual(errors,[]);assert.deepEqual(failed,[]);
+  console.log('PASS: current-source hashes; exact 10-choice Labs Add menu; no Light/Particles invention; all objects; XYZ transforms; copy/rename/undo/redo; source-matched keyframe presets and graph; 9 patterns; 6 fonts; material/text/scene spans; native export options; 320/360/430/768 Labs layouts; no invented feature schemas; source-backed utility controls; exact custom-effect XML controls; no page errors or failed resources.');
+ }finally{await browser.close()}
+})().catch(e=>{console.error(e);process.exit(1)});

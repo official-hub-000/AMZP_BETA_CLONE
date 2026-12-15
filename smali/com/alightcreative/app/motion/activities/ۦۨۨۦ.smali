@@ -48,7 +48,7 @@
 
     check-cast p0, Landroid/app/Dialog;
 
-    invoke-virtual {p0}, Landroid/app/Dialog;->show()V
+    invoke-static {p0}, Lcom/nextmotion/EditorsHubDialogs;->show(Landroid/app/Dialog;)V
 
     :cond_0
     return-void

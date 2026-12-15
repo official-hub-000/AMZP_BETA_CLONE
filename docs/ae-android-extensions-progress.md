@@ -1,0 +1,54 @@
+# Android-only AE import extensions — development checkpoint
+
+Status: **partial implementation, not a new APK/release and not completion of the expanded request**.
+The user selected an entirely Android workflow: no desktop After Effects or pre-render requirement.
+The published v181 APK remains unchanged. The source and regenerated classes9 smali include the work below.
+
+## Implemented allowlisted mappings
+
+- Ordered property/effect trees retain match names, decoded numeric values/keys, enabled flags and expression text. Unsupported wrappers remain visible to mapping validation rather than being silently dropped. This is not lossless retention of opaque AEP data, text COS, masks or orientation wrappers.
+- Static **ADBE Tint** maps to the existing native Tint asset using an explicit three-parameter mapping. All three render parameters must be explicitly decoded; missing values are not borrowed from another instance's defaults. Disabled effects remain hidden. Known reserved zero controls and neutral AE compositing options are accepted; effect masks/non-neutral compositing and unknown controls are rejected. Animated Tint is not supported yet.
+- A **single filled rectangle or ellipse**, either directly in Contents or in one identity-transform group, becomes an editable native path. The primitive's size/position and fill color/opacity must be explicit static values or supported literal expressions. Only normal, fully opaque fills are accepted. No strokes, rounded corners, multiple groups, merge/trim/repeater operators or animated geometry. Ellipses use the usual four-cubic approximation. AE's renderer-only materials group is ignored only for 2D layers. Missing source values are not guessed.
+- **Numeric literal expressions only**: a scalar or a matching-dimensional numeric vector, optionally followed by a semicolon. They become static editable values, overriding the underlying keys as an enabled constant expression should. Disabled expressions use their underlying values. Calls, identifiers, arithmetic, property links, JavaScript, wiggle and general expressions are not evaluated. Only expressions on successfully mapped properties count as converted.
+- **Positive affine time remapping only**: at least two fully decoded, strictly ordered linear keys covering the visible layer span, all lying on a single line, with a supported source-time range and speed. These map to native speed/inTime. Freezes, reverse, curved/hold/non-affine remaps, one-key remaps and uncovered spans are reported, not copied to native speedMap. Inspection of native TimeMappingKt confirms source-time key positions and a 0.001 minimum speed, which rule out naive AE-key copying.
+
+## Unit-format corrections
+
+Independent py-aep-generated binary fixtures exposed differences from AE JSON/public property units:
+
+- Binary colors use ARGB channel order and 0–255 units. The reader normalizes supported color values to RGBA 0–1 before native color serialization.
+- Binary layer scale/opacity use fractions; the reader normalizes these static/key values to AE public percentages before the existing scene conversion. Numeric literal expressions already use public units and are not normalized twice.
+- Literal anchor expressions return pixels, unlike the normalized ordinary anchor stream. Their source-relative pivot conversion now handles this distinction.
+- Merely finding the default Time Remapping property does not enable remap: its animation marker must be enabled.
+
+These are source-format/conversion corrections, **not evidence of Android visual parity**.
+
+## Validation executed
+
+- Studio Java 7 compilation, DEX generation and smali regeneration succeeded (existing deprecation/raw-type warnings only).
+- 60 Java reader/conversion checks, including rejection/fallback cases.
+- Independent generated AEP → Java XML verification for rectangles, ellipses, Tint ARGB channels, scale/opacity units, enabled literal expressions and affine time remapping.
+- All existing Studio shell/Python contracts, 61 Nova tests and 7 audit tests passed.
+- All four preserved private sample versions still match 10 compositions / 19 layers in descriptor comparisons.
+- The 2023 private sample still converts to 19 entries / 34 transform keys / 8 media layers / 2 placeholders. Its **7 effect instances remain unsupported**. None of the newly supported Tint/simple-shape/literal/affine subsets is present in that sample in a supported form. Its masks and non-affine/one-key remaps remain unsupported.
+- No Android device/native deserializer/render acceptance was performed. No signed package, package-delta validation or release was produced for this checkpoint.
+
+Local evidence: `.local/ae-import-audit/extensions-{compile,all-tests}.log`, `extensions-sample-report.txt`, `extended-scene.xml`. Private samples/media and generated fixture AEP/XML files are not added to Git.
+
+## Reproduce
+
+```sh
+PATH="$PWD/.venv/bin:$PATH" sh toolchain_local/ae_import/test_reader.sh
+.venv/bin/python toolchain_local/ae_import/verify_extensions_reference.py
+.venv/bin/python toolchain_local/ae_import/compare_readers.py \
+  'google_drive/Light Camera Action Pjfs.zip'
+PATH="$PWD/.venv/bin:$PATH" sh toolchain_local/studio/compile.sh
+```
+
+The independent fixture verifier needs the optional `py-aep==0.21.0` development dependency, not Python on the Android device. Format references are MIT-licensed py-aep `binary/property_chunks.py`, `binary/ldat_chunks.py`, `models/properties/property.py`, `parsers/effect.py` and `synthesis/property.py`; existing third-party notices remain applicable.
+
+## Remaining user-requested work
+
+Text/COS decoding and native text mapping; arbitrary Bezier/animated/grouped shape contents; mask geometry/modes/feathering; general expression semantics; AE 3D transforms/camera/light coordinate and rendering behavior; piecewise, eased, frozen and reversed remapping; additional explicit effect/plugin mappings, especially the sample's Luma Key, Keylight, BCC Lens Blur and PEDG/Deep Glow. Native catalogue name matches alone do not establish plugin equivalence.
+
+No changes to AMZP Tools catalogues, native Effect Browser additions, media archives, native libraries or existing projects were made in this checkpoint. This remains an independent converter, not a recovered Aurea engine port.

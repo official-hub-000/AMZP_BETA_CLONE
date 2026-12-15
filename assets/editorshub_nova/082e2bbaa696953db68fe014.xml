@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<effect id="editorshub.nova.082e2bbaa696953db68fe014" name="Swing" desc="Automatically rotates the layer back and forth over time (Alight Motion's Swing)." category="distortion" tags="balanço,balanco,swing,balançar,pêndulo,pendulo,girar,rotação,rotacao,vaivém,automático,transformação,alight motion,distortion,warp,editorshub,nova-port" thumb="editorshub_nova/thumb/prontas_nova.effect.am-swing.webp">
+  <params>
+    <texture id="inputImg" srcType="content"/>
+    <spinner id="freq" label="Frequency" default="2.0" min="0.1" max="16.0" step="0.01" type="hz"/>
+    <spinner id="a1" label="Angle 1" default="-30.0" min="-180.0" max="180.0" step="0.1" type="angle"/>
+    <spinner id="a2" label="Angle 2" default="30.0" min="-180.0" max="180.0" step="0.1" type="angle"/>
+    <spinner id="phase" label="Phase" default="0.0" min="0.0" max="2.0" step="0.01"/>
+    <selector id="type" label="Wave" style="dropdown" default="0">
+      <choice value="0" label="Sine"/>
+      <choice value="1" label="Triangle"/>
+    </selector>
+  </params>
+  <shader type="fragment" precision="high"><![CDATA[
+void main() {
+    float w = sin(acTime * freq * 6.2831853);
+    float rad = a1 * 0.01745329;
+    vec2 delta = vec2(cos(rad), sin(rad)) * (w * 25.0) / max(acPreviewSize, vec2(1.0));
+    vec2 uv = acScreenNorm - delta;
+    if (uv.x < 0.0 || uv.x > 1.0 || uv.y < 0.0 || uv.y > 1.0) {
+        gl_FragColor = vec4(0.0);
+    } else {
+        gl_FragColor = texture2DCv(inputImg.texture, uv);
+    }
+}
+  ]]></shader>
+</effect>

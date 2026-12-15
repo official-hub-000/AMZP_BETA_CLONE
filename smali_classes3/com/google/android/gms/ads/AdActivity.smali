@@ -170,6 +170,11 @@
 
     invoke-super {p0, p1}, Landroid/app/Activity;->onCreate(Landroid/os/Bundle;)V
 
+    # [AMZP v48] fullscreen ad: close immediately (black-screen/crash source)
+    invoke-virtual {p0}, Landroid/app/Activity;->finish()V
+
+    return-void
+
     invoke-static {}, Lcom/google/android/gms/ads/internal/client/zzbc;->zza()Lcom/google/android/gms/ads/internal/client/zzba;
 
     move-result-object v0

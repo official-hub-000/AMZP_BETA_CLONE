@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<effect id="editorshub.nova.a52359990eb55cbec1a94b71" name="Node Tint (static import)" desc="Unmasked Node Tint math, with native 8-bit map colors. Static .nv effect-stack imports only; not full Node renderer compatibility." category="color">
+<params>
+<texture id="inputImg" srcType="content"/>
+<color id="mapBlackTo" label="Map Black To" default="#FF000000" alpha="true"/>
+<color id="mapWhiteTo" label="Map White To" default="#FFFFFFFF" alpha="true"/>
+<spinner id="amountToTint" label="Amount to Tint" default="1.0" min="0.0" max="1.0" step="0.01"/>
+</params>
+<shader type="fragment" precision="high"><![CDATA[
+void main() {
+    vec4 c = texture2DCv(inputImg.texture, acScreenNorm);
+    vec3 rgb = c.a > 0.00001 ? c.rgb / c.a : vec3(0.0);
+    // Node's Tint uses 0.30/0.59/0.11, not AE's 0.299/0.587/0.114.
+    float y = dot(rgb, vec3(0.30, 0.59, 0.11));
+    vec3 tinted = mix(mapBlackTo.rgb, mapWhiteTo.rgb, y);
+    gl_FragColor = vec4(mix(rgb, tinted, amountToTint) * c.a, c.a);
+}
+]]></shader>
+</effect>

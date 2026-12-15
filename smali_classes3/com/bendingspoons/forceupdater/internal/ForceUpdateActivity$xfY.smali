@@ -35,6 +35,10 @@
 .method public final hUw(Landroid/content/Context;Z)V
     .locals 2
 
+    # [AMZP v124] User-requested update-notice suppression.
+    return-void
+
+
     const-string v0, "context"
 
     invoke-static {p1, v0}, Lkotlin/jvm/internal/Intrinsics;->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V

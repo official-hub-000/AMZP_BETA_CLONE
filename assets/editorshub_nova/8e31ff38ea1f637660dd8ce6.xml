@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<effect id="editorshub.nova.8e31ff38ea1f637660dd8ce6" name="Advanced Chroma Key" desc="&quot;Keys out pixels based on how closely they match or don't match a group of colors, making the keyed out parts of the layer transparent. This is similar to the Chroma Key effect but offers more precise control and more color options. Useful for greenscreening or bluescreening.&quot;" category="matte" tags="key,matte,mask,compositing,greenscreen,raster,matte,editorshub,nova-port">
+  <params>
+    <texture id="inputImg" srcType="content"/>
+    <section text="Color 1"/>
+    <switch id="c1active" label="Color 1" default="true" enableTargets="c1mode"/>
+    <selector id="c1mode" label="c1mode" style="radio" default="0">
+      <choice value="0" label="Exclude" enableTargets="c1color,c1threshold,c1feather,c1luma"/>
+      <choice value="1" label="Include" enableTargets="c1color,c1threshold,c1feather,c1luma"/>
+    </selector>
+    <color id="c1color" label="Color" default="#FF00FF00" alpha="false"/>
+    <spinner id="c1threshold" label="Threshold" default="0.1" min="0.0" max="1.0" step="0.001"/>
+    <spinner id="c1feather" label="Feather" default="0.05" min="0.0" max="0.75" step="0.001"/>
+    <spinner id="c1luma" label="Luma Sensitivity" default="0.25" min="0.01" max="2.0" step="0.001"/>
+    <section text="Color 2"/>
+    <switch id="c2active" label="Color 2" default="true" enableTargets="c2mode"/>
+    <selector id="c2mode" label="c2mode" style="radio" default="0">
+      <choice value="0" label="Exclude" enableTargets="c2color,c2threshold,c2feather,c2luma"/>
+      <choice value="1" label="Include" enableTargets="c2color,c2threshold,c2feather,c2luma"/>
+    </selector>
+    <color id="c2color" label="Color" default="#FF00FF00" alpha="false"/>
+    <spinner id="c2threshold" label="Threshold" default="0.1" min="0.0" max="1.0" step="0.001"/>
+    <spinner id="c2feather" label="Feather" default="0.05" min="0.0" max="0.75" step="0.001"/>
+    <spinner id="c2luma" label="Luma Sensitivity" default="0.25" min="0.01" max="2.0" step="0.001"/>
+    <section text="Color 3"/>
+    <switch id="c3active" label="Color 3" default="false" enableTargets="c3mode"/>
+    <selector id="c3mode" label="c3mode" style="radio" default="0">
+      <choice value="0" label="Exclude" enableTargets="c3color,c3threshold,c3feather,c3luma"/>
+      <choice value="1" label="Include" enableTargets="c3color,c3threshold,c3feather,c3luma"/>
+    </selector>
+    <color id="c3color" label="Color" default="#FF00FF00" alpha="false"/>
+    <spinner id="c3threshold" label="Threshold" default="0.1" min="0.0" max="1.0" step="0.001"/>
+    <spinner id="c3feather" label="Feather" default="0.05" min="0.0" max="0.75" step="0.001"/>
+    <spinner id="c3luma" label="Luma Sensitivity" default="0.25" min="0.01" max="2.0" step="0.001"/>
+    <section text="Color 4"/>
+    <switch id="c4active" label="Color 4" default="false" enableTargets="c4mode"/>
+    <selector id="c4mode" label="c4mode" style="radio" default="0">
+      <choice value="0" label="Exclude" enableTargets="c4color,c4threshold,c4feather,c4luma"/>
+      <choice value="1" label="Include" enableTargets="c4color,c4threshold,c4feather,c4luma"/>
+    </selector>
+    <color id="c4color" label="Color" default="#FF00FF00" alpha="false"/>
+    <spinner id="c4threshold" label="Threshold" default="0.1" min="0.0" max="1.0" step="0.001"/>
+    <spinner id="c4feather" label="Feather" default="0.05" min="0.0" max="0.75" step="0.001"/>
+    <spinner id="c4luma" label="Luma Sensitivity" default="0.25" min="0.01" max="2.0" step="0.001"/>
+    <section text="Tune"/>
+    <switch id="showMask" label="Show Mask" default="false"/>
+  </params>
+  <passes>
+    <pass/>
+  </passes>
+  <script><![CDATA[
+
+
+        function animate(env,el,p) {
+            if( env.editMode=="eyedropper-drag" && env.selected ) {
+                el.shaderGroups = [1];
+            } else {
+                el.shaderGroups = [0];
+            }
+            return el;
+        }
+
+    
+  ]]></script>
+  <shader type="fragment" precision="high"><![CDATA[
+#define NV_LEVE 1
+
+void main() {
+            gl_FragColor = texture2DCv(inputImg.texture,acScreenNorm);
+        }
+
+  ]]></shader>
+</effect>

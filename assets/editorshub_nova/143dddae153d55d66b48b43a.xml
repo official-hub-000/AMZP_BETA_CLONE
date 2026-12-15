@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<effect id="editorshub.nova.143dddae153d55d66b48b43a" name="Shine (Trapcode)" desc="Trapcode Shine (Red Giant): light rays streaming from the bright areas toward the Source Point, with the plugin's colors, palettes and transfer modes, matching After Effects." category="color" tags="trapcode shine,tc shine,shine,god rays,raios,raios de luz,volumetric,volumetrico,red giant,trapcode,luz,feixe,color,lighting,editorshub,nova-port">
+  <params>
+    <texture id="inputImg" srcType="content"/>
+    <slider id="threshold" label="Threshold" default="0.0" min="0.0" max="255.0" step="1.0"/>
+    <switch id="useMask" label="Use Mask" default="false"/>
+    <slider id="maskRadius" label="Mask Radius" default="100.0" min="0.0" max="10000.0" step="1.0"/>
+    <slider id="maskFeather" label="Mask Feather" default="50.0" min="0.0" max="10000.0" step="1.0"/>
+    <point id="sourcePoint" label="Source Point" default="0.5,0.5" type="layer" min="-10.0,-10.0" max="10.0,10.0"/>
+    <slider id="rayLength" label="Ray Length" default="4.0" min="0.0" max="40.0" step="0.1"/>
+    <slider id="boostLight" label="Boost Light" default="0.0" min="0.0" max="50.0" step="0.1"/>
+    <selector id="colorize" label="Colorize" style="dropdown" default="4">
+      <choice value="1" label="None"/>
+      <choice value="3" label="One Color"/>
+      <choice value="4" label="3-Color Gradient"/>
+      <choice value="5" label="5-Color Gradient"/>
+      <choice value="7" label="Fire"/>
+      <choice value="8" label="Mars"/>
+      <choice value="9" label="Chemistry"/>
+      <choice value="10" label="Deepsea"/>
+      <choice value="11" label="Electric"/>
+      <choice value="12" label="Spirit"/>
+      <choice value="13" label="Halo"/>
+      <choice value="14" label="Heaven"/>
+      <choice value="15" label="Romance"/>
+      <choice value="16" label="Magic"/>
+      <choice value="17" label="USA"/>
+      <choice value="18" label="Rastafari"/>
+      <choice value="20" label="Enlightenment"/>
+      <choice value="21" label="Radioaktiv"/>
+      <choice value="22" label="IR Vision"/>
+      <choice value="23" label="Lysergic"/>
+      <choice value="24" label="Rainbow"/>
+      <choice value="25" label="RGB"/>
+      <choice value="26" label="Technicolor"/>
+      <choice value="27" label="Chess"/>
+      <choice value="28" label="Pastell"/>
+      <choice value="29" label="Desert Sun"/>
+      <choice value="31" label="Aqualight"/>
+      <choice value="32" label="Sunset"/>
+      <choice value="33" label="Flashlight"/>
+      <choice value="34" label="Blacklight"/>
+      <choice value="36" label="Jatte"/>
+      <choice value="37" label="Edvard"/>
+      <choice value="38" label="Starry Night"/>
+      <choice value="39" label="Harvest"/>
+      <choice value="40" label="Forest"/>
+      <choice value="41" label="Desert Shadow"/>
+    </selector>
+    <selector id="baseOn" label="Base On" style="dropdown" default="1">
+      <choice value="1" label="Lightness"/>
+      <choice value="2" label="Luminance"/>
+      <choice value="4" label="Alpha"/>
+      <choice value="5" label="Alpha Edges"/>
+      <choice value="6" label="Red"/>
+      <choice value="7" label="Green"/>
+      <choice value="8" label="Blue"/>
+    </selector>
+    <color id="highlights" label="Highlights" default="#FFFFFFFF" alpha="true"/>
+    <color id="midHigh" label="Mid High" default="#FFFFC800" alpha="true"/>
+    <color id="midtones" label="Midtones" default="#FFFFA600" alpha="true"/>
+    <color id="midLow" label="Mid Low" default="#FFFF6400" alpha="true"/>
+    <color id="shadows" label="Shadows" default="#FFFF0000" alpha="true"/>
+    <slider id="sourceOpacity" label="Source Opacity" default="100.0" min="0.0" max="100.0" step="1.0"/>
+    <slider id="shineOpacity" label="Shine Opacity" default="100.0" min="0.0" max="100.0" step="1.0"/>
+    <selector id="transferMode" label="Transfer Mode" style="dropdown" default="6">
+      <choice value="1" label="None"/>
+      <choice value="2" label="Normal"/>
+      <choice value="4" label="Add"/>
+      <choice value="5" label="Multiply"/>
+      <choice value="6" label="Screen"/>
+      <choice value="7" label="Overlay"/>
+      <choice value="8" label="Soft Light"/>
+      <choice value="9" label="Hard Light"/>
+      <choice value="11" label="Color Dodge"/>
+      <choice value="12" label="Color Burn"/>
+      <choice value="14" label="Darken"/>
+      <choice value="15" label="Lighten"/>
+      <choice value="16" label="Difference"/>
+      <choice value="17" label="Exclusion"/>
+      <choice value="19" label="Hue"/>
+      <choice value="20" label="Saturation"/>
+      <choice value="21" label="Color"/>
+      <choice value="22" label="Luminosity"/>
+      <choice value="24" label="Behind"/>
+    </selector>
+  </params>
+  <shader type="fragment" precision="high"><![CDATA[
+void main() {
+    vec4 src = texture2DCv(inputImg.texture, acScreenNorm);
+    vec2 dir = (sourcePoint - acScreenNorm) * clamp(rayLength * 0.08, 0.0, 0.85) / 16.0;
+    vec2 uv = acScreenNorm;
+    vec3 rays = vec3(0.0);
+    float wsum = 0.0;
+    for (int i = 0; i < 16; i++) {
+        float w = 1.0 - float(i) / 16.0;
+        vec4 s = texture2DCv(inputImg.texture, clamp(uv, 0.0, 1.0));
+        float l = dot(s.rgb, vec3(0.2126, 0.7152, 0.0722));
+        rays += s.rgb * step(threshold / 255.0, l) * w;
+        wsum += w;
+        uv += dir;
+    }
+    rays = (rays / max(wsum, 0.001)) * max(1.0 + boostLight * 0.5, 0.0);
+    vec3 outRgb = clamp(src.rgb + rays * 0.65, 0.0, 1.0);
+    gl_FragColor = vec4(outRgb, clamp(src.a + dot(rays, vec3(0.2)), 0.0, 1.0));
+}
+  ]]></shader>
+</effect>

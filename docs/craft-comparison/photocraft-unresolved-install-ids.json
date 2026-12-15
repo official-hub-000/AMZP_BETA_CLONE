@@ -1,0 +1,2153 @@
+[
+  {
+    "repository": "photocraft",
+    "entry": "layer.replaceAdjustment",
+    "kind": "Installation ID manifest",
+    "source_path": "crates/engine/src/install/command_ids.txt",
+    "line": 35,
+    "source_url": "https://github.com/storytold/photocraft/blob/f58d30c04719237d61e2cfd0c93938de957e1221/crates/engine/src/install/command_ids.txt#L35",
+    "app_status": "Not individually assessed"
+  },
+  {
+    "repository": "photocraft",
+    "entry": "layer.newAdjustmentLayer.brightnessContrast",
+    "kind": "Installation ID manifest",
+    "source_path": "crates/engine/src/install/command_ids.txt",
+    "line": 54,
+    "source_url": "https://github.com/storytold/photocraft/blob/f58d30c04719237d61e2cfd0c93938de957e1221/crates/engine/src/install/command_ids.txt#L54",
+    "app_status": "Not individually assessed"
+  },
+  {
+    "repository": "photocraft",
+    "entry": "image.adjustments.brightnessContrast",
+    "kind": "Installation ID manifest",
+    "source_path": "crates/engine/src/install/command_ids.txt",
+    "line": 55,
+    "source_url": "https://github.com/storytold/photocraft/blob/f58d30c04719237d61e2cfd0c93938de957e1221/crates/engine/src/install/command_ids.txt#L55",
+    "app_status": "Not individually assessed"
+  },
+  {
+    "repository": "photocraft",
+    "entry": "layer.newAdjustmentLayer.levels",
+    "kind": "Installation ID manifest",
+    "source_path": "crates/engine/src/install/command_ids.txt",
+    "line": 56,
+    "source_url": "https://github.com/storytold/photocraft/blob/f58d30c04719237d61e2cfd0c93938de957e1221/crates/engine/src/install/command_ids.txt#L56",
+    "app_status": "Not individually assessed"
+  },
+  {
+    "repository": "photocraft",
+    "entry": "image.adjustments.levels",
+    "kind": "Installation ID manifest",
+    "source_path": "crates/engine/src/install/command_ids.txt",
+    "line": 57,
+    "source_url": "https://github.com/storytold/photocraft/blob/f58d30c04719237d61e2cfd0c93938de957e1221/crates/engine/src/install/command_ids.txt#L57",
+    "app_status": "Not individually assessed"
+  },
+  {
+    "repository": "photocraft",
+    "entry": "layer.newAdjustmentLayer.curves",
+    "kind": "Installation ID manifest",
+    "source_path": "crates/engine/src/install/command_ids.txt",
+    "line": 58,
+    "source_url": "https://github.com/storytold/photocraft/blob/f58d30c04719237d61e2cfd0c93938de957e1221/crates/engine/src/install/command_ids.txt#L58",
+    "app_status": "Not individually assessed"
+  },
+  {
+    "repository": "photocraft",
+    "entry": "image.adjustments.curves",
+    "kind": "Installation ID manifest",
+    "source_path": "crates/engine/src/install/command_ids.txt",
+    "line": 59,
+    "source_url": "https://github.com/storytold/photocraft/blob/f58d30c04719237d61e2cfd0c93938de957e1221/crates/engine/src/install/command_ids.txt#L59",
+    "app_status": "Not individually assessed"
+  },
+  {
+    "repository": "photocraft",
+    "entry": "layer.newAdjustmentLayer.exposure",
+    "kind": "Installation ID manifest",
+    "source_path": "crates/engine/src/install/command_ids.txt",
+    "line": 60,
+    "source_url": "https://github.com/storytold/photocraft/blob/f58d30c04719237d61e2cfd0c93938de957e1221/crates/engine/src/install/command_ids.txt#L60",
+    "app_status": "Not individually assessed"
+  },
+  {
+    "repository": "photocraft",
+    "entry": "image.adjustments.exposure",
+    "kind": "Installation ID manifest",
+    "source_path": "crates/engine/src/install/command_ids.txt",
+    "line": 61,
+    "source_url": "https://github.com/storytold/photocraft/blob/f58d30c04719237d61e2cfd0c93938de957e1221/crates/engine/src/install/command_ids.txt#L61",
+    "app_status": "Not individually assessed"
+  },
+  {
+    "repository": "photocraft",
+    "entry": "layer.newAdjustmentLayer.vibrance",
+    "kind": "Installation ID manifest",
+    "source_path": "crates/engine/src/install/command_ids.txt",
+    "line": 62,
+    "source_url": "https://github.com/storytold/photocraft/blob/f58d30c04719237d61e2cfd0c93938de957e1221/crates/engine/src/install/command_ids.txt#L62",
+    "app_status": "Not individually assessed"
+  },
+  {
+    "repository": "photocraft",
+    "entry": "image.adjustments.vibrance",
+    "kind": "Installation ID manifest",
+    "source_path": "crates/engine/src/install/command_ids.txt",
+    "line": 63,
+    "source_url": "https://github.com/storytold/photocraft/blob/f58d30c04719237d61e2cfd0c93938de957e1221/crates/engine/src/install/command_ids.txt#L63",
+    "app_status": "Not individually assessed"
+  },
+  {
+    "repository": "photocraft",
+    "entry": "layer.newAdjustmentLayer.hueSaturation",
+    "kind": "Installation ID manifest",
+    "source_path": "crates/engine/src/install/command_ids.txt",
+    "line": 64,
+    "source_url": "https://github.com/storytold/photocraft/blob/f58d30c04719237d61e2cfd0c93938de957e1221/crates/engine/src/install/command_ids.txt#L64",
+    "app_status": "Not individually assessed"
+  },
+  {
+    "repository": "photocraft",
+    "entry": "image.adjustments.hueSaturation",
+    "kind": "Installation ID manifest",
+    "source_path": "crates/engine/src/install/command_ids.txt",
+    "line": 65,
+    "source_url": "https://github.com/storytold/photocraft/blob/f58d30c04719237d61e2cfd0c93938de957e1221/crates/engine/src/install/command_ids.txt#L65",
+    "app_status": "Not individually assessed"
+  },
+  {
+    "repository": "photocraft",
+    "entry": "layer.newAdjustmentLayer.colorBalance",
+    "kind": "Installation ID manifest",
+    "source_path": "crates/engine/src/install/command_ids.txt",
+    "line": 66,
+    "source_url": "https://github.com/storytold/photocraft/blob/f58d30c04719237d61e2cfd0c93938de957e1221/crates/engine/src/install/command_ids.txt#L66",
+    "app_status": "Not individually assessed"
+  },
+  {
+    "repository": "photocraft",
+    "entry": "image.adjustments.colorBalance",
+    "kind": "Installation ID manifest",
+    "source_path": "crates/engine/src/install/command_ids.txt",
+    "line": 67,
+    "source_url": "https://github.com/storytold/photocraft/blob/f58d30c04719237d61e2cfd0c93938de957e1221/crates/engine/src/install/command_ids.txt#L67",
+    "app_status": "Not individually assessed"
+  },
+  {
+    "repository": "photocraft",
+    "entry": "layer.newAdjustmentLayer.blackWhite",
+    "kind": "Installation ID manifest",
+    "source_path": "crates/engine/src/install/command_ids.txt",
+    "line": 68,
+    "source_url": "https://github.com/storytold/photocraft/blob/f58d30c04719237d61e2cfd0c93938de957e1221/crates/engine/src/install/command_ids.txt#L68",
+    "app_status": "Not individually assessed"
+  },
+  {
+    "repository": "photocraft",
+    "entry": "image.adjustments.blackWhite",
+    "kind": "Installation ID manifest",
+    "source_path": "crates/engine/src/install/command_ids.txt",
+    "line": 69,
+    "source_url": "https://github.com/storytold/photocraft/blob/f58d30c04719237d61e2cfd0c93938de957e1221/crates/engine/src/install/command_ids.txt#L69",
+    "app_status": "Not individually assessed"
+  },
+  {
+    "repository": "photocraft",
+    "entry": "layer.newAdjustmentLayer.photoFilter",
+    "kind": "Installation ID manifest",
+    "source_path": "crates/engine/src/install/command_ids.txt",
+    "line": 70,
+    "source_url": "https://github.com/storytold/photocraft/blob/f58d30c04719237d61e2cfd0c93938de957e1221/crates/engine/src/install/command_ids.txt#L70",
+    "app_status": "Not individually assessed"
+  },
+  {
+    "repository": "photocraft",
+    "entry": "image.adjustments.photoFilter",
+    "kind": "Installation ID manifest",
+    "source_path": "crates/engine/src/install/command_ids.txt",
+    "line": 71,
+    "source_url": "https://github.com/storytold/photocraft/blob/f58d30c04719237d61e2cfd0c93938de957e1221/crates/engine/src/install/command_ids.txt#L71",
+    "app_status": "Not individually assessed"
+  },
+  {
+    "repository": "photocraft",
+    "entry": "layer.newAdjustmentLayer.channelMixer",
+    "kind": "Installation ID manifest",
+    "source_path": "crates/engine/src/install/command_ids.txt",
+    "line": 72,
+    "source_url": "https://github.com/storytold/photocraft/blob/f58d30c04719237d61e2cfd0c93938de957e1221/crates/engine/src/install/command_ids.txt#L72",
+    "app_status": "Not individually assessed"
+  },
+  {
+    "repository": "photocraft",
+    "entry": "image.adjustments.channelMixer",
+    "kind": "Installation ID manifest",
+    "source_path": "crates/engine/src/install/command_ids.txt",
+    "line": 73,
+    "source_url": "https://github.com/storytold/photocraft/blob/f58d30c04719237d61e2cfd0c93938de957e1221/crates/engine/src/install/command_ids.txt#L73",
+    "app_status": "Not individually assessed"
+  },
+  {
+    "repository": "photocraft",
+    "entry": "layer.newAdjustmentLayer.invert",
+    "kind": "Installation ID manifest",
+    "source_path": "crates/engine/src/install/command_ids.txt",
+    "line": 74,
+    "source_url": "https://github.com/storytold/photocraft/blob/f58d30c04719237d61e2cfd0c93938de957e1221/crates/engine/src/install/command_ids.txt#L74",
+    "app_status": "Not individually assessed"
+  },
+  {
+    "repository": "photocraft",
+    "entry": "image.adjustments.invert",
+    "kind": "Installation ID manifest",
+    "source_path": "crates/engine/src/install/command_ids.txt",
+    "line": 75,
+    "source_url": "https://github.com/storytold/photocraft/blob/f58d30c04719237d61e2cfd0c93938de957e1221/crates/engine/src/install/command_ids.txt#L75",
+    "app_status": "Not individually assessed"
+  },
+  {
+    "repository": "photocraft",
+    "entry": "layer.newAdjustmentLayer.posterize",
+    "kind": "Installation ID manifest",
+    "source_path": "crates/engine/src/install/command_ids.txt",
+    "line": 76,
+    "source_url": "https://github.com/storytold/photocraft/blob/f58d30c04719237d61e2cfd0c93938de957e1221/crates/engine/src/install/command_ids.txt#L76",
+    "app_status": "Not individually assessed"
+  },
+  {
+    "repository": "photocraft",
+    "entry": "image.adjustments.posterize",
+    "kind": "Installation ID manifest",
+    "source_path": "crates/engine/src/install/command_ids.txt",
+    "line": 77,
+    "source_url": "https://github.com/storytold/photocraft/blob/f58d30c04719237d61e2cfd0c93938de957e1221/crates/engine/src/install/command_ids.txt#L77",
+    "app_status": "Not individually assessed"
+  },
+  {
+    "repository": "photocraft",
+    "entry": "layer.newAdjustmentLayer.threshold",
+    "kind": "Installation ID manifest",
+    "source_path": "crates/engine/src/install/command_ids.txt",
+    "line": 78,
+    "source_url": "https://github.com/storytold/photocraft/blob/f58d30c04719237d61e2cfd0c93938de957e1221/crates/engine/src/install/command_ids.txt#L78",
+    "app_status": "Not individually assessed"
+  },
+  {
+    "repository": "photocraft",
+    "entry": "image.adjustments.threshold",
+    "kind": "Installation ID manifest",
+    "source_path": "crates/engine/src/install/command_ids.txt",
+    "line": 79,
+    "source_url": "https://github.com/storytold/photocraft/blob/f58d30c04719237d61e2cfd0c93938de957e1221/crates/engine/src/install/command_ids.txt#L79",
+    "app_status": "Not individually assessed"
+  },
+  {
+    "repository": "photocraft",
+    "entry": "layer.newAdjustmentLayer.gradientMap",
+    "kind": "Installation ID manifest",
+    "source_path": "crates/engine/src/install/command_ids.txt",
+    "line": 80,
+    "source_url": "https://github.com/storytold/photocraft/blob/f58d30c04719237d61e2cfd0c93938de957e1221/crates/engine/src/install/command_ids.txt#L80",
+    "app_status": "Not individually assessed"
+  },
+  {
+    "repository": "photocraft",
+    "entry": "image.adjustments.gradientMap",
+    "kind": "Installation ID manifest",
+    "source_path": "crates/engine/src/install/command_ids.txt",
+    "line": 81,
+    "source_url": "https://github.com/storytold/photocraft/blob/f58d30c04719237d61e2cfd0c93938de957e1221/crates/engine/src/install/command_ids.txt#L81",
+    "app_status": "Not individually assessed"
+  },
+  {
+    "repository": "photocraft",
+    "entry": "layer.newAdjustmentLayer.selectiveColor",
+    "kind": "Installation ID manifest",
+    "source_path": "crates/engine/src/install/command_ids.txt",
+    "line": 82,
+    "source_url": "https://github.com/storytold/photocraft/blob/f58d30c04719237d61e2cfd0c93938de957e1221/crates/engine/src/install/command_ids.txt#L82",
+    "app_status": "Not individually assessed"
+  },
+  {
+    "repository": "photocraft",
+    "entry": "image.adjustments.selectiveColor",
+    "kind": "Installation ID manifest",
+    "source_path": "crates/engine/src/install/command_ids.txt",
+    "line": 83,
+    "source_url": "https://github.com/storytold/photocraft/blob/f58d30c04719237d61e2cfd0c93938de957e1221/crates/engine/src/install/command_ids.txt#L83",
+    "app_status": "Not individually assessed"
+  },
+  {
+    "repository": "photocraft",
+    "entry": "layer.newAdjustmentLayer.colorLookup",
+    "kind": "Installation ID manifest",
+    "source_path": "crates/engine/src/install/command_ids.txt",
+    "line": 84,
+    "source_url": "https://github.com/storytold/photocraft/blob/f58d30c04719237d61e2cfd0c93938de957e1221/crates/engine/src/install/command_ids.txt#L84",
+    "app_status": "Not individually assessed"
+  },
+  {
+    "repository": "photocraft",
+    "entry": "image.adjustments.colorLookup",
+    "kind": "Installation ID manifest",
+    "source_path": "crates/engine/src/install/command_ids.txt",
+    "line": 85,
+    "source_url": "https://github.com/storytold/photocraft/blob/f58d30c04719237d61e2cfd0c93938de957e1221/crates/engine/src/install/command_ids.txt#L85",
+    "app_status": "Not individually assessed"
+  },
+  {
+    "repository": "photocraft",
+    "entry": "layer.layerStyle.dropShadow",
+    "kind": "Installation ID manifest",
+    "source_path": "crates/engine/src/install/command_ids.txt",
+    "line": 86,
+    "source_url": "https://github.com/storytold/photocraft/blob/f58d30c04719237d61e2cfd0c93938de957e1221/crates/engine/src/install/command_ids.txt#L86",
+    "app_status": "Not individually assessed"
+  },
+  {
+    "repository": "photocraft",
+    "entry": "layer.layerStyle.innerShadow",
+    "kind": "Installation ID manifest",
+    "source_path": "crates/engine/src/install/command_ids.txt",
+    "line": 87,
+    "source_url": "https://github.com/storytold/photocraft/blob/f58d30c04719237d61e2cfd0c93938de957e1221/crates/engine/src/install/command_ids.txt#L87",
+    "app_status": "Not individually assessed"
+  },
+  {
+    "repository": "photocraft",
+    "entry": "layer.layerStyle.outerGlow",
+    "kind": "Installation ID manifest",
+    "source_path": "crates/engine/src/install/command_ids.txt",
+    "line": 88,
+    "source_url": "https://github.com/storytold/photocraft/blob/f58d30c04719237d61e2cfd0c93938de957e1221/crates/engine/src/install/command_ids.txt#L88",
+    "app_status": "Not individually assessed"
+  },
+  {
+    "repository": "photocraft",
+    "entry": "layer.layerStyle.innerGlow",
+    "kind": "Installation ID manifest",
+    "source_path": "crates/engine/src/install/command_ids.txt",
+    "line": 89,
+    "source_url": "https://github.com/storytold/photocraft/blob/f58d30c04719237d61e2cfd0c93938de957e1221/crates/engine/src/install/command_ids.txt#L89",
+    "app_status": "Not individually assessed"
+  },
+  {
+    "repository": "photocraft",
+    "entry": "layer.layerStyle.stroke",
+    "kind": "Installation ID manifest",
+    "source_path": "crates/engine/src/install/command_ids.txt",
+    "line": 90,
+    "source_url": "https://github.com/storytold/photocraft/blob/f58d30c04719237d61e2cfd0c93938de957e1221/crates/engine/src/install/command_ids.txt#L90",
+    "app_status": "Not individually assessed"
+  },
+  {
+    "repository": "photocraft",
+    "entry": "layer.layerStyle.colorOverlay",
+    "kind": "Installation ID manifest",
+    "source_path": "crates/engine/src/install/command_ids.txt",
+    "line": 91,
+    "source_url": "https://github.com/storytold/photocraft/blob/f58d30c04719237d61e2cfd0c93938de957e1221/crates/engine/src/install/command_ids.txt#L91",
+    "app_status": "Not individually assessed"
+  },
+  {
+    "repository": "photocraft",
+    "entry": "layer.layerStyle.gradientOverlay",
+    "kind": "Installation ID manifest",
+    "source_path": "crates/engine/src/install/command_ids.txt",
+    "line": 92,
+    "source_url": "https://github.com/storytold/photocraft/blob/f58d30c04719237d61e2cfd0c93938de957e1221/crates/engine/src/install/command_ids.txt#L92",
+    "app_status": "Not individually assessed"
+  },
+  {
+    "repository": "photocraft",
+    "entry": "layer.layerStyle.patternOverlay",
+    "kind": "Installation ID manifest",
+    "source_path": "crates/engine/src/install/command_ids.txt",
+    "line": 93,
+    "source_url": "https://github.com/storytold/photocraft/blob/f58d30c04719237d61e2cfd0c93938de957e1221/crates/engine/src/install/command_ids.txt#L93",
+    "app_status": "Not individually assessed"
+  },
+  {
+    "repository": "photocraft",
+    "entry": "layer.layerStyle.bevelEmboss",
+    "kind": "Installation ID manifest",
+    "source_path": "crates/engine/src/install/command_ids.txt",
+    "line": 94,
+    "source_url": "https://github.com/storytold/photocraft/blob/f58d30c04719237d61e2cfd0c93938de957e1221/crates/engine/src/install/command_ids.txt#L94",
+    "app_status": "Not individually assessed"
+  },
+  {
+    "repository": "photocraft",
+    "entry": "layer.layerStyle.satin",
+    "kind": "Installation ID manifest",
+    "source_path": "crates/engine/src/install/command_ids.txt",
+    "line": 95,
+    "source_url": "https://github.com/storytold/photocraft/blob/f58d30c04719237d61e2cfd0c93938de957e1221/crates/engine/src/install/command_ids.txt#L95",
+    "app_status": "Not individually assessed"
+  },
+  {
+    "repository": "photocraft",
+    "entry": "layer.list",
+    "kind": "Installation ID manifest",
+    "source_path": "crates/engine/src/install/command_ids.txt",
+    "line": 105,
+    "source_url": "https://github.com/storytold/photocraft/blob/f58d30c04719237d61e2cfd0c93938de957e1221/crates/engine/src/install/command_ids.txt#L105",
+    "app_status": "Not individually assessed"
+  },
+  {
+    "repository": "photocraft",
+    "entry": "filter.other.colorToAlpha",
+    "kind": "Installation ID manifest",
+    "source_path": "crates/engine/src/install/command_ids.txt",
+    "line": 172,
+    "source_url": "https://github.com/storytold/photocraft/blob/f58d30c04719237d61e2cfd0c93938de957e1221/crates/engine/src/install/command_ids.txt#L172",
+    "app_status": "Not individually assessed"
+  },
+  {
+    "repository": "photocraft",
+    "entry": "filter.gallery.coloredPencil",
+    "kind": "Installation ID manifest",
+    "source_path": "crates/engine/src/install/command_ids.txt",
+    "line": 174,
+    "source_url": "https://github.com/storytold/photocraft/blob/f58d30c04719237d61e2cfd0c93938de957e1221/crates/engine/src/install/command_ids.txt#L174",
+    "app_status": "Not individually assessed"
+  },
+  {
+    "repository": "photocraft",
+    "entry": "filter.gallery.cutout",
+    "kind": "Installation ID manifest",
+    "source_path": "crates/engine/src/install/command_ids.txt",
+    "line": 175,
+    "source_url": "https://github.com/storytold/photocraft/blob/f58d30c04719237d61e2cfd0c93938de957e1221/crates/engine/src/install/command_ids.txt#L175",
+    "app_status": "Not individually assessed"
+  },
+  {
+    "repository": "photocraft",
+    "entry": "filter.gallery.dryBrush",
+    "kind": "Installation ID manifest",
+    "source_path": "crates/engine/src/install/command_ids.txt",
+    "line": 176,
+    "source_url": "https://github.com/storytold/photocraft/blob/f58d30c04719237d61e2cfd0c93938de957e1221/crates/engine/src/install/command_ids.txt#L176",
+    "app_status": "Not individually assessed"
+  },
+  {
+    "repository": "photocraft",
+    "entry": "filter.gallery.filmGrain",
+    "kind": "Installation ID manifest",
+    "source_path": "crates/engine/src/install/command_ids.txt",
+    "line": 177,
+    "source_url": "https://github.com/storytold/photocraft/blob/f58d30c04719237d61e2cfd0c93938de957e1221/crates/engine/src/install/command_ids.txt#L177",
+    "app_status": "Not individually assessed"
+  },
+  {
+    "repository": "photocraft",
+    "entry": "filter.gallery.fresco",
+    "kind": "Installation ID manifest",
+    "source_path": "crates/engine/src/install/command_ids.txt",
+    "line": 178,
+    "source_url": "https://github.com/storytold/photocraft/blob/f58d30c04719237d61e2cfd0c93938de957e1221/crates/engine/src/install/command_ids.txt#L178",
+    "app_status": "Not individually assessed"
+  },
+  {
+    "repository": "photocraft",
+    "entry": "filter.gallery.neonGlow",
+    "kind": "Installation ID manifest",
+    "source_path": "crates/engine/src/install/command_ids.txt",
+    "line": 179,
+    "source_url": "https://github.com/storytold/photocraft/blob/f58d30c04719237d61e2cfd0c93938de957e1221/crates/engine/src/install/command_ids.txt#L179",
+    "app_status": "Not individually assessed"
+  },
+  {
+    "repository": "photocraft",
+    "entry": "filter.gallery.paintDaubs",
+    "kind": "Installation ID manifest",
+    "source_path": "crates/engine/src/install/command_ids.txt",
+    "line": 180,
+    "source_url": "https://github.com/storytold/photocraft/blob/f58d30c04719237d61e2cfd0c93938de957e1221/crates/engine/src/install/command_ids.txt#L180",
+    "app_status": "Not individually assessed"
+  },
+  {
+    "repository": "photocraft",
+    "entry": "filter.gallery.paletteKnife",
+    "kind": "Installation ID manifest",
+    "source_path": "crates/engine/src/install/command_ids.txt",
+    "line": 181,
+    "source_url": "https://github.com/storytold/photocraft/blob/f58d30c04719237d61e2cfd0c93938de957e1221/crates/engine/src/install/command_ids.txt#L181",
+    "app_status": "Not individually assessed"
+  },
+  {
+    "repository": "photocraft",
+    "entry": "filter.gallery.plasticWrap",
+    "kind": "Installation ID manifest",
+    "source_path": "crates/engine/src/install/command_ids.txt",
+    "line": 182,
+    "source_url": "https://github.com/storytold/photocraft/blob/f58d30c04719237d61e2cfd0c93938de957e1221/crates/engine/src/install/command_ids.txt#L182",
+    "app_status": "Not individually assessed"
+  },
+  {
+    "repository": "photocraft",
+    "entry": "filter.gallery.posterEdges",
+    "kind": "Installation ID manifest",
+    "source_path": "crates/engine/src/install/command_ids.txt",
+    "line": 183,
+    "source_url": "https://github.com/storytold/photocraft/blob/f58d30c04719237d61e2cfd0c93938de957e1221/crates/engine/src/install/command_ids.txt#L183",
+    "app_status": "Not individually assessed"
+  },
+  {
+    "repository": "photocraft",
+    "entry": "filter.gallery.roughPastels",
+    "kind": "Installation ID manifest",
+    "source_path": "crates/engine/src/install/command_ids.txt",
+    "line": 184,
+    "source_url": "https://github.com/storytold/photocraft/blob/f58d30c04719237d61e2cfd0c93938de957e1221/crates/engine/src/install/command_ids.txt#L184",
+    "app_status": "Not individually assessed"
+  },
+  {
+    "repository": "photocraft",
+    "entry": "filter.gallery.smudgeStick",
+    "kind": "Installation ID manifest",
+    "source_path": "crates/engine/src/install/command_ids.txt",
+    "line": 185,
+    "source_url": "https://github.com/storytold/photocraft/blob/f58d30c04719237d61e2cfd0c93938de957e1221/crates/engine/src/install/command_ids.txt#L185",
+    "app_status": "Not individually assessed"
+  },
+  {
+    "repository": "photocraft",
+    "entry": "filter.gallery.sponge",
+    "kind": "Installation ID manifest",
+    "source_path": "crates/engine/src/install/command_ids.txt",
+    "line": 186,
+    "source_url": "https://github.com/storytold/photocraft/blob/f58d30c04719237d61e2cfd0c93938de957e1221/crates/engine/src/install/command_ids.txt#L186",
+    "app_status": "Not individually assessed"
+  },
+  {
+    "repository": "photocraft",
+    "entry": "filter.gallery.underpainting",
+    "kind": "Installation ID manifest",
+    "source_path": "crates/engine/src/install/command_ids.txt",
+    "line": 187,
+    "source_url": "https://github.com/storytold/photocraft/blob/f58d30c04719237d61e2cfd0c93938de957e1221/crates/engine/src/install/command_ids.txt#L187",
+    "app_status": "Not individually assessed"
+  },
+  {
+    "repository": "photocraft",
+    "entry": "filter.gallery.watercolor",
+    "kind": "Installation ID manifest",
+    "source_path": "crates/engine/src/install/command_ids.txt",
+    "line": 188,
+    "source_url": "https://github.com/storytold/photocraft/blob/f58d30c04719237d61e2cfd0c93938de957e1221/crates/engine/src/install/command_ids.txt#L188",
+    "app_status": "Not individually assessed"
+  },
+  {
+    "repository": "photocraft",
+    "entry": "filter.gallery.accentedEdges",
+    "kind": "Installation ID manifest",
+    "source_path": "crates/engine/src/install/command_ids.txt",
+    "line": 189,
+    "source_url": "https://github.com/storytold/photocraft/blob/f58d30c04719237d61e2cfd0c93938de957e1221/crates/engine/src/install/command_ids.txt#L189",
+    "app_status": "Not individually assessed"
+  },
+  {
+    "repository": "photocraft",
+    "entry": "filter.gallery.angledStrokes",
+    "kind": "Installation ID manifest",
+    "source_path": "crates/engine/src/install/command_ids.txt",
+    "line": 190,
+    "source_url": "https://github.com/storytold/photocraft/blob/f58d30c04719237d61e2cfd0c93938de957e1221/crates/engine/src/install/command_ids.txt#L190",
+    "app_status": "Not individually assessed"
+  },
+  {
+    "repository": "photocraft",
+    "entry": "filter.gallery.crosshatch",
+    "kind": "Installation ID manifest",
+    "source_path": "crates/engine/src/install/command_ids.txt",
+    "line": 191,
+    "source_url": "https://github.com/storytold/photocraft/blob/f58d30c04719237d61e2cfd0c93938de957e1221/crates/engine/src/install/command_ids.txt#L191",
+    "app_status": "Not individually assessed"
+  },
+  {
+    "repository": "photocraft",
+    "entry": "filter.gallery.darkStrokes",
+    "kind": "Installation ID manifest",
+    "source_path": "crates/engine/src/install/command_ids.txt",
+    "line": 192,
+    "source_url": "https://github.com/storytold/photocraft/blob/f58d30c04719237d61e2cfd0c93938de957e1221/crates/engine/src/install/command_ids.txt#L192",
+    "app_status": "Not individually assessed"
+  },
+  {
+    "repository": "photocraft",
+    "entry": "filter.gallery.inkOutlines",
+    "kind": "Installation ID manifest",
+    "source_path": "crates/engine/src/install/command_ids.txt",
+    "line": 193,
+    "source_url": "https://github.com/storytold/photocraft/blob/f58d30c04719237d61e2cfd0c93938de957e1221/crates/engine/src/install/command_ids.txt#L193",
+    "app_status": "Not individually assessed"
+  },
+  {
+    "repository": "photocraft",
+    "entry": "filter.gallery.spatter",
+    "kind": "Installation ID manifest",
+    "source_path": "crates/engine/src/install/command_ids.txt",
+    "line": 194,
+    "source_url": "https://github.com/storytold/photocraft/blob/f58d30c04719237d61e2cfd0c93938de957e1221/crates/engine/src/install/command_ids.txt#L194",
+    "app_status": "Not individually assessed"
+  },
+  {
+    "repository": "photocraft",
+    "entry": "filter.gallery.sprayedStrokes",
+    "kind": "Installation ID manifest",
+    "source_path": "crates/engine/src/install/command_ids.txt",
+    "line": 195,
+    "source_url": "https://github.com/storytold/photocraft/blob/f58d30c04719237d61e2cfd0c93938de957e1221/crates/engine/src/install/command_ids.txt#L195",
+    "app_status": "Not individually assessed"
+  },
+  {
+    "repository": "photocraft",
+    "entry": "filter.gallery.sumiE",
+    "kind": "Installation ID manifest",
+    "source_path": "crates/engine/src/install/command_ids.txt",
+    "line": 196,
+    "source_url": "https://github.com/storytold/photocraft/blob/f58d30c04719237d61e2cfd0c93938de957e1221/crates/engine/src/install/command_ids.txt#L196",
+    "app_status": "Not individually assessed"
+  },
+  {
+    "repository": "photocraft",
+    "entry": "filter.gallery.diffuseGlow",
+    "kind": "Installation ID manifest",
+    "source_path": "crates/engine/src/install/command_ids.txt",
+    "line": 197,
+    "source_url": "https://github.com/storytold/photocraft/blob/f58d30c04719237d61e2cfd0c93938de957e1221/crates/engine/src/install/command_ids.txt#L197",
+    "app_status": "Not individually assessed"
+  },
+  {
+    "repository": "photocraft",
+    "entry": "filter.gallery.glass",
+    "kind": "Installation ID manifest",
+    "source_path": "crates/engine/src/install/command_ids.txt",
+    "line": 198,
+    "source_url": "https://github.com/storytold/photocraft/blob/f58d30c04719237d61e2cfd0c93938de957e1221/crates/engine/src/install/command_ids.txt#L198",
+    "app_status": "Not individually assessed"
+  },
+  {
+    "repository": "photocraft",
+    "entry": "filter.gallery.oceanRipple",
+    "kind": "Installation ID manifest",
+    "source_path": "crates/engine/src/install/command_ids.txt",
+    "line": 199,
+    "source_url": "https://github.com/storytold/photocraft/blob/f58d30c04719237d61e2cfd0c93938de957e1221/crates/engine/src/install/command_ids.txt#L199",
+    "app_status": "Not individually assessed"
+  },
+  {
+    "repository": "photocraft",
+    "entry": "filter.gallery.basRelief",
+    "kind": "Installation ID manifest",
+    "source_path": "crates/engine/src/install/command_ids.txt",
+    "line": 200,
+    "source_url": "https://github.com/storytold/photocraft/blob/f58d30c04719237d61e2cfd0c93938de957e1221/crates/engine/src/install/command_ids.txt#L200",
+    "app_status": "Not individually assessed"
+  },
+  {
+    "repository": "photocraft",
+    "entry": "filter.gallery.chalkCharcoal",
+    "kind": "Installation ID manifest",
+    "source_path": "crates/engine/src/install/command_ids.txt",
+    "line": 201,
+    "source_url": "https://github.com/storytold/photocraft/blob/f58d30c04719237d61e2cfd0c93938de957e1221/crates/engine/src/install/command_ids.txt#L201",
+    "app_status": "Not individually assessed"
+  },
+  {
+    "repository": "photocraft",
+    "entry": "filter.gallery.charcoal",
+    "kind": "Installation ID manifest",
+    "source_path": "crates/engine/src/install/command_ids.txt",
+    "line": 202,
+    "source_url": "https://github.com/storytold/photocraft/blob/f58d30c04719237d61e2cfd0c93938de957e1221/crates/engine/src/install/command_ids.txt#L202",
+    "app_status": "Not individually assessed"
+  },
+  {
+    "repository": "photocraft",
+    "entry": "filter.gallery.chrome",
+    "kind": "Installation ID manifest",
+    "source_path": "crates/engine/src/install/command_ids.txt",
+    "line": 203,
+    "source_url": "https://github.com/storytold/photocraft/blob/f58d30c04719237d61e2cfd0c93938de957e1221/crates/engine/src/install/command_ids.txt#L203",
+    "app_status": "Not individually assessed"
+  },
+  {
+    "repository": "photocraft",
+    "entry": "filter.gallery.conteCrayon",
+    "kind": "Installation ID manifest",
+    "source_path": "crates/engine/src/install/command_ids.txt",
+    "line": 204,
+    "source_url": "https://github.com/storytold/photocraft/blob/f58d30c04719237d61e2cfd0c93938de957e1221/crates/engine/src/install/command_ids.txt#L204",
+    "app_status": "Not individually assessed"
+  },
+  {
+    "repository": "photocraft",
+    "entry": "filter.gallery.graphicPen",
+    "kind": "Installation ID manifest",
+    "source_path": "crates/engine/src/install/command_ids.txt",
+    "line": 205,
+    "source_url": "https://github.com/storytold/photocraft/blob/f58d30c04719237d61e2cfd0c93938de957e1221/crates/engine/src/install/command_ids.txt#L205",
+    "app_status": "Not individually assessed"
+  },
+  {
+    "repository": "photocraft",
+    "entry": "filter.gallery.halftonePattern",
+    "kind": "Installation ID manifest",
+    "source_path": "crates/engine/src/install/command_ids.txt",
+    "line": 206,
+    "source_url": "https://github.com/storytold/photocraft/blob/f58d30c04719237d61e2cfd0c93938de957e1221/crates/engine/src/install/command_ids.txt#L206",
+    "app_status": "Not individually assessed"
+  },
+  {
+    "repository": "photocraft",
+    "entry": "filter.gallery.notePaper",
+    "kind": "Installation ID manifest",
+    "source_path": "crates/engine/src/install/command_ids.txt",
+    "line": 207,
+    "source_url": "https://github.com/storytold/photocraft/blob/f58d30c04719237d61e2cfd0c93938de957e1221/crates/engine/src/install/command_ids.txt#L207",
+    "app_status": "Not individually assessed"
+  },
+  {
+    "repository": "photocraft",
+    "entry": "filter.gallery.photocopy",
+    "kind": "Installation ID manifest",
+    "source_path": "crates/engine/src/install/command_ids.txt",
+    "line": 208,
+    "source_url": "https://github.com/storytold/photocraft/blob/f58d30c04719237d61e2cfd0c93938de957e1221/crates/engine/src/install/command_ids.txt#L208",
+    "app_status": "Not individually assessed"
+  },
+  {
+    "repository": "photocraft",
+    "entry": "filter.gallery.plaster",
+    "kind": "Installation ID manifest",
+    "source_path": "crates/engine/src/install/command_ids.txt",
+    "line": 209,
+    "source_url": "https://github.com/storytold/photocraft/blob/f58d30c04719237d61e2cfd0c93938de957e1221/crates/engine/src/install/command_ids.txt#L209",
+    "app_status": "Not individually assessed"
+  },
+  {
+    "repository": "photocraft",
+    "entry": "filter.gallery.reticulation",
+    "kind": "Installation ID manifest",
+    "source_path": "crates/engine/src/install/command_ids.txt",
+    "line": 210,
+    "source_url": "https://github.com/storytold/photocraft/blob/f58d30c04719237d61e2cfd0c93938de957e1221/crates/engine/src/install/command_ids.txt#L210",
+    "app_status": "Not individually assessed"
+  },
+  {
+    "repository": "photocraft",
+    "entry": "filter.gallery.stamp",
+    "kind": "Installation ID manifest",
+    "source_path": "crates/engine/src/install/command_ids.txt",
+    "line": 211,
+    "source_url": "https://github.com/storytold/photocraft/blob/f58d30c04719237d61e2cfd0c93938de957e1221/crates/engine/src/install/command_ids.txt#L211",
+    "app_status": "Not individually assessed"
+  },
+  {
+    "repository": "photocraft",
+    "entry": "filter.gallery.tornEdges",
+    "kind": "Installation ID manifest",
+    "source_path": "crates/engine/src/install/command_ids.txt",
+    "line": 212,
+    "source_url": "https://github.com/storytold/photocraft/blob/f58d30c04719237d61e2cfd0c93938de957e1221/crates/engine/src/install/command_ids.txt#L212",
+    "app_status": "Not individually assessed"
+  },
+  {
+    "repository": "photocraft",
+    "entry": "filter.gallery.waterPaper",
+    "kind": "Installation ID manifest",
+    "source_path": "crates/engine/src/install/command_ids.txt",
+    "line": 213,
+    "source_url": "https://github.com/storytold/photocraft/blob/f58d30c04719237d61e2cfd0c93938de957e1221/crates/engine/src/install/command_ids.txt#L213",
+    "app_status": "Not individually assessed"
+  },
+  {
+    "repository": "photocraft",
+    "entry": "filter.gallery.glowingEdges",
+    "kind": "Installation ID manifest",
+    "source_path": "crates/engine/src/install/command_ids.txt",
+    "line": 214,
+    "source_url": "https://github.com/storytold/photocraft/blob/f58d30c04719237d61e2cfd0c93938de957e1221/crates/engine/src/install/command_ids.txt#L214",
+    "app_status": "Not individually assessed"
+  },
+  {
+    "repository": "photocraft",
+    "entry": "filter.gallery.craquelure",
+    "kind": "Installation ID manifest",
+    "source_path": "crates/engine/src/install/command_ids.txt",
+    "line": 215,
+    "source_url": "https://github.com/storytold/photocraft/blob/f58d30c04719237d61e2cfd0c93938de957e1221/crates/engine/src/install/command_ids.txt#L215",
+    "app_status": "Not individually assessed"
+  },
+  {
+    "repository": "photocraft",
+    "entry": "filter.gallery.grain",
+    "kind": "Installation ID manifest",
+    "source_path": "crates/engine/src/install/command_ids.txt",
+    "line": 216,
+    "source_url": "https://github.com/storytold/photocraft/blob/f58d30c04719237d61e2cfd0c93938de957e1221/crates/engine/src/install/command_ids.txt#L216",
+    "app_status": "Not individually assessed"
+  },
+  {
+    "repository": "photocraft",
+    "entry": "filter.gallery.mosaicTiles",
+    "kind": "Installation ID manifest",
+    "source_path": "crates/engine/src/install/command_ids.txt",
+    "line": 217,
+    "source_url": "https://github.com/storytold/photocraft/blob/f58d30c04719237d61e2cfd0c93938de957e1221/crates/engine/src/install/command_ids.txt#L217",
+    "app_status": "Not individually assessed"
+  },
+  {
+    "repository": "photocraft",
+    "entry": "filter.gallery.patchwork",
+    "kind": "Installation ID manifest",
+    "source_path": "crates/engine/src/install/command_ids.txt",
+    "line": 218,
+    "source_url": "https://github.com/storytold/photocraft/blob/f58d30c04719237d61e2cfd0c93938de957e1221/crates/engine/src/install/command_ids.txt#L218",
+    "app_status": "Not individually assessed"
+  },
+  {
+    "repository": "photocraft",
+    "entry": "filter.gallery.stainedGlass",
+    "kind": "Installation ID manifest",
+    "source_path": "crates/engine/src/install/command_ids.txt",
+    "line": 219,
+    "source_url": "https://github.com/storytold/photocraft/blob/f58d30c04719237d61e2cfd0c93938de957e1221/crates/engine/src/install/command_ids.txt#L219",
+    "app_status": "Not individually assessed"
+  },
+  {
+    "repository": "photocraft",
+    "entry": "filter.gallery.texturizer",
+    "kind": "Installation ID manifest",
+    "source_path": "crates/engine/src/install/command_ids.txt",
+    "line": 220,
+    "source_url": "https://github.com/storytold/photocraft/blob/f58d30c04719237d61e2cfd0c93938de957e1221/crates/engine/src/install/command_ids.txt#L220",
+    "app_status": "Not individually assessed"
+  },
+  {
+    "repository": "photocraft",
+    "entry": "gradient.fill.create",
+    "kind": "Installation ID manifest",
+    "source_path": "crates/engine/src/install/command_ids.txt",
+    "line": 221,
+    "source_url": "https://github.com/storytold/photocraft/blob/f58d30c04719237d61e2cfd0c93938de957e1221/crates/engine/src/install/command_ids.txt#L221",
+    "app_status": "Not individually assessed"
+  },
+  {
+    "repository": "photocraft",
+    "entry": "gradient.fill.set",
+    "kind": "Installation ID manifest",
+    "source_path": "crates/engine/src/install/command_ids.txt",
+    "line": 222,
+    "source_url": "https://github.com/storytold/photocraft/blob/f58d30c04719237d61e2cfd0c93938de957e1221/crates/engine/src/install/command_ids.txt#L222",
+    "app_status": "Not individually assessed"
+  },
+  {
+    "repository": "photocraft",
+    "entry": "gradient.fill.stop",
+    "kind": "Installation ID manifest",
+    "source_path": "crates/engine/src/install/command_ids.txt",
+    "line": 223,
+    "source_url": "https://github.com/storytold/photocraft/blob/f58d30c04719237d61e2cfd0c93938de957e1221/crates/engine/src/install/command_ids.txt#L223",
+    "app_status": "Not individually assessed"
+  },
+  {
+    "repository": "photocraft",
+    "entry": "gradient.fill.get",
+    "kind": "Installation ID manifest",
+    "source_path": "crates/engine/src/install/command_ids.txt",
+    "line": 224,
+    "source_url": "https://github.com/storytold/photocraft/blob/f58d30c04719237d61e2cfd0c93938de957e1221/crates/engine/src/install/command_ids.txt#L224",
+    "app_status": "Not individually assessed"
+  },
+  {
+    "repository": "photocraft",
+    "entry": "layer.fill.solidColor.set",
+    "kind": "Installation ID manifest",
+    "source_path": "crates/engine/src/install/command_ids.txt",
+    "line": 225,
+    "source_url": "https://github.com/storytold/photocraft/blob/f58d30c04719237d61e2cfd0c93938de957e1221/crates/engine/src/install/command_ids.txt#L225",
+    "app_status": "Not individually assessed"
+  },
+  {
+    "repository": "photocraft",
+    "entry": "layer.fill.pattern.set",
+    "kind": "Installation ID manifest",
+    "source_path": "crates/engine/src/install/command_ids.txt",
+    "line": 226,
+    "source_url": "https://github.com/storytold/photocraft/blob/f58d30c04719237d61e2cfd0c93938de957e1221/crates/engine/src/install/command_ids.txt#L226",
+    "app_status": "Not individually assessed"
+  },
+  {
+    "repository": "photocraft",
+    "entry": "type.increaseSize",
+    "kind": "Installation ID manifest",
+    "source_path": "crates/engine/src/install/command_ids.txt",
+    "line": 233,
+    "source_url": "https://github.com/storytold/photocraft/blob/f58d30c04719237d61e2cfd0c93938de957e1221/crates/engine/src/install/command_ids.txt#L233",
+    "app_status": "Not individually assessed"
+  },
+  {
+    "repository": "photocraft",
+    "entry": "type.decreaseSize",
+    "kind": "Installation ID manifest",
+    "source_path": "crates/engine/src/install/command_ids.txt",
+    "line": 234,
+    "source_url": "https://github.com/storytold/photocraft/blob/f58d30c04719237d61e2cfd0c93938de957e1221/crates/engine/src/install/command_ids.txt#L234",
+    "app_status": "Not individually assessed"
+  },
+  {
+    "repository": "photocraft",
+    "entry": "type.increaseSizeMore",
+    "kind": "Installation ID manifest",
+    "source_path": "crates/engine/src/install/command_ids.txt",
+    "line": 235,
+    "source_url": "https://github.com/storytold/photocraft/blob/f58d30c04719237d61e2cfd0c93938de957e1221/crates/engine/src/install/command_ids.txt#L235",
+    "app_status": "Not individually assessed"
+  },
+  {
+    "repository": "photocraft",
+    "entry": "type.decreaseSizeMore",
+    "kind": "Installation ID manifest",
+    "source_path": "crates/engine/src/install/command_ids.txt",
+    "line": 236,
+    "source_url": "https://github.com/storytold/photocraft/blob/f58d30c04719237d61e2cfd0c93938de957e1221/crates/engine/src/install/command_ids.txt#L236",
+    "app_status": "Not individually assessed"
+  },
+  {
+    "repository": "photocraft",
+    "entry": "type.createSelection",
+    "kind": "Installation ID manifest",
+    "source_path": "crates/engine/src/install/command_ids.txt",
+    "line": 237,
+    "source_url": "https://github.com/storytold/photocraft/blob/f58d30c04719237d61e2cfd0c93938de957e1221/crates/engine/src/install/command_ids.txt#L237",
+    "app_status": "Not individually assessed"
+  },
+  {
+    "repository": "photocraft",
+    "entry": "path.moveAnchors",
+    "kind": "Installation ID manifest",
+    "source_path": "crates/engine/src/install/command_ids.txt",
+    "line": 284,
+    "source_url": "https://github.com/storytold/photocraft/blob/f58d30c04719237d61e2cfd0c93938de957e1221/crates/engine/src/install/command_ids.txt#L284",
+    "app_status": "Not individually assessed"
+  },
+  {
+    "repository": "photocraft",
+    "entry": "path.moveHandle",
+    "kind": "Installation ID manifest",
+    "source_path": "crates/engine/src/install/command_ids.txt",
+    "line": 285,
+    "source_url": "https://github.com/storytold/photocraft/blob/f58d30c04719237d61e2cfd0c93938de957e1221/crates/engine/src/install/command_ids.txt#L285",
+    "app_status": "Not individually assessed"
+  },
+  {
+    "repository": "photocraft",
+    "entry": "path.bendSegment",
+    "kind": "Installation ID manifest",
+    "source_path": "crates/engine/src/install/command_ids.txt",
+    "line": 286,
+    "source_url": "https://github.com/storytold/photocraft/blob/f58d30c04719237d61e2cfd0c93938de957e1221/crates/engine/src/install/command_ids.txt#L286",
+    "app_status": "Not individually assessed"
+  },
+  {
+    "repository": "photocraft",
+    "entry": "path.convertPoint",
+    "kind": "Installation ID manifest",
+    "source_path": "crates/engine/src/install/command_ids.txt",
+    "line": 287,
+    "source_url": "https://github.com/storytold/photocraft/blob/f58d30c04719237d61e2cfd0c93938de957e1221/crates/engine/src/install/command_ids.txt#L287",
+    "app_status": "Not individually assessed"
+  },
+  {
+    "repository": "photocraft",
+    "entry": "path.addAnchor",
+    "kind": "Installation ID manifest",
+    "source_path": "crates/engine/src/install/command_ids.txt",
+    "line": 288,
+    "source_url": "https://github.com/storytold/photocraft/blob/f58d30c04719237d61e2cfd0c93938de957e1221/crates/engine/src/install/command_ids.txt#L288",
+    "app_status": "Not individually assessed"
+  },
+  {
+    "repository": "photocraft",
+    "entry": "path.deleteAnchor",
+    "kind": "Installation ID manifest",
+    "source_path": "crates/engine/src/install/command_ids.txt",
+    "line": 289,
+    "source_url": "https://github.com/storytold/photocraft/blob/f58d30c04719237d61e2cfd0c93938de957e1221/crates/engine/src/install/command_ids.txt#L289",
+    "app_status": "Not individually assessed"
+  },
+  {
+    "repository": "photocraft",
+    "entry": "path.deleteSegment",
+    "kind": "Installation ID manifest",
+    "source_path": "crates/engine/src/install/command_ids.txt",
+    "line": 290,
+    "source_url": "https://github.com/storytold/photocraft/blob/f58d30c04719237d61e2cfd0c93938de957e1221/crates/engine/src/install/command_ids.txt#L290",
+    "app_status": "Not individually assessed"
+  },
+  {
+    "repository": "photocraft",
+    "entry": "path.mergeShapeComponents",
+    "kind": "Installation ID manifest",
+    "source_path": "crates/engine/src/install/command_ids.txt",
+    "line": 291,
+    "source_url": "https://github.com/storytold/photocraft/blob/f58d30c04719237d61e2cfd0c93938de957e1221/crates/engine/src/install/command_ids.txt#L291",
+    "app_status": "Not individually assessed"
+  },
+  {
+    "repository": "photocraft",
+    "entry": "path.setOperation",
+    "kind": "Installation ID manifest",
+    "source_path": "crates/engine/src/install/command_ids.txt",
+    "line": 293,
+    "source_url": "https://github.com/storytold/photocraft/blob/f58d30c04719237d61e2cfd0c93938de957e1221/crates/engine/src/install/command_ids.txt#L293",
+    "app_status": "Not individually assessed"
+  },
+  {
+    "repository": "photocraft",
+    "entry": "layer.removeBackground",
+    "kind": "Installation ID manifest",
+    "source_path": "crates/engine/src/install/command_ids.txt",
+    "line": 301,
+    "source_url": "https://github.com/storytold/photocraft/blob/f58d30c04719237d61e2cfd0c93938de957e1221/crates/engine/src/install/command_ids.txt#L301",
+    "app_status": "Not individually assessed"
+  },
+  {
+    "repository": "photocraft",
+    "entry": "layer.smartObjects.exportSvg",
+    "kind": "Installation ID manifest",
+    "source_path": "crates/engine/src/install/command_ids.txt",
+    "line": 330,
+    "source_url": "https://github.com/storytold/photocraft/blob/f58d30c04719237d61e2cfd0c93938de957e1221/crates/engine/src/install/command_ids.txt#L330",
+    "app_status": "Not individually assessed"
+  },
+  {
+    "repository": "photocraft",
+    "entry": "layer.smartObjects.updateVectorSource",
+    "kind": "Installation ID manifest",
+    "source_path": "crates/engine/src/install/command_ids.txt",
+    "line": 331,
+    "source_url": "https://github.com/storytold/photocraft/blob/f58d30c04719237d61e2cfd0c93938de957e1221/crates/engine/src/install/command_ids.txt#L331",
+    "app_status": "Not individually assessed"
+  },
+  {
+    "repository": "photocraft",
+    "entry": "layer.smartObjects.updateSvg",
+    "kind": "Installation ID manifest",
+    "source_path": "crates/engine/src/install/command_ids.txt",
+    "line": 332,
+    "source_url": "https://github.com/storytold/photocraft/blob/f58d30c04719237d61e2cfd0c93938de957e1221/crates/engine/src/install/command_ids.txt#L332",
+    "app_status": "Not individually assessed"
+  },
+  {
+    "repository": "photocraft",
+    "entry": "paint.backgroundEraser",
+    "kind": "Installation ID manifest",
+    "source_path": "crates/engine/src/install/command_ids.txt",
+    "line": 365,
+    "source_url": "https://github.com/storytold/photocraft/blob/f58d30c04719237d61e2cfd0c93938de957e1221/crates/engine/src/install/command_ids.txt#L365",
+    "app_status": "Not individually assessed"
+  },
+  {
+    "repository": "photocraft",
+    "entry": "style.presets.importAsl",
+    "kind": "Installation ID manifest",
+    "source_path": "crates/engine/src/install/command_ids.txt",
+    "line": 369,
+    "source_url": "https://github.com/storytold/photocraft/blob/f58d30c04719237d61e2cfd0c93938de957e1221/crates/engine/src/install/command_ids.txt#L369",
+    "app_status": "Not individually assessed"
+  },
+  {
+    "repository": "photocraft",
+    "entry": "style.presets.exportAsl",
+    "kind": "Installation ID manifest",
+    "source_path": "crates/engine/src/install/command_ids.txt",
+    "line": 370,
+    "source_url": "https://github.com/storytold/photocraft/blob/f58d30c04719237d61e2cfd0c93938de957e1221/crates/engine/src/install/command_ids.txt#L370",
+    "app_status": "Not individually assessed"
+  },
+  {
+    "repository": "photocraft",
+    "entry": "actions.stopMessage",
+    "kind": "Installation ID manifest",
+    "source_path": "crates/engine/src/install/command_ids.txt",
+    "line": 374,
+    "source_url": "https://github.com/storytold/photocraft/blob/f58d30c04719237d61e2cfd0c93938de957e1221/crates/engine/src/install/command_ids.txt#L374",
+    "app_status": "Not individually assessed"
+  },
+  {
+    "repository": "photocraft",
+    "entry": "actions.menuItem",
+    "kind": "Installation ID manifest",
+    "source_path": "crates/engine/src/install/command_ids.txt",
+    "line": 375,
+    "source_url": "https://github.com/storytold/photocraft/blob/f58d30c04719237d61e2cfd0c93938de957e1221/crates/engine/src/install/command_ids.txt#L375",
+    "app_status": "Not individually assessed"
+  },
+  {
+    "repository": "photocraft",
+    "entry": "actions.photoshopStep",
+    "kind": "Installation ID manifest",
+    "source_path": "crates/engine/src/install/command_ids.txt",
+    "line": 376,
+    "source_url": "https://github.com/storytold/photocraft/blob/f58d30c04719237d61e2cfd0c93938de957e1221/crates/engine/src/install/command_ids.txt#L376",
+    "app_status": "Not individually assessed"
+  },
+  {
+    "repository": "photocraft",
+    "entry": "paint.adjustmentBrush",
+    "kind": "Installation ID manifest",
+    "source_path": "crates/engine/src/install/command_ids.txt",
+    "line": 418,
+    "source_url": "https://github.com/storytold/photocraft/blob/f58d30c04719237d61e2cfd0c93938de957e1221/crates/engine/src/install/command_ids.txt#L418",
+    "app_status": "Not individually assessed"
+  },
+  {
+    "repository": "photocraft",
+    "entry": "select.brush",
+    "kind": "Installation ID manifest",
+    "source_path": "crates/engine/src/install/command_ids.txt",
+    "line": 419,
+    "source_url": "https://github.com/storytold/photocraft/blob/f58d30c04719237d61e2cfd0c93938de957e1221/crates/engine/src/install/command_ids.txt#L419",
+    "app_status": "Not individually assessed"
+  },
+  {
+    "repository": "photocraft",
+    "entry": "paint.redEye",
+    "kind": "Installation ID manifest",
+    "source_path": "crates/engine/src/install/command_ids.txt",
+    "line": 420,
+    "source_url": "https://github.com/storytold/photocraft/blob/f58d30c04719237d61e2cfd0c93938de957e1221/crates/engine/src/install/command_ids.txt#L420",
+    "app_status": "Not individually assessed"
+  },
+  {
+    "repository": "photocraft",
+    "entry": "image.perspectiveCrop",
+    "kind": "Installation ID manifest",
+    "source_path": "crates/engine/src/install/command_ids.txt",
+    "line": 433,
+    "source_url": "https://github.com/storytold/photocraft/blob/f58d30c04719237d61e2cfd0c93938de957e1221/crates/engine/src/install/command_ids.txt#L433",
+    "app_status": "Not individually assessed"
+  },
+  {
+    "repository": "photocraft",
+    "entry": "select.magneticLasso",
+    "kind": "Installation ID manifest",
+    "source_path": "crates/engine/src/install/command_ids.txt",
+    "line": 444,
+    "source_url": "https://github.com/storytold/photocraft/blob/f58d30c04719237d61e2cfd0c93938de957e1221/crates/engine/src/install/command_ids.txt#L444",
+    "app_status": "Not individually assessed"
+  },
+  {
+    "repository": "photocraft",
+    "entry": "layer.new.backgroundFromLayer",
+    "kind": "Installation ID manifest",
+    "source_path": "crates/engine/src/install/command_ids.txt",
+    "line": 480,
+    "source_url": "https://github.com/storytold/photocraft/blob/f58d30c04719237d61e2cfd0c93938de957e1221/crates/engine/src/install/command_ids.txt#L480",
+    "app_status": "Not individually assessed"
+  },
+  {
+    "repository": "photocraft",
+    "entry": "file.rawSaveImages",
+    "kind": "Installation ID manifest",
+    "source_path": "crates/engine/src/install/command_ids.txt",
+    "line": 496,
+    "source_url": "https://github.com/storytold/photocraft/blob/f58d30c04719237d61e2cfd0c93938de957e1221/crates/engine/src/install/command_ids.txt#L496",
+    "app_status": "Not individually assessed"
+  },
+  {
+    "repository": "photocraft",
+    "entry": "type.openType.stylisticSets.set1",
+    "kind": "Installation ID manifest",
+    "source_path": "crates/engine/src/install/command_ids.txt",
+    "line": 552,
+    "source_url": "https://github.com/storytold/photocraft/blob/f58d30c04719237d61e2cfd0c93938de957e1221/crates/engine/src/install/command_ids.txt#L552",
+    "app_status": "Not individually assessed"
+  },
+  {
+    "repository": "photocraft",
+    "entry": "type.openType.stylisticSets.set2",
+    "kind": "Installation ID manifest",
+    "source_path": "crates/engine/src/install/command_ids.txt",
+    "line": 553,
+    "source_url": "https://github.com/storytold/photocraft/blob/f58d30c04719237d61e2cfd0c93938de957e1221/crates/engine/src/install/command_ids.txt#L553",
+    "app_status": "Not individually assessed"
+  },
+  {
+    "repository": "photocraft",
+    "entry": "type.openType.stylisticSets.set3",
+    "kind": "Installation ID manifest",
+    "source_path": "crates/engine/src/install/command_ids.txt",
+    "line": 554,
+    "source_url": "https://github.com/storytold/photocraft/blob/f58d30c04719237d61e2cfd0c93938de957e1221/crates/engine/src/install/command_ids.txt#L554",
+    "app_status": "Not individually assessed"
+  },
+  {
+    "repository": "photocraft",
+    "entry": "type.openType.stylisticSets.set4",
+    "kind": "Installation ID manifest",
+    "source_path": "crates/engine/src/install/command_ids.txt",
+    "line": 555,
+    "source_url": "https://github.com/storytold/photocraft/blob/f58d30c04719237d61e2cfd0c93938de957e1221/crates/engine/src/install/command_ids.txt#L555",
+    "app_status": "Not individually assessed"
+  },
+  {
+    "repository": "photocraft",
+    "entry": "type.openType.stylisticSets.set5",
+    "kind": "Installation ID manifest",
+    "source_path": "crates/engine/src/install/command_ids.txt",
+    "line": 556,
+    "source_url": "https://github.com/storytold/photocraft/blob/f58d30c04719237d61e2cfd0c93938de957e1221/crates/engine/src/install/command_ids.txt#L556",
+    "app_status": "Not individually assessed"
+  },
+  {
+    "repository": "photocraft",
+    "entry": "type.openType.stylisticSets.set6",
+    "kind": "Installation ID manifest",
+    "source_path": "crates/engine/src/install/command_ids.txt",
+    "line": 557,
+    "source_url": "https://github.com/storytold/photocraft/blob/f58d30c04719237d61e2cfd0c93938de957e1221/crates/engine/src/install/command_ids.txt#L557",
+    "app_status": "Not individually assessed"
+  },
+  {
+    "repository": "photocraft",
+    "entry": "type.openType.stylisticSets.set7",
+    "kind": "Installation ID manifest",
+    "source_path": "crates/engine/src/install/command_ids.txt",
+    "line": 558,
+    "source_url": "https://github.com/storytold/photocraft/blob/f58d30c04719237d61e2cfd0c93938de957e1221/crates/engine/src/install/command_ids.txt#L558",
+    "app_status": "Not individually assessed"
+  },
+  {
+    "repository": "photocraft",
+    "entry": "type.openType.stylisticSets.set8",
+    "kind": "Installation ID manifest",
+    "source_path": "crates/engine/src/install/command_ids.txt",
+    "line": 559,
+    "source_url": "https://github.com/storytold/photocraft/blob/f58d30c04719237d61e2cfd0c93938de957e1221/crates/engine/src/install/command_ids.txt#L559",
+    "app_status": "Not individually assessed"
+  },
+  {
+    "repository": "photocraft",
+    "entry": "type.openType.stylisticSets.set9",
+    "kind": "Installation ID manifest",
+    "source_path": "crates/engine/src/install/command_ids.txt",
+    "line": 560,
+    "source_url": "https://github.com/storytold/photocraft/blob/f58d30c04719237d61e2cfd0c93938de957e1221/crates/engine/src/install/command_ids.txt#L560",
+    "app_status": "Not individually assessed"
+  },
+  {
+    "repository": "photocraft",
+    "entry": "type.openType.stylisticSets.set10",
+    "kind": "Installation ID manifest",
+    "source_path": "crates/engine/src/install/command_ids.txt",
+    "line": 561,
+    "source_url": "https://github.com/storytold/photocraft/blob/f58d30c04719237d61e2cfd0c93938de957e1221/crates/engine/src/install/command_ids.txt#L561",
+    "app_status": "Not individually assessed"
+  },
+  {
+    "repository": "photocraft",
+    "entry": "type.openType.stylisticSets.set11",
+    "kind": "Installation ID manifest",
+    "source_path": "crates/engine/src/install/command_ids.txt",
+    "line": 562,
+    "source_url": "https://github.com/storytold/photocraft/blob/f58d30c04719237d61e2cfd0c93938de957e1221/crates/engine/src/install/command_ids.txt#L562",
+    "app_status": "Not individually assessed"
+  },
+  {
+    "repository": "photocraft",
+    "entry": "type.openType.stylisticSets.set12",
+    "kind": "Installation ID manifest",
+    "source_path": "crates/engine/src/install/command_ids.txt",
+    "line": 563,
+    "source_url": "https://github.com/storytold/photocraft/blob/f58d30c04719237d61e2cfd0c93938de957e1221/crates/engine/src/install/command_ids.txt#L563",
+    "app_status": "Not individually assessed"
+  },
+  {
+    "repository": "photocraft",
+    "entry": "type.openType.stylisticSets.set13",
+    "kind": "Installation ID manifest",
+    "source_path": "crates/engine/src/install/command_ids.txt",
+    "line": 564,
+    "source_url": "https://github.com/storytold/photocraft/blob/f58d30c04719237d61e2cfd0c93938de957e1221/crates/engine/src/install/command_ids.txt#L564",
+    "app_status": "Not individually assessed"
+  },
+  {
+    "repository": "photocraft",
+    "entry": "type.openType.stylisticSets.set14",
+    "kind": "Installation ID manifest",
+    "source_path": "crates/engine/src/install/command_ids.txt",
+    "line": 565,
+    "source_url": "https://github.com/storytold/photocraft/blob/f58d30c04719237d61e2cfd0c93938de957e1221/crates/engine/src/install/command_ids.txt#L565",
+    "app_status": "Not individually assessed"
+  },
+  {
+    "repository": "photocraft",
+    "entry": "type.openType.stylisticSets.set15",
+    "kind": "Installation ID manifest",
+    "source_path": "crates/engine/src/install/command_ids.txt",
+    "line": 566,
+    "source_url": "https://github.com/storytold/photocraft/blob/f58d30c04719237d61e2cfd0c93938de957e1221/crates/engine/src/install/command_ids.txt#L566",
+    "app_status": "Not individually assessed"
+  },
+  {
+    "repository": "photocraft",
+    "entry": "type.openType.stylisticSets.set16",
+    "kind": "Installation ID manifest",
+    "source_path": "crates/engine/src/install/command_ids.txt",
+    "line": 567,
+    "source_url": "https://github.com/storytold/photocraft/blob/f58d30c04719237d61e2cfd0c93938de957e1221/crates/engine/src/install/command_ids.txt#L567",
+    "app_status": "Not individually assessed"
+  },
+  {
+    "repository": "photocraft",
+    "entry": "type.openType.stylisticSets.set17",
+    "kind": "Installation ID manifest",
+    "source_path": "crates/engine/src/install/command_ids.txt",
+    "line": 568,
+    "source_url": "https://github.com/storytold/photocraft/blob/f58d30c04719237d61e2cfd0c93938de957e1221/crates/engine/src/install/command_ids.txt#L568",
+    "app_status": "Not individually assessed"
+  },
+  {
+    "repository": "photocraft",
+    "entry": "type.openType.stylisticSets.set18",
+    "kind": "Installation ID manifest",
+    "source_path": "crates/engine/src/install/command_ids.txt",
+    "line": 569,
+    "source_url": "https://github.com/storytold/photocraft/blob/f58d30c04719237d61e2cfd0c93938de957e1221/crates/engine/src/install/command_ids.txt#L569",
+    "app_status": "Not individually assessed"
+  },
+  {
+    "repository": "photocraft",
+    "entry": "type.openType.stylisticSets.set19",
+    "kind": "Installation ID manifest",
+    "source_path": "crates/engine/src/install/command_ids.txt",
+    "line": 570,
+    "source_url": "https://github.com/storytold/photocraft/blob/f58d30c04719237d61e2cfd0c93938de957e1221/crates/engine/src/install/command_ids.txt#L570",
+    "app_status": "Not individually assessed"
+  },
+  {
+    "repository": "photocraft",
+    "entry": "type.openType.stylisticSets.set20",
+    "kind": "Installation ID manifest",
+    "source_path": "crates/engine/src/install/command_ids.txt",
+    "line": 571,
+    "source_url": "https://github.com/storytold/photocraft/blob/f58d30c04719237d61e2cfd0c93938de957e1221/crates/engine/src/install/command_ids.txt#L571",
+    "app_status": "Not individually assessed"
+  },
+  {
+    "repository": "photocraft",
+    "entry": "type.fillPath",
+    "kind": "Installation ID manifest",
+    "source_path": "crates/engine/src/install/command_ids.txt",
+    "line": 572,
+    "source_url": "https://github.com/storytold/photocraft/blob/f58d30c04719237d61e2cfd0c93938de957e1221/crates/engine/src/install/command_ids.txt#L572",
+    "app_status": "Not individually assessed"
+  },
+  {
+    "repository": "photocraft",
+    "entry": "type.characterStyle.new",
+    "kind": "Installation ID manifest",
+    "source_path": "crates/engine/src/install/command_ids.txt",
+    "line": 573,
+    "source_url": "https://github.com/storytold/photocraft/blob/f58d30c04719237d61e2cfd0c93938de957e1221/crates/engine/src/install/command_ids.txt#L573",
+    "app_status": "Not individually assessed"
+  },
+  {
+    "repository": "photocraft",
+    "entry": "type.characterStyle.duplicate",
+    "kind": "Installation ID manifest",
+    "source_path": "crates/engine/src/install/command_ids.txt",
+    "line": 574,
+    "source_url": "https://github.com/storytold/photocraft/blob/f58d30c04719237d61e2cfd0c93938de957e1221/crates/engine/src/install/command_ids.txt#L574",
+    "app_status": "Not individually assessed"
+  },
+  {
+    "repository": "photocraft",
+    "entry": "type.characterStyle.delete",
+    "kind": "Installation ID manifest",
+    "source_path": "crates/engine/src/install/command_ids.txt",
+    "line": 575,
+    "source_url": "https://github.com/storytold/photocraft/blob/f58d30c04719237d61e2cfd0c93938de957e1221/crates/engine/src/install/command_ids.txt#L575",
+    "app_status": "Not individually assessed"
+  },
+  {
+    "repository": "photocraft",
+    "entry": "type.characterStyle.rename",
+    "kind": "Installation ID manifest",
+    "source_path": "crates/engine/src/install/command_ids.txt",
+    "line": 576,
+    "source_url": "https://github.com/storytold/photocraft/blob/f58d30c04719237d61e2cfd0c93938de957e1221/crates/engine/src/install/command_ids.txt#L576",
+    "app_status": "Not individually assessed"
+  },
+  {
+    "repository": "photocraft",
+    "entry": "type.characterStyle.set",
+    "kind": "Installation ID manifest",
+    "source_path": "crates/engine/src/install/command_ids.txt",
+    "line": 577,
+    "source_url": "https://github.com/storytold/photocraft/blob/f58d30c04719237d61e2cfd0c93938de957e1221/crates/engine/src/install/command_ids.txt#L577",
+    "app_status": "Not individually assessed"
+  },
+  {
+    "repository": "photocraft",
+    "entry": "type.characterStyle.apply",
+    "kind": "Installation ID manifest",
+    "source_path": "crates/engine/src/install/command_ids.txt",
+    "line": 578,
+    "source_url": "https://github.com/storytold/photocraft/blob/f58d30c04719237d61e2cfd0c93938de957e1221/crates/engine/src/install/command_ids.txt#L578",
+    "app_status": "Not individually assessed"
+  },
+  {
+    "repository": "photocraft",
+    "entry": "type.characterStyle.redefine",
+    "kind": "Installation ID manifest",
+    "source_path": "crates/engine/src/install/command_ids.txt",
+    "line": 579,
+    "source_url": "https://github.com/storytold/photocraft/blob/f58d30c04719237d61e2cfd0c93938de957e1221/crates/engine/src/install/command_ids.txt#L579",
+    "app_status": "Not individually assessed"
+  },
+  {
+    "repository": "photocraft",
+    "entry": "type.characterStyle.clearOverride",
+    "kind": "Installation ID manifest",
+    "source_path": "crates/engine/src/install/command_ids.txt",
+    "line": 580,
+    "source_url": "https://github.com/storytold/photocraft/blob/f58d30c04719237d61e2cfd0c93938de957e1221/crates/engine/src/install/command_ids.txt#L580",
+    "app_status": "Not individually assessed"
+  },
+  {
+    "repository": "photocraft",
+    "entry": "type.characterStyle.list",
+    "kind": "Installation ID manifest",
+    "source_path": "crates/engine/src/install/command_ids.txt",
+    "line": 581,
+    "source_url": "https://github.com/storytold/photocraft/blob/f58d30c04719237d61e2cfd0c93938de957e1221/crates/engine/src/install/command_ids.txt#L581",
+    "app_status": "Not individually assessed"
+  },
+  {
+    "repository": "photocraft",
+    "entry": "type.paragraphStyle.new",
+    "kind": "Installation ID manifest",
+    "source_path": "crates/engine/src/install/command_ids.txt",
+    "line": 582,
+    "source_url": "https://github.com/storytold/photocraft/blob/f58d30c04719237d61e2cfd0c93938de957e1221/crates/engine/src/install/command_ids.txt#L582",
+    "app_status": "Not individually assessed"
+  },
+  {
+    "repository": "photocraft",
+    "entry": "type.paragraphStyle.duplicate",
+    "kind": "Installation ID manifest",
+    "source_path": "crates/engine/src/install/command_ids.txt",
+    "line": 583,
+    "source_url": "https://github.com/storytold/photocraft/blob/f58d30c04719237d61e2cfd0c93938de957e1221/crates/engine/src/install/command_ids.txt#L583",
+    "app_status": "Not individually assessed"
+  },
+  {
+    "repository": "photocraft",
+    "entry": "type.paragraphStyle.delete",
+    "kind": "Installation ID manifest",
+    "source_path": "crates/engine/src/install/command_ids.txt",
+    "line": 584,
+    "source_url": "https://github.com/storytold/photocraft/blob/f58d30c04719237d61e2cfd0c93938de957e1221/crates/engine/src/install/command_ids.txt#L584",
+    "app_status": "Not individually assessed"
+  },
+  {
+    "repository": "photocraft",
+    "entry": "type.paragraphStyle.rename",
+    "kind": "Installation ID manifest",
+    "source_path": "crates/engine/src/install/command_ids.txt",
+    "line": 585,
+    "source_url": "https://github.com/storytold/photocraft/blob/f58d30c04719237d61e2cfd0c93938de957e1221/crates/engine/src/install/command_ids.txt#L585",
+    "app_status": "Not individually assessed"
+  },
+  {
+    "repository": "photocraft",
+    "entry": "type.paragraphStyle.set",
+    "kind": "Installation ID manifest",
+    "source_path": "crates/engine/src/install/command_ids.txt",
+    "line": 586,
+    "source_url": "https://github.com/storytold/photocraft/blob/f58d30c04719237d61e2cfd0c93938de957e1221/crates/engine/src/install/command_ids.txt#L586",
+    "app_status": "Not individually assessed"
+  },
+  {
+    "repository": "photocraft",
+    "entry": "type.paragraphStyle.apply",
+    "kind": "Installation ID manifest",
+    "source_path": "crates/engine/src/install/command_ids.txt",
+    "line": 587,
+    "source_url": "https://github.com/storytold/photocraft/blob/f58d30c04719237d61e2cfd0c93938de957e1221/crates/engine/src/install/command_ids.txt#L587",
+    "app_status": "Not individually assessed"
+  },
+  {
+    "repository": "photocraft",
+    "entry": "type.paragraphStyle.redefine",
+    "kind": "Installation ID manifest",
+    "source_path": "crates/engine/src/install/command_ids.txt",
+    "line": 588,
+    "source_url": "https://github.com/storytold/photocraft/blob/f58d30c04719237d61e2cfd0c93938de957e1221/crates/engine/src/install/command_ids.txt#L588",
+    "app_status": "Not individually assessed"
+  },
+  {
+    "repository": "photocraft",
+    "entry": "type.paragraphStyle.clearOverride",
+    "kind": "Installation ID manifest",
+    "source_path": "crates/engine/src/install/command_ids.txt",
+    "line": 589,
+    "source_url": "https://github.com/storytold/photocraft/blob/f58d30c04719237d61e2cfd0c93938de957e1221/crates/engine/src/install/command_ids.txt#L589",
+    "app_status": "Not individually assessed"
+  },
+  {
+    "repository": "photocraft",
+    "entry": "type.paragraphStyle.list",
+    "kind": "Installation ID manifest",
+    "source_path": "crates/engine/src/install/command_ids.txt",
+    "line": 590,
+    "source_url": "https://github.com/storytold/photocraft/blob/f58d30c04719237d61e2cfd0c93938de957e1221/crates/engine/src/install/command_ids.txt#L590",
+    "app_status": "Not individually assessed"
+  },
+  {
+    "repository": "photocraft",
+    "entry": "layer.copyToDocument",
+    "kind": "Installation ID manifest",
+    "source_path": "crates/engine/src/install/command_ids.txt",
+    "line": 647,
+    "source_url": "https://github.com/storytold/photocraft/blob/f58d30c04719237d61e2cfd0c93938de957e1221/crates/engine/src/install/command_ids.txt#L647",
+    "app_status": "Not individually assessed"
+  },
+  {
+    "repository": "photocraft",
+    "entry": "prefs.resetWarningDialogs",
+    "kind": "Installation ID manifest",
+    "source_path": "crates/engine/src/install/command_ids.txt",
+    "line": 651,
+    "source_url": "https://github.com/storytold/photocraft/blob/f58d30c04719237d61e2cfd0c93938de957e1221/crates/engine/src/install/command_ids.txt#L651",
+    "app_status": "Not individually assessed"
+  },
+  {
+    "repository": "photocraft",
+    "entry": "edit.preferences.general",
+    "kind": "Installation ID manifest",
+    "source_path": "crates/engine/src/install/command_ids.txt",
+    "line": 652,
+    "source_url": "https://github.com/storytold/photocraft/blob/f58d30c04719237d61e2cfd0c93938de957e1221/crates/engine/src/install/command_ids.txt#L652",
+    "app_status": "Not individually assessed"
+  },
+  {
+    "repository": "photocraft",
+    "entry": "edit.preferences.interface",
+    "kind": "Installation ID manifest",
+    "source_path": "crates/engine/src/install/command_ids.txt",
+    "line": 653,
+    "source_url": "https://github.com/storytold/photocraft/blob/f58d30c04719237d61e2cfd0c93938de957e1221/crates/engine/src/install/command_ids.txt#L653",
+    "app_status": "Not individually assessed"
+  },
+  {
+    "repository": "photocraft",
+    "entry": "edit.preferences.workspace",
+    "kind": "Installation ID manifest",
+    "source_path": "crates/engine/src/install/command_ids.txt",
+    "line": 654,
+    "source_url": "https://github.com/storytold/photocraft/blob/f58d30c04719237d61e2cfd0c93938de957e1221/crates/engine/src/install/command_ids.txt#L654",
+    "app_status": "Not individually assessed"
+  },
+  {
+    "repository": "photocraft",
+    "entry": "edit.preferences.tools",
+    "kind": "Installation ID manifest",
+    "source_path": "crates/engine/src/install/command_ids.txt",
+    "line": 655,
+    "source_url": "https://github.com/storytold/photocraft/blob/f58d30c04719237d61e2cfd0c93938de957e1221/crates/engine/src/install/command_ids.txt#L655",
+    "app_status": "Not individually assessed"
+  },
+  {
+    "repository": "photocraft",
+    "entry": "edit.preferences.historyLog",
+    "kind": "Installation ID manifest",
+    "source_path": "crates/engine/src/install/command_ids.txt",
+    "line": 656,
+    "source_url": "https://github.com/storytold/photocraft/blob/f58d30c04719237d61e2cfd0c93938de957e1221/crates/engine/src/install/command_ids.txt#L656",
+    "app_status": "Not individually assessed"
+  },
+  {
+    "repository": "photocraft",
+    "entry": "edit.preferences.fileHandling",
+    "kind": "Installation ID manifest",
+    "source_path": "crates/engine/src/install/command_ids.txt",
+    "line": 657,
+    "source_url": "https://github.com/storytold/photocraft/blob/f58d30c04719237d61e2cfd0c93938de957e1221/crates/engine/src/install/command_ids.txt#L657",
+    "app_status": "Not individually assessed"
+  },
+  {
+    "repository": "photocraft",
+    "entry": "edit.preferences.export",
+    "kind": "Installation ID manifest",
+    "source_path": "crates/engine/src/install/command_ids.txt",
+    "line": 658,
+    "source_url": "https://github.com/storytold/photocraft/blob/f58d30c04719237d61e2cfd0c93938de957e1221/crates/engine/src/install/command_ids.txt#L658",
+    "app_status": "Not individually assessed"
+  },
+  {
+    "repository": "photocraft",
+    "entry": "edit.preferences.performance",
+    "kind": "Installation ID manifest",
+    "source_path": "crates/engine/src/install/command_ids.txt",
+    "line": 659,
+    "source_url": "https://github.com/storytold/photocraft/blob/f58d30c04719237d61e2cfd0c93938de957e1221/crates/engine/src/install/command_ids.txt#L659",
+    "app_status": "Not individually assessed"
+  },
+  {
+    "repository": "photocraft",
+    "entry": "edit.preferences.scratchDisks",
+    "kind": "Installation ID manifest",
+    "source_path": "crates/engine/src/install/command_ids.txt",
+    "line": 660,
+    "source_url": "https://github.com/storytold/photocraft/blob/f58d30c04719237d61e2cfd0c93938de957e1221/crates/engine/src/install/command_ids.txt#L660",
+    "app_status": "Not individually assessed"
+  },
+  {
+    "repository": "photocraft",
+    "entry": "edit.preferences.cursors",
+    "kind": "Installation ID manifest",
+    "source_path": "crates/engine/src/install/command_ids.txt",
+    "line": 661,
+    "source_url": "https://github.com/storytold/photocraft/blob/f58d30c04719237d61e2cfd0c93938de957e1221/crates/engine/src/install/command_ids.txt#L661",
+    "app_status": "Not individually assessed"
+  },
+  {
+    "repository": "photocraft",
+    "entry": "edit.preferences.transparencyAndGamut",
+    "kind": "Installation ID manifest",
+    "source_path": "crates/engine/src/install/command_ids.txt",
+    "line": 662,
+    "source_url": "https://github.com/storytold/photocraft/blob/f58d30c04719237d61e2cfd0c93938de957e1221/crates/engine/src/install/command_ids.txt#L662",
+    "app_status": "Not individually assessed"
+  },
+  {
+    "repository": "photocraft",
+    "entry": "edit.preferences.unitsAndRulers",
+    "kind": "Installation ID manifest",
+    "source_path": "crates/engine/src/install/command_ids.txt",
+    "line": 663,
+    "source_url": "https://github.com/storytold/photocraft/blob/f58d30c04719237d61e2cfd0c93938de957e1221/crates/engine/src/install/command_ids.txt#L663",
+    "app_status": "Not individually assessed"
+  },
+  {
+    "repository": "photocraft",
+    "entry": "edit.preferences.guidesGridAndSlices",
+    "kind": "Installation ID manifest",
+    "source_path": "crates/engine/src/install/command_ids.txt",
+    "line": 664,
+    "source_url": "https://github.com/storytold/photocraft/blob/f58d30c04719237d61e2cfd0c93938de957e1221/crates/engine/src/install/command_ids.txt#L664",
+    "app_status": "Not individually assessed"
+  },
+  {
+    "repository": "photocraft",
+    "entry": "edit.preferences.plugIns",
+    "kind": "Installation ID manifest",
+    "source_path": "crates/engine/src/install/command_ids.txt",
+    "line": 665,
+    "source_url": "https://github.com/storytold/photocraft/blob/f58d30c04719237d61e2cfd0c93938de957e1221/crates/engine/src/install/command_ids.txt#L665",
+    "app_status": "Not individually assessed"
+  },
+  {
+    "repository": "photocraft",
+    "entry": "edit.preferences.type",
+    "kind": "Installation ID manifest",
+    "source_path": "crates/engine/src/install/command_ids.txt",
+    "line": 666,
+    "source_url": "https://github.com/storytold/photocraft/blob/f58d30c04719237d61e2cfd0c93938de957e1221/crates/engine/src/install/command_ids.txt#L666",
+    "app_status": "Not individually assessed"
+  },
+  {
+    "repository": "photocraft",
+    "entry": "edit.preferences.enhancedControls",
+    "kind": "Installation ID manifest",
+    "source_path": "crates/engine/src/install/command_ids.txt",
+    "line": 667,
+    "source_url": "https://github.com/storytold/photocraft/blob/f58d30c04719237d61e2cfd0c93938de957e1221/crates/engine/src/install/command_ids.txt#L667",
+    "app_status": "Not individually assessed"
+  },
+  {
+    "repository": "photocraft",
+    "entry": "edit.preferences.rawDefaults",
+    "kind": "Installation ID manifest",
+    "source_path": "crates/engine/src/install/command_ids.txt",
+    "line": 668,
+    "source_url": "https://github.com/storytold/photocraft/blob/f58d30c04719237d61e2cfd0c93938de957e1221/crates/engine/src/install/command_ids.txt#L668",
+    "app_status": "Not individually assessed"
+  },
+  {
+    "repository": "photocraft",
+    "entry": "edit.preferences.integrations",
+    "kind": "Installation ID manifest",
+    "source_path": "crates/engine/src/install/command_ids.txt",
+    "line": 669,
+    "source_url": "https://github.com/storytold/photocraft/blob/f58d30c04719237d61e2cfd0c93938de957e1221/crates/engine/src/install/command_ids.txt#L669",
+    "app_status": "Not individually assessed"
+  },
+  {
+    "repository": "photocraft",
+    "entry": "edit.customizeSaveFormats",
+    "kind": "Installation ID manifest",
+    "source_path": "crates/engine/src/install/command_ids.txt",
+    "line": 672,
+    "source_url": "https://github.com/storytold/photocraft/blob/f58d30c04719237d61e2cfd0c93938de957e1221/crates/engine/src/install/command_ids.txt#L672",
+    "app_status": "Not individually assessed"
+  },
+  {
+    "repository": "photocraft",
+    "entry": "filter.lensCorrection",
+    "kind": "Installation ID manifest",
+    "source_path": "crates/engine/src/install/command_ids.txt",
+    "line": 716,
+    "source_url": "https://github.com/storytold/photocraft/blob/f58d30c04719237d61e2cfd0c93938de957e1221/crates/engine/src/install/command_ids.txt#L716",
+    "app_status": "Not individually assessed"
+  },
+  {
+    "repository": "photocraft",
+    "entry": "filter.adaptiveWideAngle",
+    "kind": "Installation ID manifest",
+    "source_path": "crates/engine/src/install/command_ids.txt",
+    "line": 717,
+    "source_url": "https://github.com/storytold/photocraft/blob/f58d30c04719237d61e2cfd0c93938de957e1221/crates/engine/src/install/command_ids.txt#L717",
+    "app_status": "Not individually assessed"
+  },
+  {
+    "repository": "photocraft",
+    "entry": "filter.cameraRaw",
+    "kind": "Installation ID manifest",
+    "source_path": "crates/engine/src/install/command_ids.txt",
+    "line": 718,
+    "source_url": "https://github.com/storytold/photocraft/blob/f58d30c04719237d61e2cfd0c93938de957e1221/crates/engine/src/install/command_ids.txt#L718",
+    "app_status": "Not individually assessed"
+  },
+  {
+    "repository": "photocraft",
+    "entry": "file.automate.lensCorrection",
+    "kind": "Installation ID manifest",
+    "source_path": "crates/engine/src/install/command_ids.txt",
+    "line": 719,
+    "source_url": "https://github.com/storytold/photocraft/blob/f58d30c04719237d61e2cfd0c93938de957e1221/crates/engine/src/install/command_ids.txt#L719",
+    "app_status": "Not individually assessed"
+  },
+  {
+    "repository": "photocraft",
+    "entry": "filter.vanishingPoint",
+    "kind": "Installation ID manifest",
+    "source_path": "crates/engine/src/install/command_ids.txt",
+    "line": 720,
+    "source_url": "https://github.com/storytold/photocraft/blob/f58d30c04719237d61e2cfd0c93938de957e1221/crates/engine/src/install/command_ids.txt#L720",
+    "app_status": "Not individually assessed"
+  },
+  {
+    "repository": "photocraft",
+    "entry": "layer.smartObjects.stackMode.entropy",
+    "kind": "Installation ID manifest",
+    "source_path": "crates/engine/src/install/command_ids.txt",
+    "line": 774,
+    "source_url": "https://github.com/storytold/photocraft/blob/f58d30c04719237d61e2cfd0c93938de957e1221/crates/engine/src/install/command_ids.txt#L774",
+    "app_status": "Not individually assessed"
+  },
+  {
+    "repository": "photocraft",
+    "entry": "layer.smartObjects.stackMode.kurtosis",
+    "kind": "Installation ID manifest",
+    "source_path": "crates/engine/src/install/command_ids.txt",
+    "line": 775,
+    "source_url": "https://github.com/storytold/photocraft/blob/f58d30c04719237d61e2cfd0c93938de957e1221/crates/engine/src/install/command_ids.txt#L775",
+    "app_status": "Not individually assessed"
+  },
+  {
+    "repository": "photocraft",
+    "entry": "layer.smartObjects.stackMode.maximum",
+    "kind": "Installation ID manifest",
+    "source_path": "crates/engine/src/install/command_ids.txt",
+    "line": 776,
+    "source_url": "https://github.com/storytold/photocraft/blob/f58d30c04719237d61e2cfd0c93938de957e1221/crates/engine/src/install/command_ids.txt#L776",
+    "app_status": "Not individually assessed"
+  },
+  {
+    "repository": "photocraft",
+    "entry": "layer.smartObjects.stackMode.mean",
+    "kind": "Installation ID manifest",
+    "source_path": "crates/engine/src/install/command_ids.txt",
+    "line": 777,
+    "source_url": "https://github.com/storytold/photocraft/blob/f58d30c04719237d61e2cfd0c93938de957e1221/crates/engine/src/install/command_ids.txt#L777",
+    "app_status": "Not individually assessed"
+  },
+  {
+    "repository": "photocraft",
+    "entry": "layer.smartObjects.stackMode.median",
+    "kind": "Installation ID manifest",
+    "source_path": "crates/engine/src/install/command_ids.txt",
+    "line": 778,
+    "source_url": "https://github.com/storytold/photocraft/blob/f58d30c04719237d61e2cfd0c93938de957e1221/crates/engine/src/install/command_ids.txt#L778",
+    "app_status": "Not individually assessed"
+  },
+  {
+    "repository": "photocraft",
+    "entry": "layer.smartObjects.stackMode.minimum",
+    "kind": "Installation ID manifest",
+    "source_path": "crates/engine/src/install/command_ids.txt",
+    "line": 779,
+    "source_url": "https://github.com/storytold/photocraft/blob/f58d30c04719237d61e2cfd0c93938de957e1221/crates/engine/src/install/command_ids.txt#L779",
+    "app_status": "Not individually assessed"
+  },
+  {
+    "repository": "photocraft",
+    "entry": "layer.smartObjects.stackMode.range",
+    "kind": "Installation ID manifest",
+    "source_path": "crates/engine/src/install/command_ids.txt",
+    "line": 780,
+    "source_url": "https://github.com/storytold/photocraft/blob/f58d30c04719237d61e2cfd0c93938de957e1221/crates/engine/src/install/command_ids.txt#L780",
+    "app_status": "Not individually assessed"
+  },
+  {
+    "repository": "photocraft",
+    "entry": "layer.smartObjects.stackMode.skewness",
+    "kind": "Installation ID manifest",
+    "source_path": "crates/engine/src/install/command_ids.txt",
+    "line": 781,
+    "source_url": "https://github.com/storytold/photocraft/blob/f58d30c04719237d61e2cfd0c93938de957e1221/crates/engine/src/install/command_ids.txt#L781",
+    "app_status": "Not individually assessed"
+  },
+  {
+    "repository": "photocraft",
+    "entry": "layer.smartObjects.stackMode.standardDeviation",
+    "kind": "Installation ID manifest",
+    "source_path": "crates/engine/src/install/command_ids.txt",
+    "line": 782,
+    "source_url": "https://github.com/storytold/photocraft/blob/f58d30c04719237d61e2cfd0c93938de957e1221/crates/engine/src/install/command_ids.txt#L782",
+    "app_status": "Not individually assessed"
+  },
+  {
+    "repository": "photocraft",
+    "entry": "layer.smartObjects.stackMode.summation",
+    "kind": "Installation ID manifest",
+    "source_path": "crates/engine/src/install/command_ids.txt",
+    "line": 783,
+    "source_url": "https://github.com/storytold/photocraft/blob/f58d30c04719237d61e2cfd0c93938de957e1221/crates/engine/src/install/command_ids.txt#L783",
+    "app_status": "Not individually assessed"
+  },
+  {
+    "repository": "photocraft",
+    "entry": "layer.smartObjects.stackMode.variance",
+    "kind": "Installation ID manifest",
+    "source_path": "crates/engine/src/install/command_ids.txt",
+    "line": 784,
+    "source_url": "https://github.com/storytold/photocraft/blob/f58d30c04719237d61e2cfd0c93938de957e1221/crates/engine/src/install/command_ids.txt#L784",
+    "app_status": "Not individually assessed"
+  },
+  {
+    "repository": "photocraft",
+    "entry": "layer.smartObjects.stackMode.none",
+    "kind": "Installation ID manifest",
+    "source_path": "crates/engine/src/install/command_ids.txt",
+    "line": 785,
+    "source_url": "https://github.com/storytold/photocraft/blob/f58d30c04719237d61e2cfd0c93938de957e1221/crates/engine/src/install/command_ids.txt#L785",
+    "app_status": "Not individually assessed"
+  },
+  {
+    "repository": "photocraft",
+    "entry": "layer.setLabelColor",
+    "kind": "Installation ID manifest",
+    "source_path": "crates/engine/src/install/command_ids.txt",
+    "line": 795,
+    "source_url": "https://github.com/storytold/photocraft/blob/f58d30c04719237d61e2cfd0c93938de957e1221/crates/engine/src/install/command_ids.txt#L795",
+    "app_status": "Not individually assessed"
+  },
+  {
+    "repository": "photocraft",
+    "entry": "layer.copyCSS",
+    "kind": "Installation ID manifest",
+    "source_path": "crates/engine/src/install/command_ids.txt",
+    "line": 796,
+    "source_url": "https://github.com/storytold/photocraft/blob/f58d30c04719237d61e2cfd0c93938de957e1221/crates/engine/src/install/command_ids.txt#L796",
+    "app_status": "Not individually assessed"
+  },
+  {
+    "repository": "photocraft",
+    "entry": "layer.copySvg",
+    "kind": "Installation ID manifest",
+    "source_path": "crates/engine/src/install/command_ids.txt",
+    "line": 797,
+    "source_url": "https://github.com/storytold/photocraft/blob/f58d30c04719237d61e2cfd0c93938de957e1221/crates/engine/src/install/command_ids.txt#L797",
+    "app_status": "Not individually assessed"
+  },
+  {
+    "repository": "photocraft",
+    "entry": "layer.copyShapeAttributes",
+    "kind": "Installation ID manifest",
+    "source_path": "crates/engine/src/install/command_ids.txt",
+    "line": 798,
+    "source_url": "https://github.com/storytold/photocraft/blob/f58d30c04719237d61e2cfd0c93938de957e1221/crates/engine/src/install/command_ids.txt#L798",
+    "app_status": "Not individually assessed"
+  },
+  {
+    "repository": "photocraft",
+    "entry": "layer.pasteShapeAttributes",
+    "kind": "Installation ID manifest",
+    "source_path": "crates/engine/src/install/command_ids.txt",
+    "line": 799,
+    "source_url": "https://github.com/storytold/photocraft/blob/f58d30c04719237d61e2cfd0c93938de957e1221/crates/engine/src/install/command_ids.txt#L799",
+    "app_status": "Not individually assessed"
+  },
+  {
+    "repository": "photocraft",
+    "entry": "layer.xmpMetadata",
+    "kind": "Installation ID manifest",
+    "source_path": "crates/engine/src/install/command_ids.txt",
+    "line": 800,
+    "source_url": "https://github.com/storytold/photocraft/blob/f58d30c04719237d61e2cfd0c93938de957e1221/crates/engine/src/install/command_ids.txt#L800",
+    "app_status": "Not individually assessed"
+  },
+  {
+    "repository": "photocraft",
+    "entry": "view.show.artboardNames",
+    "kind": "Installation ID manifest",
+    "source_path": "crates/engine/src/install/command_ids.txt",
+    "line": 843,
+    "source_url": "https://github.com/storytold/photocraft/blob/f58d30c04719237d61e2cfd0c93938de957e1221/crates/engine/src/install/command_ids.txt#L843",
+    "app_status": "Not individually assessed"
+  },
+  {
+    "repository": "photocraft",
+    "entry": "filter.liquify",
+    "kind": "Installation ID manifest",
+    "source_path": "crates/engine/src/install/command_ids.txt",
+    "line": 846,
+    "source_url": "https://github.com/storytold/photocraft/blob/f58d30c04719237d61e2cfd0c93938de957e1221/crates/engine/src/install/command_ids.txt#L846",
+    "app_status": "Not individually assessed"
+  },
+  {
+    "repository": "photocraft",
+    "entry": "edit.puppetWarp",
+    "kind": "Installation ID manifest",
+    "source_path": "crates/engine/src/install/command_ids.txt",
+    "line": 847,
+    "source_url": "https://github.com/storytold/photocraft/blob/f58d30c04719237d61e2cfd0c93938de957e1221/crates/engine/src/install/command_ids.txt#L847",
+    "app_status": "Not individually assessed"
+  },
+  {
+    "repository": "photocraft",
+    "entry": "layer.smartObjects.puppetWarp",
+    "kind": "Installation ID manifest",
+    "source_path": "crates/engine/src/install/command_ids.txt",
+    "line": 848,
+    "source_url": "https://github.com/storytold/photocraft/blob/f58d30c04719237d61e2cfd0c93938de957e1221/crates/engine/src/install/command_ids.txt#L848",
+    "app_status": "Not individually assessed"
+  },
+  {
+    "repository": "photocraft",
+    "entry": "edit.perspectiveWarp",
+    "kind": "Installation ID manifest",
+    "source_path": "crates/engine/src/install/command_ids.txt",
+    "line": 849,
+    "source_url": "https://github.com/storytold/photocraft/blob/f58d30c04719237d61e2cfd0c93938de957e1221/crates/engine/src/install/command_ids.txt#L849",
+    "app_status": "Not individually assessed"
+  },
+  {
+    "repository": "photocraft",
+    "entry": "layer.smartObjects.perspectiveWarp",
+    "kind": "Installation ID manifest",
+    "source_path": "crates/engine/src/install/command_ids.txt",
+    "line": 850,
+    "source_url": "https://github.com/storytold/photocraft/blob/f58d30c04719237d61e2cfd0c93938de957e1221/crates/engine/src/install/command_ids.txt#L850",
+    "app_status": "Not individually assessed"
+  },
+  {
+    "repository": "photocraft",
+    "entry": "history.options",
+    "kind": "Installation ID manifest",
+    "source_path": "crates/engine/src/install/command_ids.txt",
+    "line": 884,
+    "source_url": "https://github.com/storytold/photocraft/blob/f58d30c04719237d61e2cfd0c93938de957e1221/crates/engine/src/install/command_ids.txt#L884",
+    "app_status": "Not individually assessed"
+  },
+  {
+    "repository": "photocraft",
+    "entry": "history.setSource",
+    "kind": "Installation ID manifest",
+    "source_path": "crates/engine/src/install/command_ids.txt",
+    "line": 888,
+    "source_url": "https://github.com/storytold/photocraft/blob/f58d30c04719237d61e2cfd0c93938de957e1221/crates/engine/src/install/command_ids.txt#L888",
+    "app_status": "Not individually assessed"
+  },
+  {
+    "repository": "photocraft",
+    "entry": "history.selectState",
+    "kind": "Installation ID manifest",
+    "source_path": "crates/engine/src/install/command_ids.txt",
+    "line": 889,
+    "source_url": "https://github.com/storytold/photocraft/blob/f58d30c04719237d61e2cfd0c93938de957e1221/crates/engine/src/install/command_ids.txt#L889",
+    "app_status": "Not individually assessed"
+  },
+  {
+    "repository": "photocraft",
+    "entry": "gradient.presets.select",
+    "kind": "Installation ID manifest",
+    "source_path": "crates/engine/src/install/command_ids.txt",
+    "line": 900,
+    "source_url": "https://github.com/storytold/photocraft/blob/f58d30c04719237d61e2cfd0c93938de957e1221/crates/engine/src/install/command_ids.txt#L900",
+    "app_status": "Not individually assessed"
+  },
+  {
+    "repository": "photocraft",
+    "entry": "gradient.presets.stop",
+    "kind": "Installation ID manifest",
+    "source_path": "crates/engine/src/install/command_ids.txt",
+    "line": 901,
+    "source_url": "https://github.com/storytold/photocraft/blob/f58d30c04719237d61e2cfd0c93938de957e1221/crates/engine/src/install/command_ids.txt#L901",
+    "app_status": "Not individually assessed"
+  },
+  {
+    "repository": "photocraft",
+    "entry": "shape.presets.importCsh",
+    "kind": "Installation ID manifest",
+    "source_path": "crates/engine/src/install/command_ids.txt",
+    "line": 916,
+    "source_url": "https://github.com/storytold/photocraft/blob/f58d30c04719237d61e2cfd0c93938de957e1221/crates/engine/src/install/command_ids.txt#L916",
+    "app_status": "Not individually assessed"
+  },
+  {
+    "repository": "photocraft",
+    "entry": "layer.new.frame",
+    "kind": "Installation ID manifest",
+    "source_path": "crates/engine/src/install/command_ids.txt",
+    "line": 989,
+    "source_url": "https://github.com/storytold/photocraft/blob/f58d30c04719237d61e2cfd0c93938de957e1221/crates/engine/src/install/command_ids.txt#L989",
+    "app_status": "Not individually assessed"
+  },
+  {
+    "repository": "photocraft",
+    "entry": "layer.new.frameFromLayers",
+    "kind": "Installation ID manifest",
+    "source_path": "crates/engine/src/install/command_ids.txt",
+    "line": 990,
+    "source_url": "https://github.com/storytold/photocraft/blob/f58d30c04719237d61e2cfd0c93938de957e1221/crates/engine/src/install/command_ids.txt#L990",
+    "app_status": "Not individually assessed"
+  },
+  {
+    "repository": "photocraft",
+    "entry": "layer.frame.set",
+    "kind": "Installation ID manifest",
+    "source_path": "crates/engine/src/install/command_ids.txt",
+    "line": 991,
+    "source_url": "https://github.com/storytold/photocraft/blob/f58d30c04719237d61e2cfd0c93938de957e1221/crates/engine/src/install/command_ids.txt#L991",
+    "app_status": "Not individually assessed"
+  },
+  {
+    "repository": "photocraft",
+    "entry": "layer.frame.info",
+    "kind": "Installation ID manifest",
+    "source_path": "crates/engine/src/install/command_ids.txt",
+    "line": 992,
+    "source_url": "https://github.com/storytold/photocraft/blob/f58d30c04719237d61e2cfd0c93938de957e1221/crates/engine/src/install/command_ids.txt#L992",
+    "app_status": "Not individually assessed"
+  },
+  {
+    "repository": "photocraft",
+    "entry": "layer.frame.convert",
+    "kind": "Installation ID manifest",
+    "source_path": "crates/engine/src/install/command_ids.txt",
+    "line": 993,
+    "source_url": "https://github.com/storytold/photocraft/blob/f58d30c04719237d61e2cfd0c93938de957e1221/crates/engine/src/install/command_ids.txt#L993",
+    "app_status": "Not individually assessed"
+  },
+  {
+    "repository": "photocraft",
+    "entry": "layer.frame.setContent",
+    "kind": "Installation ID manifest",
+    "source_path": "crates/engine/src/install/command_ids.txt",
+    "line": 994,
+    "source_url": "https://github.com/storytold/photocraft/blob/f58d30c04719237d61e2cfd0c93938de957e1221/crates/engine/src/install/command_ids.txt#L994",
+    "app_status": "Not individually assessed"
+  },
+  {
+    "repository": "photocraft",
+    "entry": "layer.frame.fit",
+    "kind": "Installation ID manifest",
+    "source_path": "crates/engine/src/install/command_ids.txt",
+    "line": 995,
+    "source_url": "https://github.com/storytold/photocraft/blob/f58d30c04719237d61e2cfd0c93938de957e1221/crates/engine/src/install/command_ids.txt#L995",
+    "app_status": "Not individually assessed"
+  },
+  {
+    "repository": "photocraft",
+    "entry": "layer.rasterize.layerStyle",
+    "kind": "Installation ID manifest",
+    "source_path": "crates/engine/src/install/command_ids.txt",
+    "line": 1023,
+    "source_url": "https://github.com/storytold/photocraft/blob/f58d30c04719237d61e2cfd0c93938de957e1221/crates/engine/src/install/command_ids.txt#L1023",
+    "app_status": "Not individually assessed"
+  },
+  {
+    "repository": "photocraft",
+    "entry": "plugin.run",
+    "kind": "Installation ID manifest",
+    "source_path": "crates/engine/src/install/command_ids.txt",
+    "line": 1034,
+    "source_url": "https://github.com/storytold/photocraft/blob/f58d30c04719237d61e2cfd0c93938de957e1221/crates/engine/src/install/command_ids.txt#L1034",
+    "app_status": "Not individually assessed"
+  },
+  {
+    "repository": "photocraft",
+    "entry": "layer.setExpanded",
+    "kind": "Installation ID manifest",
+    "source_path": "crates/engine/src/install/command_ids.txt",
+    "line": 1035,
+    "source_url": "https://github.com/storytold/photocraft/blob/f58d30c04719237d61e2cfd0c93938de957e1221/crates/engine/src/install/command_ids.txt#L1035",
+    "app_status": "Not individually assessed"
+  },
+  {
+    "repository": "photocraft",
+    "entry": "layer.setEffectsExpanded",
+    "kind": "Installation ID manifest",
+    "source_path": "crates/engine/src/install/command_ids.txt",
+    "line": 1036,
+    "source_url": "https://github.com/storytold/photocraft/blob/f58d30c04719237d61e2cfd0c93938de957e1221/crates/engine/src/install/command_ids.txt#L1036",
+    "app_status": "Not individually assessed"
+  },
+  {
+    "repository": "photocraft",
+    "entry": "layer.setEffectsVisible",
+    "kind": "Installation ID manifest",
+    "source_path": "crates/engine/src/install/command_ids.txt",
+    "line": 1037,
+    "source_url": "https://github.com/storytold/photocraft/blob/f58d30c04719237d61e2cfd0c93938de957e1221/crates/engine/src/install/command_ids.txt#L1037",
+    "app_status": "Not individually assessed"
+  },
+  {
+    "repository": "photocraft",
+    "entry": "view.layerMask",
+    "kind": "Installation ID manifest",
+    "source_path": "crates/engine/src/install/command_ids.txt",
+    "line": 1038,
+    "source_url": "https://github.com/storytold/photocraft/blob/f58d30c04719237d61e2cfd0c93938de957e1221/crates/engine/src/install/command_ids.txt#L1038",
+    "app_status": "Not individually assessed"
+  },
+  {
+    "repository": "photocraft",
+    "entry": "layer.toggleMaskOverlay",
+    "kind": "Installation ID manifest",
+    "source_path": "crates/engine/src/install/command_ids.txt",
+    "line": 1039,
+    "source_url": "https://github.com/storytold/photocraft/blob/f58d30c04719237d61e2cfd0c93938de957e1221/crates/engine/src/install/command_ids.txt#L1039",
+    "app_status": "Not individually assessed"
+  },
+  {
+    "repository": "photocraft",
+    "entry": "layer.layerMask.edit",
+    "kind": "Installation ID manifest",
+    "source_path": "crates/engine/src/install/command_ids.txt",
+    "line": 1040,
+    "source_url": "https://github.com/storytold/photocraft/blob/f58d30c04719237d61e2cfd0c93938de957e1221/crates/engine/src/install/command_ids.txt#L1040",
+    "app_status": "Not individually assessed"
+  }
+]

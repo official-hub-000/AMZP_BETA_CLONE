@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<effect id="editorshub.nova.bcf4d4838e9510a57360d6d3" name="Rendercommand  Blend Mode (NV)" desc="NodeVideo effect 'NodeVideo/RenderCommand__blend_mode', decompiled do bundle .unity3d." category="other" tags="nodevideo,nv,unity,asset-store,utility,editorshub,nova-port">
+  <params>
+    <texture id="inputImg" srcType="content"/>
+    <texture id="g_OverlayTex" srcType="content"/>
+    <slider id="_blend_mode" label="Blend Mode" default="0.0" min="0.0" max="1.0" step="1.0" type="integer"/>
+  </params>
+  <shader type="fragment" precision="high"><![CDATA[
+#define NV_LEVE 1
+
+vec4 ehNovaSample(sampler2D s, highp vec2 st) {
+    vec4 c = texture2DCv(s, st);
+    return c.a > 0.00001 ? vec4(c.rgb / c.a, c.a) : vec4(0.0);
+}
+vec4 ehNovaSample(sampler2D s, highp vec3 uvw) {
+    vec3 c = clamp(uvw, 0.0, 1.0) * 15.0;
+    float b0 = floor(c.b);
+    float b1 = min(b0 + 1.0, 15.0);
+    vec2 uv0 = vec2((b0 * 16.0 + c.r + 0.5) / 256.0, (c.g + 0.5) / 16.0);
+    vec2 uv1 = vec2((b1 * 16.0 + c.r + 0.5) / 256.0, (c.g + 0.5) / 16.0);
+    return mix(ehNovaSample(s, uv0), ehNovaSample(s, uv1), c.b - b0);
+}
+
+vec4 fragColor;
+
+vec4 u_xlat0;
+bvec2 u_xlatb0;
+vec4 u_xlat1;
+vec4 u_xlat2;
+vec4 u_xlat3;
+vec4 u_xlat4;
+vec3 u_xlat5;
+vec3 u_xlat8;
+void ehNovaMain()
+{
+    u_xlatb0.xy = equal(ivec4(int(int(floor(_blend_mode + 0.5)))), ivec4(1, 2, 0, 0)).xy;
+    u_xlat1 = ehNovaSample(g_OverlayTex.texture, acScreenNorm.xy);
+    u_xlat2 = (-u_xlat1.wxyz) + vec4(1.0, 1.0, 1.0, 1.0);
+    u_xlat3 = ehNovaSample(inputImg.texture, acScreenNorm.xy);
+    u_xlat4.xyz = (-u_xlat3.xyz) + vec3(1.0, 1.0, 1.0);
+    u_xlat8.xyz = (-u_xlat2.yzw) * u_xlat4.xyz + vec3(1.0, 1.0, 1.0);
+    u_xlat4 = u_xlat2.xxxx * u_xlat3;
+    u_xlat4 = u_xlat1 * u_xlat1.wwww + u_xlat4;
+    u_xlat5.xyz = u_xlat1.xyz + u_xlat3.xyz;
+    u_xlat1 = u_xlat1 * u_xlat3;
+    u_xlat3.xyz = (u_xlatb0.y) ? u_xlat5.xyz : u_xlat8.xyz;
+    u_xlat0 = (u_xlatb0.x) ? u_xlat1 : u_xlat3;
+    fragColor = (int(int(floor(_blend_mode + 0.5))) != 0) ? u_xlat0 : u_xlat4;
+    return;
+}
+    
+void main() {
+    
+    fragColor = vec4(0.0);
+    
+    ehNovaMain();
+    vec4 c = fragColor;
+    gl_FragColor = vec4(c.rgb * c.a, c.a);
+}
+
+  ]]></shader>
+</effect>

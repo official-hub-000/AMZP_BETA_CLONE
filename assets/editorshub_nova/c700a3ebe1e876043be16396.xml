@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<effect id="editorshub.nova.c700a3ebe1e876043be16396" name="Flicker" desc="The layer's opacity flickers over time, keyframeless (Signal preset)." category="distortion" tags="piscada,piscar,flicker,opacidade,sumir,blink,strobe,estroboscópico,signal,sinal,automático,distortion,warp,editorshub,nova-port">
+  <params>
+    <texture id="inputImg" srcType="content"/>
+    <spinner id="freq" label="Frequency" default="6.0" min="0.0" max="30.0" step="0.01" type="hz"/>
+    <spinner id="strength" label="Strength" default="1.0" min="0.0" max="1.0" step="0.01"/>
+    <selector id="wave" label="Wave" style="dropdown" default="0">
+      <choice value="0" label="Square"/>
+      <choice value="1" label="Sine"/>
+    </selector>
+    <spinner id="phase" label="Phase" default="0.0" min="-1000.0" max="1000.0" step="0.01"/>
+    <spinner id="delay" label="Delay" default="0.0" min="0.0" max="30.0" step="0.01"/>
+  </params>
+  <shader type="fragment" precision="high"><![CDATA[
+void main() {
+    vec4 c = texture2DCv(inputImg.texture, acScreenNorm);
+    float w = 0.5 + 0.5 * sin(acTime * freq * 6.2831853);
+    float m = mix(1.0, w, clamp(strength, 0.0, 1.0));
+    gl_FragColor = c * m;
+}
+  ]]></shader>
+</effect>

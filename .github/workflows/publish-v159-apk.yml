@@ -1,0 +1,55 @@
+name: Publish verified EditorsHub v159 APK
+
+on:
+  push:
+    branches: [arena/785fb032-amzp-beta-clone]
+    paths: [.github/workflows/publish-v159-apk.yml]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: editorshub-v159-release
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/arena/785fb032-amzp-beta-clone'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Install download helper
+        run: python -m pip install --disable-pip-version-check gdown==5.2.0
+      - name: Download and verify the signed APK
+        run: |
+          gdown 'https://drive.google.com/uc?id=1hM7htGoHZM7s02f2_BXH9MBM909Q-hgd' -O AMZP_3dlabs_v159.apk
+          echo '2b9f6c898934d50a4ee62850387cca83c3b94adc48e3e4be9d0ad4334b6ed48b  AMZP_3dlabs_v159.apk' | sha256sum --check --strict
+          test "$(stat --format=%s AMZP_3dlabs_v159.apk)" = '94039431'
+      - name: Publish full APK as a GitHub prerelease asset
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          cat > release-notes.md <<'NOTES'
+          ## Full installable EditorsHub APK — v159
+
+          Download AMZP_3dlabs_v159.apk below. This is the complete signed Android app containing all current changes, not a patch or standalone mockup.
+
+          Version: 10.0.1.1-v159. Size: 94,039,431 bytes. Android API24+, arm64.
+          SHA256: 2b9f6c898934d50a4ee62850387cca83c3b94adc48e3e4be9d0ad4334b6ed48b
+
+          Native UI changes cover the grouped Tools directory and context routes; workspace/import/download pages; Audio and Photo creation flows; initial native media insertion; custom-effect XML/thumbnail import; shape-grid geometry; editor chrome and medium labels; 115 retained panel layouts; export controls; and 3D/custom-effect styling and named Labs routing. Community and Profile remain excluded.
+
+          This is the complete signed app package, not a patch, browser or Flutter replacement. Native project data, timeline, renderers and processing libraries are retained.
+
+          Java compilation, source-contract tests, resource assembly, APK signature/alignment and package-integrity checks passed. No Android device/emulator is available here. Installation, interaction, editing/export round trips and pixel-for-pixel matching have not been verified. This prerelease is NOT certification that the requested exact whole-app clone is finished; visual reconciliation of remaining native dialogs/utilities and device validation remain outstanding.
+
+          Back up projects and install as an update without uninstalling first. See docs/editorshub-v159-build.md for details.
+          NOTES
+          if ! gh release view editorshub-v159-full-app >/dev/null 2>&1; then
+            gh release create editorshub-v159-full-app --target "$GITHUB_SHA" --draft --prerelease --title 'EditorsHub v159 — full app APK (Community/Profile excluded)' --notes-file release-notes.md
+          fi
+          gh release upload editorshub-v159-full-app AMZP_3dlabs_v159.apk --clobber
+          gh release edit editorshub-v159-full-app --draft=false --prerelease --notes-file release-notes.md
+          gh release view editorshub-v159-full-app --json url,assets

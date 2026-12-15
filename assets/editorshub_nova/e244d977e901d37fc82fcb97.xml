@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<effect id="editorshub.nova.e244d977e901d37fc82fcb97" name="Drowned" desc="Amazing New Extra FX from the Modder" category="distortion" tags="other,distortion,warp,editorshub,nova-port" thumb="editorshub_nova/thumb/thumb_SKEXNXX_drowned.webp">
+  <params>
+    <texture id="noisexx" srcType="image" src="editorshub_nova/tex/testimg.png"/>
+    <switch id="autop" label="Auto Progress" default="true"/>
+    <spinner id="SPEED" label="Flow Speed" default="2.0" min="0.0" max="5.0" step="0.01"/>
+    <point id="position" label="Offset" default="0.5,0.5" type="layer"/>
+    <xyz id="xxx" label="Orientation" default="0,0,0" type="translate" step="0.01,0.01,0.01"/>
+    <point id="rrr" label="Reflection" default="0.0,0.0" type="layer" step="0.01,0.01"/>
+    <spinner id="scale" label="Scale" default="1.15" min="0.1" max="50.0" step="0.01" type="percent"/>
+    <spinner id="angle" label="Rotate" default="0.0" min="-3600.0" max="3600.0" step="0.5" type="angle"/>
+    <point id="stretch" label="Stretch" default="1.0,1.0" type="layer" min="0.01,0.01" max="10,10" step="0.01,0.01"/>
+    <spinner id="PROGRESS" label="Manual Progress" default="1.0" min="-100.0" max="100.0" step="0.01" type="percent"/>
+    <spinner id="bgalpha" label="BG Alpha" default="1.0" min="0.0" max="1.0" step="0.01" type="percent"/>
+    <spinner id="salpha" label="Water Alpha" default="1.0" min="0.0" max="1.0" step="0.01" type="percent"/>
+    <spinner id="alpha" label="Comp Alpha" default="1.0" min="0.0" max="1.0" step="0.01" type="percent"/>
+    <texture id="inputImg" srcType="content"/>
+    <texture id="xcipher" srcType="buffer"/>
+  </params>
+  <passes>
+    <pass target="xcipher"/>
+    <pass/>
+  </passes>
+  <shader type="fragment" precision="high"><![CDATA[
+#define NV_LEVE 1
+
+void main ()
+    {
+            const vec3 luminance = vec3(0.2126, 0.7152, 0.0722); float phiQuarter = 90.0 * 0.0174533; float enchantDecryption = 8.0; 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+            float keyDecryptSyamjaiDtz = 0.9437783263558636552773779942158097588536773368975365333669932179095447336777;
+            float keyDecryptSec = 0.63558636552773779942158097588536773368975365333669932179095447336777;
+            float keyDecryptThird = 0.73779942158097588536773368975365333669932179095447336777;
+            keyDecryptSyamjaiDtz = 1.0;
+            vec4 DecodingFX = texture2DCv(xcipher.texture,acScreenNorm)*keyDecryptSyamjaiDtz;
+            gl_FragColor = DecodingFX;
+            
+         }
+
+  ]]></shader>
+</effect>

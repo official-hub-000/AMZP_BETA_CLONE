@@ -1,3 +1,2 @@
 <?xml version="1.0" encoding="utf-8"?>
-<TextView android:textColor="#000000" android:ellipsize="end" android:padding="16.0dp" android:layout_width="match_parent" android:layout_height="wrap_content" android:maxLines="1"
-  xmlns:android="http://schemas.android.com/apk/res/android" />
+<TextView xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:textColor="#000000" android:ellipsize="end" android:padding="16.0dp" android:layout_width="match_parent" android:layout_height="wrap_content" android:maxLines="1" android:fontFamily="@font/eh_ui_regular" app:fontFamily="@font/eh_ui_regular" android:includeFontPadding="false" />

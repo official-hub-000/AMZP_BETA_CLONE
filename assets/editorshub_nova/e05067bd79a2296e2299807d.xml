@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<effect id="editorshub.nova.e05067bd79a2296e2299807d" name="Looks: Mojo II" desc="Magic Bullet Looks' Mojo II tool: the blockbuster look — warm skin, cool shadows, with punch, bleach and fade." category="color" tags="magic bullet,looks,red giant,mojo,mojo ii,cinema,teal orange,color,lighting,editorshub,nova-port">
+  <params>
+    <texture id="inputImg" srcType="content"/>
+    <slider id="mojo" label="Mojo" default="25.0" min="0.0" max="100.0" step="0.1"/>
+    <slider id="tint" label="Tint" default="50.0" min="-100.0" max="100.0" step="0.1"/>
+    <slider id="punch" label="Punch" default="25.0" min="-100.0" max="150.0" step="0.1"/>
+    <slider id="bleach" label="Bleach" default="0.0" min="-100.0" max="120.0" step="0.1"/>
+    <slider id="fade" label="Fade" default="0.0" min="0.0" max="100.0" step="0.1"/>
+    <slider id="blueSqueeze" label="Blue Squeeze" default="0.0" min="0.0" max="100.0" step="0.1"/>
+    <slider id="skinSqueeze" label="Skin Squeeze" default="0.0" min="0.0" max="100.0" step="0.1"/>
+    <slider id="exposure" label="Exposure" default="0.0" min="-5.0" max="5.0" step="0.01"/>
+    <slider id="coolWarm" label="Cool/Warm" default="0.0" min="-100.0" max="100.0" step="0.1"/>
+    <slider id="greenMagenta" label="Green/Magenta" default="0.0" min="-100.0" max="200.0" step="0.1"/>
+    <slider id="skinYellowPink" label="Skin Yellow/Pink" default="0.0" min="-100.0" max="100.0" step="0.1"/>
+    <slider id="strength" label="Strength" default="100.0" min="0.0" max="100.0" step="0.1"/>
+  </params>
+  <shader type="fragment" precision="high"><![CDATA[
+void main() {
+    vec4 src = texture2DCv(inputImg.texture, acScreenNorm);
+    vec3 base = src.a > 0.0001 ? src.rgb / src.a : vec3(0.0);
+    vec3 c = base * exp2(clamp(exposure, -8.0, 8.0) * 0.25);
+    c = max(c * vec3(1.0, 1.0, 1.0) + vec3(0.0, 0.0, 0.0) * 0.25, vec3(0.0));
+    c = pow(c, 1.0 / max(vec3(1.0, 1.0, 1.0), vec3(0.05)));
+    c += vec3(coolWarm * 0.002, -tint * 0.0015, -coolWarm * 0.002);
+    c = (c - 0.5) * max(1.0 + punch * 0.01, 0.0) + 0.5;
+    float lum = dot(c, vec3(0.2126, 0.7152, 0.0722));
+    c = mix(vec3(lum), c, clamp(100.0 * 0.01, 0.0, 3.0));
+    float r2 = dot(acScreenNorm - vec2(0.5), acScreenNorm - vec2(0.5));
+    c *= clamp(1.0 - (0.0 * 0.004) * r2 * 2.5, 0.15, 1.85);
+    vec3 outRgb = mix(base, clamp(c, 0.0, 1.0), clamp(strength * 0.01, 0.0, 1.0));
+    gl_FragColor = vec4(outRgb * src.a, src.a);
+}
+  ]]></shader>
+</effect>

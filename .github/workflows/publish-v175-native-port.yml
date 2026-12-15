@@ -1,0 +1,72 @@
+name: Build and publish v175 native-port preview
+
+on:
+  push:
+    branches: [arena/785fb032-amzp-beta-clone]
+    paths: [.github/workflows/publish-v175-native-port.yml]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: editorshub-v175-native-port-preview
+  cancel-in-progress: false
+
+jobs:
+  build:
+    if: github.ref == 'refs/heads/arena/785fb032-amzp-beta-clone'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install pinned Java runtime
+        run: python -m pip install --disable-pip-version-check jdk4py==25.0.5.1
+      - name: Check effect assets and native linkage
+        run: |
+          python -m unittest discover -s toolchain_local/nova_port -p 'test_*.py' -v
+          python toolchain_local/studio/tests/native_adapter_linkage.py
+      - name: Build and sign native APK
+        run: |
+          mkdir -p deliverables
+          sh toolchain_local/build_signed.sh v175
+      - name: Verify exact bundled files, CRC and signer; prepare checksums
+        run: |
+          python - <<'PY'
+          import hashlib,json,re,subprocess,zipfile
+          from pathlib import Path
+          import jdk4py
+          apk=Path('deliverables/AMZP_3dlabs_v175.apk')
+          with zipfile.ZipFile(apk) as z:
+              assert z.testzip() is None
+              index=json.loads(z.read('assets/editorshub_nova/index.json'))
+              assert len(index['effects'])==110
+              for row in index['effects']:
+                  assert hashlib.sha256(z.read('assets/'+row['asset'])).hexdigest()==row['sha256']
+              for f in Path('assets/editorshub_nova').iterdir():
+                  assert f.read_bytes()==z.read('assets/editorshub_nova/'+f.name)
+          java=str(Path(jdk4py.JAVA_HOME)/'bin/java')
+          result=subprocess.run([java,'-jar','toolchain_local/apksigner.jar','verify','--print-certs',str(apk)],check=True,capture_output=True,text=True)
+          assert 'Signer #1 certificate SHA-256 digest: c13de7f41ee931447e1469cff7740505aa8fe74ef306eecb5a1ff1c3cc6b47c1' in result.stdout
+          digest=hashlib.sha256(apk.read_bytes()).hexdigest()
+          Path(str(apk)+'.sha256').write_text(digest+'  '+apk.name+'\n')
+          notes=Path('docs/editorshub-v175-build.md').read_text()
+          notes=re.sub(r'(?m)^- SHA-256: `[^`]+`\.$','- SHA-256: `'+digest+'`.',notes)
+          notes=re.sub(r'(?m)^- File: `AMZP_3dlabs_v175.apk` \([^\n]+ bytes\)\.$','- File: `AMZP_3dlabs_v175.apk` ('+format(apk.stat().st_size,',')+' bytes).',notes)
+          Path('release-notes.md').write_text(notes+'\n\nGitHub Actions built source: `'+__import__('os').environ['GITHUB_SHA']+'`. This is still not Android runtime acceptance.\n')
+          print('APK bytes:',apk.stat().st_size,'SHA256:',digest)
+          PY
+      - name: Publish prerelease APK
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          if ! gh release view editorshub-v175-native-port-preview >/dev/null 2>&1; then
+            gh release create editorshub-v175-native-port-preview --target "$GITHUB_SHA" --prerelease --title 'EditorsHub v175 — partial native-port preview' --notes-file release-notes.md
+          fi
+          gh release upload editorshub-v175-native-port-preview deliverables/AMZP_3dlabs_v175.apk deliverables/AMZP_3dlabs_v175.apk.sha256 --clobber
+          gh release edit editorshub-v175-native-port-preview --prerelease --notes-file release-notes.md
+          gh release view editorshub-v175-native-port-preview --json url,assets

@@ -3617,7 +3617,14 @@
         <item name="colorPrimary">@color/amBackground</item>
         <item name="colorPrimaryDark">@color/amBackgroundDark</item>
     </style>
-    <style name="FirebaseUI" parent="@style/Theme.MaterialComponents.Light.DarkActionBar">
+    <style name="FirebaseUI" parent="@style/Theme.MaterialComponents">
+        <item name="android:windowBackground">@color/eh_studio_background</item>
+        <item name="colorPrimary">@color/eh_studio_surface</item>
+        <item name="colorPrimaryDark">@color/eh_studio_background</item>
+        <item name="colorAccent">@color/eh_studio_lime</item>
+        <item name="android:statusBarColor">@color/eh_studio_background</item>
+        <item name="android:navigationBarColor">@color/eh_studio_background</item>
+        <item name="android:windowLightStatusBar">false</item>
         <item name="android:buttonStyle">@style/FirebaseUI.Button</item>
         <item name="android:textColorLink">?colorPrimary</item>
     </style>
@@ -7600,7 +7607,7 @@
     </style>
     <style name="aboutLabel">
         <item name="android:textSize">12.0dp</item>
-        <item name="android:textColor">@color/HT</item>
+        <item name="android:textColor">@color/eh_studio_muted</item>
         <item name="android:layout_width">wrap_content</item>
         <item name="android:layout_height">wrap_content</item>
         <item name="android:layout_marginTop">5.0dp</item>
@@ -7608,7 +7615,7 @@
     </style>
     <style name="aboutValueText">
         <item name="android:textSize">12.0dp</item>
-        <item name="android:textColor">@color/HT</item>
+        <item name="android:textColor">@color/eh_studio_text</item>
         <item name="android:layout_width">wrap_content</item>
         <item name="android:layout_height">wrap_content</item>
         <item name="android:layout_marginStart">20.0dp</item>

@@ -2904,7 +2904,7 @@
 
     move-result-object p0
 
-    invoke-virtual {p0}, Landroid/app/Dialog;->show()V
+    invoke-static {p0}, Lcom/nextmotion/EditorsHubDialogs;->show(Landroid/app/Dialog;)V
 
     return-void
 .end method
@@ -6064,7 +6064,7 @@
 
     move-result-object p1
 
-    invoke-virtual {p1}, Landroid/app/Dialog;->show()V
+    invoke-static {p1}, Lcom/nextmotion/EditorsHubDialogs;->show(Landroid/app/Dialog;)V
 
     const v1, 0x7f0a0362
 
@@ -16345,7 +16345,7 @@
 
     move-result-object p1
 
-    invoke-virtual {p1}, Landroid/app/Dialog;->show()V
+    invoke-static {p1}, Lcom/nextmotion/EditorsHubDialogs;->show(Landroid/app/Dialog;)V
 
     return-void
 
@@ -19105,7 +19105,7 @@
 
     move-result-object p0
 
-    invoke-virtual {p0}, Landroid/app/Dialog;->show()V
+    invoke-static {p0}, Lcom/nextmotion/EditorsHubDialogs;->show(Landroid/app/Dialog;)V
 
     :cond_0
     return-void
@@ -21571,7 +21571,7 @@
 
     move-result-object p1
 
-    invoke-virtual {p1}, Landroid/app/Dialog;->show()V
+    invoke-static {p1}, Lcom/nextmotion/EditorsHubDialogs;->show(Landroid/app/Dialog;)V
 
     return-void
 
@@ -21638,7 +21638,7 @@
 
     move-result-object p1
 
-    invoke-virtual {p1}, Landroid/app/Dialog;->show()V
+    invoke-static {p1}, Lcom/nextmotion/EditorsHubDialogs;->show(Landroid/app/Dialog;)V
 
     return-void
 
@@ -21693,7 +21693,7 @@
 
     move-result-object p1
 
-    invoke-virtual {p1}, Landroid/app/Dialog;->show()V
+    invoke-static {p1}, Lcom/nextmotion/EditorsHubDialogs;->show(Landroid/app/Dialog;)V
 
     return-void
 
@@ -22386,12 +22386,10 @@
 
     sub-int/2addr v4, v0
 
-    div-int v0, v4, v3
-
-    const/4 v5, 0x4
-
-    invoke-static {v0, v5}, Lkotlin/ranges/RangesKt;->coerceAtLeast(II)I
-
+    # Final mockup: five columns on phones, preserving the original three-row pager.
+    invoke-static {p0, v4}, Lcom/nextmotion/EditorsHubShapeGrid;->configure(Landroid/content/Context;I)I
+    move-result v3
+    invoke-static {p0, v4}, Lcom/nextmotion/EditorsHubShapeGrid;->columns(Landroid/content/Context;I)I
     move-result v0
 
     mul-int v5, v3, v0
@@ -27989,7 +27987,7 @@
 
     move-result-object v0
 
-    invoke-virtual {v0}, Landroid/app/Dialog;->show()V
+    invoke-static {v0}, Lcom/nextmotion/EditorsHubDialogs;->show(Landroid/app/Dialog;)V
 
     invoke-virtual {v0}, Landroid/app/Dialog;->getWindow()Landroid/view/Window;
 
@@ -28155,7 +28153,7 @@
 
     move-result-object p1
 
-    invoke-virtual {p1}, Landroid/app/Dialog;->show()V
+    invoke-static {p1}, Lcom/nextmotion/EditorsHubDialogs;->show(Landroid/app/Dialog;)V
 
     return-void
 .end method
@@ -29559,6 +29557,13 @@
 
 .method protected onActivityResult(IILandroid/content/Intent;)V
     .locals 24
+
+    # EditorsHub SAF gateway consumes only request 0x6e41; original native branches follow unchanged.
+    invoke-static/range {p0 .. p3}, Lcom/nextmotion/EditorsHubEditorMedia;->result(Landroid/app/Activity;IILandroid/content/Intent;)Z
+    move-result v0
+    if-eqz v0, :eh_original_activity_result
+    return-void
+    :eh_original_activity_result
 
     move-object/from16 v0, p0
 

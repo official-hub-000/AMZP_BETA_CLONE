@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<effect id="editorshub.nova.c7f0c5bf4b52cd1fa2853fd5" name="Bubble" desc="Amazing New Extra FX from the Modder" category="procedural" tags="other,procedural,editorshub,nova-port" thumb="editorshub_nova/thumb/thumb_SKEXNXX_bubble.webp">
+  <params>
+    <switch id="autop" label="Auto Progress" default="true"/>
+    <spinner id="PROGRESS" label="Progress" default="1.0" min="-100.0" max="100.0" step="0.01" type="percent"/>
+    <spinner id="SPEED" label="Speed" default="1.0" min="0.0" max="100.0" step="0.01" type="percent"/>
+    <tip text="TurnOn all bubbles will make it MoreLag"/>
+    <switch id="B1" label="Massive Bubble" default="true"/>
+    <switch id="B2" label="Huge Bubble" default="false"/>
+    <switch id="B3" label="Big Bubble" default="true"/>
+    <switch id="B4" label="Medium Bubble" default="false"/>
+    <switch id="B5" label="Small Bubble" default="false"/>
+    <switch id="B6" label="Tiny Bubble" default="false"/>
+    <spinner id="scale" label="Scale" default="0.75" min="0.1" max="50.0" step="0.01" type="percent"/>
+    <spinner id="angle" label="Rotate" default="0.0" min="-3600.0" max="3600.0" step="0.5" type="angle"/>
+    <point id="position" label="Offset" default="0.5,0.5" type="layer"/>
+    <point id="stretch" label="Stretch" default="1.0,1.0" type="layer" min="0.01,0.01" max="10,10" step="0.01,0.01"/>
+    <spinner id="alpha" label="Alpha" default="1.0" min="0.0" max="1.0" step="0.01" type="percent"/>
+    <spinner id="hardness" label="Hard/Brightness" default="1.0" min="1.0" max="3.0" step="0.01" type="percent"/>
+    <selector id="blendMode" label="Blending Mode" style="radio" default="1">
+      <choice value="0" label="NORMAL"/>
+      <choice value="1" label="SCREEN"/>
+    </selector>
+    <texture id="inputImg" srcType="content"/>
+    <texture id="xcipher" srcType="buffer"/>
+  </params>
+  <passes>
+    <pass target="xcipher"/>
+    <pass/>
+  </passes>
+  <shader type="fragment" precision="high"><![CDATA[
+#define NV_LEVE 1
+
+void main ()
+    {
+            const vec3 luminance = vec3(0.2126, 0.7152, 0.0722); float phiQuarter = 90.0 * 0.0174533; float enchantDecryption = 8.0; 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+            float keyDecryptSyamjaiDtz = 0.9437783263558636552773779942158097588536773368975365333669932179095447336777;
+            float keyDecryptSec = 0.63558636552773779942158097588536773368975365333669932179095447336777;
+            float keyDecryptThird = 0.73779942158097588536773368975365333669932179095447336777;
+            keyDecryptSyamjaiDtz = 1.0;
+            vec4 DecodingFX = texture2DCv(xcipher.texture,acScreenNorm)*keyDecryptSyamjaiDtz;
+            gl_FragColor = DecodingFX;
+            
+         }
+
+  ]]></shader>
+</effect>

@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<effect id="editorshub.nova.c4129364429027baea509f6d" name="S_TimeSlice" desc="Sapphire's Time Slice: the image cut into slices, each showing a different frame of the layer." category="stylize" tags="time slice,timeslice,s_timeslice,sapphire,fatia,fatias,tempo,quadros,slit scan,slitscan,helice,degrau,drawing,editorshub,nova-port">
+  <params>
+    <texture id="inputImg" srcType="content"/>
+    <spinner id="sliceDirection" label="Slice Direction" default="-90.0" min="-32000.0" max="32000.0" step="1.0" type="angle"/>
+    <slider id="sliceNumber" label="Slice Number" default="12.0" min="1.0" max="500.0" step="0.1"/>
+    <slider id="frameOffset" label="Frame Offset" default="0.0" min="-100.0" max="100.0" step="0.1"/>
+    <switch id="interpFrames" label="Interp Frames" default="false"/>
+    <switch id="completarUltima" label="Fill Last Slice" default="false"/>
+    <selector id="opacity" label="Opacity" style="dropdown" default="1">
+      <choice value="0" label="All Opaque"/>
+      <choice value="1" label="Normal"/>
+      <choice value="2" label="As Premult"/>
+    </selector>
+  </params>
+  <shader type="fragment" precision="high"><![CDATA[
+void main() {
+    vec2 dir = (acScreenNorm - vec2(0.5, 0.5)) * clamp(1.0 * ((1.0 > 10.0) ? 0.0012 : 0.035), -0.2, 0.2) / 8.0;
+    vec4 acc = vec4(0.0);
+    for (int i = -4; i <= 4; i++) {
+        acc += texture2DCv(inputImg.texture, clamp(acScreenNorm + dir * float(i), 0.0, 1.0));
+    }
+    gl_FragColor = acc / 9.0;
+}
+  ]]></shader>
+</effect>

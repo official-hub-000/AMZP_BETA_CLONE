@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<effect id="editorshub.nova.5babcc176618b1498d57c9fa" name="Stripes" desc="Renders a pattern of stripes in the opaque parts of the layer." category="procedural" tags="procedural,pattern,raster,procedural,editorshub,nova-port" thumb="editorshub_nova/thumb/thumb_stripes.webp">
+  <params>
+    <texture id="inputImg" srcType="content"/>
+    <spinner id="amount" label="Count" default="10.0" min="0.5" max="200.0" step="0.1"/>
+    <spinner id="width" label="Width" default="0.5" min="0.0" max="1.0" step="0.01"/>
+    <spinner id="angle" label="Angle" default="45.0" min="0.0" max="3600.0" step="0.5" type="angle"/>
+    <spinner id="phase" label="Phase" default="0.0" min="0.0" max="1000.0" step="0.01"/>
+    <color id="color" label="Color" default="#FF2D1EF6" alpha="false"/>
+    <switch id="punchout" label="Punch Out" default="false"/>
+    <spinner id="smoothing" label="Smoothing" default="0.01" min="0.0" max="0.5" step="0.01"/>
+    <switch id="screenSpace" label="Screen Space" default="false"/>
+  </params>
+  <shader type="fragment" precision="high"><![CDATA[
+#define NV_LEVE 1
+
+void main() {
+            vec4 texColor = texture2DCv(inputImg.texture,acScreenNorm);
+            vec2 st;
+            if(screenSpace) {
+                st = acScreenNorm;
+                st.y = 1.0  - st.y;
+                st -= 0.5;
+                st.x *= acScreenSize.x/acScreenSize.y;
+            } else {
+                st = ((vec2(acScreenNorm.x,1.0-acScreenNorm.y)*acScreenSize)-acLayerCenter)/length(acLayerSize);
+            }
+             
+             
+            float a = angle * 0.0174533;
+            st *= mat2(
+                sin(a), -cos(a),
+                cos(a), sin(a)
+            );
+            float p = mod(st.x*amount+phase,1.0);
+            p = smoothstep(width,width-smoothing,p)*smoothstep(0.0,smoothing,p);
+            vec4 c = color * p;
+            if( punchout ) {
+                gl_FragColor = texColor * (1.0-p);
+            } else {
+                c *= texColor.a;
+                gl_FragColor = c + (texColor*(1.0-c.a));
+            }
+        }
+
+  ]]></shader>
+</effect>

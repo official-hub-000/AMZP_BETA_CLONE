@@ -1,0 +1,76 @@
+{
+  "app": "aurea",
+  "dex": [
+    {
+      "path": ".local/reference_recovery/aurea/dex/classes.dex",
+      "bytes": 12653168
+    }
+  ],
+  "libraries": [
+    {
+      "path": ".local/reference_recovery/aurea/native/lib/arm64-v8a/libandroidx.graphics.path.so",
+      "abi": "arm64-v8a",
+      "bytes": 10096,
+      "sha256": "41e9a793c43a0f4fddb19e33f346bace464f30f888ba7b9eaf96294ea115bfb6",
+      "machine": "EM_AARCH64",
+      "definedFunctionSymbols": 1
+    },
+    {
+      "path": ".local/reference_recovery/aurea/native/lib/arm64-v8a/libarcore_sdk_c.so",
+      "abi": "arm64-v8a",
+      "bytes": 68072,
+      "sha256": "28b4651be4dd0682fc8ab424759c2043cfbb6e62e8ecf9a8cc348c4e3d145af3",
+      "machine": "EM_AARCH64",
+      "definedFunctionSymbols": 331
+    },
+    {
+      "path": ".local/reference_recovery/aurea/native/lib/arm64-v8a/libarcore_sdk_jni.so",
+      "abi": "arm64-v8a",
+      "bytes": 100800,
+      "sha256": "a4f04022337ae3cda065864868408326d1a36070cff6d9dd7171f9b292900b52",
+      "machine": "EM_AARCH64",
+      "definedFunctionSymbols": 303
+    },
+    {
+      "path": ".local/reference_recovery/aurea/native/lib/arm64-v8a/libaurea.so",
+      "abi": "arm64-v8a",
+      "bytes": 137097696,
+      "sha256": "dff46412a1f953790d93daef773fe17f730ab3da7d5fea4a6696651915043589",
+      "machine": "EM_AARCH64",
+      "definedFunctionSymbols": 1145
+    },
+    {
+      "path": ".local/reference_recovery/aurea/native/lib/arm64-v8a/libc++_shared.so",
+      "abi": "arm64-v8a",
+      "bytes": 1253544,
+      "sha256": "cd61762848882a16c8244c964a6f396c0caa0b440588a210ce9cc4ab0e6d9f0c",
+      "machine": "EM_AARCH64",
+      "definedFunctionSymbols": 1585
+    },
+    {
+      "path": ".local/reference_recovery/aurea/native/lib/arm64-v8a/libimage_processing_util_jni.so",
+      "abi": "arm64-v8a",
+      "bytes": 29008,
+      "sha256": "3e0071afcdc7e321f839e196d266014182f18d0988e4455acc9857a085b2184e",
+      "machine": "EM_AARCH64",
+      "definedFunctionSymbols": 6
+    },
+    {
+      "path": ".local/reference_recovery/aurea/native/lib/arm64-v8a/libsurface_util_jni.so",
+      "abi": "arm64-v8a",
+      "bytes": 4832,
+      "sha256": "ee3f0d56f81cc0a301db32dc4fd51274c3216733b4c40172768e38bc5049a265",
+      "machine": "EM_AARCH64",
+      "definedFunctionSymbols": 1
+    },
+    {
+      "path": ".local/reference_recovery/aurea/native/lib/arm64-v8a/libxeno_native.so",
+      "abi": "arm64-v8a",
+      "bytes": 10260032,
+      "sha256": "c0b36a1083803fcc7f7ade803120eb76e34eb2df07cf6af91ddbe25db400e2e2",
+      "machine": "EM_AARCH64",
+      "definedFunctionSymbols": 128
+    }
+  ],
+  "nativeDecompilationComplete": false
+}

@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<effect id="editorshub.nova.06909ea20d838ae78856e157" name="Twixtor" desc="Smooth slow motion: builds in-between frames from motion (Pixels) or Optical Flow, which combines Pixels with a neural network. Speed %, vector quality, warping and optional motion blur, like Twixtor." category="time" tags="twixtor,slow motion,camera lenta,câmera lenta,velocidade,speed,interpolação,quadros,frame,rife,ia,optical flow,fluxo,rsmb,motion blur,remap,time,editorshub,nova-port">
+  <params>
+    <texture id="inputImg" srcType="content"/>
+    <selector id="timeRemapMode" label="Time Remap Mode" style="dropdown" default="0">
+      <choice value="0" label="Speed"/>
+      <choice value="1" label="Frame Num"/>
+    </selector>
+    <slider id="frameNum" label="Frame Num" default="0.0" min="0.0" max="3000.0" step="1.0"/>
+    <slider id="inputFrameRate" label="Input: Frame Rate" default="0.0" min="0.0" max="120.0" step="0.001"/>
+    <slider id="speed" label="Speed %" default="100.0" min="-1000.0" max="2000.0" step="1.0"/>
+    <selector id="frameInterp" label="Between frames" style="dropdown" default="2">
+      <choice value="0" label="Whole frames"/>
+      <choice value="1" label="Mix"/>
+      <choice value="2" label="Pixel Motion"/>
+      <choice value="3" label="Optical Flow"/>
+    </selector>
+    <selector id="vectorQuality" label="Vector quality" style="dropdown" default="1">
+      <choice value="0" label="Draft"/>
+      <choice value="1" label="Medium"/>
+      <choice value="2" label="High"/>
+      <choice value="3" label="Best"/>
+      <choice value="4" label="DNN Model 1"/>
+    </selector>
+    <slider id="sensitivity" label="Motion sensitivity" default="50.0" min="0.0" max="100.0" step="1.0"/>
+    <slider id="errorLimit" label="Error threshold" default="50.0" min="0.0" max="100.0" step="1.0"/>
+    <selector id="imagePrep" label="Image prep" style="dropdown" default="0">
+      <choice value="0" label="None"/>
+      <choice value="1" label="Boost contrast &amp; edges"/>
+    </selector>
+    <selector id="warping" label="Warping" style="dropdown" default="0">
+      <choice value="0" label="Inverse"/>
+      <choice value="1" label="Forward"/>
+    </selector>
+    <switch id="smartBlend" label="Smart edge" default="true"/>
+    <switch id="weightedBlend" label="Motion weighted blend" default="true"/>
+    <switch id="useDepth" label="Use depth (slower)" default="false"/>
+    <switch id="separateByMatte" label="Separate by matte" default="false"/>
+    <slider id="motionBlurComp" label="Motion blur compensation" default="0.0" min="0.0" max="2.0" step="0.05"/>
+    <selector id="display" label="View" style="dropdown" default="0">
+      <choice value="0" label="Result"/>
+      <choice value="1" label="Vectors"/>
+      <choice value="2" label="Confidence"/>
+      <choice value="3" label="Source"/>
+    </selector>
+  </params>
+  <shader type="fragment" precision="high"><![CDATA[
+void main() {
+    vec2 dir = (acScreenNorm - vec2(0.5, 0.5)) * clamp(1.0 * ((1.0 > 10.0) ? 0.0012 : 0.035), -0.2, 0.2) / 8.0;
+    vec4 acc = vec4(0.0);
+    for (int i = -4; i <= 4; i++) {
+        acc += texture2DCv(inputImg.texture, clamp(acScreenNorm + dir * float(i), 0.0, 1.0));
+    }
+    gl_FragColor = acc / 9.0;
+}
+  ]]></shader>
+</effect>

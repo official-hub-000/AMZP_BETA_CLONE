@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<effect id="editorshub.nova.c88ddd402553c57972b7f821" name="Effect Rgb Radial (NV)" desc="NodeVideo effect 'NodeVideo/Effect_rgb_radial', decompiled do bundle .unity3d." category="other" tags="nodevideo,nv,unity,asset-store,utility,editorshub,nova-port" thumb="editorshub_nova/thumb/prontas_nv.effect.nodevideo-effect-rgb-radial.webp">
+  <params>
+    <texture id="inputImg" srcType="content"/>
+    <texture id="prev_buffer" srcType="content"/>
+    <point id="_center" label="Center" default="0.5,0.5" type="layer"/>
+    <slider id="_spread" label="Spread" default="0.2" min="0.0" max="1.0" step="0.01"/>
+    <slider id="_blend" label="Blend" default="1.0" min="0.0" max="1.0" step="0.01"/>
+  </params>
+  <shader type="fragment" precision="high"><![CDATA[
+#define NV_LEVE 1
+
+vec4 ehNovaSample(sampler2D s, highp vec2 st) {
+    vec4 c = texture2DCv(s, st);
+    return c.a > 0.00001 ? vec4(c.rgb / c.a, c.a) : vec4(0.0);
+}
+vec4 ehNovaSample(sampler2D s, highp vec3 uvw) {
+    vec3 c = clamp(uvw, 0.0, 1.0) * 15.0;
+    float b0 = floor(c.b);
+    float b1 = min(b0 + 1.0, 15.0);
+    vec2 uv0 = vec2((b0 * 16.0 + c.r + 0.5) / 256.0, (c.g + 0.5) / 16.0);
+    vec2 uv1 = vec2((b1 * 16.0 + c.r + 0.5) / 256.0, (c.g + 0.5) / 16.0);
+    return mix(ehNovaSample(s, uv0), ehNovaSample(s, uv1), c.b - b0);
+}
+
+vec4 fragColor;
+
+vec4 u_xlat0;
+vec4 u_xlat1;
+vec2 u_xlat2;
+void ehNovaMain()
+{
+    u_xlat0.x = _spread * _spread;
+    u_xlat0.x = u_xlat0.x * _blend;
+    u_xlat0.x = (-u_xlat0.x) * 0.5 + 1.0;
+    u_xlat2.xy = acScreenNorm.xy + (-_center.xy);
+    u_xlat0.xy = u_xlat2.xy * u_xlat0.xx + _center.xy;
+    u_xlat1 = ehNovaSample(prev_buffer.texture, u_xlat0.xy);
+    u_xlat0 = ehNovaSample(inputImg.texture, u_xlat0.xy);
+    u_xlat1 = (-u_xlat0) + u_xlat1;
+    fragColor = u_xlat1 * vec4(0.949999988, 0.949999988, 0.949999988, 0.949999988) + u_xlat0;
+    return;
+}
+    
+void main() {
+    
+    fragColor = vec4(0.0);
+    
+    ehNovaMain();
+    vec4 c = fragColor;
+    gl_FragColor = vec4(c.rgb * c.a, c.a);
+}
+
+  ]]></shader>
+</effect>

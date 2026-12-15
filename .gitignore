@@ -1,3 +1,28 @@
 build/
 deliverables/
 toolchain_local/ref_classes7.dex
+
+# Local validation runtimes and scratch artifacts
+.local/
+.venv/
+
+# Local worker locks (status JSON files are durable checkpoints)
+reference-analysis/*.lock
+
+# Private generated decompilation text archives (not application source)
+reference-checkpoints/
+
+# Private Drive provenance and backup IDs
+reference-analysis/drive-originals.json
+reference-analysis/drive-backup.json
+
+# Reproducible tool versions, but never generated Python bytecode
+!reference-analysis/native-requirements.lock
+__pycache__/
+*.pyc
+
+# Private external recovery file IDs
+reference-analysis/recovery-private.json
+
+# Private connector downloads; never commit source APKs or phone diagnostics
+google_drive/

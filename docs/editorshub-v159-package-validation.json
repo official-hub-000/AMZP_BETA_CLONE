@@ -1,0 +1,23 @@
+{
+  "artifact": "deliverables/AMZP_3dlabs_v159.apk",
+  "bytes": 94039431,
+  "sha256": "2b9f6c898934d50a4ee62850387cca83c3b94adc48e3e4be9d0ad4334b6ed48b",
+  "dexClassCounts": {
+    "classes.dex": 7371,
+    "classes10.dex": 179,
+    "classes2.dex": 10380,
+    "classes3.dex": 9704,
+    "classes4.dex": 10891,
+    "classes5.dex": 7929,
+    "classes6.dex": 8622,
+    "classes7.dex": 2142,
+    "classes8.dex": 132,
+    "classes9.dex": 2495
+  },
+  "helperClassCount": 221,
+  "duplicateDescriptors": 0,
+  "stablePublicResourceIds": 14007,
+  "unchangedNativeLibraries": 15,
+  "storedEntryAlignmentFailures": 0,
+  "validationScope": "Package integrity and source contracts only; not Android runtime/visual acceptance."
+}

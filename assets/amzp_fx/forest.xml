@@ -1,0 +1,31 @@
+<effect id="amzp.filter.forest" name="Forest" desc="Forest filter" category="filter" thumb="thumb/gm_custom_welcome.webp" tags="amzp,filter">
+<params>
+<texture id="inputImg" srcType="content"/>
+<section text="Forest"/>
+<spinner id="temperature" default="0.20" min="-1" max="1" label="Temperature" step="0.01"/>
+<spinner id="tint" default="0.05" min="-1" max="1" label="Tint" step="0.01"/>
+<spinner id="saturation" default="0.15" min="-1" max="1" label="Saturation" step="0.01"/>
+<spinner id="contrast" default="0.10" min="-1" max="1" label="Contrast" step="0.01"/>
+<spinner id="brightness" default="0.05" min="-1" max="1" label="Brightness" step="0.01"/>
+<spinner id="fade" default="0.00" min="0" max="1" label="Fade" step="0.01"/>
+<spinner id="vignette" default="0.15" min="0" max="1" label="Vignette" step="0.01"/>
+</params>
+<shader type="fragment" precision="high"><![CDATA[
+vec4 sampleLayer(vec2 uv){ return texture2DCv(inputImg.texture, uv); }
+void main(){
+ vec2 uv = acScreenNorm;
+ vec4 src = sampleLayer(uv);
+ vec3 c = src.rgb;
+ c.r += temperature * -0.1;
+ c.b -= temperature * -0.1;
+ c.g += tint * 0.35;
+ float l = dot(c, vec3(0.299, 0.587, 0.114));
+ c = mix(vec3(l), c, 1.0 + saturation * 0.2);
+ c = (c - 0.5) * (1.0 + contrast * 0.15) + 0.5;
+ c += brightness * 0.02;
+ c = mix(c, c * 0.82 + 0.18, fade * 0.05);
+ vec2 d = uv - vec2(0.5);
+ c *= 1.0 - vignette * 0.3 * smoothstep(0.25, 0.95, length(d) * 1.35);
+ gl_FragColor = vec4(clamp(c, 0.0, 1.0), src.a);
+}]]></shader>
+</effect>

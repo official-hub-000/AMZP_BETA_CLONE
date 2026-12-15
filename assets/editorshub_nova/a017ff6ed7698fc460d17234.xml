@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<effect id="editorshub.nova.a017ff6ed7698fc460d17234" name="Parenting Helper" desc="&quot;Adjusts how the layer's scale and rotation react to changes in the parent's scale and rotation.&quot;" category="other" tags="transform,propAdjust,utility,parenting,utility,editorshub,nova-port">
+  <params>
+    <texture id="inputImg" srcType="content"/>
+    <tip text="To use: Parent this layer to another using Layer Parenting (this effect shoud be applied to a child layer)"/>
+    <selector id="scaleMode" label="Scale" style="radio" default="0">
+      <choice value="0" label="Normal"/>
+      <choice value="1" label="Locked"/>
+      <choice value="2" label="Weighted" enableTargets="scaleWeight"/>
+    </selector>
+    <selector id="rotateMode" label="Rotation" style="radio" default="0">
+      <choice value="0" label="Normal"/>
+      <choice value="1" label="Locked"/>
+      <choice value="2" label="Weighted" enableTargets="rotateWeight"/>
+    </selector>
+    <spinner id="scaleWeight" label="Scale Weight" default="1.0" min="-1000.0" max="1000.0" step="0.001" type="percent"/>
+    <spinner id="rotateWeight" label="Rotation Weight" default="1.0" min="-1000.0" max="1000.0" step="0.01" type="percent"/>
+    <selector id="autoRotate" label="Auto Rotate" style="radio" default="0">
+      <choice value="0" label="Off"/>
+      <choice value="1" label="X Axis" enableTargets="radiusAdjust"/>
+      <choice value="2" label="Y Axis" enableTargets="radiusAdjust"/>
+    </selector>
+    <spinner id="radiusAdjust" label="Radius Adjust" default="0.0" min="-1000.0" max="1000.0" step="0.1"/>
+  </params>
+  <shader type="fragment" precision="high"><![CDATA[
+void main() {
+    gl_FragColor = texture2DCv(inputImg.texture, acScreenNorm);
+}
+  ]]></shader>
+</effect>

@@ -1,0 +1,16 @@
+<effect id="amzp.vfx.charcoal_art" name="Charcoal Draw" desc="Charcoal Draw video effect" category="vfx" thumb="thumb/gm_custom_welcome.webp" tags="amzp,vfx">
+<params>
+<texture id="inputImg" srcType="content"/>
+<section text="Charcoal Draw"/>
+<spinner id="strength" default="0.70" min="0" max="1" label="Strength" step="0.01"/>
+</params>
+<shader type="fragment" precision="high"><![CDATA[
+vec4 sampleLayer(vec2 uv){ return texture2DCv(inputImg.texture, uv); }
+void main(){
+ vec2 uv = acScreenNorm;
+ float l = dot(sampleLayer(uv).rgb, vec3(0.299, 0.587, 0.114));
+ float n = fract(sin(dot(floor(uv * 700.0), vec2(12.9898, 78.233))) * 43758.5453);
+ float e = step(0.45 + (n - 0.5) * 0.3, l);
+ gl_FragColor = vec4(vec3(e) * strength + sampleLayer(uv).rgb * (1.0 - strength), 1.0);
+}]]></shader>
+</effect>

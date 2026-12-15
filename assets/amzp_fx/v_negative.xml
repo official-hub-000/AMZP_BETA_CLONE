@@ -1,0 +1,16 @@
+<effect id="amzp.vfx.negative" name="Negative" desc="Negative video effect" category="vfx" thumb="thumb/gm_custom_welcome.webp" tags="amzp,vfx">
+<params>
+<texture id="inputImg" srcType="content"/>
+<section text="Negative"/>
+<spinner id="strength" default="0.85" min="0" max="1" label="Strength" step="0.01"/>
+</params>
+<shader type="fragment" precision="high"><![CDATA[
+vec4 sampleLayer(vec2 uv){ return texture2DCv(inputImg.texture, uv); }
+void main(){
+ vec2 uv = acScreenNorm;
+ vec4 src = sampleLayer(uv);
+ vec3 c = mix(src.rgb, 1.0 - src.rgb, strength);
+ gl_FragColor = vec4(c, src.a);
+}
+]]></shader>
+</effect>

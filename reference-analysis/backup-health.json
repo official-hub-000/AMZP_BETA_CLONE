@@ -1,0 +1,7 @@
+{
+  "state": "Full recovery snapshot 005 plus incremental checkpoint batches 006, 007 and 008 verified on private Google Drive. Newer work remains local-only.",
+  "lastVerifiedLabel": "checkpoint-008",
+  "scope": "Recovery 005 baseline plus verified incremental checkpoint groups 006, 007 and 008. 008 contains seven exact archives (307574 bytes); newer worker output remains local-only.",
+  "snapshotEpoch": 1797184158.951771,
+  "verifiedEpoch": 1797216954.7112675
+}

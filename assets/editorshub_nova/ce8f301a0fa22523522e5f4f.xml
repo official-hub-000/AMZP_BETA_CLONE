@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<effect id="editorshub.nova.ce8f301a0fa22523522e5f4f" name="Auto-Shake" desc="Moves the layer randomly over time within specified parameters (Alight Motion's Auto-Shake)." category="distortion" tags="agitação,agitacao,agitar,tremer,tremido,shake,auto shake,auto-shake,wiggle,chacoalhar,câmera tremida,movimento,aleatório,alight motion,distortion,warp,editorshub,nova-port" thumb="editorshub_nova/thumb/prontas_nova.effect.am-auto-shake.webp">
+  <params>
+    <texture id="inputImg" srcType="content"/>
+    <spinner id="mag" label="Magnitude" default="50.0" min="0.0" max="2000.0" step="1.0"/>
+    <spinner id="freq" label="Frequency" default="2.0" min="0.0" max="16.0" step="0.01" type="hz"/>
+    <spinner id="evolution" label="Evolution" default="0.0" min="0.0" max="2000.0" step="0.01"/>
+    <spinner id="seed" label="Seed" default="0.0" min="0.0" max="5.0" step="0.01"/>
+    <spinner id="angle" label="Angle" default="45.0" min="0.0" max="3600.0" step="0.5" type="angle"/>
+    <spinner id="slack" label="Slack" default="0.25" min="0.0" max="1.0" step="0.01" type="relative-percent"/>
+    <spinner id="zshake" label="Z Shake" default="0.0" min="0.0" max="2000.0" step="1.0"/>
+  </params>
+  <shader type="fragment" precision="high"><![CDATA[
+void main() {
+    float w = sin(acTime * freq * 6.2831853);
+    float rad = angle * 0.01745329;
+    vec2 delta = vec2(cos(rad), sin(rad)) * (w * mag) / max(acPreviewSize, vec2(1.0));
+    vec2 uv = acScreenNorm - delta;
+    if (uv.x < 0.0 || uv.x > 1.0 || uv.y < 0.0 || uv.y > 1.0) {
+        gl_FragColor = vec4(0.0);
+    } else {
+        gl_FragColor = texture2DCv(inputImg.texture, uv);
+    }
+}
+  ]]></shader>
+</effect>

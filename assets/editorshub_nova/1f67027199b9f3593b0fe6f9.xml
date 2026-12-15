@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<effect id="editorshub.nova.1f67027199b9f3593b0fe6f9" name="Name" desc="@string/desc" category="transform" tags="transform,editorshub,nova-port" auto-transform="true">
+  <params>
+  </params>
+  <script><![CDATA[
+
+
+        function animate(env,el,p) {
+            let v = env.velocity;
+            let a = Math.atan2(v.y,v.x) * 180 / Math.PI;
+            //AM.log("Velocity=" + env.velocity.x + "," + env.velocity.y + " a=" + a);
+            el.transform.angle += a;
+            return el;
+        }
+
+    
+  ]]></script>
+</effect>

@@ -1,0 +1,40 @@
+{
+  "payloadChangesVsV168": [
+    "AndroidManifest.xml",
+    "classes9.dex"
+  ],
+  "artifact": "deliverables/AMZP_3dlabs_v169.apk",
+  "bytes": 94248318,
+  "sha256": "01f9ce36335f12556a1c19cd6c6db3b0426a377a320ae4e709231b979ef821c7",
+  "dexClassCounts": {
+    "classes.dex": 7417,
+    "classes10.dex": 179,
+    "classes2.dex": 10380,
+    "classes3.dex": 9704,
+    "classes4.dex": 10891,
+    "classes5.dex": 7929,
+    "classes6.dex": 8622,
+    "classes7.dex": 2142,
+    "classes8.dex": 133,
+    "classes9.dex": 2757
+  },
+  "helperClassCount": 483,
+  "duplicateClassDescriptors": 0,
+  "nativeLibrariesVerifiedAgainstSource": 15,
+  "stablePublicResourceIds": 14007,
+  "retainedV162SourceDescriptors": 59423,
+  "removedHelperDescriptors": [
+    "Lcom/nextmotion/EditorsHubAppearance$1;"
+  ],
+  "layerStudioActivityPrivate": true,
+  "layerStudioClassesVerified": 5,
+  "audioStudioActivityPrivate": true,
+  "audioStudioClassesVerified": 4,
+  "removedEngineDescriptors": 0,
+  "automaticActivityThemeHooksVerifiedInBuiltDex": 6,
+  "dialogHookVerifiedInBuiltDex": 1,
+  "argumentAssignability": "31 source forwarding arguments plus all 7 packaged theme hooks; exact v163 bad-call mutation rejected",
+  "retiredGlobalColorFiltersVerifiedInBuiltDex": 5,
+  "zipAndAlignment": "pass",
+  "validationScope": "Package/DEX/source/model only. No Android device, emulator, taps, pixel checks or edit/export runtime tests."
+}

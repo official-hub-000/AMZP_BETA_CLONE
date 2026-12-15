@@ -1,0 +1,22 @@
+{
+  "version": "v173",
+  "implementationCommit": "c4626df397ca6212c1008dd7097535b93972d9b1",
+  "workflowCommit": "471e69bfb417ec726539c2e63f62ca4f200dd012",
+  "workflowRunId": 49116821418,
+  "workflowConclusion": "success",
+  "releaseId": 480455061,
+  "tag": "editorshub-v173-phone-report-fixes",
+  "releaseDraft": false,
+  "prerelease": true,
+  "assetId": 874783066,
+  "assetState": "uploaded",
+  "bytes": 94309758,
+  "sha256": "8541f80d2672262cf22bb7d47aac0d243879b6794016cddecd54d6837a496105",
+  "githubAssetDigestVerified": true,
+  "downloadUrl": "https://github.com/official-hub-000/AMZP_BETA_CLONE/releases/download/editorshub-v173-phone-report-fixes/AMZP_3dlabs_v173.apk",
+  "driveStagingFileId": "1EHXpSKhd0ajmLKr0ECg_zYAVtwEaae5V",
+  "driveStagingAccess": "anyone-with-link reader; not discoverable",
+  "md5": "c6b334191252ee008a4b0252c3adc222",
+  "androidAcceptance": "not executed; OEM provider import, audible playback/export, lifecycle, UI and upgrade acceptance pending",
+  "notes": "Phone-report targeted fixes; not completion of the 197-ID all-workspace backlog. Private diagnostics excluded."
+}

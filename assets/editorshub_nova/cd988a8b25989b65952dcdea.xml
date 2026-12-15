@@ -1,0 +1,183 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<effect id="editorshub.nova.cd988a8b25989b65952dcdea" name="S_QuadTone" desc="Sapphire's QuadTone: maps the image's brightness to four colors, each at its own brightness, with soft transitions." category="color" tags="s_quadtone,quadtone,quad tone,quatro cores,four tone,duotone,tritone,gradiente,gradient map,sapphire,boris,after effects,color,lighting,editorshub,nova-port">
+  <params>
+    <texture id="inputImg" srcType="content"/>
+    <color id="color3" label="Color3" default="#FFFFFFFF" alpha="true"/>
+    <color id="color2" label="Color2" default="#FFA8A8A8" alpha="true"/>
+    <color id="color1" label="Color1" default="#FF545454" alpha="true"/>
+    <color id="color0" label="Color0" default="#FF000000" alpha="true"/>
+    <slider id="softness" label="Softness" default="1.0" min="0.001" max="5.0" step="0.01"/>
+    <slider id="softness23" label="Softness 23" default="1.0" min="0.001" max="5.0" step="0.01"/>
+    <slider id="softness12" label="Softness 12" default="1.0" min="0.001" max="5.0" step="0.01"/>
+    <slider id="softness01" label="Softness 01" default="1.0" min="0.001" max="5.0" step="0.01"/>
+    <slider id="color3AtBright" label="Color3 At Bright" default="1.0" min="-1.0" max="2.0" step="0.01"/>
+    <slider id="color2AtBright" label="Color2 At Bright" default="0.659988" min="-1.0" max="2.0" step="0.01"/>
+    <slider id="color1AtBright" label="Color1 At Bright" default="0.329987" min="-1.0" max="2.0" step="0.01"/>
+    <slider id="color0AtBright" label="Color0 At Bright" default="0.0" min="-1.0" max="2.0" step="0.01"/>
+    <slider id="mixWithSource" label="Mix With Source" default="0.0" min="0.0" max="1.0" step="0.01"/>
+  </params>
+  <shader type="fragment" precision="high"><![CDATA[
+#define NV_LEVE 1
+
+vec4 ehNovaSample(sampler2D s, highp vec2 st) {
+    vec4 c = texture2DCv(s, st);
+    return c.a > 0.00001 ? vec4(c.rgb / c.a, c.a) : vec4(0.0);
+}
+vec4 ehNovaSample(sampler2D s, highp vec3 uvw) {
+    vec3 c = clamp(uvw, 0.0, 1.0) * 15.0;
+    float b0 = floor(c.b);
+    float b1 = min(b0 + 1.0, 15.0);
+    vec2 uv0 = vec2((b0 * 16.0 + c.r + 0.5) / 256.0, (c.g + 0.5) / 16.0);
+    vec2 uv1 = vec2((b1 * 16.0 + c.r + 0.5) / 256.0, (c.g + 0.5) / 16.0);
+    return mix(ehNovaSample(s, uv0), ehNovaSample(s, uv1), c.b - b0);
+}
+
+int _nv_min(int a, int b) { return a < b ? a : b; }
+ivec2 _nv_min(ivec2 a, ivec2 b) { return ivec2(a.x < b.x ? a.x : b.x, a.y < b.y ? a.y : b.y); }
+ivec2 _nv_min(ivec2 a, int b) { return ivec2(a.x < b ? a.x : b, a.y < b ? a.y : b); }
+ivec3 _nv_min(ivec3 a, ivec3 b) { return ivec3(a.x < b.x ? a.x : b.x, a.y < b.y ? a.y : b.y, a.z < b.z ? a.z : b.z); }
+ivec3 _nv_min(ivec3 a, int b) { return ivec3(a.x < b ? a.x : b, a.y < b ? a.y : b, a.z < b ? a.z : b); }
+ivec4 _nv_min(ivec4 a, ivec4 b) { return ivec4(a.x < b.x ? a.x : b.x, a.y < b.y ? a.y : b.y, a.z < b.z ? a.z : b.z, a.w < b.w ? a.w : b.w); }
+ivec4 _nv_min(ivec4 a, int b) { return ivec4(a.x < b ? a.x : b, a.y < b ? a.y : b, a.z < b ? a.z : b, a.w < b ? a.w : b); }
+float _nv_min(float a, float b) { return min(a, b); }
+vec2 _nv_min(vec2 a, vec2 b) { return min(a, b); }
+vec2 _nv_min(vec2 a, float b) { return min(a, b); }
+vec3 _nv_min(vec3 a, vec3 b) { return min(a, b); }
+vec3 _nv_min(vec3 a, float b) { return min(a, b); }
+vec4 _nv_min(vec4 a, vec4 b) { return min(a, b); }
+vec4 _nv_min(vec4 a, float b) { return min(a, b); }
+
+int _nv_max(int a, int b) { return a > b ? a : b; }
+ivec2 _nv_max(ivec2 a, ivec2 b) { return ivec2(a.x > b.x ? a.x : b.x, a.y > b.y ? a.y : b.y); }
+ivec2 _nv_max(ivec2 a, int b) { return ivec2(a.x > b ? a.x : b, a.y > b ? a.y : b); }
+ivec3 _nv_max(ivec3 a, ivec3 b) { return ivec3(a.x > b.x ? a.x : b.x, a.y > b.y ? a.y : b.y, a.z > b.z ? a.z : b.z); }
+ivec3 _nv_max(ivec3 a, int b) { return ivec3(a.x > b ? a.x : b, a.y > b ? a.y : b, a.z > b ? a.z : b); }
+ivec4 _nv_max(ivec4 a, ivec4 b) { return ivec4(a.x > b.x ? a.x : b.x, a.y > b.y ? a.y : b.y, a.z > b.z ? a.z : b.z, a.w > b.w ? a.w : b.w); }
+ivec4 _nv_max(ivec4 a, int b) { return ivec4(a.x > b ? a.x : b, a.y > b ? a.y : b, a.z > b ? a.z : b, a.w > b ? a.w : b); }
+float _nv_max(float a, float b) { return max(a, b); }
+vec2 _nv_max(vec2 a, vec2 b) { return max(a, b); }
+vec2 _nv_max(vec2 a, float b) { return max(a, b); }
+vec3 _nv_max(vec3 a, vec3 b) { return max(a, b); }
+vec3 _nv_max(vec3 a, float b) { return max(a, b); }
+vec4 _nv_max(vec4 a, vec4 b) { return max(a, b); }
+vec4 _nv_max(vec4 a, float b) { return max(a, b); }
+
+int _nv_clamp(int x, int lo, int hi) { return x < lo ? lo : (x > hi ? hi : x); }
+ivec2 _nv_clamp(ivec2 x, ivec2 lo, ivec2 hi) { return _nv_min(_nv_max(x, lo), hi); }
+ivec2 _nv_clamp(ivec2 x, int lo, int hi) { return _nv_min(_nv_max(x, lo), hi); }
+ivec3 _nv_clamp(ivec3 x, ivec3 lo, ivec3 hi) { return _nv_min(_nv_max(x, lo), hi); }
+ivec3 _nv_clamp(ivec3 x, int lo, int hi) { return _nv_min(_nv_max(x, lo), hi); }
+ivec4 _nv_clamp(ivec4 x, ivec4 lo, ivec4 hi) { return _nv_min(_nv_max(x, lo), hi); }
+ivec4 _nv_clamp(ivec4 x, int lo, int hi) { return _nv_min(_nv_max(x, lo), hi); }
+float _nv_clamp(float x, float lo, float hi) { return clamp(x, lo, hi); }
+vec2 _nv_clamp(vec2 x, vec2 lo, vec2 hi) { return clamp(x, lo, hi); }
+vec2 _nv_clamp(vec2 x, float lo, float hi) { return clamp(x, lo, hi); }
+vec3 _nv_clamp(vec3 x, vec3 lo, vec3 hi) { return clamp(x, lo, hi); }
+vec3 _nv_clamp(vec3 x, float lo, float hi) { return clamp(x, lo, hi); }
+vec4 _nv_clamp(vec4 x, vec4 lo, vec4 hi) { return clamp(x, lo, hi); }
+vec4 _nv_clamp(vec4 x, float lo, float hi) { return clamp(x, lo, hi); }
+
+int _nv_abs(int x) { return x < 0 ? -x : x; }
+ivec2 _nv_abs(ivec2 x) { return ivec2(_nv_abs(x.x), _nv_abs(x.y)); }
+ivec3 _nv_abs(ivec3 x) { return ivec3(_nv_abs(x.x), _nv_abs(x.y), _nv_abs(x.z)); }
+ivec4 _nv_abs(ivec4 x) { return ivec4(_nv_abs(x.x), _nv_abs(x.y), _nv_abs(x.z), _nv_abs(x.w)); }
+float _nv_abs(float x) { return abs(x); }
+vec2 _nv_abs(vec2 x) { return abs(x); }
+vec3 _nv_abs(vec3 x) { return abs(x); }
+vec4 _nv_abs(vec4 x) { return abs(x); }
+
+float _nv_mix(float a, float b, float t) { return mix(a, b, t); }
+float _nv_mix(float a, float b, bool t) { return t ? b : a; }
+int _nv_mix(int a, int b, bool t) { return t ? b : a; }
+bool _nv_mix(bool a, bool b, bool t) { return t ? b : a; }
+vec2 _nv_mix(vec2 a, vec2 b, float t) { return mix(a, b, t); }
+vec2 _nv_mix(vec2 a, vec2 b, vec2 t) { return mix(a, b, t); }
+vec2 _nv_mix(vec2 a, vec2 b, bvec2 t) { return vec2(t.x ? b.x : a.x, t.y ? b.y : a.y); }
+vec2 _nv_mix(vec2 a, vec2 b, bool t) { return t ? b : a; }
+ivec2 _nv_mix(ivec2 a, ivec2 b, bvec2 t) { return ivec2(t.x ? b.x : a.x, t.y ? b.y : a.y); }
+ivec2 _nv_mix(ivec2 a, ivec2 b, bool t) { return t ? b : a; }
+vec3 _nv_mix(vec3 a, vec3 b, float t) { return mix(a, b, t); }
+vec3 _nv_mix(vec3 a, vec3 b, vec3 t) { return mix(a, b, t); }
+vec3 _nv_mix(vec3 a, vec3 b, bvec3 t) { return vec3(t.x ? b.x : a.x, t.y ? b.y : a.y, t.z ? b.z : a.z); }
+vec3 _nv_mix(vec3 a, vec3 b, bool t) { return t ? b : a; }
+ivec3 _nv_mix(ivec3 a, ivec3 b, bvec3 t) { return ivec3(t.x ? b.x : a.x, t.y ? b.y : a.y, t.z ? b.z : a.z); }
+ivec3 _nv_mix(ivec3 a, ivec3 b, bool t) { return t ? b : a; }
+vec4 _nv_mix(vec4 a, vec4 b, float t) { return mix(a, b, t); }
+vec4 _nv_mix(vec4 a, vec4 b, vec4 t) { return mix(a, b, t); }
+vec4 _nv_mix(vec4 a, vec4 b, bvec4 t) { return vec4(t.x ? b.x : a.x, t.y ? b.y : a.y, t.z ? b.z : a.z, t.w ? b.w : a.w); }
+vec4 _nv_mix(vec4 a, vec4 b, bool t) { return t ? b : a; }
+ivec4 _nv_mix(ivec4 a, ivec4 b, bvec4 t) { return ivec4(t.x ? b.x : a.x, t.y ? b.y : a.y, t.z ? b.z : a.z, t.w ? b.w : a.w); }
+ivec4 _nv_mix(ivec4 a, ivec4 b, bool t) { return t ? b : a; }
+
+vec4 fragColor;
+
+float fixo(float v) { return floor(v * 65536.0 + 0.5) / 65536.0; }
+
+ 
+float erroDoProduto(float a, float b, float p) {
+    const float SPLIT = 4097.0;
+    float ca = SPLIT * a, ah = ca - (ca - a), al = a - ah;
+    float cb = SPLIT * b, bh = cb - (cb - b), bl = b - bh;
+    return ((ah * bh - p) + ah * bl + al * bh) + al * bl;
+}
+ 
+float dividir(float x, float y) {
+    float q = x / y;
+    float p = q * y;
+    return q + ((x - p) - erroDoProduto(q, y, p)) / y;
+}
+
+ 
+float r32(float x) { return _nv_max(x, -3.0e38); }
+vec3 r32(vec3 x) { return _nv_max(x, vec3(-3.0e38)); }
+
+ 
+const float UM_255 = 1.0 / 255.0;
+vec3 de8(vec3 c) { return r32(floor(c * 255.0 + 0.5) * UM_255); }
+ 
+vec3 cor8(vec4 c) {
+    vec3 k = floor(c.rgb * 255.0 + 0.5);
+    return vec3(dividir(k.r, 255.0), dividir(k.g, 255.0), dividir(k.b, 255.0));
+}
+
+ 
+float peso(float bw, float bi, float bj, float s) {
+    float inv = dividir(1.0, _nv_max(bj - bi, 0.01));
+    return _nv_clamp(r32(dividir(r32(r32(r32(bw - bi) * inv) - 0.5), s)) + 0.5, 0.0, 1.0);
+}
+
+ 
+vec3 dissolve(vec3 a, vec3 b, float t) { return t <= 0.0 ? a : (t >= 1.0 ? b : a + r32(r32(b - a) * t)); }
+
+void ehNovaMain() {
+    ivec2 T = ivec2(_nv_max(inputImg.size, vec2(1.0)));
+    vec4 f = ehNovaSample(inputImg.texture, ((vec2(ivec2(_nv_min(floor(acScreenNorm * vec2(T)), vec2(T) - 1.0))) + 0.5) / _nv_max(inputImg.size, vec2(1.0))));
+    vec3 src = de8(f.rgb);
+
+    float s = fixo(softness);
+    float s01 = fixo(softness01) * s, s12 = fixo(softness12) * s, s23 = fixo(softness23) * s;
+    float c0b = fixo(color0AtBright), c1b = fixo(color1AtBright);
+    float c2b = fixo(color2AtBright), c3b = fixo(color3AtBright);
+    float b0 = _nv_min(c0b, c1b), b1 = c1b, b2 = _nv_max(c2b, c1b), b3 = _nv_max(c3b, b2);
+
+    float bw = r32(r32(0.3125 * src.r) + r32(0.5 * src.g)) + r32(0.1875 * src.b);
+    vec3 c;
+    if (bw > b2) c = dissolve(cor8(color2), cor8(color3), peso(bw, b2, b3, s23));
+    else if (bw > b1) c = dissolve(cor8(color1), cor8(color2), peso(bw, b1, b2, s12));
+    else c = dissolve(cor8(color0), cor8(color1), peso(bw, b0, b1, s01));
+    vec3 o = c + r32(r32(src - c) * fixo(mixWithSource));
+
+    fragColor = vec4(floor(_nv_clamp(o, 0.0, 1.0) * 255.0 + 0.5) / 255.0, f.a);
+}
+
+void main() {
+    
+    fragColor = vec4(0.0);
+    
+    ehNovaMain();
+    vec4 c = fragColor;
+    gl_FragColor = vec4(c.rgb * c.a, c.a);
+}
+
+  ]]></shader>
+</effect>

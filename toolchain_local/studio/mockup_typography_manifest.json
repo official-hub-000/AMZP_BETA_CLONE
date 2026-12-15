@@ -1,0 +1,34 @@
+{
+  "source": "design-proposals/aurea-reference/assets/Roboto.ttf",
+  "sourceSha256": "d7598e12c5dbef095ff8272cfc55da0250bd07fbdecbac8a530b9b277872a134",
+  "axes": {
+    "wdth": 100
+  },
+  "weights": {
+    "400": {
+      "asset": "Roboto-400.ttf",
+      "sha256": "c76bbfa0c89791a8f3c6c25c5676ff3cc4a65833e521898127396c9c1ffe850a"
+    },
+    "500": {
+      "asset": "Roboto-500.ttf",
+      "sha256": "9ddb3417b6a6ea17278b50a5b64845b4b4f115aba224160ec0f2f9ef97abf506"
+    },
+    "600": {
+      "asset": "Roboto-600.ttf",
+      "sha256": "69832b0c6649b2115989c1a0802a8a117c2a4eac8af3b5168ab6c576fee86e26"
+    },
+    "700": {
+      "asset": "Roboto-700.ttf",
+      "sha256": "778389781dd8d894f53d1d25d1dc64f1788af2632b948574a7c56ff33c84f62f"
+    },
+    "800": {
+      "asset": "Roboto-800.ttf",
+      "sha256": "b45fa9eb0acea691263325799b99d01091957e7d790a381fb41dbcba4a44051b"
+    }
+  },
+  "logo": {
+    "source": "design-proposals/aurea-reference/assets/editorshub-icon.webp",
+    "asset": "logo.webp",
+    "sha256": "e0dc83cfe6ca9b72550fc454a105bb38b13246ca283956de5e81c554308bf5a6"
+  }
+}

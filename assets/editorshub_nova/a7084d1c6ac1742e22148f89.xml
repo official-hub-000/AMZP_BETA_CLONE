@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<effect id="editorshub.nova.a7084d1c6ac1742e22148f89" name="Film Grain (CapCut)" desc="Heavy film grain." category="other" tags="capcut,vfx,grain,grão,filme,analogico,utility,editorshub,nova-port" thumb="editorshub_nova/thumb/prontas_nova.effect.capcut.film.grain.webp">
+  <params>
+    <texture id="inputImg" srcType="content"/>
+    <slider id="amount" label="Intensity" default="0.15" min="0.0" max="0.5" step="0.005"/>
+    <slider id="size" label="Size" default="1.0" min="0.5" max="4.0" step="0.1"/>
+  </params>
+  <shader type="fragment" precision="high"><![CDATA[
+#define NV_LEVE 1
+
+vec4 ehNovaSample(sampler2D s, highp vec2 st) {
+    vec4 c = texture2DCv(s, st);
+    return c.a > 0.00001 ? vec4(c.rgb / c.a, c.a) : vec4(0.0);
+}
+vec4 ehNovaSample(sampler2D s, highp vec3 uvw) {
+    vec3 c = clamp(uvw, 0.0, 1.0) * 15.0;
+    float b0 = floor(c.b);
+    float b1 = min(b0 + 1.0, 15.0);
+    vec2 uv0 = vec2((b0 * 16.0 + c.r + 0.5) / 256.0, (c.g + 0.5) / 16.0);
+    vec2 uv1 = vec2((b1 * 16.0 + c.r + 0.5) / 256.0, (c.g + 0.5) / 16.0);
+    return mix(ehNovaSample(s, uv0), ehNovaSample(s, uv1), c.b - b0);
+}
+
+#define acResolution max(acPreviewSize, vec2(1.0))
+
+vec4 fragColor;
+
+float hash(vec2 p) { return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453); }
+
+void ehNovaMain() {
+    vec4 src = ehNovaSample(inputImg.texture, acScreenNorm);
+    vec2 coord = floor(acScreenNorm * acResolution / size);
+    float g = hash(coord + acTime * 60.0) - 0.5;
+    vec3 col = src.rgb + g * amount;
+    fragColor = vec4(col, src.a);
+}
+
+    
+void main() {
+    
+    fragColor = vec4(0.0);
+    
+    ehNovaMain();
+    vec4 c = fragColor;
+    gl_FragColor = vec4(c.rgb * c.a, c.a);
+}
+
+  ]]></shader>
+</effect>

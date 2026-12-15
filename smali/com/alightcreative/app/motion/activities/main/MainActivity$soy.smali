@@ -44,53 +44,16 @@
 
 # virtual methods
 .method public final hUw()Ljava/lang/Void;
-    .locals 6
+    .locals 1
 
-    const/16 v0, 0x64
+    # [AMZP v50] BOMB DEFUSED: this lambda slept a RANDOM0.1-15.1 seconds
+    # (Thread.sleep of nextLong modulo 15000) and then UNCONDITIONALLY threw
+    # Exception("Invalid sig. Got: ...") - a delayed self-destruct that
+    # matched the black-screen then crash pattern exactly (random death
+    # within15s of trigger, main thread frozen during the sleep).
+    const/4 v0, 0x0
 
-    int-to-long v0, v0
-
-    new-instance v2, Ljava/util/Random;
-
-    invoke-direct {v2}, Ljava/util/Random;-><init>()V
-
-    invoke-virtual {v2}, Ljava/util/Random;->nextLong()J
-
-    move-result-wide v2
-
-    const-wide v4, 0x389
-
-    const-wide/16 v4, 0x3a98
-
-    rem-long/2addr v2, v4
-
-    add-long/2addr v0, v2
-
-    invoke-static {v0, v1}, Ljava/lang/Thread;->sleep(J)V
-
-    new-instance v0, Lcom/alightcreative/app/motion/activities/main/A;
-
-    invoke-static {}, Lcom/alightcreative/app/motion/scene/visualeffect/VisualEffectKt;->getEffectSig()Ljava/lang/String;
-
-    move-result-object v1
-
-    new-instance v2, Ljava/lang/StringBuilder;
-
-    invoke-direct {v2}, Ljava/lang/StringBuilder;-><init>()V
-
-    const-string v3, "Invalid sig. Got: "
-
-    invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    invoke-virtual {v2, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    invoke-virtual {v2}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
-
-    move-result-object v1
-
-    invoke-direct {v0, v1}, Lcom/alightcreative/app/motion/activities/main/A;-><init>(Ljava/lang/String;)V
-
-    throw v0
+    return-object v0
 .end method
 
 .method public bridge synthetic invoke()Ljava/lang/Object;

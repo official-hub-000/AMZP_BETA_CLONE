@@ -1,0 +1,25 @@
+<effect id="amzp.filter.channel_blue" name="Blue Only" desc="Blue Only filter" category="filter" thumb="thumb/gm_custom_welcome.webp" tags="amzp,filter">
+<params>
+<texture id="inputImg" srcType="content"/>
+<section text="Blue Only"/>
+<spinner id="strength" default="0.85" min="0" max="1" label="Strength" step="0.01"/>
+<spinner id="offset" default="0.02" min="0" max="0.2" label="Offset" step="0.005"/>
+<spinner id="vignette" default="0.20" min="0" max="1" label="Vignette" step="0.01"/>
+</params>
+<shader type="fragment" precision="high"><![CDATA[
+vec4 sampleLayer(vec2 uv){ return texture2DCv(inputImg.texture, uv); }
+void main(){
+ vec2 uv = acScreenNorm;
+ vec4 src = sampleLayer(uv);
+ float l = dot(src.rgb, vec3(0.299, 0.587, 0.114));
+ vec3 c = src.rgb;
+ vec3 m = vec3(c.b);
+ c = mix(c, m, strength);
+ float o = offset;
+ c.r = mix(c.r, sampleLayer(uv + vec2(o, 0.0)).r, 0.5);
+ c.b = mix(c.b, sampleLayer(uv - vec2(o, 0.0)).b, 0.5);
+ vec2 d = uv - vec2(0.5);
+ c *= 1.0 - vignette * smoothstep(0.25, 0.95, length(d) * 1.35);
+ gl_FragColor = vec4(clamp(c, 0.0, 1.0), src.a);
+}]]></shader>
+</effect>

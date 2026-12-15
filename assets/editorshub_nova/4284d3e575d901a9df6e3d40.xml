@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<effect id="editorshub.nova.4284d3e575d901a9df6e3d40" name="Looks: Chromatic Aberration" desc="Magic Bullet Looks' Chromatic Aberration tool: each channel zoomed by its own amount from the center." category="color" tags="magic bullet,looks,red giant,chromatic aberration,aberracao cromatica,rgb split,color,lighting,editorshub,nova-port">
+  <params>
+    <texture id="inputImg" srcType="content"/>
+    <slider id="redCyan" label="Red/Cyan" default="0.0" min="-30.0" max="30.0" step="0.01"/>
+    <slider id="greenMagenta" label="Green/Magenta" default="0.0" min="-30.0" max="30.0" step="0.01"/>
+    <slider id="blueYellow" label="Blue/Yellow" default="0.0" min="-30.0" max="30.0" step="0.01"/>
+  </params>
+  <shader type="fragment" precision="high"><![CDATA[
+void main() {
+    vec2 d = acScreenNorm - vec2(0.5);
+    vec4 cG = texture2DCv(inputImg.texture, clamp(vec2(0.5) + d * (1.0 + greenMagenta * 0.002), 0.0, 1.0));
+    vec4 cR = texture2DCv(inputImg.texture, clamp(vec2(0.5) + d * (1.0 + redCyan * 0.002), 0.0, 1.0));
+    vec4 cB = texture2DCv(inputImg.texture, clamp(vec2(0.5) + d * (1.0 + blueYellow * 0.002), 0.0, 1.0));
+    float a = max(cG.a, max(cR.a, cB.a));
+    gl_FragColor = vec4(cR.r, cG.g, cB.b, a);
+}
+  ]]></shader>
+</effect>

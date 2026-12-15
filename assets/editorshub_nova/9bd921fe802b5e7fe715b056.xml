@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<effect id="editorshub.nova.9bd921fe802b5e7fe715b056" name="Spot Color" desc="Keeps one color while decreasing the saturation of other colors in the layer." category="color" tags="color,raster,color,lighting,editorshub,nova-port" thumb="editorshub_nova/thumb/thumb_spotcolor.webp">
+  <params>
+    <texture id="inputImg" srcType="content"/>
+    <color id="color" label="Color" default="#FFFF0000" alpha="false"/>
+    <spinner id="threshold" label="Threshold" default="0.35" min="0.0" max="2.0" step="0.01" type="percent"/>
+    <spinner id="feather" label="Feather" default="0.25" min="0.0" max="2.0" step="0.01" type="percent"/>
+    <spinner id="saturation" label="Saturation" default="0.0" min="0.0" max="1.0" step="0.01" type="percent"/>
+    <spinner id="choke" label="Choke" default="5.0" min="0.5" max="20.0" step="0.01"/>
+  </params>
+  <script><![CDATA[
+
+
+        function animate(env,el,p) {
+            if( env.editMode=="eyedropper-drag" && env.selected ) {
+                el.shaderGroups = [1];
+            } else {
+                el.shaderGroups = [0];
+            }
+            return el;
+        }
+
+    
+  ]]></script>
+  <shader type="fragment" precision="high"><![CDATA[
+#define NV_LEVE 1
+
+void main() {
+            gl_FragColor = texture2DCv(inputImg.texture,acScreenNorm);
+        }
+
+  ]]></shader>
+</effect>

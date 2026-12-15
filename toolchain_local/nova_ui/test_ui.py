@@ -1,0 +1,45 @@
+import importlib.util
+from pathlib import Path
+import unittest
+import xml.etree.ElementTree as E
+
+ROOT=Path(__file__).resolve().parent
+spec=importlib.util.spec_from_file_location('package_ui',ROOT/'package_ui.py');package=importlib.util.module_from_spec(spec);spec.loader.exec_module(package)
+
+class UiGuards(unittest.TestCase):
+    def test_manifest_adds_only_private_components(self):
+        text='<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="'+package.PACKAGE+'"><application android:name="com.novaeditor.NovaApp">\n    </application></manifest>'
+        result=E.fromstring(package.manifest(text));app=result.find('application')
+        self.assertEqual(app.get(package.NS+'name'),'com.novaeditor.NovaApp')
+        self.assertEqual(len(list(app)),2)
+        self.assertTrue(all(x.get(package.NS+'exported')=='false' for x in app))
+        with self.assertRaises(AssertionError):package.manifest(package.manifest(text))
+        with self.assertRaises(AssertionError):package.manifest(text.replace(package.PACKAGE,'wrong.package'))
+    def test_version_guard(self):
+        text='versionInfo:\n  versionCode: 1151\n  versionName: 0.1128.0-eh-nova2\n'
+        self.assertIn('versionCode: 1152',package.config(text));self.assertIn(package.VERSION,package.config(text))
+        for changed in (text.replace('1151','1150'),text.replace('nova2','nova1')):
+            with self.assertRaises(AssertionError):package.config(changed)
+    def test_original_v182_palette(self):
+        before=(ROOT.parent/'studio/EditorsHubPalette.java').read_text().replace('package com.nextmotion;','package com.editorshub.nova.ui;')
+        self.assertEqual(before,(ROOT/'EditorsHubPalette.java').read_text())
+    def test_required_glyphs_are_packaged(self):
+        import json
+        glyphs=json.loads(Path('assets/editorshub_ui/glyphs.json').read_text())
+        for name in ('plus','photo_on_rectangle','arrow_down_doc','sparkles','square_on_square','square_grid_2x2','wand_stars','slider_horizontal_3','house','house_fill','info_circle','chevron_right'):
+            self.assertIn(name,glyphs)
+    def test_import_uses_native_project_dispatch_not_media_intent(self):
+        source=(ROOT/'ImportActivity.java').read_text()
+        self.assertIn('Intent.ACTION_OPEN_DOCUMENT',source);self.assertIn('pending_project_uri',source)
+        self.assertNotIn('Intent.ACTION_VIEW',source);self.assertIn('takePersistableUriPermission',source)
+        self.assertIn('bridge.importProject(pending)',(ROOT/'Studio.java').read_text())
+        self.assertIn('getMethod("Mc",String.class)',(ROOT/'NovaBridge.java').read_text())
+        self.assertNotIn('file://',source)
+    def test_no_engine_source_or_stubs_compiled(self):
+        script=(ROOT/'compile.sh').read_text()
+        self.assertIn('toolchain_local/nova_ui/*.java',script);self.assertNotIn('smali',script)
+        self.assertFalse(list(ROOT.glob('**/jz3.java')))
+        for source in ROOT.glob('*.java'):
+            self.assertIn('package com.editorshub.nova.ui;',source.read_text())
+
+if __name__=='__main__':unittest.main()

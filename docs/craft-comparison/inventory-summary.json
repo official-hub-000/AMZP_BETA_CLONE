@@ -1,0 +1,77 @@
+{
+  "app_baseline_commit": "10ece32605d72d4d1654c67e9b5e32beb5cdd207",
+  "app_version": "v167",
+  "audit_date_utc": "2026-11-27",
+  "runtime_tested": false,
+  "reviewed_feature_rows": 197,
+  "reviewed_status_counts": {
+    "Present": 29,
+    "Not found": 73,
+    "Partial": 42,
+    "Unverified": 53
+  },
+  "photo_control_rows": 102,
+  "counts": {
+    "command_definitions": {
+      "artcraft": 69,
+      "photocraft": 818,
+      "filmcraft": 554,
+      "lightcraft": 400,
+      "vectorcraft": 1120,
+      "effectcraft": 817,
+      "designcraft": 576,
+      "soundcraft": 558,
+      "texturecraft": 253
+    },
+    "ui_text_candidates": {
+      "artcraft": 849,
+      "photocraft": 184,
+      "filmcraft": 3,
+      "lightcraft": 131,
+      "vectorcraft": 192,
+      "effectcraft": 99,
+      "designcraft": 32,
+      "soundcraft": 85,
+      "texturecraft": 18
+    },
+    "catalog_entries": {
+      "artcraft": 0,
+      "photocraft": 1056,
+      "filmcraft": 0,
+      "lightcraft": 0,
+      "vectorcraft": 0,
+      "effectcraft": 0,
+      "designcraft": 310,
+      "soundcraft": 512,
+      "texturecraft": 0
+    },
+    "documentation_rows": {
+      "artcraft": 112,
+      "photocraft": 1286,
+      "filmcraft": 647,
+      "lightcraft": 1811,
+      "vectorcraft": 4483,
+      "effectcraft": 713,
+      "designcraft": 1784,
+      "soundcraft": 776,
+      "texturecraft": 348
+    }
+  },
+  "app_owned_control_candidates": 353,
+  "app_resource_text_candidates": 553,
+  "app_bundled_effect_definitions": 230,
+  "app_native_literals": 901,
+  "photocraft_install_manifest": {
+    "rows": 1056,
+    "matched_command_definitions": 817,
+    "unresolved": 239
+  },
+  "limitations": [
+    "Not exhaustive semantic parity or all-button reachability audit.",
+    "No Android or upstream runtime testing.",
+    "Macro expansion, dynamic/localized labels, generated registries and feature gates are not fully resolved.",
+    "Menu catalogs and self-reported docs may describe disabled, partial or planned features.",
+    "Some upstream documents carry dates later than audit date; preserved as source text, not accepted as chronology.",
+    "SDK/hidden/legacy Android XML and native string literals are candidates, not working features."
+  ]
+}

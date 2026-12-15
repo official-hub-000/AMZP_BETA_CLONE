@@ -553,7 +553,7 @@
 
     invoke-static {v1}, LX0/hidden/Hidden0;->special_clinit_1_00(Ljava/lang/Class;)V
 
-    const-string v0, "stage: main-clinit (VM program) done\n"
+    const-string v0, "build: 10.0.1.1-v127 code=9999999; global and selected-layer FX scopes\nstage: main-clinit (VM program) done\n"
 
     invoke-static {v0}, Lcom/strxid/zza/CrashReport;->mark(Ljava/lang/String;)V
 
@@ -565,7 +565,9 @@
 
     invoke-direct {p0}, Lcom/alightcreative/app/motion/activities/main/XSt;-><init>()V
 
-    sget-object v0, Lygp/cY;->H:Lygp/cY;
+    # [DEFAULT TAB] Home tab removed - the observable tab state starts on
+    # Projects so the first composition already highlights Projects.
+    sget-object v0, Lygp/cY;->db:Lygp/cY;
 
     const/4 v1, 0x0
 

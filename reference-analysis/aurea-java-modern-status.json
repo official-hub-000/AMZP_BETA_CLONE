@@ -1,0 +1,39 @@
+{
+  "app": "aurea",
+  "tool": "JADX API from jadx-mcp@1.4.1 (reports version dev)",
+  "jobs": {
+    "classes.dex": {
+      "status": "incomplete",
+      "startedEpoch": 1797183134.2646344,
+      "attempt": 2,
+      "timeoutSeconds": 600,
+      "harnessSha256": "42174c6ea3cea01ba2e9e7c1dd129409e0e56432ad02d569a8704032b98c41ab",
+      "inputSha256": "d3f9c1bbf347fc35cb2290531f5fe179f700536bd1ff26059dc36cccf817d7e9",
+      "output": ".local/reference_recovery/aurea/java-modern/classes-attempt-2",
+      "exitCode": 1,
+      "incompleteReason": "Java heap exhausted",
+      "errorLogEntries": 30,
+      "javaFiles": 7824,
+      "endedEpoch": 1797183248.1222923,
+      "checkpoint": "reference-checkpoints/aurea-java-modern-classes-attempt-2.zip"
+    }
+  },
+  "fullRecoveryVerified": false,
+  "queueState": "all_dex_attempts_finished",
+  "attemptHistory": {
+    "classes.dex": [
+      {
+        "status": "incomplete",
+        "startedEpoch": 1797182608.4868982,
+        "inputSha256": "d3f9c1bbf347fc35cb2290531f5fe179f700536bd1ff26059dc36cccf817d7e9",
+        "output": ".local/reference_recovery/aurea/java-modern/classes",
+        "exitCode": 1,
+        "errorLogEntries": 25,
+        "javaFiles": 7547,
+        "endedEpoch": 1797183128.89136,
+        "checkpoint": "reference-checkpoints/aurea-java-modern-classes.zip",
+        "incompleteReason": "Java heap exhausted"
+      }
+    ]
+  }
+}

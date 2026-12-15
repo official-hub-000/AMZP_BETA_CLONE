@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<effect id="editorshub.nova.53ac305f9606a379e21be14b" name="Chroma Key" desc="Keys out all pixels similar to a particular color, making those parts of the layer transparent. Useful for greenscreening or bluescreening." category="matte" tags="key,matte,mask,compositing,greenscreen,essentials,raster,matte,editorshub,nova-port">
+  <params>
+    <texture id="inputImg" srcType="content"/>
+    <color id="keyColor" label="Key Color" default="#FF00FF00" alpha="false"/>
+    <spinner id="threshold" label="Threshold" default="0.1" min="0.0" max="1.0" step="0.0002"/>
+    <spinner id="feather" label="Feather" default="0.05" min="0.01" max="0.75" step="0.01"/>
+    <switch id="defringe" label="Defringe" default="false"/>
+    <switch id="invert" label="Invert" default="false"/>
+  </params>
+  <script><![CDATA[
+
+
+        function animate(env,el,p) {
+            if( env.editMode=="eyedropper-drag" && env.selected ) {
+                el.shaderGroups = [1];
+            } else {
+                el.shaderGroups = [0];
+            }
+            return el;
+        }
+
+    
+  ]]></script>
+  <shader type="fragment" precision="high"><![CDATA[
+#define NV_LEVE 1
+
+void main() {
+            gl_FragColor = texture2DCv(inputImg.texture,acScreenNorm);
+        }
+
+  ]]></shader>
+</effect>

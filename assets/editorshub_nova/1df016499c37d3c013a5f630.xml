@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<effect id="editorshub.nova.1df016499c37d3c013a5f630" name="Channel Blur (Blurrr)" desc="Per-channel Gaussian blur — chemical focus." category="blur" tags="blurrr,channel,canal,rgb,alpha,desfoque,blur,blur,editorshub,nova-port" thumb="editorshub_nova/thumb/prontas_nova.effect.blurrr.channel.webp">
+  <params>
+    <texture id="inputImg" srcType="content"/>
+    <texture id="hblur" srcType="buffer"/>
+    <slider id="red" label="R" default="4.0" min="0.0" max="40.0" step="0.01"/>
+    <slider id="green" label="G" default="4.0" min="0.0" max="40.0" step="0.01"/>
+    <slider id="blue" label="B" default="4.0" min="0.0" max="40.0" step="0.01"/>
+    <slider id="alpha" label="A" default="0.0" min="0.0" max="40.0" step="0.01"/>
+  </params>
+  <passes>
+    <pass target="hblur"/>
+    <pass/>
+  </passes>
+  <shader type="fragment" precision="high"><![CDATA[
+#define NV_LEVE 1
+
+vec4 ehNovaSample(sampler2D s, highp vec2 st) {
+    vec4 c = texture2DCv(s, st);
+    return c.a > 0.00001 ? vec4(c.rgb / c.a, c.a) : vec4(0.0);
+}
+vec4 ehNovaSample(sampler2D s, highp vec3 uvw) {
+    vec3 c = clamp(uvw, 0.0, 1.0) * 15.0;
+    float b0 = floor(c.b);
+    float b1 = min(b0 + 1.0, 15.0);
+    vec2 uv0 = vec2((b0 * 16.0 + c.r + 0.5) / 256.0, (c.g + 0.5) / 16.0);
+    vec2 uv1 = vec2((b1 * 16.0 + c.r + 0.5) / 256.0, (c.g + 0.5) / 16.0);
+    return mix(ehNovaSample(s, uv0), ehNovaSample(s, uv1), c.b - b0);
+}
+
+#define acResolution max(acPreviewSize, vec2(1.0))
+
+#define acTexelSize (1.0 / max(acPreviewSize, vec2(1.0)))
+
+#define acEscalaDePixel (acPreviewSize.x / max(acScreenSize.x, 1.0))
+
+vec4 fragColor;
+
+const int N = 11;
+float _nv_arr_OFF_1(int _idx) { int _i = _idx < 0 ? 0 : (_idx >= 11 ? 10 : _idx); return (_i <= 5 ? ((_i <= 2 ? ((_i <= 1 ? ((_i <= 0 ? (-5.0) : (-4.0))) : (-3.0))) : ((_i <= 4 ? ((_i <= 3 ? (-2.0) : (-1.0))) : (0.0))))) : ((_i <= 8 ? ((_i <= 7 ? ((_i <= 6 ? (1.0) : (2.0))) : (3.0))) : ((_i <= 9 ? (4.0) : (5.0)))))); }
+
+float _nv_arr_WT_2(int _idx) { int _i = _idx < 0 ? 0 : (_idx >= 11 ? 10 : _idx); return (_i <= 5 ? ((_i <= 2 ? ((_i <= 1 ? ((_i <= 0 ? (0.027) : (0.065))) : (0.121))) : ((_i <= 4 ? ((_i <= 3 ? (0.175) : (0.198))) : (0.198))))) : ((_i <= 8 ? ((_i <= 7 ? ((_i <= 6 ? (0.198) : (0.175))) : (0.121))) : ((_i <= 9 ? (0.065) : (0.027)))))); }
+
+
+vec4 gaussCanal(vec2 uv, vec2 d, float raio) {
+    if (raio <= 0.0) {
+        return (acPass == 0) ? ehNovaSample(inputImg.texture, uv) : ehNovaSample(hblur.texture, uv);
+    }
+    vec2 passo = d * acTexelSize * (raio * acEscalaDePixel);
+    vec4 soma = vec4(0.0);
+    float pesoTot = 0.0;
+    for (int i = 0; i < N; i++) {
+        vec2 u = uv + passo * _nv_arr_OFF_1(int(i));
+        vec4 c = (acPass == 0) ? ehNovaSample(inputImg.texture, u) : ehNovaSample(hblur.texture, u);
+        soma += c * _nv_arr_WT_2(int(i));
+        pesoTot += _nv_arr_WT_2(int(i));
+    }
+    return soma / pesoTot;
+}
+
+void ehNovaMain() {
+    vec2 d = (acPass == 0) ? vec2(1.0, 0.0) : vec2(0.0, 1.0);
+    vec4 r = gaussCanal(acScreenNorm, d, red);
+    vec4 g = gaussCanal(acScreenNorm, d, green);
+    vec4 b = gaussCanal(acScreenNorm, d, blue);
+    vec4 a = gaussCanal(acScreenNorm, d, alpha);
+    fragColor = vec4(r.r, g.g, b.b, a.a);
+}
+    
+void main() {
+    
+    fragColor = vec4(0.0);
+    
+    ehNovaMain();
+    vec4 c = fragColor;
+    gl_FragColor = vec4(c.rgb * c.a, c.a);
+}
+
+  ]]></shader>
+</effect>

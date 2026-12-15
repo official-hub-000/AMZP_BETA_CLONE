@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<effect id="editorshub.nova.80751093a474db91cbc0e3e8" name="Timecode" desc="Replaces the text in the layer with a running timecode (Alight Motion's Timecode)." category="text" tags="código temporal,codigo temporal,timecode,tempo,relógio,relogio,cronômetro,cronometro,contador,quadros,frames,minutos,segundos,texto,text,time,clock,counter,alight motion,text,editorshub,nova-port">
+  <params>
+    <texture id="inputImg" srcType="content"/>
+    <switch id="rel" label="Relative" default="false"/>
+    <switch id="frames" label="Frames" default="true"/>
+  </params>
+  <shader type="fragment" precision="high"><![CDATA[
+void main() {
+    gl_FragColor = texture2DCv(inputImg.texture, acScreenNorm);
+}
+  ]]></shader>
+</effect>

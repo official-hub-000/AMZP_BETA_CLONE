@@ -44,6 +44,10 @@
 
     move-result-object p0
 
+    invoke-virtual {p0}, LnVu/VI;->j()Landroid/widget/FrameLayout;
+    move-result-object v0
+    invoke-static {v0}, Lcom/nextmotion/EditorsHubShapeGrid;->size(Landroid/view/View;)V
+
     return-object p0
 .end method
 

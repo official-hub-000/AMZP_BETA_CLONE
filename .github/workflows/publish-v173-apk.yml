@@ -1,0 +1,63 @@
+name: Publish EditorsHub v173 signed APK
+
+on:
+  push:
+    branches: [arena/785fb032-amzp-beta-clone]
+    paths: [.github/workflows/publish-v173-apk.yml]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: editorshub-v173-release
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/arena/785fb032-amzp-beta-clone'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Install download helper
+        run: python -m pip install --disable-pip-version-check gdown==5.2.0
+      - name: Download and verify the signed APK
+        run: |
+          gdown 'https://drive.google.com/uc?id=1EHXpSKhd0ajmLKr0ECg_zYAVtwEaae5V' -O AMZP_3dlabs_v173.apk
+          echo '8541f80d2672262cf22bb7d47aac0d243879b6794016cddecd54d6837a496105  AMZP_3dlabs_v173.apk' | sha256sum --check --strict
+          test "$(stat --format=%s AMZP_3dlabs_v173.apk)" = '94309758'
+      - name: Publish full signed APK
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          cat > release-notes.md <<'NOTES'
+          # EditorsHub v173 — phone-report repair update
+
+          Targeted fixes from the supplied phone report, not completion of all editor features.
+
+          - Diagnostic exports build, fsync and CRC-check a complete local ZIP before copying it to the chosen destination. Process-owned jobs survive Activity recreation; failures retain a retryable local copy. Saved is shown only after destination close; provider/cloud sync/process-kill limitations remain.
+          - Audio files → Choose recordings folder lists unindexed recordings through a user-selected document tree, with subfolders, paging and current-folder search. Permission/empty/provider-failure states are separated. No new storage permission or raw-storage scan.
+          - A selected recording is carried into a new multitrack session when opening the waveform studio.
+          - Toolkit no longer opens itself from its own directory. Actual tools remain.
+          - Known-surface/state-aware text contrast, palette-aware dialogs, and stored Audio/Photo project labels repaired without changing native scene types/media colors.
+          - Diagnostic callback reentrancy removes duplicate evidence without suppressing native input; window identities and capture/occlusion caveats clarify the report. Native dispatch return is not labelled playback success.
+
+          For an empty library, choose the actual recordings folder, then a file.
+          For reports, stop recording, Export ZIP, choose a destination and wait for Saved complete ZIP before sharing. Review private information first. No automatic upload; screenshots remain separately opt-in.
+
+          All 24 non-package Python suites and 15 shell/JVM suites passed, including 71 new source contracts and 328 new JVM assertions. Full compile/build/package/signature checks passed: 15 native libraries and 14,007 IDs preserved; no new permissions or duplicate classes. Only AndroidManifest.xml and classes9.dex differ from v172 outside signatures.
+
+          **No Android device/emulator testing:** actual startup/upgrade, SAF/providers/lifecycle, OEM audio decode, audible playback/export, rendering/privacy and performance remain unverified. This does not finish the broader 197-ID photo/video/audio/3D/other-workspace backlog. Private diagnostic files are not included.
+
+          Full APK: 94,309,758 bytes; com.alightcreative.motioo; 10.0.1.1-v173; API24+/arm64; same v2/v3 signer. Back up important projects; install over the compatible app. **Do not uninstall or clear data.**
+          SHA256: 8541f80d2672262cf22bb7d47aac0d243879b6794016cddecd54d6837a496105
+
+          [Detailed changes, limits and validation](https://github.com/official-hub-000/AMZP_BETA_CLONE/blob/c4626df397ca6212c1008dd7097535b93972d9b1/docs/editorshub-v173-build.md)
+          NOTES
+          if ! gh release view editorshub-v173-phone-report-fixes >/dev/null 2>&1; then
+            gh release create editorshub-v173-phone-report-fixes --target "$GITHUB_SHA" --draft --prerelease --title 'EditorsHub v173 — phone-report fixes' --notes-file release-notes.md
+          fi
+          gh release upload editorshub-v173-phone-report-fixes AMZP_3dlabs_v173.apk --clobber
+          gh release edit editorshub-v173-phone-report-fixes --draft=false --prerelease --notes-file release-notes.md
+          gh release view editorshub-v173-phone-report-fixes --json url,assets
