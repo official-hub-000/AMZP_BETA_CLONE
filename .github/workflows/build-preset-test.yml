@@ -10,6 +10,8 @@ on:
       - 'smali_classes9/com/nextmotion/EditorsHubNodeGraph*.smali'
       - 'smali_classes9/com/nextmotion/EditorsHubNodeJson*.smali'
       - 'toolchain_local/studio/EditorsHubNode*.java'
+      - 'toolchain_local/studio/EditorsHubAeJsonTint.java'
+      - 'smali_classes9/com/nextmotion/EditorsHubAeJsonTint.smali'
       - 'toolchain_local/studio/EditorsHubPreset*.java'
   workflow_dispatch:
 permissions:
@@ -34,6 +36,7 @@ jobs:
       - run: python toolchain_local/studio/tests/import_menu_contract.py
       - run: sh toolchain_local/studio/tests/presets.sh
       - run: sh toolchain_local/studio/tests/node_json_tint.sh
+      - run: sh toolchain_local/studio/tests/ae_json_tint.sh
       - name: Download published v180 baseline
         env:
           GH_TOKEN: ${{ github.token }}
@@ -42,7 +45,7 @@ jobs:
           gh release download editorshub-v180-restore-amzp-tools --pattern AMZP_3dlabs_v180.apk --dir .local/ci-baseline
           echo '18f595ef0fec7bceb2474d587f7e412604b64592a6d52b5f405b507e27778dc5  .local/ci-baseline/AMZP_3dlabs_v180.apk' | sha256sum -c
       - name: Build and sign
-        run: sh toolchain_local/build_signed.sh v180-node-refs
+        run: sh toolchain_local/build_signed.sh v180-ae-linear-tint
       - name: Verify package and compiled menu
         run: |
           python - <<'PY'
@@ -52,7 +55,7 @@ jobs:
           import jdk4py, subprocess, pathlib, xml.etree.ElementTree as ET
           from androguard.core.axml import AXMLPrinter
           logger.remove()
-          apk='deliverables/AMZP_3dlabs_v180-node-refs.apk'
+          apk='deliverables/AMZP_3dlabs_v180-ae-linear-tint.apk'
           baseline='.local/ci-baseline/AMZP_3dlabs_v180.apk'
           java=str(pathlib.Path(jdk4py.JAVA_HOME)/'bin/java')
           cert=subprocess.check_output([java,'-jar','toolchain_local/apksigner.jar','verify','--verbose','--print-certs',apk],text=True)
@@ -84,10 +87,10 @@ jobs:
               assert dex.get_class('Lcom/nextmotion/EditorsHubNodeGraph;')
           print('v180 payload, manifest, signer and compiled import menu verified')
           PY
-          (cd deliverables && sha256sum AMZP_3dlabs_v180-node-refs.apk > SHA256SUMS.txt)
+          (cd deliverables && sha256sum AMZP_3dlabs_v180-ae-linear-tint.apk > SHA256SUMS.txt)
       - uses: actions/upload-artifact@v4
         with:
-          name: EditorsHub-v180-node-refs
+          name: EditorsHub-v180-ae-linear-tint
           path: deliverables/
           if-no-files-found: error
           retention-days: 30
@@ -95,4 +98,4 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release create editorshub-v180-node-refs-test --target "$GITHUB_SHA" --prerelease --title 'EditorsHub v180 — Node reference support test' --notes 'Experimental update resolves shared Node JSON references for the existing static Tint subset only. FFX, AEP and general Node/AE effects remain unsupported. Automated checks only; Android runtime not tested.' deliverables/AMZP_3dlabs_v180-node-refs.apk deliverables/SHA256SUMS.txt
+          gh release create editorshub-v180-ae-linear-tint-test --target "$GITHUB_SHA" --prerelease --title 'EditorsHub v180 — AE linear Tint test' --notes 'Experimental AE JSON Tint support with explicit linear keyframes; Node JSON static Tint. FFX, AEP and general effects remain unsupported. Automated tests use synthetic fixtures; Android playback has not been tested.' deliverables/AMZP_3dlabs_v180-ae-linear-tint.apk deliverables/SHA256SUMS.txt

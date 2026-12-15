@@ -25,7 +25,7 @@ public final class EditorsHubAeJsonTint {
     }
     static ArrayList<EditorsHubPresetCodec.Stack> decodeObject(Object value)throws Exception{
         Map<?,?> root=object(value,"root");fields(root,"app","version","comp","layers");
-        String app=string(root.get("app"),"app");if(!"After Effects".equals(app)&&!"Adobe After Effects".equals(app))throw new IllegalArgumentException("Supported JSON: After Effects v1 static Tint export only; Node/VEGAS JSON needs a separate converter");
+        String app=string(root.get("app"),"app");if(!"After Effects".equals(app)&&!"Adobe After Effects".equals(app))throw new IllegalArgumentException("Supported JSON: After Effects v1 Tint export only; Node/VEGAS JSON needs a separate converter");
         if(number(root.get("version"))!=1)throw new IllegalArgumentException("Unsupported AE JSON schema version");
         ArrayList<EditorsHubPresetCodec.Stack> out=new ArrayList<EditorsHubPresetCodec.Stack>();
         List<?> layers=list(root.get("layers"),"layers");if(layers.isEmpty()||layers.size()>EditorsHubPresetCodec.MAX_STACKS)throw new IllegalArgumentException("AE JSON must contain 1 to 64 layers");
@@ -51,7 +51,7 @@ public final class EditorsHubAeJsonTint {
     }
     private static String convert(Map<?,?> source,Map<?,?> layer)throws Exception{
         fields(source,"matchName","name","enabled","params","lut");
-        if(!"ADBE Tint".equals(source.get("matchName")))throw new IllegalArgumentException("AE JSON converter currently supports static ADBE Tint only; unsupported effect: "+source.get("matchName"));
+        if(!"ADBE Tint".equals(source.get("matchName")))throw new IllegalArgumentException("AE JSON converter currently supports ADBE Tint only; unsupported effect: "+source.get("matchName"));
         if(nonempty(source.get("lut")))throw new IllegalArgumentException("AE LUT blocks are not supported");
         Object enabled=source.get("enabled");if(!(enabled instanceof Boolean))throw new IllegalArgumentException("AE effect enabled flag is required");
         List<?> params=list(source.get("params"),"params");if(params.size()!=3)throw new IllegalArgumentException("ADBE Tint requires all three properties");
