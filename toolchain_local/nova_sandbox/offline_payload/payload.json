@@ -1,9 +1,0 @@
-{
-  "purpose": "Portable candidate manifest/recovery payload only; no native reference APK or private reports.",
-  "payloads": {
-    "manifest.axml": "472a1aa28b7be9c87fb5f7c853190f88e7c2d4709f413eed24d94f8993ad8a61",
-    "startup-recovery.dex": "3527a1bc663d6bfef6e680a0c73ba6267ad71ff5d4ffec6a327430295742e6fe"
-  },
-  "expectedApkSha256": "45d473306b39a6165452e5806b72d0a29722e0db25c39931fbf8bfe67135b900",
-  "expectedApkBytes": 252483501
-}
