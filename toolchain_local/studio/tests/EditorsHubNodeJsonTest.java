@@ -14,7 +14,7 @@ public final class EditorsHubNodeJsonTest {
     static void ok(boolean value,String name){checks++;if(!value)throw new AssertionError(name);}
     static void reject(Task task,String name)throws Exception{checks++;try{task.run();}catch(Exception expected){return;}throw new AssertionError(name);}
     static String param(boolean color){return "{\"$type\":\"NodeVideo.Data."+(color?"PColor":"PFloat")+", Assembly-CSharp\",\"WiggleEnabled\":false,\"BandEnabled\":false,\"Nested\":false,\"Cycle\":-1,\"KeyFrames\":[],\"Value\":0.25"+(color?",\"Color\":{\"r\":0.2,\"g\":0.5,\"b\":1,\"a\":0.7}":"")+"}";}
-    static String effect(){return "{\"$type\":\"NodeVideo.Data.DataEffect, Assembly-CSharp\",\"DataPath\":\"_Effect/_Color/_Tint\",\"UseMask\":false,\"ShowMask\":false,\"Hided\":false,\"Params\":{\"$id\":\"7\",\"_map_black_to\":"+param(true)+",\"_map_white_to\":"+param(true)+",\"_amount_to_tint\":"+param(false)+"}}";}
+    static String effect(){return "{\"$type\":\"NodeVideo.Data.DataEffect, Assembly-CSharp\",\"DataPath\":\"_Effect/_Color/_Tint\",\"UseMask\":false,\"ShowMask\":false,\"Hided\":false,\"Params\":{\"_map_black_to\":"+param(true)+",\"_map_white_to\":"+param(true)+",\"_amount_to_tint\":"+param(false)+"}}";}
     static String node(String name,String props,String children){return "{\"Name\":\""+name+"\",\"Type\":2,\"Hided\":false,\"Props\":["+props+"],\"ChildList\":["+children+"]}";}
     static String sample(){return node("Root","{\"$type\":\"NodeVideo.Data.DataProjectSetting, Assembly-CSharp\"}",node("Layer A",effect(),""));}
     static void bad(final String value)throws Exception{reject(new Task(){public void run()throws Exception{EditorsHubPresetCodec.decode(value,"test.nv");}},"unsupported/malformed Node document");}
@@ -29,6 +29,13 @@ public final class EditorsHubNodeJsonTest {
         ok(EditorsHubPresetCodec.decode(node("Root","",node("One",effect(),"")+","+node("Two",effect(),"")),"test.nv").size()==2,"separate layer stacks");
         ok(EditorsHubPresetCodec.decode(sample().replace("\"Hided\":false,\"Params\"","\"Hided\":true,\"Params\""),"test.nv").get(0).xml.contains("hidden=\"true\""),"disabled effect preserved");
         ok(EditorsHubPresetCodec.decode(zip(sample()),"test.zip").size()==1,"NV ZIP dispatch");
+        String shared=sample().replace("\"_map_black_to\":"+param(true),"\"_map_black_to\":"+("{\"$id\":\"shared-color\","+param(true).substring(1)))
+            .replace("\"_map_white_to\":"+param(true),"\"_map_white_to\":{\"$ref\":\"shared-color\"}");
+        ok(EditorsHubPresetCodec.decode(shared,"test.nv").get(0).effects.size()==1,"shared parameter reference resolves");
+        String sameLayer=node("Root","",node("Layer A",effect(),"").replace("{\"Name\"","{\"$id\":\"layer1\",\"Name\"")+",{\"$ref\":\"layer1\"}");
+        ok(EditorsHubPresetCodec.decode(sameLayer,"test.nv").size()==2,"shared layer reference resolves");
+        bad(sample().replace("\"_amount_to_tint\":"+param(false),"\"_amount_to_tint\":{\"$ref\":\"missing\"}"));
+        bad(node("Cycle","","{\"$ref\":\"cycle\"}").replace("{\"Name\"","{\"$id\":\"cycle\",\"Name\""));
         for(String mutation:new String[]{
             sample().replace("_Color/_Tint","_Stylize/_Glow"),sample().replace("\"UseMask\":false","\"UseMask\":true"),
             sample().replace("\"ShowMask\":false","\"ShowMask\":true"),sample().replace("\"WiggleEnabled\":false","\"WiggleEnabled\":true"),

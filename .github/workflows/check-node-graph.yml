@@ -6,6 +6,7 @@ on:
       - '.github/workflows/check-node-graph.yml'
       - 'toolchain_local/nova_port/java/com/nextmotion/audit/**'
       - 'toolchain_local/nova_port/*node_graph.py'
+      - 'toolchain_local/studio/**'
   workflow_dispatch:
 permissions:
   contents: read
@@ -23,3 +24,43 @@ jobs:
           javac --release 7 -d .local/node-graph-tests toolchain_local/nova_port/java/com/nextmotion/audit/*.java
           java -cp .local/node-graph-tests com.nextmotion.audit.NodeGraphIndexTest
       - run: python3 -m unittest discover -s toolchain_local/nova_port -p test_audit_node_graph.py -v
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install jdk4py==25.0.5.1
+      - name: Provision Java and Android test tools
+        run: |
+          mkdir -p .local/java_tools
+          curl -fsSL --retry 3 https://repo.maven.apache.org/maven2/org/eclipse/jdt/ecj/3.16.0/ecj-3.16.0.jar -o .local/java_tools/ecj.jar
+          curl -fsSL --retry 3 https://repo.maven.apache.org/maven2/org/eclipse/jdt/ecj/3.16.0/ecj-3.16.0.jar.sha1 -o .local/java_tools/ecj.sha1
+          echo "$(cat .local/java_tools/ecj.sha1)  .local/java_tools/ecj.jar" | sha1sum -c
+          curl -fsSL --retry 3 https://repo.maven.apache.org/maven2/com/google/android/tools/dx/1.7/dx-1.7.jar -o .local/java_tools/dx.jar
+          curl -fsSL --retry 3 https://raw.githubusercontent.com/Sable/android-platforms/1e98db1a199e8f7f85541af26bfc27019501b132/android-35/android.jar -o .local/java_tools/android.jar
+          test "$(git hash-object .local/java_tools/android.jar)" = 2d6652edf0fb6046a23638f3a2f2c6246c745b08
+      - name: Test preset codecs
+        run: |
+          sh toolchain_local/studio/tests/node_json_tint.sh
+          sh toolchain_local/studio/tests/presets.sh
+          sh toolchain_local/studio/tests/ae_json_tint.sh
+      - name: Compile studio sources
+        run: |
+          sed -i 's/com.android.dx.command.Main --dex /com.android.dx.command.Main --dex --no-strict /' toolchain_local/studio/compile.sh
+          if ! sh toolchain_local/studio/compile.sh > .local/compile.log 2>&1; then
+            python -c "from pathlib import Path; t=Path('.local/compile.log').read_text()[-6000:].replace('%','%25').replace(chr(10),'%0A').replace(chr(13),'%0D'); print('::error::'+t)"
+            exit 1
+          fi
+      - name: Capture generated Node smali
+        run: |
+          python - <<'PYCODE'
+          from pathlib import Path
+          import tarfile,io,base64,gzip
+          files=sorted(Path('smali_classes9/com/nextmotion').glob('EditorsHubNodeGraph*.smali'))+sorted(Path('smali_classes9/com/nextmotion').glob('EditorsHubNodeJson*.smali'))
+          assert files
+          data=io.BytesIO()
+          with tarfile.open(fileobj=data,mode='w') as tar:
+              for f in files: tar.add(str(f))
+          encoded=base64.b64encode(gzip.compress(data.getvalue())).decode()
+          chunks=[encoded[i:i+3500] for i in range(0,len(encoded),3500)]
+          assert len(chunks)<=10
+          for i,chunk in enumerate(chunks): print(f'::notice title=NodeGraphSmali-{i+1}-OF-{len(chunks)}::{chunk}')
+          PYCODE
