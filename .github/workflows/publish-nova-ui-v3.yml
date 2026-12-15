@@ -25,6 +25,7 @@ jobs:
           sparse-checkout-cone-mode: false
           sparse-checkout: |
             /.github/workflows/publish-nova-ui-v3.yml
+            /.github/workflows/publish-nova-standalone-v1.yml
             /assets/editorshub_ui/
             /toolchain_local/nova_ui/
             /toolchain_local/nova_standalone/
@@ -62,10 +63,17 @@ jobs:
           echo 'a8a891dc7338ea5da6be98741d99b2e25ba5a115114a8270d62a6c080bd54b50  .local/nova-ui-v3/EditorsHub_Nova_v2.apk' | sha256sum --check --strict
       - name: Verify presentation guards, state transitions and real Nova bridge symbols
         run: |
-          python -m unittest discover -s toolchain_local/nova_ui -p 'test_*.py' -v
-          python -m unittest discover -s toolchain_local/nova_standalone -p 'test_*.py' -v
-          sh toolchain_local/nova_ui/test-state.sh
-          python toolchain_local/nova_ui/check_contract.py .local/nova-ui-v3/EditorsHub_Nova_v2.apk
+          python - <<'PYTEST'
+          import subprocess
+          commands=[['python','-m','unittest','discover','-s','toolchain_local/nova_ui','-p','test_*.py','-v'],['python','-m','unittest','discover','-s','toolchain_local/nova_standalone','-p','test_*.py','-v'],['sh','toolchain_local/nova_ui/test-state.sh'],['python','toolchain_local/nova_ui/check_contract.py','.local/nova-ui-v3/EditorsHub_Nova_v2.apk']]
+          for cmd in commands:
+              result=subprocess.run(cmd,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,text=True)
+              print(result.stdout,flush=True)
+              if result.returncode:
+                  message=(' '.join(cmd)+' failed: '+result.stdout[-4000:]).replace('%','%25').replace('\r','%0D').replace('\n','%0A')
+                  print('::error::'+message,flush=True)
+                  raise SystemExit(result.returncode)
+          PYTEST
       - name: Compile additive UI only, build resources and sign update
         run: |
           export D8="$(find "$ANDROID_HOME/build-tools" -name d8 -type f | sort -V | tail -1)"
