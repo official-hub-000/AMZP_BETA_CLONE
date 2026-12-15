@@ -2,7 +2,7 @@
 """Collect focused static evidence for candidate timing/selection methods.
 Output is not a tested behavioral contract.
 """
-import argparse, base64, gzip, json, re
+import argparse, base64, gzip, json, re, os
 from pathlib import Path
 from zipfile import ZipFile
 from inventory_engine import SHA256
@@ -38,5 +38,6 @@ if __name__=='__main__':
     b=base64.b64encode(gzip.compress(raw,mtime=0)).decode();chunks=[b[i:i+3000] for i in range(0,len(b),3000)]
     print('chunks:',len(chunks))
     if len(chunks)<=40:
-        for i,c in enumerate(chunks): print('::notice title=Time trace %02d of %02d::%s'%(i+1,len(chunks),c))
+        part=int(os.environ.get('NOVA_TRACE_PART','0'))
+        for i in range(part*10,min((part+1)*10,len(chunks))): print('::notice title=Time trace %02d of %02d::%s'%(i+1,len(chunks),chunks[i]))
     else:print('Report too large for notices; use the artifact')
