@@ -92,6 +92,7 @@ jobs:
           python - <<'PY'
           import subprocess,tarfile,io,base64,gzip
           files=subprocess.check_output(['git','diff','--name-only','--','smali_classes9/com/nextmotion/'],text=True).splitlines()
+          files+=subprocess.check_output(['git','ls-files','--others','--exclude-standard','--','smali_classes9/com/nextmotion/'],text=True).splitlines()
           files=[f for f in files if f.split('/')[-1].startswith('EditorsHubPresetGallery')]
           assert files
           stream=io.BytesIO()
