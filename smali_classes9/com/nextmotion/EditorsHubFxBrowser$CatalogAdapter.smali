@@ -126,7 +126,7 @@
     .line 111
     instance-of v0, p2, Lcom/nextmotion/EditorsHubFxBrowser$Card;
 
-    if-eqz v0, :cond_ba
+    if-eqz v0, :cond_b6
 
     check-cast p2, Lcom/nextmotion/EditorsHubFxBrowser$Card;
 
@@ -169,7 +169,7 @@
 
     move-result v0
 
-    if-eqz v0, :cond_c3
+    if-eqz v0, :cond_bf
 
     const-string v0, "\u2605 "
 
@@ -244,19 +244,15 @@
 
     iget-object v2, p0, Lcom/nextmotion/EditorsHubFxBrowser$CatalogAdapter;->this$0:Lcom/nextmotion/EditorsHubFxBrowser;
 
-    invoke-static {v2}, Lcom/nextmotion/EditorsHubFxBrowser;->access$3(Lcom/nextmotion/EditorsHubFxBrowser;)[Ljava/lang/String;
+    invoke-static {v2}, Lcom/nextmotion/EditorsHubFxBrowser;->access$6(Lcom/nextmotion/EditorsHubFxBrowser;)[Ljava/lang/String;
 
     move-result-object v2
 
     aget-object v2, v2, v1
 
-    invoke-static {v2}, Lcom/nextmotion/EditorsHubFxCatalog;->previewPath(Ljava/lang/String;)Ljava/lang/String;
-
-    move-result-object v2
-
     iget-object v3, p0, Lcom/nextmotion/EditorsHubFxBrowser$CatalogAdapter;->this$0:Lcom/nextmotion/EditorsHubFxBrowser;
 
-    invoke-static {v3}, Lcom/nextmotion/EditorsHubFxBrowser;->access$6(Lcom/nextmotion/EditorsHubFxBrowser;)[I
+    invoke-static {v3}, Lcom/nextmotion/EditorsHubFxBrowser;->access$7(Lcom/nextmotion/EditorsHubFxBrowser;)[I
 
     move-result-object v3
 
@@ -306,7 +302,7 @@
 
     return-object p2
 
-    :cond_ba
+    :cond_b6
     new-instance p2, Lcom/nextmotion/EditorsHubFxBrowser$Card;
 
     iget-object v0, p0, Lcom/nextmotion/EditorsHubFxBrowser$CatalogAdapter;->this$0:Lcom/nextmotion/EditorsHubFxBrowser;
@@ -315,7 +311,7 @@
 
     goto/16 :goto_6
 
-    :cond_c3
+    :cond_bf
     const-string v0, ""
 
     goto/16 :goto_30

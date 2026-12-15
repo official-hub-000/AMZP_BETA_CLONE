@@ -1,0 +1,716 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<effect id="editorshub.nova.d5f5618f4bc76b8aa4ecd8f8" name="Colorista V" desc="After Effects' Magic Bullet Colorista V: shadows/midtones/highlights wheels, exposure, temperature and tint, highlight boost and rolloff, vignette, hue, saturation and strength." category="color" tags="colorista,colorista v,colorista iv,magic bullet,red giant,correção de cor,color correction,3-way,lift,gamma,gain,temperatura,temperature,tint,saturação,vinheta,after effects,color,lighting,editorshub,nova-port">
+  <params>
+    <texture id="inputImg" srcType="content"/>
+    <texture id="curvas" srcType="image" src="editorshub_nova/tex/colorista_curves.png"/>
+    <texture id="regioes" srcType="image" src="editorshub_nova/tex/colorista_regions.png"/>
+    <texture id="chaveBorrada" srcType="image" src="editorshub_nova/tex/colorista_key.png"/>
+    <selector id="controlResponse" label="Control Response" style="dropdown" default="0">
+      <choice value="0" label="Video"/>
+      <choice value="1" label="Log"/>
+    </selector>
+    <slider id="strength" label="Colorista Strength" default="100.0" min="0.0" max="100.0" step="0.1"/>
+    <slider id="shadowsR" label="Shadows Red" default="1.0" min="0.0" max="2.0" step="0.0001"/>
+    <slider id="shadowsG" label="Shadows Green" default="1.0" min="0.0" max="2.0" step="0.0001"/>
+    <slider id="shadowsB" label="Shadows Blue" default="1.0" min="0.0" max="2.0" step="0.0001"/>
+    <slider id="midtonesR" label="Midtones Red" default="1.0" min="0.0" max="2.0" step="0.0001"/>
+    <slider id="midtonesG" label="Midtones Green" default="1.0" min="0.0" max="2.0" step="0.0001"/>
+    <slider id="midtonesB" label="Midtones Blue" default="1.0" min="0.0" max="2.0" step="0.0001"/>
+    <slider id="highlightsR" label="Highlights Red" default="1.0" min="0.0" max="2.0" step="0.0001"/>
+    <slider id="highlightsG" label="Highlights Green" default="1.0" min="0.0" max="2.0" step="0.0001"/>
+    <slider id="highlightsB" label="Highlights Blue" default="1.0" min="0.0" max="2.0" step="0.0001"/>
+    <slider id="temperature" label="Temperature" default="0.0" min="-100.0" max="100.0" step="0.1"/>
+    <slider id="tint" label="Tint" default="0.0" min="-100.0" max="100.0" step="0.1"/>
+    <slider id="exposure" label="Exposure" default="0.0" min="-5.0" max="5.0" step="0.01"/>
+    <slider id="highlightBoost" label="Highlight Boost" default="0.0" min="0.0" max="100.0" step="0.1"/>
+    <slider id="contrast" label="Contrast" default="0.0" min="-10.0" max="10.0" step="0.01"/>
+    <slider id="highlightRolloff" label="Highlight Rolloff" default="0.0" min="0.0" max="100.0" step="0.1"/>
+    <slider id="saturation" label="Saturation" default="0.0" min="-100.0" max="100.0" step="0.1"/>
+    <slider id="hue" label="Hue" default="0.0" min="-180.0" max="180.0" step="0.1"/>
+    <slider id="tom0" label="Tone Curve 0" default="0.0" min="-100.0" max="100.0" step="0.0001"/>
+    <slider id="tom1" label="Tone Curve 1" default="0.0" min="-100.0" max="100.0" step="0.0001"/>
+    <slider id="tom2" label="Tone Curve 2" default="0.0" min="-100.0" max="100.0" step="0.0001"/>
+    <slider id="tom3" label="Tone Curve 3" default="0.0" min="-100.0" max="100.0" step="0.0001"/>
+    <slider id="tom4" label="Tone Curve 4" default="0.0" min="-100.0" max="100.0" step="0.0001"/>
+    <slider id="tom5" label="Tone Curve 5" default="0.0" min="-100.0" max="100.0" step="0.0001"/>
+    <slider id="tom6" label="Tone Curve 6" default="0.0" min="-100.0" max="100.0" step="0.0001"/>
+    <slider id="tom7" label="Tone Curve 7" default="0.0" min="-100.0" max="100.0" step="0.0001"/>
+    <slider id="tom8" label="Tone Curve 8" default="0.0" min="-100.0" max="100.0" step="0.0001"/>
+    <slider id="tom9" label="Tone Curve 9" default="0.0" min="-100.0" max="100.0" step="0.0001"/>
+    <slider id="tom10" label="Tone Curve 10" default="0.0" min="-100.0" max="100.0" step="0.0001"/>
+    <slider id="tom11" label="Tone Curve 11" default="0.0" min="-100.0" max="100.0" step="0.0001"/>
+    <slider id="tom12" label="Tone Curve 12" default="0.0" min="-100.0" max="100.0" step="0.0001"/>
+    <slider id="tom13" label="Tone Curve 13" default="0.0" min="-100.0" max="100.0" step="0.0001"/>
+    <slider id="tom14" label="Tone Curve 14" default="0.0" min="-100.0" max="100.0" step="0.0001"/>
+    <slider id="tom15" label="Tone Curve 15" default="0.0" min="-100.0" max="100.0" step="0.0001"/>
+    <slider id="tom16" label="Tone Curve 16" default="0.0" min="-100.0" max="100.0" step="0.0001"/>
+    <slider id="tom17" label="Tone Curve 17" default="0.0" min="-100.0" max="100.0" step="0.0001"/>
+    <slider id="tom18" label="Tone Curve 18" default="0.0" min="-100.0" max="100.0" step="0.0001"/>
+    <slider id="tom19" label="Tone Curve 19" default="0.0" min="-100.0" max="100.0" step="0.0001"/>
+    <slider id="tom20" label="Tone Curve 20" default="0.0" min="-100.0" max="100.0" step="0.0001"/>
+    <slider id="tom21" label="Tone Curve 21" default="0.0" min="-100.0" max="100.0" step="0.0001"/>
+    <slider id="tom22" label="Tone Curve 22" default="0.0" min="-100.0" max="100.0" step="0.0001"/>
+    <slider id="tom23" label="Tone Curve 23" default="0.0" min="-100.0" max="100.0" step="0.0001"/>
+    <slider id="tom24" label="Tone Curve 24" default="0.0" min="-100.0" max="100.0" step="0.0001"/>
+    <slider id="tom25" label="Tone Curve 25" default="0.0" min="-100.0" max="100.0" step="0.0001"/>
+    <slider id="tom26" label="Tone Curve 26" default="0.0" min="-100.0" max="100.0" step="0.0001"/>
+    <slider id="tom27" label="Tone Curve 27" default="0.0" min="-100.0" max="100.0" step="0.0001"/>
+    <slider id="tom28" label="Tone Curve 28" default="0.0" min="-100.0" max="100.0" step="0.0001"/>
+    <slider id="tom29" label="Tone Curve 29" default="0.0" min="-100.0" max="100.0" step="0.0001"/>
+    <slider id="tom30" label="Tone Curve 30" default="0.0" min="-100.0" max="100.0" step="0.0001"/>
+    <slider id="tom31" label="Tone Curve 31" default="0.0" min="-100.0" max="100.0" step="0.0001"/>
+    <slider id="tom32" label="Tone Curve 32" default="0.0" min="-100.0" max="100.0" step="0.0001"/>
+    <slider id="tom33" label="Tone Curve 33" default="0.0" min="-100.0" max="100.0" step="0.0001"/>
+    <slider id="tom34" label="Tone Curve 34" default="0.0" min="-100.0" max="100.0" step="0.0001"/>
+    <slider id="tom35" label="Tone Curve 35" default="0.0" min="-100.0" max="100.0" step="0.0001"/>
+    <slider id="tom36" label="Tone Curve 36" default="0.0" min="-100.0" max="100.0" step="0.0001"/>
+    <slider id="tom37" label="Tone Curve 37" default="0.0" min="-100.0" max="100.0" step="0.0001"/>
+    <slider id="tom38" label="Tone Curve 38" default="0.0" min="-100.0" max="100.0" step="0.0001"/>
+    <slider id="tom39" label="Tone Curve 39" default="0.0" min="-100.0" max="100.0" step="0.0001"/>
+    <slider id="tom40" label="Tone Curve 40" default="0.0" min="-100.0" max="100.0" step="0.0001"/>
+    <slider id="tom41" label="Tone Curve 41" default="0.0" min="-100.0" max="100.0" step="0.0001"/>
+    <slider id="tom42" label="Tone Curve 42" default="0.0" min="-100.0" max="100.0" step="0.0001"/>
+    <slider id="tom43" label="Tone Curve 43" default="0.0" min="-100.0" max="100.0" step="0.0001"/>
+    <slider id="tom44" label="Tone Curve 44" default="0.0" min="-100.0" max="100.0" step="0.0001"/>
+    <slider id="tom45" label="Tone Curve 45" default="0.0" min="-100.0" max="100.0" step="0.0001"/>
+    <slider id="tom46" label="Tone Curve 46" default="0.0" min="-100.0" max="100.0" step="0.0001"/>
+    <slider id="tom47" label="Tone Curve 47" default="0.0" min="-100.0" max="100.0" step="0.0001"/>
+    <slider id="tom48" label="Tone Curve 48" default="0.0" min="-100.0" max="100.0" step="0.0001"/>
+    <slider id="tom49" label="Tone Curve 49" default="0.0" min="-100.0" max="100.0" step="0.0001"/>
+    <slider id="tom50" label="Tone Curve 50" default="0.0" min="-100.0" max="100.0" step="0.0001"/>
+    <slider id="tom51" label="Tone Curve 51" default="0.0" min="-100.0" max="100.0" step="0.0001"/>
+    <slider id="tom52" label="Tone Curve 52" default="0.0" min="-100.0" max="100.0" step="0.0001"/>
+    <slider id="tom53" label="Tone Curve 53" default="0.0" min="-100.0" max="100.0" step="0.0001"/>
+    <slider id="tom54" label="Tone Curve 54" default="0.0" min="-100.0" max="100.0" step="0.0001"/>
+    <slider id="tom55" label="Tone Curve 55" default="0.0" min="-100.0" max="100.0" step="0.0001"/>
+    <slider id="tom56" label="Tone Curve 56" default="0.0" min="-100.0" max="100.0" step="0.0001"/>
+    <slider id="tom57" label="Tone Curve 57" default="0.0" min="-100.0" max="100.0" step="0.0001"/>
+    <slider id="tom58" label="Tone Curve 58" default="0.0" min="-100.0" max="100.0" step="0.0001"/>
+    <slider id="tom59" label="Tone Curve 59" default="0.0" min="-100.0" max="100.0" step="0.0001"/>
+    <slider id="tom60" label="Tone Curve 60" default="0.0" min="-100.0" max="100.0" step="0.0001"/>
+    <slider id="tom61" label="Tone Curve 61" default="0.0" min="-100.0" max="100.0" step="0.0001"/>
+    <slider id="tom62" label="Tone Curve 62" default="0.0" min="-100.0" max="100.0" step="0.0001"/>
+    <slider id="tom63" label="Tone Curve 63" default="0.0" min="-100.0" max="100.0" step="0.0001"/>
+    <slider id="tom64" label="Tone Curve 64" default="0.0" min="-100.0" max="100.0" step="0.0001"/>
+    <slider id="tom65" label="Tone Curve 65" default="0.0" min="-100.0" max="100.0" step="0.0001"/>
+    <slider id="tom66" label="Tone Curve 66" default="0.0" min="-100.0" max="100.0" step="0.0001"/>
+    <slider id="tom67" label="Tone Curve 67" default="0.0" min="-100.0" max="100.0" step="0.0001"/>
+    <slider id="tom68" label="Tone Curve 68" default="0.0" min="-100.0" max="100.0" step="0.0001"/>
+    <slider id="tom69" label="Tone Curve 69" default="0.0" min="-100.0" max="100.0" step="0.0001"/>
+    <slider id="tom70" label="Tone Curve 70" default="0.0" min="-100.0" max="100.0" step="0.0001"/>
+    <slider id="tom71" label="Tone Curve 71" default="0.0" min="-100.0" max="100.0" step="0.0001"/>
+    <slider id="tom72" label="Tone Curve 72" default="0.0" min="-100.0" max="100.0" step="0.0001"/>
+    <slider id="tom73" label="Tone Curve 73" default="0.0" min="-100.0" max="100.0" step="0.0001"/>
+    <slider id="tom74" label="Tone Curve 74" default="0.0" min="-100.0" max="100.0" step="0.0001"/>
+    <slider id="tom75" label="Tone Curve 75" default="0.0" min="-100.0" max="100.0" step="0.0001"/>
+    <slider id="tom76" label="Tone Curve 76" default="0.0" min="-100.0" max="100.0" step="0.0001"/>
+    <slider id="tom77" label="Tone Curve 77" default="0.0" min="-100.0" max="100.0" step="0.0001"/>
+    <slider id="tom78" label="Tone Curve 78" default="0.0" min="-100.0" max="100.0" step="0.0001"/>
+    <slider id="tom79" label="Tone Curve 79" default="0.0" min="-100.0" max="100.0" step="0.0001"/>
+    <slider id="tom80" label="Tone Curve 80" default="0.0" min="-100.0" max="100.0" step="0.0001"/>
+    <slider id="tom81" label="Tone Curve 81" default="0.0" min="-100.0" max="100.0" step="0.0001"/>
+    <slider id="tom82" label="Tone Curve 82" default="0.0" min="-100.0" max="100.0" step="0.0001"/>
+    <slider id="tom83" label="Tone Curve 83" default="0.0" min="-100.0" max="100.0" step="0.0001"/>
+    <slider id="tom84" label="Tone Curve 84" default="0.0" min="-100.0" max="100.0" step="0.0001"/>
+    <slider id="tom85" label="Tone Curve 85" default="0.0" min="-100.0" max="100.0" step="0.0001"/>
+    <slider id="tom86" label="Tone Curve 86" default="0.0" min="-100.0" max="100.0" step="0.0001"/>
+    <slider id="tom87" label="Tone Curve 87" default="0.0" min="-100.0" max="100.0" step="0.0001"/>
+    <slider id="tom88" label="Tone Curve 88" default="0.0" min="-100.0" max="100.0" step="0.0001"/>
+    <slider id="tom89" label="Tone Curve 89" default="0.0" min="-100.0" max="100.0" step="0.0001"/>
+    <slider id="tom90" label="Tone Curve 90" default="0.0" min="-100.0" max="100.0" step="0.0001"/>
+    <slider id="tom91" label="Tone Curve 91" default="0.0" min="-100.0" max="100.0" step="0.0001"/>
+    <slider id="tom92" label="Tone Curve 92" default="0.0" min="-100.0" max="100.0" step="0.0001"/>
+    <slider id="tom93" label="Tone Curve 93" default="0.0" min="-100.0" max="100.0" step="0.0001"/>
+    <slider id="tom94" label="Tone Curve 94" default="0.0" min="-100.0" max="100.0" step="0.0001"/>
+    <slider id="tom95" label="Tone Curve 95" default="0.0" min="-100.0" max="100.0" step="0.0001"/>
+    <slider id="tom96" label="Tone Curve 96" default="0.0" min="-100.0" max="100.0" step="0.0001"/>
+    <slider id="tom97" label="Tone Curve 97" default="0.0" min="-100.0" max="100.0" step="0.0001"/>
+    <slider id="tom98" label="Tone Curve 98" default="0.0" min="-100.0" max="100.0" step="0.0001"/>
+    <slider id="tom99" label="Tone Curve 99" default="0.0" min="-100.0" max="100.0" step="0.0001"/>
+    <slider id="tom100" label="Tone Curve 100" default="0.0" min="-100.0" max="100.0" step="0.0001"/>
+    <slider id="tom101" label="Tone Curve 101" default="0.0" min="-100.0" max="100.0" step="0.0001"/>
+    <slider id="tom102" label="Tone Curve 102" default="0.0" min="-100.0" max="100.0" step="0.0001"/>
+    <slider id="tom103" label="Tone Curve 103" default="0.0" min="-100.0" max="100.0" step="0.0001"/>
+    <slider id="tom104" label="Tone Curve 104" default="0.0" min="-100.0" max="100.0" step="0.0001"/>
+    <slider id="tom105" label="Tone Curve 105" default="0.0" min="-100.0" max="100.0" step="0.0001"/>
+    <slider id="tom106" label="Tone Curve 106" default="0.0" min="-100.0" max="100.0" step="0.0001"/>
+    <slider id="tom107" label="Tone Curve 107" default="0.0" min="-100.0" max="100.0" step="0.0001"/>
+    <slider id="tom108" label="Tone Curve 108" default="0.0" min="-100.0" max="100.0" step="0.0001"/>
+    <slider id="tom109" label="Tone Curve 109" default="0.0" min="-100.0" max="100.0" step="0.0001"/>
+    <slider id="tom110" label="Tone Curve 110" default="0.0" min="-100.0" max="100.0" step="0.0001"/>
+    <slider id="tom111" label="Tone Curve 111" default="0.0" min="-100.0" max="100.0" step="0.0001"/>
+    <slider id="tom112" label="Tone Curve 112" default="0.0" min="-100.0" max="100.0" step="0.0001"/>
+    <slider id="tom113" label="Tone Curve 113" default="0.0" min="-100.0" max="100.0" step="0.0001"/>
+    <slider id="tom114" label="Tone Curve 114" default="0.0" min="-100.0" max="100.0" step="0.0001"/>
+    <slider id="tom115" label="Tone Curve 115" default="0.0" min="-100.0" max="100.0" step="0.0001"/>
+    <slider id="tom116" label="Tone Curve 116" default="0.0" min="-100.0" max="100.0" step="0.0001"/>
+    <slider id="tom117" label="Tone Curve 117" default="0.0" min="-100.0" max="100.0" step="0.0001"/>
+    <slider id="tom118" label="Tone Curve 118" default="0.0" min="-100.0" max="100.0" step="0.0001"/>
+    <slider id="tom119" label="Tone Curve 119" default="0.0" min="-100.0" max="100.0" step="0.0001"/>
+    <slider id="tom120" label="Tone Curve 120" default="0.0" min="-100.0" max="100.0" step="0.0001"/>
+    <slider id="tom121" label="Tone Curve 121" default="0.0" min="-100.0" max="100.0" step="0.0001"/>
+    <slider id="tom122" label="Tone Curve 122" default="0.0" min="-100.0" max="100.0" step="0.0001"/>
+    <slider id="tom123" label="Tone Curve 123" default="0.0" min="-100.0" max="100.0" step="0.0001"/>
+    <slider id="tom124" label="Tone Curve 124" default="0.0" min="-100.0" max="100.0" step="0.0001"/>
+    <slider id="tom125" label="Tone Curve 125" default="0.0" min="-100.0" max="100.0" step="0.0001"/>
+    <slider id="tom126" label="Tone Curve 126" default="0.0" min="-100.0" max="100.0" step="0.0001"/>
+    <slider id="tom127" label="Tone Curve 127" default="0.0" min="-100.0" max="100.0" step="0.0001"/>
+    <slider id="tom128" label="Tone Curve 128" default="0.0" min="-100.0" max="100.0" step="0.0001"/>
+    <slider id="tom129" label="Tone Curve 129" default="0.0" min="-100.0" max="100.0" step="0.0001"/>
+    <slider id="tom130" label="Tone Curve 130" default="0.0" min="-100.0" max="100.0" step="0.0001"/>
+    <slider id="tom131" label="Tone Curve 131" default="0.0" min="-100.0" max="100.0" step="0.0001"/>
+    <slider id="tom132" label="Tone Curve 132" default="0.0" min="-100.0" max="100.0" step="0.0001"/>
+    <slider id="tom133" label="Tone Curve 133" default="0.0" min="-100.0" max="100.0" step="0.0001"/>
+    <slider id="tom134" label="Tone Curve 134" default="0.0" min="-100.0" max="100.0" step="0.0001"/>
+    <slider id="tom135" label="Tone Curve 135" default="0.0" min="-100.0" max="100.0" step="0.0001"/>
+    <slider id="tom136" label="Tone Curve 136" default="0.0" min="-100.0" max="100.0" step="0.0001"/>
+    <slider id="tom137" label="Tone Curve 137" default="0.0" min="-100.0" max="100.0" step="0.0001"/>
+    <slider id="tom138" label="Tone Curve 138" default="0.0" min="-100.0" max="100.0" step="0.0001"/>
+    <slider id="tom139" label="Tone Curve 139" default="0.0" min="-100.0" max="100.0" step="0.0001"/>
+    <slider id="hsl0" label="Red Hue" default="0.0" min="-100.0" max="100.0" step="0.1"/>
+    <slider id="hsl1" label="Orange Hue" default="0.0" min="-100.0" max="100.0" step="0.1"/>
+    <slider id="hsl2" label="Yellow Hue" default="0.0" min="-100.0" max="100.0" step="0.1"/>
+    <slider id="hsl3" label="Green Hue" default="0.0" min="-100.0" max="100.0" step="0.1"/>
+    <slider id="hsl4" label="Aqua Hue" default="0.0" min="-100.0" max="100.0" step="0.1"/>
+    <slider id="hsl5" label="Blue Hue" default="0.0" min="-100.0" max="100.0" step="0.1"/>
+    <slider id="hsl6" label="Purple Hue" default="0.0" min="-100.0" max="100.0" step="0.1"/>
+    <slider id="hsl7" label="Magenta Hue" default="0.0" min="-100.0" max="100.0" step="0.1"/>
+    <slider id="hsl8" label="Red Saturation" default="0.0" min="-100.0" max="100.0" step="0.1"/>
+    <slider id="hsl9" label="Orange Saturation" default="0.0" min="-100.0" max="100.0" step="0.1"/>
+    <slider id="hsl10" label="Yellow Saturation" default="0.0" min="-100.0" max="100.0" step="0.1"/>
+    <slider id="hsl11" label="Green Saturation" default="0.0" min="-100.0" max="100.0" step="0.1"/>
+    <slider id="hsl12" label="Aqua Saturation" default="0.0" min="-100.0" max="100.0" step="0.1"/>
+    <slider id="hsl13" label="Blue Saturation" default="0.0" min="-100.0" max="100.0" step="0.1"/>
+    <slider id="hsl14" label="Purple Saturation" default="0.0" min="-100.0" max="100.0" step="0.1"/>
+    <slider id="hsl15" label="Magenta Saturation" default="0.0" min="-100.0" max="100.0" step="0.1"/>
+    <slider id="hsl16" label="Red Luminance" default="0.0" min="-100.0" max="100.0" step="0.1"/>
+    <slider id="hsl17" label="Orange Luminance" default="0.0" min="-100.0" max="100.0" step="0.1"/>
+    <slider id="hsl18" label="Yellow Luminance" default="0.0" min="-100.0" max="100.0" step="0.1"/>
+    <slider id="hsl19" label="Green Luminance" default="0.0" min="-100.0" max="100.0" step="0.1"/>
+    <slider id="hsl20" label="Aqua Luminance" default="0.0" min="-100.0" max="100.0" step="0.1"/>
+    <slider id="hsl21" label="Blue Luminance" default="0.0" min="-100.0" max="100.0" step="0.1"/>
+    <slider id="hsl22" label="Purple Luminance" default="0.0" min="-100.0" max="100.0" step="0.1"/>
+    <slider id="hsl23" label="Magenta Luminance" default="0.0" min="-100.0" max="100.0" step="0.1"/>
+    <slider id="seq0" label="Saturation by Luma 1" default="0.0" min="-1.0" max="3.0" step="0.001"/>
+    <slider id="seq1" label="Saturation by Luma 2" default="0.0" min="-1.0" max="3.0" step="0.001"/>
+    <slider id="seq2" label="Saturation by Luma 3" default="0.0" min="-1.0" max="3.0" step="0.001"/>
+    <slider id="seq3" label="Saturation by Luma 4" default="0.0" min="-1.0" max="3.0" step="0.001"/>
+    <slider id="seq4" label="Saturation by Luma 5" default="0.0" min="-1.0" max="3.0" step="0.001"/>
+    <slider id="seq5" label="Saturation by Luma 6" default="0.0" min="-1.0" max="3.0" step="0.001"/>
+    <slider id="seq6" label="Saturation by Luma 7" default="0.0" min="-1.0" max="3.0" step="0.001"/>
+    <slider id="seq7" label="Saturation by Saturation 1" default="0.0" min="-1.0" max="3.0" step="0.001"/>
+    <slider id="seq8" label="Saturation by Saturation 2" default="0.0" min="-1.0" max="3.0" step="0.001"/>
+    <slider id="seq9" label="Saturation by Saturation 3" default="0.0" min="-1.0" max="3.0" step="0.001"/>
+    <slider id="seq10" label="Saturation by Saturation 4" default="0.0" min="-1.0" max="3.0" step="0.001"/>
+    <slider id="seq11" label="Saturation by Saturation 5" default="0.0" min="-1.0" max="3.0" step="0.001"/>
+    <slider id="seq12" label="Saturation by Saturation 6" default="0.0" min="-1.0" max="3.0" step="0.001"/>
+    <slider id="seq13" label="Saturation by Saturation 7" default="0.0" min="-1.0" max="3.0" step="0.001"/>
+    <selector id="keyMode" label="Key Mode" style="dropdown" default="0">
+      <choice value="0" label="Off"/>
+      <choice value="1" label="Inside Key"/>
+      <choice value="2" label="Cutout"/>
+      <choice value="3" label="Key Only"/>
+    </selector>
+    <switch id="showSkin" label="Show Skin Overlay" default="false"/>
+    <slider id="key0" label="Hue Center" default="0.068" min="-1.0" max="2.0" step="0.001"/>
+    <slider id="key1" label="Hue Low Range" default="0.1" min="-1.0" max="2.0" step="0.001"/>
+    <slider id="key2" label="Hue High Range" default="0.1" min="-1.0" max="2.0" step="0.001"/>
+    <slider id="key3" label="Hue Low Softness" default="0.5" min="-1.0" max="2.0" step="0.001"/>
+    <slider id="key4" label="Hue High Softness" default="0.5" min="-1.0" max="2.0" step="0.001"/>
+    <slider id="key5" label="Saturation Center" default="0.5" min="-1.0" max="2.0" step="0.001"/>
+    <slider id="key6" label="Saturation Low Range" default="0.4" min="-1.0" max="2.0" step="0.001"/>
+    <slider id="key7" label="Saturation High Range" default="0.4" min="-1.0" max="2.0" step="0.001"/>
+    <slider id="key8" label="Saturation Low Softness" default="0.5" min="-1.0" max="2.0" step="0.001"/>
+    <slider id="key9" label="Saturation High Softness" default="0.5" min="-1.0" max="2.0" step="0.001"/>
+    <slider id="key10" label="Luminance Center" default="0.5" min="-1.0" max="2.0" step="0.001"/>
+    <slider id="key11" label="Luminance Low Range" default="0.4" min="-1.0" max="2.0" step="0.001"/>
+    <slider id="key12" label="Luminance High Range" default="0.4" min="-1.0" max="2.0" step="0.001"/>
+    <slider id="key13" label="Luminance Low Softness" default="0.5" min="-1.0" max="2.0" step="0.001"/>
+    <slider id="key14" label="Luminance High Softness" default="0.5" min="-1.0" max="2.0" step="0.001"/>
+    <slider id="key15" label="Clip Black" default="0.0" min="-1.0" max="2.0" step="0.001"/>
+    <slider id="key16" label="Clip White" default="1.0" min="-1.0" max="2.0" step="0.001"/>
+    <slider id="key17" label="Key Blur" default="0.0" min="0.0" max="100.0" step="0.1"/>
+    <slider id="key18" label="Ignore Hue" default="0.0" min="-1.0" max="2.0" step="0.001"/>
+    <slider id="key19" label="Ignore Saturation" default="0.0" min="-1.0" max="2.0" step="0.001"/>
+    <slider id="key20" label="Ignore Luminance" default="0.0" min="-1.0" max="2.0" step="0.001"/>
+    <slider id="key21" label="Invert Key" default="0.0" min="-1.0" max="2.0" step="0.001"/>
+    <slider id="key22" label="Key 22" default="0.0" min="-1.0" max="2.0" step="0.001"/>
+    <slider id="key23" label="Key 23" default="0.0" min="-1.0" max="2.0" step="0.001"/>
+    <slider id="key24" label="Key 24" default="0.0" min="-1.0" max="2.0" step="0.001"/>
+    <slider id="key25" label="Key 25" default="1.0" min="-1.0" max="2.0" step="0.001"/>
+    <slider id="key26" label="Key 26" default="0.0" min="-1.0" max="2.0" step="0.001"/>
+    <slider id="clarity" label="Clarity" default="0.0" min="-100.0" max="100.0" step="0.1"/>
+    <slider id="shadowRegions" label="Shadow Regions" default="0.0" min="-100.0" max="100.0" step="0.1"/>
+    <slider id="highlightRegions" label="Highlight Regions" default="0.0" min="-100.0" max="100.0" step="0.1"/>
+    <slider id="vignette" label="Vignette" default="0.0" min="-100.0" max="100.0" step="0.1"/>
+    <texture id="lut" srcType="image" src="editorshub_nova/tex/_identity_hald16.png"/>
+    <slider id="lutStrength" label="LUT Strength" default="100.0" min="0.0" max="100.0" step="0.1"/>
+    <slider id="lutMenu" label="LUT Menu" default="1.0" min="0.0" max="100.0" step="1.0"/>
+  </params>
+  <shader type="fragment" precision="high"><![CDATA[
+#define NV_LEVE 1
+
+vec4 ehNovaSample(sampler2D s, highp vec2 st) {
+    vec4 c = texture2DCv(s, st);
+    return c.a > 0.00001 ? vec4(c.rgb / c.a, c.a) : vec4(0.0);
+}
+vec4 ehNovaSample(sampler2D s, highp vec3 uvw) {
+    vec3 c = clamp(uvw, 0.0, 1.0) * 15.0;
+    float b0 = floor(c.b);
+    float b1 = min(b0 + 1.0, 15.0);
+    vec2 uv0 = vec2((b0 * 16.0 + c.r + 0.5) / 256.0, (c.g + 0.5) / 16.0);
+    vec2 uv1 = vec2((b1 * 16.0 + c.r + 0.5) / 256.0, (c.g + 0.5) / 16.0);
+    return mix(ehNovaSample(s, uv0), ehNovaSample(s, uv1), c.b - b0);
+}
+
+#define acResolution max(acPreviewSize, vec2(1.0))
+
+#define acEntradaDePe 0
+
+int _nv_min(int a, int b) { return a < b ? a : b; }
+ivec2 _nv_min(ivec2 a, ivec2 b) { return ivec2(a.x < b.x ? a.x : b.x, a.y < b.y ? a.y : b.y); }
+ivec2 _nv_min(ivec2 a, int b) { return ivec2(a.x < b ? a.x : b, a.y < b ? a.y : b); }
+ivec3 _nv_min(ivec3 a, ivec3 b) { return ivec3(a.x < b.x ? a.x : b.x, a.y < b.y ? a.y : b.y, a.z < b.z ? a.z : b.z); }
+ivec3 _nv_min(ivec3 a, int b) { return ivec3(a.x < b ? a.x : b, a.y < b ? a.y : b, a.z < b ? a.z : b); }
+ivec4 _nv_min(ivec4 a, ivec4 b) { return ivec4(a.x < b.x ? a.x : b.x, a.y < b.y ? a.y : b.y, a.z < b.z ? a.z : b.z, a.w < b.w ? a.w : b.w); }
+ivec4 _nv_min(ivec4 a, int b) { return ivec4(a.x < b ? a.x : b, a.y < b ? a.y : b, a.z < b ? a.z : b, a.w < b ? a.w : b); }
+float _nv_min(float a, float b) { return min(a, b); }
+vec2 _nv_min(vec2 a, vec2 b) { return min(a, b); }
+vec2 _nv_min(vec2 a, float b) { return min(a, b); }
+vec3 _nv_min(vec3 a, vec3 b) { return min(a, b); }
+vec3 _nv_min(vec3 a, float b) { return min(a, b); }
+vec4 _nv_min(vec4 a, vec4 b) { return min(a, b); }
+vec4 _nv_min(vec4 a, float b) { return min(a, b); }
+
+int _nv_max(int a, int b) { return a > b ? a : b; }
+ivec2 _nv_max(ivec2 a, ivec2 b) { return ivec2(a.x > b.x ? a.x : b.x, a.y > b.y ? a.y : b.y); }
+ivec2 _nv_max(ivec2 a, int b) { return ivec2(a.x > b ? a.x : b, a.y > b ? a.y : b); }
+ivec3 _nv_max(ivec3 a, ivec3 b) { return ivec3(a.x > b.x ? a.x : b.x, a.y > b.y ? a.y : b.y, a.z > b.z ? a.z : b.z); }
+ivec3 _nv_max(ivec3 a, int b) { return ivec3(a.x > b ? a.x : b, a.y > b ? a.y : b, a.z > b ? a.z : b); }
+ivec4 _nv_max(ivec4 a, ivec4 b) { return ivec4(a.x > b.x ? a.x : b.x, a.y > b.y ? a.y : b.y, a.z > b.z ? a.z : b.z, a.w > b.w ? a.w : b.w); }
+ivec4 _nv_max(ivec4 a, int b) { return ivec4(a.x > b ? a.x : b, a.y > b ? a.y : b, a.z > b ? a.z : b, a.w > b ? a.w : b); }
+float _nv_max(float a, float b) { return max(a, b); }
+vec2 _nv_max(vec2 a, vec2 b) { return max(a, b); }
+vec2 _nv_max(vec2 a, float b) { return max(a, b); }
+vec3 _nv_max(vec3 a, vec3 b) { return max(a, b); }
+vec3 _nv_max(vec3 a, float b) { return max(a, b); }
+vec4 _nv_max(vec4 a, vec4 b) { return max(a, b); }
+vec4 _nv_max(vec4 a, float b) { return max(a, b); }
+
+int _nv_clamp(int x, int lo, int hi) { return x < lo ? lo : (x > hi ? hi : x); }
+ivec2 _nv_clamp(ivec2 x, ivec2 lo, ivec2 hi) { return _nv_min(_nv_max(x, lo), hi); }
+ivec2 _nv_clamp(ivec2 x, int lo, int hi) { return _nv_min(_nv_max(x, lo), hi); }
+ivec3 _nv_clamp(ivec3 x, ivec3 lo, ivec3 hi) { return _nv_min(_nv_max(x, lo), hi); }
+ivec3 _nv_clamp(ivec3 x, int lo, int hi) { return _nv_min(_nv_max(x, lo), hi); }
+ivec4 _nv_clamp(ivec4 x, ivec4 lo, ivec4 hi) { return _nv_min(_nv_max(x, lo), hi); }
+ivec4 _nv_clamp(ivec4 x, int lo, int hi) { return _nv_min(_nv_max(x, lo), hi); }
+float _nv_clamp(float x, float lo, float hi) { return clamp(x, lo, hi); }
+vec2 _nv_clamp(vec2 x, vec2 lo, vec2 hi) { return clamp(x, lo, hi); }
+vec2 _nv_clamp(vec2 x, float lo, float hi) { return clamp(x, lo, hi); }
+vec3 _nv_clamp(vec3 x, vec3 lo, vec3 hi) { return clamp(x, lo, hi); }
+vec3 _nv_clamp(vec3 x, float lo, float hi) { return clamp(x, lo, hi); }
+vec4 _nv_clamp(vec4 x, vec4 lo, vec4 hi) { return clamp(x, lo, hi); }
+vec4 _nv_clamp(vec4 x, float lo, float hi) { return clamp(x, lo, hi); }
+
+int _nv_abs(int x) { return x < 0 ? -x : x; }
+ivec2 _nv_abs(ivec2 x) { return ivec2(_nv_abs(x.x), _nv_abs(x.y)); }
+ivec3 _nv_abs(ivec3 x) { return ivec3(_nv_abs(x.x), _nv_abs(x.y), _nv_abs(x.z)); }
+ivec4 _nv_abs(ivec4 x) { return ivec4(_nv_abs(x.x), _nv_abs(x.y), _nv_abs(x.z), _nv_abs(x.w)); }
+float _nv_abs(float x) { return abs(x); }
+vec2 _nv_abs(vec2 x) { return abs(x); }
+vec3 _nv_abs(vec3 x) { return abs(x); }
+vec4 _nv_abs(vec4 x) { return abs(x); }
+
+float _nv_mix(float a, float b, float t) { return mix(a, b, t); }
+float _nv_mix(float a, float b, bool t) { return t ? b : a; }
+int _nv_mix(int a, int b, bool t) { return t ? b : a; }
+bool _nv_mix(bool a, bool b, bool t) { return t ? b : a; }
+vec2 _nv_mix(vec2 a, vec2 b, float t) { return mix(a, b, t); }
+vec2 _nv_mix(vec2 a, vec2 b, vec2 t) { return mix(a, b, t); }
+vec2 _nv_mix(vec2 a, vec2 b, bvec2 t) { return vec2(t.x ? b.x : a.x, t.y ? b.y : a.y); }
+vec2 _nv_mix(vec2 a, vec2 b, bool t) { return t ? b : a; }
+ivec2 _nv_mix(ivec2 a, ivec2 b, bvec2 t) { return ivec2(t.x ? b.x : a.x, t.y ? b.y : a.y); }
+ivec2 _nv_mix(ivec2 a, ivec2 b, bool t) { return t ? b : a; }
+vec3 _nv_mix(vec3 a, vec3 b, float t) { return mix(a, b, t); }
+vec3 _nv_mix(vec3 a, vec3 b, vec3 t) { return mix(a, b, t); }
+vec3 _nv_mix(vec3 a, vec3 b, bvec3 t) { return vec3(t.x ? b.x : a.x, t.y ? b.y : a.y, t.z ? b.z : a.z); }
+vec3 _nv_mix(vec3 a, vec3 b, bool t) { return t ? b : a; }
+ivec3 _nv_mix(ivec3 a, ivec3 b, bvec3 t) { return ivec3(t.x ? b.x : a.x, t.y ? b.y : a.y, t.z ? b.z : a.z); }
+ivec3 _nv_mix(ivec3 a, ivec3 b, bool t) { return t ? b : a; }
+vec4 _nv_mix(vec4 a, vec4 b, float t) { return mix(a, b, t); }
+vec4 _nv_mix(vec4 a, vec4 b, vec4 t) { return mix(a, b, t); }
+vec4 _nv_mix(vec4 a, vec4 b, bvec4 t) { return vec4(t.x ? b.x : a.x, t.y ? b.y : a.y, t.z ? b.z : a.z, t.w ? b.w : a.w); }
+vec4 _nv_mix(vec4 a, vec4 b, bool t) { return t ? b : a; }
+ivec4 _nv_mix(ivec4 a, ivec4 b, bvec4 t) { return ivec4(t.x ? b.x : a.x, t.y ? b.y : a.y, t.z ? b.z : a.z, t.w ? b.w : a.w); }
+ivec4 _nv_mix(ivec4 a, ivec4 b, bool t) { return t ? b : a; }
+
+highp float _nv_u(highp float x) {
+    highp float v = floor(x);
+    v = mod(v, 4294967296.0);
+    return v < 0.0 ? v + 4294967296.0 : v;
+}
+highp float _nv_u(int x) { return _nv_u(float(x)); }
+highp float _nv_u(bool x) { return x ? 1.0 : 0.0; }
+highp vec2 _nv_uv2(highp float x) { return vec2(_nv_u(x)); }
+highp vec2 _nv_uv2(int x) { return vec2(_nv_u(x)); }
+highp vec2 _nv_uv2(bool x) { return vec2(x ? 1.0 : 0.0); }
+highp vec2 _nv_uv2(highp vec2 v) { return vec2(_nv_u(v.x), _nv_u(v.y)); }
+highp vec2 _nv_uv2(ivec2 v) { return vec2(_nv_u(v.x), _nv_u(v.y)); }
+highp vec2 _nv_uv2(bvec2 v) { return vec2(v.x ? 1.0 : 0.0, v.y ? 1.0 : 0.0); }
+highp vec2 _nv_uv2(highp float x, highp float y) { return vec2(_nv_u(x), _nv_u(y)); }
+highp vec2 _nv_uv2(int x, int y) { return vec2(_nv_u(x), _nv_u(y)); }
+highp vec3 _nv_uv3(highp float x) { return vec3(_nv_u(x)); }
+highp vec3 _nv_uv3(int x) { return vec3(_nv_u(x)); }
+highp vec3 _nv_uv3(bool x) { return vec3(x ? 1.0 : 0.0); }
+highp vec3 _nv_uv3(highp vec3 v) { return vec3(_nv_u(v.x), _nv_u(v.y), _nv_u(v.z)); }
+highp vec3 _nv_uv3(ivec3 v) { return vec3(_nv_u(v.x), _nv_u(v.y), _nv_u(v.z)); }
+highp vec3 _nv_uv3(bvec3 v) { return vec3(v.x ? 1.0 : 0.0, v.y ? 1.0 : 0.0, v.z ? 1.0 : 0.0); }
+highp vec3 _nv_uv3(highp vec2 a, highp float b) { return vec3(_nv_u(a.x), _nv_u(a.y), _nv_u(b)); }
+highp vec3 _nv_uv3(highp float a, highp vec2 b) { return vec3(_nv_u(a), _nv_u(b.x), _nv_u(b.y)); }
+highp vec3 _nv_uv3(highp float x, highp float y, highp float z) { return vec3(_nv_u(x), _nv_u(y), _nv_u(z)); }
+highp vec3 _nv_uv3(int x, int y, int z) { return vec3(_nv_u(x), _nv_u(y), _nv_u(z)); }
+highp vec4 _nv_uv4(highp float x) { return vec4(_nv_u(x)); }
+highp vec4 _nv_uv4(int x) { return vec4(_nv_u(x)); }
+highp vec4 _nv_uv4(bool x) { return vec4(x ? 1.0 : 0.0); }
+highp vec4 _nv_uv4(highp vec4 v) { return vec4(_nv_u(v.x), _nv_u(v.y), _nv_u(v.z), _nv_u(v.w)); }
+highp vec4 _nv_uv4(ivec4 v) { return vec4(_nv_u(v.x), _nv_u(v.y), _nv_u(v.z), _nv_u(v.w)); }
+highp vec4 _nv_uv4(bvec4 v) { return vec4(v.x ? 1.0 : 0.0, v.y ? 1.0 : 0.0, v.z ? 1.0 : 0.0, v.w ? 1.0 : 0.0); }
+highp vec4 _nv_uv4(highp vec3 a, highp float b) { return vec4(_nv_u(a.x), _nv_u(a.y), _nv_u(a.z), _nv_u(b)); }
+highp vec4 _nv_uv4(highp vec2 a, highp vec2 b) { return vec4(_nv_u(a.x), _nv_u(a.y), _nv_u(b.x), _nv_u(b.y)); }
+highp vec4 _nv_uv4(highp vec2 a, highp float b, highp float c) { return vec4(_nv_u(a.x), _nv_u(a.y), _nv_u(b), _nv_u(c)); }
+highp vec4 _nv_uv4(highp float a, highp float b, highp float c, highp float d) { return vec4(_nv_u(a), _nv_u(b), _nv_u(c), _nv_u(d)); }
+highp vec4 _nv_uv4(int a, int b, int c, int d) { return vec4(_nv_u(a), _nv_u(b), _nv_u(c), _nv_u(d)); }
+
+int _nv_mod(int a, int b) { return b == 0 ? 0 : a - (a / b) * b; }
+ivec2 _nv_mod(ivec2 a, ivec2 b) { return ivec2(_nv_mod(a.x, b.x), _nv_mod(a.y, b.y)); }
+ivec2 _nv_mod(ivec2 a, int b) { return ivec2(_nv_mod(a.x, b), _nv_mod(a.y, b)); }
+ivec3 _nv_mod(ivec3 a, ivec3 b) { return ivec3(_nv_mod(a.x, b.x), _nv_mod(a.y, b.y), _nv_mod(a.z, b.z)); }
+ivec3 _nv_mod(ivec3 a, int b) { return ivec3(_nv_mod(a.x, b), _nv_mod(a.y, b), _nv_mod(a.z, b)); }
+ivec4 _nv_mod(ivec4 a, ivec4 b) { return ivec4(_nv_mod(a.x, b.x), _nv_mod(a.y, b.y), _nv_mod(a.z, b.z), _nv_mod(a.w, b.w)); }
+ivec4 _nv_mod(ivec4 a, int b) { return ivec4(_nv_mod(a.x, b), _nv_mod(a.y, b), _nv_mod(a.z, b), _nv_mod(a.w, b)); }
+highp float _nv_mod(highp float a, highp float b) { return b == 0.0 ? 0.0 : floor(mod(_nv_u(a), max(_nv_u(b), 1.0))); }
+highp float _nv_mod(highp float a, int b) { return _nv_mod(a, float(b)); }
+highp float _nv_mod(int a, highp float b) { return _nv_mod(float(a), b); }
+highp vec2 _nv_mod(highp vec2 a, highp vec2 b) { return vec2(_nv_mod(a.x, b.x), _nv_mod(a.y, b.y)); }
+highp vec2 _nv_mod(highp vec2 a, highp float b) { return vec2(_nv_mod(a.x, b), _nv_mod(a.y, b)); }
+highp vec2 _nv_mod(highp vec2 a, int b) { return _nv_mod(a, float(b)); }
+highp vec3 _nv_mod(highp vec3 a, highp vec3 b) { return vec3(_nv_mod(a.x, b.x), _nv_mod(a.y, b.y), _nv_mod(a.z, b.z)); }
+highp vec3 _nv_mod(highp vec3 a, highp float b) { return vec3(_nv_mod(a.x, b), _nv_mod(a.y, b), _nv_mod(a.z, b)); }
+highp vec3 _nv_mod(highp vec3 a, int b) { return _nv_mod(a, float(b)); }
+highp vec4 _nv_mod(highp vec4 a, highp vec4 b) { return vec4(_nv_mod(a.x, b.x), _nv_mod(a.y, b.y), _nv_mod(a.z, b.z), _nv_mod(a.w, b.w)); }
+highp vec4 _nv_mod(highp vec4 a, highp float b) { return vec4(_nv_mod(a.x, b), _nv_mod(a.y, b), _nv_mod(a.z, b), _nv_mod(a.w, b)); }
+highp vec4 _nv_mod(highp vec4 a, int b) { return _nv_mod(a, float(b)); }
+
+highp float _nv_shl_f(highp float a, highp float b) {
+    highp float s = clamp(floor(b), 0.0, 31.0);
+    return _nv_u(_nv_u(a) * exp2(s));
+}
+highp float _nv_shr_f(highp float a, highp float b) {
+    highp float s = clamp(floor(b), 0.0, 31.0);
+    return floor(_nv_u(a) / exp2(s));
+}
+int _nv_shl(int a, int b) { return int(_nv_shl_f(float(a), float(b))); }
+int _nv_shr(int a, int b) {
+    int s = b < 0 ? 0 : (b > 30 ? 30 : b);
+    float p = exp2(float(s));
+    return int(floor(float(a) / p));
+}
+highp float _nv_shl(highp float a, highp float b) { return _nv_shl_f(a, b); }
+highp float _nv_shl(highp float a, int b) { return _nv_shl_f(a, float(b)); }
+highp float _nv_shl(int a, highp float b) { return _nv_shl_f(float(a), b); }
+highp float _nv_shr(highp float a, highp float b) { return _nv_shr_f(a, b); }
+highp float _nv_shr(highp float a, int b) { return _nv_shr_f(a, float(b)); }
+highp float _nv_shr(int a, highp float b) { return _nv_shr_f(float(a), b); }
+ivec2 _nv_shl(ivec2 a, int b) { return ivec2(_nv_shl(a.x, b), _nv_shl(a.y, b)); }
+ivec2 _nv_shl(ivec2 a, ivec2 b) { return ivec2(_nv_shl(a.x, b.x), _nv_shl(a.y, b.y)); }
+ivec3 _nv_shl(ivec3 a, int b) { return ivec3(_nv_shl(a.x, b), _nv_shl(a.y, b), _nv_shl(a.z, b)); }
+ivec3 _nv_shl(ivec3 a, ivec3 b) { return ivec3(_nv_shl(a.x, b.x), _nv_shl(a.y, b.y), _nv_shl(a.z, b.z)); }
+ivec4 _nv_shl(ivec4 a, int b) { return ivec4(_nv_shl(a.x, b), _nv_shl(a.y, b), _nv_shl(a.z, b), _nv_shl(a.w, b)); }
+ivec4 _nv_shl(ivec4 a, ivec4 b) { return ivec4(_nv_shl(a.x, b.x), _nv_shl(a.y, b.y), _nv_shl(a.z, b.z), _nv_shl(a.w, b.w)); }
+ivec2 _nv_shr(ivec2 a, int b) { return ivec2(_nv_shr(a.x, b), _nv_shr(a.y, b)); }
+ivec2 _nv_shr(ivec2 a, ivec2 b) { return ivec2(_nv_shr(a.x, b.x), _nv_shr(a.y, b.y)); }
+ivec3 _nv_shr(ivec3 a, int b) { return ivec3(_nv_shr(a.x, b), _nv_shr(a.y, b), _nv_shr(a.z, b)); }
+ivec3 _nv_shr(ivec3 a, ivec3 b) { return ivec3(_nv_shr(a.x, b.x), _nv_shr(a.y, b.y), _nv_shr(a.z, b.z)); }
+ivec4 _nv_shr(ivec4 a, int b) { return ivec4(_nv_shr(a.x, b), _nv_shr(a.y, b), _nv_shr(a.z, b), _nv_shr(a.w, b)); }
+ivec4 _nv_shr(ivec4 a, ivec4 b) { return ivec4(_nv_shr(a.x, b.x), _nv_shr(a.y, b.y), _nv_shr(a.z, b.z), _nv_shr(a.w, b.w)); }
+highp vec2 _nv_shl(highp vec2 a, highp float b) { return vec2(_nv_shl_f(a.x, b), _nv_shl_f(a.y, b)); }
+highp vec2 _nv_shl(highp vec2 a, int b) { return _nv_shl(a, float(b)); }
+highp vec2 _nv_shl(highp vec2 a, highp vec2 b) { return vec2(_nv_shl_f(a.x, b.x), _nv_shl_f(a.y, b.y)); }
+highp vec3 _nv_shl(highp vec3 a, highp float b) { return vec3(_nv_shl_f(a.x, b), _nv_shl_f(a.y, b), _nv_shl_f(a.z, b)); }
+highp vec3 _nv_shl(highp vec3 a, int b) { return _nv_shl(a, float(b)); }
+highp vec3 _nv_shl(highp vec3 a, highp vec3 b) { return vec3(_nv_shl_f(a.x, b.x), _nv_shl_f(a.y, b.y), _nv_shl_f(a.z, b.z)); }
+highp vec4 _nv_shl(highp vec4 a, highp float b) { return vec4(_nv_shl_f(a.x, b), _nv_shl_f(a.y, b), _nv_shl_f(a.z, b), _nv_shl_f(a.w, b)); }
+highp vec4 _nv_shl(highp vec4 a, int b) { return _nv_shl(a, float(b)); }
+highp vec4 _nv_shl(highp vec4 a, highp vec4 b) { return vec4(_nv_shl_f(a.x, b.x), _nv_shl_f(a.y, b.y), _nv_shl_f(a.z, b.z), _nv_shl_f(a.w, b.w)); }
+highp vec2 _nv_shr(highp vec2 a, highp float b) { return vec2(_nv_shr_f(a.x, b), _nv_shr_f(a.y, b)); }
+highp vec2 _nv_shr(highp vec2 a, int b) { return _nv_shr(a, float(b)); }
+highp vec2 _nv_shr(highp vec2 a, highp vec2 b) { return vec2(_nv_shr_f(a.x, b.x), _nv_shr_f(a.y, b.y)); }
+highp vec3 _nv_shr(highp vec3 a, highp float b) { return vec3(_nv_shr_f(a.x, b), _nv_shr_f(a.y, b), _nv_shr_f(a.z, b)); }
+highp vec3 _nv_shr(highp vec3 a, int b) { return _nv_shr(a, float(b)); }
+highp vec3 _nv_shr(highp vec3 a, highp vec3 b) { return vec3(_nv_shr_f(a.x, b.x), _nv_shr_f(a.y, b.y), _nv_shr_f(a.z, b.z)); }
+highp vec4 _nv_shr(highp vec4 a, highp float b) { return vec4(_nv_shr_f(a.x, b), _nv_shr_f(a.y, b), _nv_shr_f(a.z, b), _nv_shr_f(a.w, b)); }
+highp vec4 _nv_shr(highp vec4 a, int b) { return _nv_shr(a, float(b)); }
+highp vec4 _nv_shr(highp vec4 a, highp vec4 b) { return vec4(_nv_shr_f(a.x, b.x), _nv_shr_f(a.y, b.y), _nv_shr_f(a.z, b.z), _nv_shr_f(a.w, b.w)); }
+
+highp float _nv_bitop(highp float a, highp float b, int op) {
+    highp float ua = _nv_u(a);
+    highp float ub = _nv_u(b);
+    highp float res = 0.0;
+    highp float bit = 1.0;
+    for (int i = 0; i < 32; i++) {
+        if (ua == 0.0 && ub == 0.0) break;
+        highp float ba = mod(ua, 2.0) >= 1.0 ? 1.0 : 0.0;
+        highp float bb = mod(ub, 2.0) >= 1.0 ? 1.0 : 0.0;
+        ua = floor(ua * 0.5);
+        ub = floor(ub * 0.5);
+        highp float br = (op == 0) ? (ba * bb) : (op == 1 ? max(ba, bb) : abs(ba - bb));
+        res += br * bit;
+        bit *= 2.0;
+    }
+    return res;
+}
+int _nv_and(int a, int b) { return int(_nv_bitop(float(a), float(b), 0)); }
+int _nv_or(int a, int b) { return int(_nv_bitop(float(a), float(b), 1)); }
+int _nv_xor(int a, int b) { return int(_nv_bitop(float(a), float(b), 2)); }
+int _nv_not(int a) { return -1 - a; }
+highp float _nv_and(highp float a, highp float b) { return _nv_bitop(a, b, 0); }
+highp float _nv_and(highp float a, int b) { return _nv_bitop(a, float(b), 0); }
+highp float _nv_and(int a, highp float b) { return _nv_bitop(float(a), b, 0); }
+highp float _nv_or(highp float a, highp float b) { return _nv_bitop(a, b, 1); }
+highp float _nv_or(highp float a, int b) { return _nv_bitop(a, float(b), 1); }
+highp float _nv_or(int a, highp float b) { return _nv_bitop(float(a), b, 1); }
+highp float _nv_xor(highp float a, highp float b) { return _nv_bitop(a, b, 2); }
+highp float _nv_xor(highp float a, int b) { return _nv_bitop(a, float(b), 2); }
+highp float _nv_xor(int a, highp float b) { return _nv_bitop(float(a), b, 2); }
+highp float _nv_not(highp float a) { return 4294967295.0 - _nv_u(a); }
+ivec2 _nv_and(ivec2 a, ivec2 b) { return ivec2(_nv_and(a.x, b.x), _nv_and(a.y, b.y)); }
+ivec2 _nv_and(ivec2 a, int b) { return ivec2(_nv_and(a.x, b), _nv_and(a.y, b)); }
+ivec3 _nv_and(ivec3 a, ivec3 b) { return ivec3(_nv_and(a.x, b.x), _nv_and(a.y, b.y), _nv_and(a.z, b.z)); }
+ivec3 _nv_and(ivec3 a, int b) { return ivec3(_nv_and(a.x, b), _nv_and(a.y, b), _nv_and(a.z, b)); }
+ivec4 _nv_and(ivec4 a, ivec4 b) { return ivec4(_nv_and(a.x, b.x), _nv_and(a.y, b.y), _nv_and(a.z, b.z), _nv_and(a.w, b.w)); }
+ivec4 _nv_and(ivec4 a, int b) { return ivec4(_nv_and(a.x, b), _nv_and(a.y, b), _nv_and(a.z, b), _nv_and(a.w, b)); }
+ivec2 _nv_or(ivec2 a, ivec2 b) { return ivec2(_nv_or(a.x, b.x), _nv_or(a.y, b.y)); }
+ivec2 _nv_or(ivec2 a, int b) { return ivec2(_nv_or(a.x, b), _nv_or(a.y, b)); }
+ivec3 _nv_or(ivec3 a, ivec3 b) { return ivec3(_nv_or(a.x, b.x), _nv_or(a.y, b.y), _nv_or(a.z, b.z)); }
+ivec3 _nv_or(ivec3 a, int b) { return ivec3(_nv_or(a.x, b), _nv_or(a.y, b), _nv_or(a.z, b)); }
+ivec4 _nv_or(ivec4 a, ivec4 b) { return ivec4(_nv_or(a.x, b.x), _nv_or(a.y, b.y), _nv_or(a.z, b.z), _nv_or(a.w, b.w)); }
+ivec4 _nv_or(ivec4 a, int b) { return ivec4(_nv_or(a.x, b), _nv_or(a.y, b), _nv_or(a.z, b), _nv_or(a.w, b)); }
+ivec2 _nv_xor(ivec2 a, ivec2 b) { return ivec2(_nv_xor(a.x, b.x), _nv_xor(a.y, b.y)); }
+ivec2 _nv_xor(ivec2 a, int b) { return ivec2(_nv_xor(a.x, b), _nv_xor(a.y, b)); }
+ivec3 _nv_xor(ivec3 a, ivec3 b) { return ivec3(_nv_xor(a.x, b.x), _nv_xor(a.y, b.y), _nv_xor(a.z, b.z)); }
+ivec3 _nv_xor(ivec3 a, int b) { return ivec3(_nv_xor(a.x, b), _nv_xor(a.y, b), _nv_xor(a.z, b)); }
+ivec4 _nv_xor(ivec4 a, ivec4 b) { return ivec4(_nv_xor(a.x, b.x), _nv_xor(a.y, b.y), _nv_xor(a.z, b.z), _nv_xor(a.w, b.w)); }
+ivec4 _nv_xor(ivec4 a, int b) { return ivec4(_nv_xor(a.x, b), _nv_xor(a.y, b), _nv_xor(a.z, b), _nv_xor(a.w, b)); }
+highp vec2 _nv_and(highp vec2 a, highp vec2 b) { return vec2(_nv_and(a.x, b.x), _nv_and(a.y, b.y)); }
+highp vec2 _nv_and(highp vec2 a, highp float b) { return vec2(_nv_and(a.x, b), _nv_and(a.y, b)); }
+highp vec2 _nv_and(highp vec2 a, int b) { return _nv_and(a, float(b)); }
+highp vec3 _nv_and(highp vec3 a, highp vec3 b) { return vec3(_nv_and(a.x, b.x), _nv_and(a.y, b.y), _nv_and(a.z, b.z)); }
+highp vec3 _nv_and(highp vec3 a, highp float b) { return vec3(_nv_and(a.x, b), _nv_and(a.y, b), _nv_and(a.z, b)); }
+highp vec3 _nv_and(highp vec3 a, int b) { return _nv_and(a, float(b)); }
+highp vec4 _nv_and(highp vec4 a, highp vec4 b) { return vec4(_nv_and(a.x, b.x), _nv_and(a.y, b.y), _nv_and(a.z, b.z), _nv_and(a.w, b.w)); }
+highp vec4 _nv_and(highp vec4 a, highp float b) { return vec4(_nv_and(a.x, b), _nv_and(a.y, b), _nv_and(a.z, b), _nv_and(a.w, b)); }
+highp vec4 _nv_and(highp vec4 a, int b) { return _nv_and(a, float(b)); }
+highp vec2 _nv_or(highp vec2 a, highp vec2 b) { return vec2(_nv_or(a.x, b.x), _nv_or(a.y, b.y)); }
+highp vec2 _nv_or(highp vec2 a, highp float b) { return vec2(_nv_or(a.x, b), _nv_or(a.y, b)); }
+highp vec2 _nv_or(highp vec2 a, int b) { return _nv_or(a, float(b)); }
+highp vec3 _nv_or(highp vec3 a, highp vec3 b) { return vec3(_nv_or(a.x, b.x), _nv_or(a.y, b.y), _nv_or(a.z, b.z)); }
+highp vec3 _nv_or(highp vec3 a, highp float b) { return vec3(_nv_or(a.x, b), _nv_or(a.y, b), _nv_or(a.z, b)); }
+highp vec3 _nv_or(highp vec3 a, int b) { return _nv_or(a, float(b)); }
+highp vec4 _nv_or(highp vec4 a, highp vec4 b) { return vec4(_nv_or(a.x, b.x), _nv_or(a.y, b.y), _nv_or(a.z, b.z), _nv_or(a.w, b.w)); }
+highp vec4 _nv_or(highp vec4 a, highp float b) { return vec4(_nv_or(a.x, b), _nv_or(a.y, b), _nv_or(a.z, b), _nv_or(a.w, b)); }
+highp vec4 _nv_or(highp vec4 a, int b) { return _nv_or(a, float(b)); }
+highp vec2 _nv_xor(highp vec2 a, highp vec2 b) { return vec2(_nv_xor(a.x, b.x), _nv_xor(a.y, b.y)); }
+highp vec2 _nv_xor(highp vec2 a, highp float b) { return vec2(_nv_xor(a.x, b), _nv_xor(a.y, b)); }
+highp vec2 _nv_xor(highp vec2 a, int b) { return _nv_xor(a, float(b)); }
+highp vec3 _nv_xor(highp vec3 a, highp vec3 b) { return vec3(_nv_xor(a.x, b.x), _nv_xor(a.y, b.y), _nv_xor(a.z, b.z)); }
+highp vec3 _nv_xor(highp vec3 a, highp float b) { return vec3(_nv_xor(a.x, b), _nv_xor(a.y, b), _nv_xor(a.z, b)); }
+highp vec3 _nv_xor(highp vec3 a, int b) { return _nv_xor(a, float(b)); }
+highp vec4 _nv_xor(highp vec4 a, highp vec4 b) { return vec4(_nv_xor(a.x, b.x), _nv_xor(a.y, b.y), _nv_xor(a.z, b.z), _nv_xor(a.w, b.w)); }
+highp vec4 _nv_xor(highp vec4 a, highp float b) { return vec4(_nv_xor(a.x, b), _nv_xor(a.y, b), _nv_xor(a.z, b), _nv_xor(a.w, b)); }
+highp vec4 _nv_xor(highp vec4 a, int b) { return _nv_xor(a, float(b)); }
+highp vec2 _nv_not(highp vec2 a) { return vec2(_nv_not(a.x), _nv_not(a.y)); }
+highp vec3 _nv_not(highp vec3 a) { return vec3(_nv_not(a.x), _nv_not(a.y), _nv_not(a.z)); }
+highp vec4 _nv_not(highp vec4 a) { return vec4(_nv_not(a.x), _nv_not(a.y), _nv_not(a.z), _nv_not(a.w)); }
+ivec2 _nv_not(ivec2 a) { return ivec2(_nv_not(a.x), _nv_not(a.y)); }
+ivec3 _nv_not(ivec3 a) { return ivec3(_nv_not(a.x), _nv_not(a.y), _nv_not(a.z)); }
+ivec4 _nv_not(ivec4 a) { return ivec4(_nv_not(a.x), _nv_not(a.y), _nv_not(a.z), _nv_not(a.w)); }
+
+highp float _nv_floatBitsToUint(highp float x) {
+    if (x == 0.0) return 0.0;
+    highp float s = x < 0.0 ? 2147483648.0 : 0.0;
+    highp float ax = abs(x);
+    highp float e = floor(log2(ax));
+    highp float m = floor((ax / exp2(e) - 1.0) * 8388608.0 + 0.5);
+    highp float be = clamp(e + 127.0, 0.0, 255.0);
+    return s + be * 8388608.0 + clamp(m, 0.0, 8388607.0);
+}
+highp vec2 _nv_floatBitsToUint(highp vec2 v) { return vec2(_nv_floatBitsToUint(v.x), _nv_floatBitsToUint(v.y)); }
+highp vec3 _nv_floatBitsToUint(highp vec3 v) { return vec3(_nv_floatBitsToUint(v.x), _nv_floatBitsToUint(v.y), _nv_floatBitsToUint(v.z)); }
+highp vec4 _nv_floatBitsToUint(highp vec4 v) { return vec4(_nv_floatBitsToUint(v.x), _nv_floatBitsToUint(v.y), _nv_floatBitsToUint(v.z), _nv_floatBitsToUint(v.w)); }
+highp float _nv_uintBitsToFloat(highp float u) {
+    highp float v = _nv_u(u);
+    highp float s = v >= 2147483648.0 ? -1.0 : 1.0;
+    if (v >= 2147483648.0) v -= 2147483648.0;
+    highp float e = floor(v / 8388608.0);
+    highp float m = mod(v, 8388608.0);
+    if (e == 0.0) return s * (m / 8388608.0) * exp2(-126.0);
+    if (e >= 255.0) return s * 3.4028234e38;
+    return s * (1.0 + m / 8388608.0) * exp2(e - 127.0);
+}
+highp float _nv_uintBitsToFloat(int u) { return _nv_uintBitsToFloat(float(u)); }
+highp vec2 _nv_uintBitsToFloat(highp vec2 v) { return vec2(_nv_uintBitsToFloat(v.x), _nv_uintBitsToFloat(v.y)); }
+highp vec3 _nv_uintBitsToFloat(highp vec3 v) { return vec3(_nv_uintBitsToFloat(v.x), _nv_uintBitsToFloat(v.y), _nv_uintBitsToFloat(v.z)); }
+highp vec4 _nv_uintBitsToFloat(highp vec4 v) { return vec4(_nv_uintBitsToFloat(v.x), _nv_uintBitsToFloat(v.y), _nv_uintBitsToFloat(v.z), _nv_uintBitsToFloat(v.w)); }
+int _nv_floatBitsToInt(highp float x) { return int(_nv_floatBitsToUint(x)); }
+ivec2 _nv_floatBitsToInt(highp vec2 x) { return ivec2(_nv_floatBitsToInt(x.x), _nv_floatBitsToInt(x.y)); }
+ivec3 _nv_floatBitsToInt(highp vec3 x) { return ivec3(_nv_floatBitsToInt(x.x), _nv_floatBitsToInt(x.y), _nv_floatBitsToInt(x.z)); }
+ivec4 _nv_floatBitsToInt(highp vec4 x) { return ivec4(_nv_floatBitsToInt(x.x), _nv_floatBitsToInt(x.y), _nv_floatBitsToInt(x.z), _nv_floatBitsToInt(x.w)); }
+highp float _nv_intBitsToFloat(int x) { return _nv_uintBitsToFloat(x < 0 ? float(x) + 4294967296.0 : float(x)); }
+highp float _nv_intBitsToFloat(highp float x) { return _nv_uintBitsToFloat(x); }
+highp vec2 _nv_intBitsToFloat(ivec2 x) { return vec2(_nv_intBitsToFloat(x.x), _nv_intBitsToFloat(x.y)); }
+highp vec3 _nv_intBitsToFloat(ivec3 x) { return vec3(_nv_intBitsToFloat(x.x), _nv_intBitsToFloat(x.y), _nv_intBitsToFloat(x.z)); }
+highp vec4 _nv_intBitsToFloat(ivec4 x) { return vec4(_nv_intBitsToFloat(x.x), _nv_intBitsToFloat(x.y), _nv_intBitsToFloat(x.z), _nv_intBitsToFloat(x.w)); }
+highp float _nv_packUnorm4x8(highp vec4 v) {
+    highp vec4 b = floor(clamp(v, 0.0, 1.0) * 255.0 + 0.5);
+    return b.x + b.y * 256.0 + b.z * 65536.0 + b.w * 16777216.0;
+}
+highp vec4 _nv_unpackUnorm4x8(highp float p) {
+    highp float v = _nv_u(p);
+    return mod(floor(vec4(v, v / 256.0, v / 65536.0, v / 16777216.0)), 256.0) / 255.0;
+}
+highp float _nv_packHalf2x16(highp vec2 v) {
+    highp vec2 b = floor(clamp(v * 0.5 + 0.5, 0.0, 1.0) * 65535.0 + 0.5);
+    return b.x + b.y * 65536.0;
+}
+highp vec2 _nv_unpackHalf2x16(highp float p) {
+    highp float v = _nv_u(p);
+    return (mod(floor(vec2(v, v / 65536.0)), 65536.0) / 65535.0) * 2.0 - 1.0;
+}
+highp float _nv_packUnorm2x16(highp vec2 v) {
+    highp vec2 b = floor(clamp(v, 0.0, 1.0) * 65535.0 + 0.5);
+    return b.x + b.y * 65536.0;
+}
+highp vec2 _nv_unpackUnorm2x16(highp float p) {
+    highp float v = _nv_u(p);
+    return mod(floor(vec2(v, v / 65536.0)), 65536.0) / 65535.0;
+}
+highp float _nv_packSnorm2x16(highp vec2 v) { return _nv_packHalf2x16(v); }
+highp vec2 _nv_unpackSnorm2x16(highp float p) { return _nv_unpackHalf2x16(p); }
+
+highp float _nv_round(highp float x) { return floor(x + 0.5); }
+highp vec2 _nv_round(highp vec2 x) { return floor(x + 0.5); }
+highp vec3 _nv_round(highp vec3 x) { return floor(x + 0.5); }
+highp vec4 _nv_round(highp vec4 x) { return floor(x + 0.5); }
+highp float _nv_trunc(highp float x) { return x < 0.0 ? -floor(-x) : floor(x); }
+highp vec2 _nv_trunc(highp vec2 x) { return vec2(_nv_trunc(x.x), _nv_trunc(x.y)); }
+highp vec3 _nv_trunc(highp vec3 x) { return vec3(_nv_trunc(x.x), _nv_trunc(x.y), _nv_trunc(x.z)); }
+highp vec4 _nv_trunc(highp vec4 x) { return vec4(_nv_trunc(x.x), _nv_trunc(x.y), _nv_trunc(x.z), _nv_trunc(x.w)); }
+highp float _nv_tanh(highp float x) { highp float c = clamp(x, -20.0, 20.0); highp float e = exp(2.0 * c); return (e - 1.0) / (e + 1.0); }
+highp vec2 _nv_tanh(highp vec2 x) { return vec2(_nv_tanh(x.x), _nv_tanh(x.y)); }
+highp vec3 _nv_tanh(highp vec3 x) { return vec3(_nv_tanh(x.x), _nv_tanh(x.y), _nv_tanh(x.z)); }
+highp vec4 _nv_tanh(highp vec4 x) { return vec4(_nv_tanh(x.x), _nv_tanh(x.y), _nv_tanh(x.z), _nv_tanh(x.w)); }
+highp float _nv_sinh(highp float x) { highp float c = clamp(x, -20.0, 20.0); return 0.5 * (exp(c) - exp(-c)); }
+highp vec2 _nv_sinh(highp vec2 x) { return vec2(_nv_sinh(x.x), _nv_sinh(x.y)); }
+highp vec3 _nv_sinh(highp vec3 x) { return vec3(_nv_sinh(x.x), _nv_sinh(x.y), _nv_sinh(x.z)); }
+highp vec4 _nv_sinh(highp vec4 x) { return vec4(_nv_sinh(x.x), _nv_sinh(x.y), _nv_sinh(x.z), _nv_sinh(x.w)); }
+highp float _nv_cosh(highp float x) { highp float c = clamp(x, -20.0, 20.0); return 0.5 * (exp(c) + exp(-c)); }
+highp vec2 _nv_cosh(highp vec2 x) { return vec2(_nv_cosh(x.x), _nv_cosh(x.y)); }
+highp vec3 _nv_cosh(highp vec3 x) { return vec3(_nv_cosh(x.x), _nv_cosh(x.y), _nv_cosh(x.z)); }
+highp vec4 _nv_cosh(highp vec4 x) { return vec4(_nv_cosh(x.x), _nv_cosh(x.y), _nv_cosh(x.z), _nv_cosh(x.w)); }
+highp float _nv_asinh(highp float x) { return log(x + sqrt(x * x + 1.0)); }
+highp vec2 _nv_asinh(highp vec2 x) { return vec2(_nv_asinh(x.x), _nv_asinh(x.y)); }
+highp vec3 _nv_asinh(highp vec3 x) { return vec3(_nv_asinh(x.x), _nv_asinh(x.y), _nv_asinh(x.z)); }
+highp vec4 _nv_asinh(highp vec4 x) { return vec4(_nv_asinh(x.x), _nv_asinh(x.y), _nv_asinh(x.z), _nv_asinh(x.w)); }
+highp float _nv_acosh(highp float x) { highp float c = max(x, 1.0); return log(c + sqrt(c * c - 1.0)); }
+highp float _nv_atanh(highp float x) { highp float c = clamp(x, -0.999999, 0.999999); return 0.5 * log((1.0 + c) / (1.0 - c)); }
+bool _nv_isnan(highp float x) { return !(x == x); }
+bvec2 _nv_isnan(highp vec2 x) { return bvec2(_nv_isnan(x.x), _nv_isnan(x.y)); }
+bvec3 _nv_isnan(highp vec3 x) { return bvec3(_nv_isnan(x.x), _nv_isnan(x.y), _nv_isnan(x.z)); }
+bvec4 _nv_isnan(highp vec4 x) { return bvec4(_nv_isnan(x.x), _nv_isnan(x.y), _nv_isnan(x.z), _nv_isnan(x.w)); }
+bool _nv_isinf(highp float x) { return abs(x) > 3.4e38; }
+bvec2 _nv_isinf(highp vec2 x) { return bvec2(_nv_isinf(x.x), _nv_isinf(x.y)); }
+bvec3 _nv_isinf(highp vec3 x) { return bvec3(_nv_isinf(x.x), _nv_isinf(x.y), _nv_isinf(x.z)); }
+bvec4 _nv_isinf(highp vec4 x) { return bvec4(_nv_isinf(x.x), _nv_isinf(x.y), _nv_isinf(x.z), _nv_isinf(x.w)); }
+
+vec3 acLutCanto(sampler2D s, ivec3 p) {
+    vec3 q = clamp(floor(vec3(p) + 0.5), 0.0, 15.0);
+    vec2 uv = vec2((q.z * 16.0 + q.x + 0.5) / 256.0, (q.y + 0.5) / 16.0);
+    return texture2DCv(s, uv).rgb;
+}
+vec3 acLutCanto(AC_ImageInfo s, ivec3 p) {
+    return acLutCanto(s.texture, p);
+}
+const int lutTipo = 1;
+const int lutTamanho = 16;
+vec3 lutAplicar(vec3 col, bool tetra) {
+    vec3 c = clamp(col, 0.0, 1.0) * 15.0;
+    float b0 = floor(c.b);
+    float b1 = min(b0 + 1.0, 15.0);
+    vec2 uv0 = vec2((b0 * 16.0 + c.r + 0.5) / 256.0, (c.g + 0.5) / 16.0);
+    vec2 uv1 = vec2((b1 * 16.0 + c.r + 0.5) / 256.0, (c.g + 0.5) / 16.0);
+    vec3 s0 = texture2DCv(lut.texture, uv0).rgb;
+    vec3 s1 = texture2DCv(lut.texture, uv1).rgb;
+    return mix(s0, s1, c.b - b0);
+}
+vec3 lutAplicar(vec3 col) { return lutAplicar(col, false); }
+
+vec4 fragColor;
+
+float meia(float x) {
+float b = _nv_floatBitsToUint(x);float e = _nv_and((_nv_shr(b, 23)), 255.0);if ((e == 255.0)) return x;float a = _nv_abs(x);if ((a >= 65504.0)) return ((x < 0.0) ? -65504.0 : 65504.0);if ((a < 6.103515625e-05)) return (_nv_trunc((x * 16777216.0)) * 5.9604644775390625e-08);return _nv_uintBitsToFloat(_nv_and(b, 4294959104.0));}vec3 meia(vec3 v) {
+return vec3(meia(v.x), meia(v.y), meia(v.z));}vec3 srgbLin(vec3 t) {
+vec3 t2 = pow((((_nv_max(t, 0.0) + 0.055)) * 0.94787), vec3(2.4));return _nv_max(_nv_mix(t2, (t * 0.0774), vec3(lessThan(t, vec3(0.04045)))), 0.0);}vec3 linSrgb(vec3 t) {
+vec3 t2 = ((pow(_nv_max(t, 0.0), vec3(0.41667)) * 1.055) - 0.055);return _nv_max(_nv_mix(t2, (t * 12.92), vec3(lessThan(t, vec3(0.0031308)))), 0.0);}float acesccLin(float t) {
+if ((t <= -0.301369863)) return (((exp2(((t * 17.52) - 9.72)) - 0.0000152587890625)) * 2.0);if ((t < 1.467996312)) return exp2(((t * 17.52) - 9.72));return 65504.0;}float linAcescc(float t) {
+if ((t <= 0.0)) return -0.3584474886;if ((t < 0.000030517578125)) return (((log2((0.0000152587890625 + (t * 0.5))) + 9.72)) / 17.52);return (((log2(t) + 9.72)) / 17.52);}vec3 realce(vec3 t, float b) {
+float preto = (0.8 - (b * 0.3));float rcp = (1.0 / ((1.0 - preto)));bool emLog = (controlResponse == 1);vec3 l = (emLog ? vec3(acesccLin(t.r), acesccLin(t.g), acesccLin(t.b)) : srgbLin(t));vec3 t1 = _nv_max((((l - preto)) * rcp), 0.0);vec3 r = (l + ((t1 * t1) * ((b * 6.0))));return (emLog ? vec3(linAcescc(r.r), linAcescc(r.g), linAcescc(r.b)) : linSrgb(r));}vec3 tempTintLog(vec3 t, float temp, float tint, float expo) {
+float T = (temp * 0.01), Ti = (tint * 0.01), e = (expo * 0.05714285746216774);return (t + vec3((((T * 0.0349) + (Ti * 0.0136)) + e), (((T * -0.0007) - (Ti * 0.0119)) + e), (((Ti * 0.0477) - (T * 0.0385)) + e)));}vec3 tempTint(vec3 t, float temp, float tint) {
+float T = (temp * 0.01), Ti = (tint * 0.01);float X = 0.9781476007338057, Y = -0.20791169081775934;float d1 = (-T * 0.1);float u = ((((d1 * X) - ((T * 0.1) * Y))) + ((Ti * 0.33609) * 0.15));float v = (((((T * 0.1) * X) + (d1 * Y))) + ((Ti * 0.55861) * 0.15));vec3 off = vec3((1.28033 * v), ((-0.21482 * u) - (0.38059 * v)), (2.12798 * u));return (t * _nv_max(((off + off) + 1.0), 0.0));}vec3 vinheta(vec3 t, float amount) {
+vec2 tam = acResolution;float A = _nv_abs(amount), realces = 1.0, quanto = 1.0;if ((amount < 0.0)) {
+realces = 0.5;quanto = -1.0;}if (((A > 0.0) && (A < 0.05))) quanto *= (A / 0.05);float expo = ((A * 0.99) + 0.01);vec2 c = (tam * 0.5);float inv = (1.0 / sqrt(((c.x * c.x) + (c.y * c.y))));vec2 p = floor(gl_FragCoord.xy);if ((acEntradaDePe == 1)) p.y = ((tam.y - 1.0) - p.y);vec2 d = (p - c);float ln = (1.0 - (length(d) * inv));vec3 t1 = vec3(pow(_nv_clamp(ln, 0.0, 1.0), expo));bool emLog = (controlResponse == 1);vec3 t0 = (emLog ? t : srgbLin(t));float lum = (((_nv_min(t.r, _nv_min(t.g, t.b)) + _nv_max(t.r, _nv_max(t.g, t.b)))) * 0.5);vec3 t2 = vec3(_nv_min((_nv_max((lum - 0.75), 0.0) * 4.0), 1.0));t2 *= t2;t2 = _nv_max((1.0 - (((1.0 - t2)) * ((1.0 - t1)))), 0.0);t2 = (t1 + (realces * ((t2 - t1))));if ((quanto < 0.0)) {
+t2 = (6.0 - (t2 * 5.0));t2 = (emLog ? (t0 + (((t2 - 1.0)) * 0.2)) : (t2 * t0));t0 = ((-quanto * ((t2 - t0))) + t0);} else {
+t2 = (emLog ? (t0 + (((t2 - 1.0)) * 0.2)) : (t2 * t0));t0 = ((quanto * ((t2 - t0))) + t0);}return (emLog ? t0 : linSrgb(t0));}float hibrida(float x0, float g) {
+float x = _nv_max(x0, 0.000001);float oog = (1.0 / g);float r = (_nv_max((1.0 - g), 0.0) * 0.9);float oomr = (1.0 / ((1.0 - r))), ormo = (1.0 / ((r - 1.0)));float t1 = pow(x, oog);float m = _nv_clamp(x, 0.0, 1.0);if ((g > 1.0)) {
+float t3 = ((((1.0 - pow(_nv_max((1.0 - x), 0.0), g)) + t1)) * 0.5);return ((m * ((t1 - t3))) + t3);} else if ((g < 1.0)) {
+float t3 = ((((1.0 - pow(_nv_max((1.0 - x), 0.0), g)) + t1)) * 0.5);t3 *= _nv_clamp((((x - 1.0)) * ormo), 0.0, 1.0);float t2 = _nv_clamp((((x - r)) * oomr), 0.0, 1.0);return ((x >= 1.0) ? t1 : (t3 + (t2 * t1)));}return x;}float stucon2(float m) {
+float toe = _nv_clamp((m * 2.0), 0.0, 1.0);toe = ((toe * toe) * 0.5);float sh = _nv_clamp((1.0 - (((m - 0.5)) * 2.0)), 0.0, 1.0);sh = (0.5 - ((sh * sh) * 0.5));return _nv_clamp((toe + sh), 0.0, 1.0);}vec3 meios(vec3 t, vec3 M) {
+vec3 g = _nv_max(M, vec3(0.1));float gm = _nv_max(g.x, _nv_max(g.y, g.z));vec3 t0 = vec3(hibrida(t.r, g.r), hibrida(t.g, g.g), hibrida(t.b, g.b));vec3 t2 = vec3(hibrida(t.r, gm), hibrida(t.g, gm), hibrida(t.b, gm));vec3 t1 = _nv_clamp((((t0 - 0.8)) * 5.0), 0.0, 1.0);t1 = vec3(stucon2(t1.r), stucon2(t1.g), stucon2(t1.b));t1 = (t1 * t1);return ((t1 * ((t2 - t0))) + t0);}vec3 matiz(vec3 t, float rot) {
+float y = (((0.2126 * t.r) + (0.7152 * t.g)) + (0.0722 * t.b));float u = (((-0.09991 * t.r) - (0.33609 * t.g)) + (0.436 * t.b));float v = (((0.615 * t.r) - (0.55861 * t.g)) - (0.05639 * t.b));float h = (((atan(-u, v) / 3.14159265358979) * 0.5) - 0.0361);if ((h < 0.0)) h += 1.0;float s = sqrt(((u * u) + (v * v)));h = fract((h + rot));if ((h >= 0.5)) h -= 1.0;h = (((h + 0.0361)) * 2.0);float vv = (cos((3.14159265358979 * h)) * s);float uu = (-sin((3.14159265358979 * h)) * s);return vec3((y + (1.28033 * vv)), ((y - (0.21482 * uu)) - (0.38059 * vv)), (y + (2.12798 * uu)));}float curva(int linha, int c, float x0, float fim, float incl) {
+float x = _nv_max(x0, 0.0);if ((x >= 1.0)) return ((((x - 1.0)) * incl) + fim);float p = ((((x + (0.25 / 1024.0))) * 4096.0) - 0.5);float i0 = floor(p);float f = (_nv_round((((p - i0)) * 256.0)) / 256.0);int a = _nv_clamp(int(i0), 0, 4095), b = _nv_clamp((int(i0) + 1), 0, 4095);return ((ehNovaSample(curvas.texture, ((((vec2(ivec2(a, linha)) + 0.5)) / _nv_max(curvas.size, vec2(1.0)))))[c] * ((1.0 - f))) + (ehNovaSample(curvas.texture, ((((vec2(ivec2(b, linha)) + 0.5)) / _nv_max(curvas.size, vec2(1.0)))))[c] * f));}vec3 curvas2(vec3 t, int linha, vec3 fim, vec3 incl) {
+return vec3(curva(linha, 0, t.r, fim.r, incl.r), curva(linha, 1, t.g, fim.g, incl.g), curva(linha, 2, t.b, fim.b, incl.b));}bool temTom() {
+return ((((((((((((((((((((tom0 != 0.0) || (tom1 != 0.0)) || (tom2 != 0.0)) || (tom3 != 0.0)) || (tom4 != 0.0)) || (tom35 != 0.0)) || (tom36 != 0.0)) || (tom37 != 0.0)) || (tom38 != 0.0)) || (tom39 != 0.0)) || (tom70 != 0.0)) || (tom71 != 0.0)) || (tom72 != 0.0)) || (tom73 != 0.0)) || (tom74 != 0.0)) || (tom105 != 0.0)) || (tom106 != 0.0)) || (tom107 != 0.0)) || (tom108 != 0.0)) || (tom109 != 0.0));}vec3 rgbHsl(vec3 t) {
+float mn = _nv_min(t.r, _nv_min(t.g, t.b)), mx = _nv_max(t.r, _nv_max(t.g, t.b));if ((mx == 0.0)) return vec3(0.0);if ((mn == mx)) return vec3(0.0, 0.0, mx);vec3 h;h.z = (((mn + mx)) * 0.5);h.y = ((h.z <= 0.5) ? (((mx - mn)) / ((mx + mn))) : (((mx - mn)) / (((2.0 - mx) - mn))));float rc = (1.0 / ((((mx - mn)) * 6.0)));if ((t.r >= t.g)) {
+if ((t.g >= t.b)) h.x = (0.16666667 - (((mx - t.g)) * rc)); else if ((t.b >= t.r)) h.x = (0.83333333 - (((mx - t.r)) * rc)); else h.x = (0.83333333 + (((mx - t.b)) * rc));} else {
+if ((t.r >= t.b)) h.x = (0.16666667 + (((mx - t.r)) * rc)); else if ((t.b >= t.g)) h.x = (0.5 + (((mx - t.g)) * rc)); else h.x = (0.5 - (((mx - t.b)) * rc));}return h;}vec3 hslRgb(vec3 h) {
+h = _nv_clamp(h, 0.0, 1.0);if ((h.z == 0.0)) return vec3(0.0);if ((h.y == 0.0)) return vec3(h.z);float mx = ((h.z <= 0.5) ? (h.z + (h.z * h.y)) : ((h.z + h.y) - (h.z * h.y)));float mn = ((h.z * 2.0) - mx);float x = (h.x * 6.0), d = (mx - mn);if ((x <= 1.0)) return vec3(mx, (mn + (d * x)), mn);if ((x <= 3.0)) return ((x <= 2.0) ? vec3((mn + (d * ((2.0 - x)))), mx, mn) : vec3(mn, mx, (mn + (d * ((x - 2.0))))));if ((x <= 5.0)) return ((x <= 4.0) ? vec3(mn, (mn + (d * ((4.0 - x)))), mx) : vec3((mn + (d * ((x - 4.0)))), mn, mx));return vec3(mx, mn, (mn + (d * ((6.0 - x)))));}bool hslMatiz() {
+return ((((((((hsl0 != 0.0) || (hsl1 != 0.0)) || (hsl2 != 0.0)) || (hsl3 != 0.0)) || (hsl4 != 0.0)) || (hsl5 != 0.0)) || (hsl6 != 0.0)) || (hsl7 != 0.0));}bool hslSat() {
+return ((((((((hsl8 != 0.0) || (hsl9 != 0.0)) || (hsl10 != 0.0)) || (hsl11 != 0.0)) || (hsl12 != 0.0)) || (hsl13 != 0.0)) || (hsl14 != 0.0)) || (hsl15 != 0.0));}bool hslLum() {
+return ((((((((hsl16 != 0.0) || (hsl17 != 0.0)) || (hsl18 != 0.0)) || (hsl19 != 0.0)) || (hsl20 != 0.0)) || (hsl21 != 0.0)) || (hsl22 != 0.0)) || (hsl23 != 0.0));}vec3 hslDoColorista(vec3 entrada) {
+vec3 t0 = _nv_max(entrada, 0.0);float mx = _nv_max(_nv_max(t0.r, t0.g), t0.b);if ((mx > 1.0)) t0 *= (1.0 / mx);vec3 h = rgbHsl(t0);vec4 t4 = ehNovaSample(curvas.texture, ((((vec2(ivec2(_nv_clamp(int(floor((h.x * 1024.0))), 0, 1023), 3)) + 0.5)) / _nv_max(curvas.size, vec2(1.0)))));if (hslMatiz()) t0 = hslRgb(vec3(t4.x, h.y, h.z));if ((mx > 1.0)) t0 *= mx;float cinzaV = dot(t0, vec3(0.2126, 0.7152, 0.0722));t0 = pow(_nv_max(t0, 0.0), vec3(2.2));if (hslSat()) {
+float cinza = dot(t0, vec3(0.2126, 0.7152, 0.0722));t0 = ((_nv_max((t4.y + 1.0), 0.0) * ((t0 - cinza))) + cinza);}if (hslLum()) {
+float dist = distance(entrada, vec3(cinzaV));float aj = ((cinzaV * 0.5) + 1.0);float tp = _nv_clamp((dist - (aj * 0.04)), 0.0, 1.0);tp = _nv_clamp((tp / ((aj * 0.08))), 0.0, 1.0);t0 *= _nv_max(((tp * t4.z) + 1.0), 0.0);}return pow(_nv_max(t0, 0.0), vec3(0.454545));}float tabSatEq(int c, float u) {
+float uh = (floor((u * 4096.0)) / 4096.0), ul = (u - uh);float hi = (uh * 262912.0), lo = (ul * 262912.0), ih = floor(hi);float q = ((ih + floor(((((hi - ih)) + lo) + 0.5))) - 128.0);float i0 = floor((q / 256.0));float f = (((q - (i0 * 256.0))) / 256.0);int a = _nv_clamp(int(i0), 0, 1026), b = _nv_clamp((int(i0) + 1), 0, 1026);return ((ehNovaSample(curvas.texture, ((((vec2(ivec2(a, 4)) + 0.5)) / _nv_max(curvas.size, vec2(1.0)))))[c] * ((1.0 - f))) + (ehNovaSample(curvas.texture, ((((vec2(ivec2(b, 4)) + 0.5)) / _nv_max(curvas.size, vec2(1.0)))))[c] * f));}bool temSatEq() {
+return ((((((((((((((seq0 != 0.0) || (seq1 != 0.0)) || (seq2 != 0.0)) || (seq3 != 0.0)) || (seq4 != 0.0)) || (seq5 != 0.0)) || (seq6 != 0.0)) || (seq7 != 0.0)) || (seq8 != 0.0)) || (seq9 != 0.0)) || (seq10 != 0.0)) || (seq11 != 0.0)) || (seq12 != 0.0)) || (seq13 != 0.0));}vec3 satEq(vec3 t) {
+float luma = (((0.2126 * t.r) + (0.7152 * t.g)) + (0.0722 * t.b));float k = (tabSatEq(0, luma) * tabSatEq(1, rgbHsl(t).y));return ((k * ((t - luma))) + luma);}vec3 ombro(vec3 t, float forca) {
+float ini = ((controlResponse == 1) ? 0.1 : 0.5);float esc = _nv_max((1.0 - ini), 0.001);vec3 a = (((srgbLin(t) - ini)) * ((1.0 / esc)));vec3 b = (a * ((1.0 / ((a + 1.0)))));b = _nv_mix(b, a, vec3(lessThan(a, vec3(0.0))));a = ((forca * ((b - a))) + a);return linSrgb(((a * esc) + ini));}float chaveDoColorista(vec3 fonte) {
+vec4 a0 = ehNovaSample(curvas.texture, ((((vec2(ivec2(0, 5)) + 0.5)) / _nv_max(curvas.size, vec2(1.0))))), a1 = ehNovaSample(curvas.texture, ((((vec2(ivec2(1, 5)) + 0.5)) / _nv_max(curvas.size, vec2(1.0)))));vec3 p0 = ehNovaSample(curvas.texture, ((((vec2(ivec2(2, 5)) + 0.5)) / _nv_max(curvas.size, vec2(1.0))))).rgb, p2 = ehNovaSample(curvas.texture, ((((vec2(ivec2(3, 5)) + 0.5)) / _nv_max(curvas.size, vec2(1.0))))).rgb;vec3 p3 = ehNovaSample(curvas.texture, ((((vec2(ivec2(4, 5)) + 0.5)) / _nv_max(curvas.size, vec2(1.0))))).rgb, s0 = ehNovaSample(curvas.texture, ((((vec2(ivec2(5, 5)) + 0.5)) / _nv_max(curvas.size, vec2(1.0))))).rgb;vec3 s1 = ehNovaSample(curvas.texture, ((((vec2(ivec2(6, 5)) + 0.5)) / _nv_max(curvas.size, vec2(1.0))))).rgb;vec3 h = rgbHsl(fonte);h.x = (h.x + a0.x);h.x = (h.x - floor(h.x));vec3 b = _nv_clamp((((h - p0)) * s0), 0.0, 1.0);b = _nv_mix(b, step(p0, h), vec3(equal(s0, vec3(0.0))));vec3 c = _nv_clamp((((p3 - h)) * s1), 0.0, 1.0);c = _nv_mix(c, step(h, p3), vec3(equal(s1, vec3(0.0))));b = _nv_mix(c, b, vec3(lessThan(h, p2)));float k = ((b.x * b.y) * b.z);if ((a0.y > 0.5)) k = (1.0 - k);k = _nv_clamp(k, 0.0, 1.0);if ((a0.z > 0.5)) k = _nv_clamp(((meia(vec3(k)).x * a1.x) + a1.y), 0.0, 1.0);return k;}vec3 pele(vec3 t) {
+vec2 tam = vec2(ivec2(_nv_max(inputImg.size, vec2(1.0))));vec2 px = floor((acScreenNorm * tam));float g = (((32.0 / 1920.0)) * tam.x);float raio = _nv_max((g * 0.1), 1.0);if (!(((mod(px.x, g) < raio) || (mod(px.y, g) < raio)))) return t;vec3 h = rgbHsl(t);float hm = (1.0 - (_nv_abs((h.x - 0.068)) * ((1.0 / 0.02))));if ((hm <= 0.0)) return t;float m = (((hm * _nv_min((h.z * ((1.0 / 0.15))), 1.0)) * _nv_clamp((1.0 - (((h.z - 0.85)) * ((1.0 / 0.15)))), 0.0, 1.0)) * 0.5);if ((m <= 0.0)) return t;return ((m * ((vec3(1.0, (104.0 / 255.0), 0.0) - t))) + t);}vec3 lutDoColorista(vec3 t) {
+if ((lutTipo != 2)) return ((((lutStrength * 0.01)) * ((lutAplicar(t, false) - t))) + t);int n = lutTamanho;float fn = float(n);vec3 c = ((_nv_max(t, 0.0) * ((((fn - 1.0)) / fn))) + (1.0 / ((fn + fn))));vec3 ch = (floor((c * 4096.0)) / 4096.0), cl = (c - ch);vec3 hi = (ch * ((fn * 256.0))), lo = (cl * ((fn * 256.0))), ih = floor(hi);vec3 q = _nv_clamp(((ih + _nv_round((((hi - ih)) + lo))) - 128.0), 0.0, (((fn - 1.0)) * 256.0));vec3 i0 = _nv_min(floor((q / 256.0)), vec3((fn - 2.0)));vec3 f = (((q - (i0 * 256.0))) / 256.0);ivec3 i = ivec3(i0);vec3 c00 = _nv_mix(acLutCanto(lut.texture, i), acLutCanto(lut.texture, (i + ivec3(1, 0, 0))), f.x);vec3 c10 = _nv_mix(acLutCanto(lut.texture, (i + ivec3(0, 1, 0))), acLutCanto(lut.texture, (i + ivec3(1, 1, 0))), f.x);vec3 c01 = _nv_mix(acLutCanto(lut.texture, (i + ivec3(0, 0, 1))), acLutCanto(lut.texture, (i + ivec3(1, 0, 1))), f.x);vec3 c11 = _nv_mix(acLutCanto(lut.texture, (i + ivec3(0, 1, 1))), acLutCanto(lut.texture, (i + ivec3(1, 1, 1))), f.x);vec3 b = _nv_mix(_nv_mix(c00, c10, f.y), _nv_mix(c01, c11, f.y), f.z);return ((((lutStrength * 0.01)) * ((b - t))) + t);}void ehNovaMain() {
+vec4 cor = ehNovaSample(inputImg.texture, acScreenNorm);if ((cor.a <= 0.0)) {
+fragColor = vec4(0.0);return;}vec3 x = meia((floor(((_nv_clamp((cor.rgb / cor.a), 0.0, 1.0) * 255.0) + 0.5)) / 255.0));vec3 t = x;if ((((clarity != 0.0) || (shadowRegions != 0.0)) || (highlightRegions != 0.0))) t = ehNovaSample(regioes.texture, ((((vec2(ivec2((acScreenNorm * vec2(ivec2(_nv_max(regioes.size, vec2(1.0))))))) + 0.5)) / _nv_max(regioes.size, vec2(1.0))))).rgb;if ((highlightBoost != 0.0)) t = meia(realce(t, (highlightBoost * 0.01)));if ((controlResponse == 1)) {
+if ((((exposure != 0.0) || (temperature != 0.0)) || (tint != 0.0))) t = meia(tempTintLog(t, temperature, tint, exposure));} else {
+if ((exposure != 0.0)) t = meia((t * exp2((exposure / 2.2))));if (((temperature != 0.0) || (tint != 0.0))) t = meia(tempTint(t, temperature, tint));}if ((vignette != 0.0)) t = meia(vinheta(t, (vignette * 0.01)));vec3 S = vec3(shadowsR, shadowsG, shadowsB), H = vec3(highlightsR, highlightsG, highlightsB);if (((S != vec3(1.0)) || (H != vec3(1.0)))) {
+vec3 l = (S - 1.0);t = meia(((((t * ((1.0 - l))) + l)) * H));}vec3 Mi = vec3(midtonesR, midtonesG, midtonesB);if ((Mi != vec3(1.0))) t = meia(meios(t, Mi));if (((hslMatiz() || hslSat()) || hslLum())) t = meia(hslDoColorista(t));if ((hue != 0.0)) t = meia(matiz(t, (hue / 360.0)));if ((saturation != 0.0)) {
+float l = (((0.2126 * t.r) + (0.7152 * t.g)) + (0.0722 * t.b));t = meia((((((saturation * 0.01) + 1.0)) * ((t - l))) + l));}if ((contrast != 0.0)) t = meia(curvas2(t, 0, vec3(1.0), ehNovaSample(curvas.texture, ((((vec2(ivec2(0, 2)) + 0.5)) / _nv_max(curvas.size, vec2(1.0))))).rgb));if (temTom()) t = meia(curvas2(t, 1, ehNovaSample(curvas.texture, ((((vec2(ivec2(1, 2)) + 0.5)) / _nv_max(curvas.size, vec2(1.0))))).rgb, ehNovaSample(curvas.texture, ((((vec2(ivec2(2, 2)) + 0.5)) / _nv_max(curvas.size, vec2(1.0))))).rgb));if ((highlightRolloff != 0.0)) t = meia(ombro(t, (highlightRolloff * 0.01)));if (temSatEq()) t = meia(satEq(t));if (((lutTipo != 0) && (lutStrength > 0.0))) t = meia(lutDoColorista(t));if (showSkin) t = meia(pele(t));float alfa = cor.a;if ((keyMode > 0)) {
+ivec2 tamChave = ivec2(_nv_max(chaveBorrada.size, vec2(1.0)));float m = (((key17 != 0.0) && (tamChave.x > 1)) ? ehNovaSample(chaveBorrada.texture, ((((vec2(ivec2((acScreenNorm * vec2(tamChave)))) + 0.5)) / _nv_max(chaveBorrada.size, vec2(1.0))))).r : meia(vec3(chaveDoColorista(x))).x);if ((keyMode == 1)) t = ((m * ((t - x))) + x); else if ((keyMode == 2)) alfa = (cor.a * ((floor(((_nv_clamp(m, 0.0, 1.0) * 255.0) + 0.5)) / 255.0))); else t = vec3(m);}if ((strength < 100.0)) t = ((((strength * 0.01)) * ((t - x))) + x);vec3 sai = (floor(((_nv_clamp(t, 0.0, 1.0) * 255.0) + 0.5)) / 255.0);fragColor = vec4((sai * alfa), alfa);}
+void main() {
+    
+    fragColor = vec4(0.0);
+    
+    ehNovaMain();
+    vec4 c = fragColor;
+    gl_FragColor = vec4(c.rgb * c.a, c.a);
+}
+
+  ]]></shader>
+</effect>

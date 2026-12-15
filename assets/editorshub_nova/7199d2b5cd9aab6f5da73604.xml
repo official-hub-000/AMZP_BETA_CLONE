@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<effect id="editorshub.nova.7199d2b5cd9aab6f5da73604" name="Move Along Path" desc="Positions the layer at a point partway way along the outline path of the layer immediately beneath." category="transform" tags="transform,editorshub,nova-port" thumb="editorshub_nova/thumb/thumb_movealongpath.webp" auto-transform="true">
+  <params>
+    <spinner id="progress" label="Progress" default="0.0" min="0.0" max="1.0" step="0.001" type="percent"/>
+    <spinner id="angle" label="Orientation" default="0.0" min="-1800.0" max="1800.0" step="1.0" type="angle"/>
+    <switch id="tangent" label="Tangent" default="true"/>
+    <spinner id="inset" label="Inset/Outset" default="0.0" min="-500.0" max="500.0" step="1.0"/>
+    <point id="offset" label="Offset" default="0.0,0.0" type="layer"/>
+  </params>
+  <script external="com.alightcreative.script.movealongpath"/>
+</effect>

@@ -60,15 +60,15 @@
     const/4 v0, 0x0
 
     :goto_d
-    invoke-static {v1, v0}, Lcom/nextmotion/EditorsHubFxBrowser;->access$22(Lcom/nextmotion/EditorsHubFxBrowser;Ljava/lang/String;)V
+    invoke-static {v1, v0}, Lcom/nextmotion/EditorsHubFxBrowser;->access$23(Lcom/nextmotion/EditorsHubFxBrowser;Ljava/lang/String;)V
 
     iget-object v0, p0, Lcom/nextmotion/EditorsHubFxBrowser$9;->this$0:Lcom/nextmotion/EditorsHubFxBrowser;
 
-    invoke-static {v0}, Lcom/nextmotion/EditorsHubFxBrowser;->access$23(Lcom/nextmotion/EditorsHubFxBrowser;)V
+    invoke-static {v0}, Lcom/nextmotion/EditorsHubFxBrowser;->access$24(Lcom/nextmotion/EditorsHubFxBrowser;)V
 
     iget-object v0, p0, Lcom/nextmotion/EditorsHubFxBrowser$9;->this$0:Lcom/nextmotion/EditorsHubFxBrowser;
 
-    invoke-static {v0}, Lcom/nextmotion/EditorsHubFxBrowser;->access$18(Lcom/nextmotion/EditorsHubFxBrowser;)V
+    invoke-static {v0}, Lcom/nextmotion/EditorsHubFxBrowser;->access$19(Lcom/nextmotion/EditorsHubFxBrowser;)V
 
     return-void
 

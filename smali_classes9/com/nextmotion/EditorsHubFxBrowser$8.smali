@@ -45,11 +45,11 @@
     .line 73
     iget-object v0, p0, Lcom/nextmotion/EditorsHubFxBrowser$8;->this$0:Lcom/nextmotion/EditorsHubFxBrowser;
 
-    invoke-static {v0}, Lcom/nextmotion/EditorsHubFxBrowser;->access$20(Lcom/nextmotion/EditorsHubFxBrowser;)V
+    invoke-static {v0}, Lcom/nextmotion/EditorsHubFxBrowser;->access$21(Lcom/nextmotion/EditorsHubFxBrowser;)V
 
     iget-object v0, p0, Lcom/nextmotion/EditorsHubFxBrowser$8;->this$0:Lcom/nextmotion/EditorsHubFxBrowser;
 
-    invoke-static {v0}, Lcom/nextmotion/EditorsHubFxBrowser;->access$21(Lcom/nextmotion/EditorsHubFxBrowser;)Landroid/widget/GridView;
+    invoke-static {v0}, Lcom/nextmotion/EditorsHubFxBrowser;->access$22(Lcom/nextmotion/EditorsHubFxBrowser;)Landroid/widget/GridView;
 
     move-result-object v0
 
@@ -59,7 +59,7 @@
 
     iget-object v1, p0, Lcom/nextmotion/EditorsHubFxBrowser$8;->this$0:Lcom/nextmotion/EditorsHubFxBrowser;
 
-    invoke-static {v1}, Lcom/nextmotion/EditorsHubFxBrowser;->access$12(Lcom/nextmotion/EditorsHubFxBrowser;)Landroid/app/Dialog;
+    invoke-static {v1}, Lcom/nextmotion/EditorsHubFxBrowser;->access$13(Lcom/nextmotion/EditorsHubFxBrowser;)Landroid/app/Dialog;
 
     move-result-object v1
 

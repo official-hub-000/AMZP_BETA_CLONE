@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<effect id="editorshub.nova.7426f2e6772994be4236866f" name="Firework (CapCut)" desc="Radial colored bursts." category="other" tags="capcut,vfx,firework,fogos,explosao,festa,utility,editorshub,nova-port">
+  <params>
+    <texture id="inputImg" srcType="content"/>
+    <slider id="rate" label="Explosões/seg" default="0.5" min="0.1" max="3.0" step="0.05"/>
+    <slider id="size" label="Size" default="0.3" min="0.1" max="0.8" step="0.01"/>
+  </params>
+  <shader type="fragment" precision="high"><![CDATA[
+#define NV_LEVE 1
+
+vec4 ehNovaSample(sampler2D s, highp vec2 st) {
+    vec4 c = texture2DCv(s, st);
+    return c.a > 0.00001 ? vec4(c.rgb / c.a, c.a) : vec4(0.0);
+}
+vec4 ehNovaSample(sampler2D s, highp vec3 uvw) {
+    vec3 c = clamp(uvw, 0.0, 1.0) * 15.0;
+    float b0 = floor(c.b);
+    float b1 = min(b0 + 1.0, 15.0);
+    vec2 uv0 = vec2((b0 * 16.0 + c.r + 0.5) / 256.0, (c.g + 0.5) / 16.0);
+    vec2 uv1 = vec2((b1 * 16.0 + c.r + 0.5) / 256.0, (c.g + 0.5) / 16.0);
+    return mix(ehNovaSample(s, uv0), ehNovaSample(s, uv1), c.b - b0);
+}
+
+#define acResolution max(acPreviewSize, vec2(1.0))
+
+#define acAspect (acPreviewSize.x / max(acPreviewSize.y, 1.0))
+
+vec4 fragColor;
+
+float hash(vec2 p) { return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453); }
+
+void ehNovaMain() {
+    vec2 uv = acScreenNorm * vec2(acAspect, 1.0);
+    vec4 src = ehNovaSample(inputImg.texture, acScreenNorm);
+    vec3 col = src.rgb;
+
+    for (int i = 0; i < 3; i++) {
+        float fi = float(i);
+        float tseg = fract(acTime * rate + fi * 0.33);
+        float id = floor(acTime * rate + fi * 0.33);
+        vec2 center = vec2(hash(vec2(id, fi)), hash(vec2(id, fi + 7.0))) * vec2(acAspect, 1.0);
+        float age = tseg;
+        vec3 fire = vec3(hash(vec2(id, 11.0 + fi)), hash(vec2(id, 23.0 + fi)), hash(vec2(id, 31.0 + fi))) * 0.7 + 0.3;
+
+        for (int p = 0; p < 24; p++) {
+            float a = float(p) / 24.0 * 6.283 + hash(vec2(id, float(p))) * 0.3;
+            float r = age * size;
+            vec2 pos = center + vec2(cos(a), sin(a)) * r;
+            pos.y -= age * age * 0.4;
+            float d = distance(uv, pos);
+            col += fire * smoothstep(0.012, 0.0, d) * (1.0 - age) * 1.5;
+        }
+    }
+    fragColor = vec4(col, src.a);
+}
+
+    
+void main() {
+    
+    fragColor = vec4(0.0);
+    
+    ehNovaMain();
+    vec4 c = fragColor;
+    gl_FragColor = vec4(c.rgb * c.a, c.a);
+}
+
+  ]]></shader>
+</effect>

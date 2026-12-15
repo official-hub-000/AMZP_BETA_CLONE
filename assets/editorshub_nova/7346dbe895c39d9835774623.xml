@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<effect id="editorshub.nova.7346dbe895c39d9835774623" name="Stroke Taper" desc="Tapers the strokes of a freehand drawing layer." category="stylize" tags="drawing,stroke,vector,drawing,editorshub,nova-port">
+  <params>
+    <texture id="inputImg" srcType="content"/>
+    <spinner id="start" label="Start" default="0.0" min="0.0" max="1.0" step="0.001" type="percent"/>
+    <spinner id="end" label="End" default="1.0" min="0.0" max="1.0" step="0.001" type="percent"/>
+    <spinner id="squeeze" label="Squeeze" default="0.0" min="0.0" max="100.0" step="0.1"/>
+  </params>
+  <shader type="fragment" precision="high"><![CDATA[
+void main() {
+    gl_FragColor = texture2DCv(inputImg.texture, acScreenNorm);
+}
+  ]]></shader>
+</effect>

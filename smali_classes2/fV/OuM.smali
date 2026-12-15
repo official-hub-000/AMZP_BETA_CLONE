@@ -464,55 +464,10 @@
 
     if-eqz v7, :cond_9
 
-    packed-switch v13, :pswitch_data_0
+    invoke-static {v13}, Lcom/nextmotion/EditorsHubNovaEffects;->activeTexEnum(I)I
 
-    new-instance v1, Ljava/lang/RuntimeException;
+    move-result v7
 
-    const-string v2, "Too many textures"
-
-    invoke-direct {v1, v2}, Ljava/lang/RuntimeException;-><init>(Ljava/lang/String;)V
-
-    throw v1
-
-    :pswitch_0
-    const v7, 0x84c7
-
-    goto :goto_1
-
-    :pswitch_1
-    const v7, 0x84c6
-
-    goto :goto_1
-
-    :pswitch_2
-    const v7, 0x84c5
-
-    goto :goto_1
-
-    :pswitch_3
-    const v7, 0x84c4
-
-    goto :goto_1
-
-    :pswitch_4
-    const v7, 0x84c3
-
-    goto :goto_1
-
-    :pswitch_5
-    const v7, 0x84c2
-
-    goto :goto_1
-
-    :pswitch_6
-    const v7, 0x84c1
-
-    goto :goto_1
-
-    :pswitch_7
-    const v7, 0x84c0
-
-    :goto_1
     invoke-static {v7}, Landroid/opengl/GLES20;->glActiveTexture(I)V
 
     invoke-static {}, LfV/F;->j()V
@@ -565,7 +520,7 @@
 
     invoke-static {v11}, Lkotlin/jvm/internal/Intrinsics;->checkNotNull(Ljava/lang/Object;)V
 
-    invoke-virtual {v10, v11}, Landroid/net/Uri$Builder;->appendPath(Ljava/lang/String;)Landroid/net/Uri$Builder;
+    invoke-virtual {v10, v11}, Landroid/net/Uri$Builder;->appendEncodedPath(Ljava/lang/String;)Landroid/net/Uri$Builder;
 
     move-result-object v10
 
@@ -696,7 +651,11 @@
 
     move-result v7
 
-    invoke-static {v7, v13}, Landroid/opengl/GLES20;->glUniform1i(II)V
+    invoke-static {v13}, Lcom/nextmotion/EditorsHubNovaEffects;->activeTexUnit(I)I
+
+    move-result v11
+
+    invoke-static {v7, v11}, Landroid/opengl/GLES20;->glUniform1i(II)V
 
     invoke-static {}, LfV/F;->j()V
 
@@ -1829,16 +1788,4 @@
     invoke-static {}, LfV/F;->j()V
 
     return-void
-
-    :pswitch_data_0
-    .packed-switch 0x0
-        :pswitch_7
-        :pswitch_6
-        :pswitch_5
-        :pswitch_4
-        :pswitch_3
-        :pswitch_2
-        :pswitch_1
-        :pswitch_0
-    .end packed-switch
 .end method

@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<effect id="editorshub.nova.5155d5e60d832a7582673c4c" name="Inner Blur+" desc="Blurs the opaque parts of the layer without blurring the opacity." category="blur" tags="blur,raster,blur,editorshub,nova-port">
+  <params>
+    <switch id="mode" label="Comp Mode" default="false"/>
+    <spinner id="strength" label="Strength" default="0.0" min="0.0" max="2.0" step="0.005"/>
+    <spinner id="fill" label="Comp Fill" default="0.0" min="0.0" max="1.0" step="0.01" type="percent"/>
+    <slider id="iter" label="Iterations" default="2.0" min="1.0" max="6.0" step="1.0" type="integer"/>
+    <tip text="More iterations give better quality, but slower preview performance. We recommend 2 iterations."/>
+    <texture id="inputImg" srcType="content"/>
+    <texture id="hblur" srcType="buffer"/>
+    <texture id="comp" srcType="comp"/>
+  </params>
+  <passes>
+    <pass target="hblur"/>
+    <pass/>
+  </passes>
+  <iterations param="iter"/>
+  <shader type="fragment" precision="high"><![CDATA[
+#define NV_LEVE 1
+
+void main() {
+            vec4 baseColor = texture2DCv(inputImg.texture,acScreenNorm.st);
+            vec4 compColor =  texture2DCv(hblur.texture, acScreenNorm.st);
+            gl_FragColor = vec4(compColor.rgb / compColor.a,1.) * baseColor.a;
+        }
+
+  ]]></shader>
+</effect>

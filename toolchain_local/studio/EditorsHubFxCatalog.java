@@ -13,6 +13,13 @@ public final class EditorsHubFxCatalog {
         for(int i=0;i<name.length();i++){char c=name.charAt(i);if(!((c>='a'&&c<='z')||(c>='0'&&c<='9')||c=='_'))return null;}
         return "effects/thumb/amzp_"+name+".webp";
     }
+    public static String previewPath(String asset,String bundledThumb){
+        if(bundledThumb!=null&&bundledThumb.startsWith("editorshub_nova/thumb/")&&bundledThumb.endsWith(".webp")&&!bundledThumb.contains("..")){
+            String sub=bundledThumb.substring(22,bundledThumb.length()-5);
+            if(sub.length()>0&&sub.indexOf('/')<0)return bundledThumb;
+        }
+        return previewPath(asset);
+    }
     public static ArrayList<Integer> matches(String[] labels,String[] groups,String[] providers,String[] paths,boolean[] presets,java.util.Set<String> favorites,String query,String category,String provider){
         if(labels.length!=groups.length||labels.length!=providers.length||labels.length!=paths.length||labels.length!=presets.length)throw new IllegalArgumentException("Catalogue metadata length mismatch");
         ArrayList<Integer> found=new ArrayList<Integer>();String q=query==null?"":query.trim().toLowerCase(Locale.ROOT);

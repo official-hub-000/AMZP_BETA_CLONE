@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<effect id="editorshub.nova.8065df42b0f751fbc17262ea" name="Text Spacing" desc="Adjusts the spacing between individual letters or between lines of text in a text layer." category="text" tags="text,membersOnly,text,editorshub,nova-port" thumb="editorshub_nova/thumb/thumb_textspacing.webp">
+  <params>
+    <texture id="inputImg" srcType="content"/>
+    <spinner id="letterspacing" label="Letter Spacing" default="0.0" min="-10.0" max="10.0" step="0.01" type="percent"/>
+    <spinner id="linespacing" label="Line Spacing" default="1.0" min="0.0" max="9.999" step="0.001" type="percent"/>
+  </params>
+  <shader type="fragment" precision="high"><![CDATA[
+void main() {
+    gl_FragColor = texture2DCv(inputImg.texture, acScreenNorm);
+}
+  ]]></shader>
+</effect>

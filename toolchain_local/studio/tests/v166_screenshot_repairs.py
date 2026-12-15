@@ -43,8 +43,8 @@ need('already in the toolkit' in src('EditorsHubToolRoutes'),'defensive self-rou
 for path in ['smali_classes9/com/nextmotion/ueeax.smali','smali_classes9/com/nextmotion/EditorsHubNativeBridge.smali','smali_classes7/com/alightcreative/app/motion/activities/edit/widgets/TimelineLayoutManager.smali']:
  need((r/path).read_bytes()==subprocess.check_output(['git','show','cad737e78:'+path],cwd=r),'native model/routing/time math untouched: '+path)
 # v175 intentionally added native-ABI effect assets and two engine/route hooks.
-# v177 permits exactly one new import-only shader asset; existing engine/media/resources remain byte-preserved.
-need(not subprocess.check_output(['git','diff','976c64c78','--','res','assets','smali','smali_classes2','smali_classes3','smali_classes4','smali_classes5','smali_classes6','smali_classes7','smali_classes8','smali_classes10','lib',':(exclude)assets/editorshub_imports/node-tint-v1.xml'],cwd=r),'all original v175 engine/resources/media libraries unchanged; exactly the Node Tint asset is excepted')
+# v177 permits the Node Tint asset; v178 expands editorshub_nova to the full catalogue and upgrades fV/OuM.smali.
+need(not subprocess.check_output(['git','diff','976c64c78','--','res','assets','smali','smali_classes2','smali_classes3','smali_classes4','smali_classes5','smali_classes6','smali_classes7','smali_classes8','smali_classes10','lib',':(exclude)assets/editorshub_imports/node-tint-v1.xml',':(exclude)assets/editorshub_nova',':(exclude)smali_classes2/fV/OuM.smali'],cwd=r),'all original v175 engine/resources/media libraries unchanged except reviewed v177/v178 Nova hooks')
 for family in ['EditorsHubPhotoActivity','EditorsHubLayerActivity','EditorsHubAudioActivity','EditorsHubAudioSessionActivity','EditorsHubDiagnostics']:
  need(not (s/(family+'.java')).exists(),'rolled-back workspace/recorder not restored: '+family)
 print(f'PASS: {checks} screenshot-repair source/layering/glass/native-preservation contracts; not Android runtime/pixel tests.')

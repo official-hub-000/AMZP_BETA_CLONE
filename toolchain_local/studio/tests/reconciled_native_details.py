@@ -40,6 +40,8 @@ allowed['smali_classes9/com/nextmotion/FxPack.smali']={'private static show(Land
 # stable-ID lookup. All other legacy method bodies stay under the old guard.
 allowed['smali_classes10/com/goldmotion/labs/GmLabsPage.smali'].add('public static studioRoute(Landroid/app/Activity;Ljava/lang/String;)V')
 allowed['smali_classes7/com/alightcreative/app/motion/scene/visualeffect/VisualEffectKt.smali']={'public static final visualEffectById(Ljava/lang/String;)Lcom/alightcreative/app/motion/scene/visualeffect/VisualEffect;'}
+# v178: VisualEffectShader.render (fV/OuM) adds >8 texture-unit binding and nested asset path lookup for Nova effects.
+allowed['smali_classes2/fV/OuM.smali']={'public final render(LfV/vh;LfV/s;LFKt/Sq;LfV/eEN;Lcom/alightcreative/app/motion/scene/Rectangle;Lcom/alightcreative/app/motion/scene/Transform;Lcom/alightcreative/app/motion/scene/Transform;Lcom/alightcreative/app/motion/scene/Vector2D;Lcom/alightcreative/app/motion/scene/Vector2D;Lcom/alightcreative/app/motion/scene/Vector2D;ILjava/util/Map;Ljava/util/Map;LfV/s;ZLandroid/graphics/Matrix;)V'}
 changed=subprocess.check_output(['git','diff','--name-only',BASE],cwd=ROOT,text=True).splitlines()
 for name in changed:
  if not name.endswith('.smali') or '/EditorsHub' in name:continue
@@ -51,7 +53,7 @@ for name in changed:
 # Scope: SDK/advertising and renderer/mesh/model data paths must not change.
 for name in changed:
  if not name.endswith('.smali') or '/EditorsHub' in name:continue
- check(any('/'+part+'/' in name for part in ['com/alightcreative','com/nextmotion','com/amzp','com/goldmotion']), 'non-first-party change: '+name)
+ check(name=='smali_classes2/fV/OuM.smali' or any('/'+part+'/' in name for part in ['com/alightcreative','com/nextmotion','com/amzp','com/goldmotion']), 'non-first-party change: '+name)
  check(not re.search(r'/Gm(?:LabsView|Object|Mesh|Material|TimelineView|GraphView)\b',name),'renderer/model class changed: '+name)
 A='{http://schemas.android.com/apk/res/android}';P='{http://schemas.android.com/apk/res-auto}'
 for name in changed:

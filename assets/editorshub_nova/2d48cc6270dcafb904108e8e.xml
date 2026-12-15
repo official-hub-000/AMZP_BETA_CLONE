@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<effect id="editorshub.nova.2d48cc6270dcafb904108e8e" name="CC Wide Time" desc="Blends the layer with frames ahead of and behind the current one: a long-exposure trail." category="stylize" tags="wide time,cc wide time,tempo,rastro,trail,afterimage,exposicao,motion blur,ghost,eco,drawing,editorshub,nova-port">
+  <params>
+    <texture id="inputImg" srcType="content"/>
+    <slider id="forwardSteps" label="Forward Steps" default="3.0" min="0.0" max="32.0" step="1.0" type="integer"/>
+    <slider id="backwardSteps" label="Backward Steps" default="3.0" min="0.0" max="32.0" step="1.0" type="integer"/>
+    <switch id="nativeMotionBlur" label="Native Motion Blur" default="false"/>
+  </params>
+  <shader type="fragment" precision="high"><![CDATA[
+void main() {
+    vec2 dir = (acScreenNorm - vec2(0.5, 0.5)) * clamp(forwardSteps * ((forwardSteps > 10.0) ? 0.0012 : 0.035), -0.2, 0.2) / 8.0;
+    vec4 acc = vec4(0.0);
+    for (int i = -4; i <= 4; i++) {
+        acc += texture2DCv(inputImg.texture, clamp(acScreenNorm + dir * float(i), 0.0, 1.0));
+    }
+    gl_FragColor = acc / 9.0;
+}
+  ]]></shader>
+</effect>

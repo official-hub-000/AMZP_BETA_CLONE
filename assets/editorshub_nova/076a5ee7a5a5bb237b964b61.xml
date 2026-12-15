@@ -1,0 +1,236 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<effect id="editorshub.nova.076a5ee7a5a5bb237b964b61" name="Pro Lens Flare" desc="High-quality procedural lens flare with customizable streaks, ghosts, and starbursts." category="procedural" tags="procedural,lens,flare,light,cinematic,procedural,editorshub,nova-port" thumb="editorshub_nova/thumb/thumb_prolensflare.webp">
+  <params>
+    <texture id="inputImg" srcType="content"/>
+    <section text="Light Source"/>
+    <spinner id="posX" label="Light X" default="0.26" min="0.0" max="1.0" step="0.01"/>
+    <spinner id="posY" label="Light Y" default="0.79" min="0.0" max="1.0" step="0.01"/>
+    <spinner id="intensity" label="Intensity" default="1.55" min="0.0" max="5.0" step="0.01"/>
+    <spinner id="flareHue" label="Color Hue" default="0.6" min="0.0" max="1.0" step="0.01"/>
+    <section text="Components"/>
+    <spinner id="flareType" label="Flare Type" default="3.0" min="0.0" max="3.0" step="1.0"/>
+    <spinner id="glowSize" label="Glow Size" default="1.81" min="0.1" max="5.0" step="0.01"/>
+    <spinner id="ghostStr" label="Ghost Strength" default="0.72" min="0.0" max="2.0" step="0.01"/>
+    <spinner id="streakStr" label="Streak Strength" default="0.78" min="0.0" max="2.0" step="0.01"/>
+    <spinner id="starburstStr" label="Starburst Strength" default="0.0" min="0.0" max="2.0" step="0.01"/>
+  </params>
+  <shader type="fragment" precision="high"><![CDATA[
+#define NV_LEVE 1
+
+int _nv_min(int a, int b) { return a < b ? a : b; }
+ivec2 _nv_min(ivec2 a, ivec2 b) { return ivec2(a.x < b.x ? a.x : b.x, a.y < b.y ? a.y : b.y); }
+ivec2 _nv_min(ivec2 a, int b) { return ivec2(a.x < b ? a.x : b, a.y < b ? a.y : b); }
+ivec3 _nv_min(ivec3 a, ivec3 b) { return ivec3(a.x < b.x ? a.x : b.x, a.y < b.y ? a.y : b.y, a.z < b.z ? a.z : b.z); }
+ivec3 _nv_min(ivec3 a, int b) { return ivec3(a.x < b ? a.x : b, a.y < b ? a.y : b, a.z < b ? a.z : b); }
+ivec4 _nv_min(ivec4 a, ivec4 b) { return ivec4(a.x < b.x ? a.x : b.x, a.y < b.y ? a.y : b.y, a.z < b.z ? a.z : b.z, a.w < b.w ? a.w : b.w); }
+ivec4 _nv_min(ivec4 a, int b) { return ivec4(a.x < b ? a.x : b, a.y < b ? a.y : b, a.z < b ? a.z : b, a.w < b ? a.w : b); }
+float _nv_min(float a, float b) { return min(a, b); }
+vec2 _nv_min(vec2 a, vec2 b) { return min(a, b); }
+vec2 _nv_min(vec2 a, float b) { return min(a, b); }
+vec3 _nv_min(vec3 a, vec3 b) { return min(a, b); }
+vec3 _nv_min(vec3 a, float b) { return min(a, b); }
+vec4 _nv_min(vec4 a, vec4 b) { return min(a, b); }
+vec4 _nv_min(vec4 a, float b) { return min(a, b); }
+
+int _nv_max(int a, int b) { return a > b ? a : b; }
+ivec2 _nv_max(ivec2 a, ivec2 b) { return ivec2(a.x > b.x ? a.x : b.x, a.y > b.y ? a.y : b.y); }
+ivec2 _nv_max(ivec2 a, int b) { return ivec2(a.x > b ? a.x : b, a.y > b ? a.y : b); }
+ivec3 _nv_max(ivec3 a, ivec3 b) { return ivec3(a.x > b.x ? a.x : b.x, a.y > b.y ? a.y : b.y, a.z > b.z ? a.z : b.z); }
+ivec3 _nv_max(ivec3 a, int b) { return ivec3(a.x > b ? a.x : b, a.y > b ? a.y : b, a.z > b ? a.z : b); }
+ivec4 _nv_max(ivec4 a, ivec4 b) { return ivec4(a.x > b.x ? a.x : b.x, a.y > b.y ? a.y : b.y, a.z > b.z ? a.z : b.z, a.w > b.w ? a.w : b.w); }
+ivec4 _nv_max(ivec4 a, int b) { return ivec4(a.x > b ? a.x : b, a.y > b ? a.y : b, a.z > b ? a.z : b, a.w > b ? a.w : b); }
+float _nv_max(float a, float b) { return max(a, b); }
+vec2 _nv_max(vec2 a, vec2 b) { return max(a, b); }
+vec2 _nv_max(vec2 a, float b) { return max(a, b); }
+vec3 _nv_max(vec3 a, vec3 b) { return max(a, b); }
+vec3 _nv_max(vec3 a, float b) { return max(a, b); }
+vec4 _nv_max(vec4 a, vec4 b) { return max(a, b); }
+vec4 _nv_max(vec4 a, float b) { return max(a, b); }
+
+int _nv_clamp(int x, int lo, int hi) { return x < lo ? lo : (x > hi ? hi : x); }
+ivec2 _nv_clamp(ivec2 x, ivec2 lo, ivec2 hi) { return _nv_min(_nv_max(x, lo), hi); }
+ivec2 _nv_clamp(ivec2 x, int lo, int hi) { return _nv_min(_nv_max(x, lo), hi); }
+ivec3 _nv_clamp(ivec3 x, ivec3 lo, ivec3 hi) { return _nv_min(_nv_max(x, lo), hi); }
+ivec3 _nv_clamp(ivec3 x, int lo, int hi) { return _nv_min(_nv_max(x, lo), hi); }
+ivec4 _nv_clamp(ivec4 x, ivec4 lo, ivec4 hi) { return _nv_min(_nv_max(x, lo), hi); }
+ivec4 _nv_clamp(ivec4 x, int lo, int hi) { return _nv_min(_nv_max(x, lo), hi); }
+float _nv_clamp(float x, float lo, float hi) { return clamp(x, lo, hi); }
+vec2 _nv_clamp(vec2 x, vec2 lo, vec2 hi) { return clamp(x, lo, hi); }
+vec2 _nv_clamp(vec2 x, float lo, float hi) { return clamp(x, lo, hi); }
+vec3 _nv_clamp(vec3 x, vec3 lo, vec3 hi) { return clamp(x, lo, hi); }
+vec3 _nv_clamp(vec3 x, float lo, float hi) { return clamp(x, lo, hi); }
+vec4 _nv_clamp(vec4 x, vec4 lo, vec4 hi) { return clamp(x, lo, hi); }
+vec4 _nv_clamp(vec4 x, float lo, float hi) { return clamp(x, lo, hi); }
+
+int _nv_abs(int x) { return x < 0 ? -x : x; }
+ivec2 _nv_abs(ivec2 x) { return ivec2(_nv_abs(x.x), _nv_abs(x.y)); }
+ivec3 _nv_abs(ivec3 x) { return ivec3(_nv_abs(x.x), _nv_abs(x.y), _nv_abs(x.z)); }
+ivec4 _nv_abs(ivec4 x) { return ivec4(_nv_abs(x.x), _nv_abs(x.y), _nv_abs(x.z), _nv_abs(x.w)); }
+float _nv_abs(float x) { return abs(x); }
+vec2 _nv_abs(vec2 x) { return abs(x); }
+vec3 _nv_abs(vec3 x) { return abs(x); }
+vec4 _nv_abs(vec4 x) { return abs(x); }
+
+float _nv_mix(float a, float b, float t) { return mix(a, b, t); }
+float _nv_mix(float a, float b, bool t) { return t ? b : a; }
+int _nv_mix(int a, int b, bool t) { return t ? b : a; }
+bool _nv_mix(bool a, bool b, bool t) { return t ? b : a; }
+vec2 _nv_mix(vec2 a, vec2 b, float t) { return mix(a, b, t); }
+vec2 _nv_mix(vec2 a, vec2 b, vec2 t) { return mix(a, b, t); }
+vec2 _nv_mix(vec2 a, vec2 b, bvec2 t) { return vec2(t.x ? b.x : a.x, t.y ? b.y : a.y); }
+vec2 _nv_mix(vec2 a, vec2 b, bool t) { return t ? b : a; }
+ivec2 _nv_mix(ivec2 a, ivec2 b, bvec2 t) { return ivec2(t.x ? b.x : a.x, t.y ? b.y : a.y); }
+ivec2 _nv_mix(ivec2 a, ivec2 b, bool t) { return t ? b : a; }
+vec3 _nv_mix(vec3 a, vec3 b, float t) { return mix(a, b, t); }
+vec3 _nv_mix(vec3 a, vec3 b, vec3 t) { return mix(a, b, t); }
+vec3 _nv_mix(vec3 a, vec3 b, bvec3 t) { return vec3(t.x ? b.x : a.x, t.y ? b.y : a.y, t.z ? b.z : a.z); }
+vec3 _nv_mix(vec3 a, vec3 b, bool t) { return t ? b : a; }
+ivec3 _nv_mix(ivec3 a, ivec3 b, bvec3 t) { return ivec3(t.x ? b.x : a.x, t.y ? b.y : a.y, t.z ? b.z : a.z); }
+ivec3 _nv_mix(ivec3 a, ivec3 b, bool t) { return t ? b : a; }
+vec4 _nv_mix(vec4 a, vec4 b, float t) { return mix(a, b, t); }
+vec4 _nv_mix(vec4 a, vec4 b, vec4 t) { return mix(a, b, t); }
+vec4 _nv_mix(vec4 a, vec4 b, bvec4 t) { return vec4(t.x ? b.x : a.x, t.y ? b.y : a.y, t.z ? b.z : a.z, t.w ? b.w : a.w); }
+vec4 _nv_mix(vec4 a, vec4 b, bool t) { return t ? b : a; }
+ivec4 _nv_mix(ivec4 a, ivec4 b, bvec4 t) { return ivec4(t.x ? b.x : a.x, t.y ? b.y : a.y, t.z ? b.z : a.z, t.w ? b.w : a.w); }
+ivec4 _nv_mix(ivec4 a, ivec4 b, bool t) { return t ? b : a; }
+
+vec3 hueShift(vec3 col, float shift) {
+            vec3 P = vec3(0.55735) * dot(vec3(0.55735), col);
+            vec3 U = col - P;
+            vec3 V = cross(vec3(0.55735), U);
+            col = U * cos(shift * 6.2832) + V * sin(shift * 6.2832) + P;
+            return _nv_max(vec3(0.0), col);
+        }
+
+         
+        float hash(float n) { return fract(sin(n) * 43758.5453123); }
+
+         
+        vec3 lensFlare(vec2 uv, vec2 pos) {
+            vec2 main = uv - pos;
+            float dist = length(main);
+            float ang = atan(main.y, main.x);
+            
+            vec3 f = vec3(0.0);
+            
+             
+            vec3 colCore = hueShift(vec3(1.0, 0.9, 0.8), flareHue);
+            vec3 colStreak = hueShift(vec3(0.8, 0.5, 0.2), flareHue);
+            vec3 colGhost = hueShift(vec3(0.9, 0.8, 1.0), flareHue);
+            
+             
+            int type = int(floor(flareType + 0.5));
+            
+            float activeStreak = 0.0;
+            float activeStar = 0.0;
+            float activeGhosts = 0.0;
+            
+            if (type == 0) {
+                 
+                activeStreak = 0.0;
+                activeStar = 0.0;
+                activeGhosts = 0.0;
+            } else if (type == 1) {
+                 
+                activeStreak = 1.0;
+                activeStar = 0.0;
+                activeGhosts = 0.2;
+            } else if (type == 2) {
+                 
+                activeStreak = 0.0;
+                activeStar = 1.0;
+                activeGhosts = 0.1;
+            } else {
+                 
+                activeStreak = 0.3;
+                activeStar = 0.2;
+                activeGhosts = 1.0;
+            }
+            
+             
+            float sStr = streakStr * activeStreak;
+            float stStr = starburstStr * activeStar;
+            float gStr = ghostStr * activeGhosts;
+
+             
+            float core = 1.0 / (dist * (20.0 / glowSize) + 0.5);
+            core = pow(core, 2.0);
+            f += colCore * core * 2.0;
+            
+             
+            if (stStr > 0.01) {
+                float rays = _nv_abs(cos(ang * 3.0)) * 0.5 + _nv_abs(cos(ang * 12.0)) * 0.2;
+                rays += smoothstep(0.0, 1.0, _nv_abs(sin(ang * 100.0))) * 0.1;
+                rays *= 0.2 / (dist + 0.1);
+                f += colCore * rays * stStr;
+            }
+
+             
+            if (sStr > 0.01) {
+                float vDist = _nv_abs(main.y);
+                float streak = exp(-vDist * 40.0);
+                streak *= smoothstep(1.5, 0.1, _nv_abs(main.x));
+                f += colStreak * streak * sStr;
+            }
+
+             
+            if (gStr > 0.01) {
+                vec2 ghostVec = -pos * 0.5;
+                for (float i = 0.0; i < 5.0; i++) {
+                    float t = fract(i * 0.35 + 0.3);
+                    vec2 gPos = pos + ghostVec * (t * 4.0);
+                    float size = 0.05 + 0.15 * hash(i * 12.3);
+                    float chr = 0.02 * dist;
+                    
+                    vec3 ghostCol = vec3(0.0);
+                    float d = length(uv - gPos);
+                    
+                    ghostCol.r = smoothstep(size + chr, size - 0.01 + chr, d);
+                    ghostCol.g = smoothstep(size,       size - 0.01,       d);
+                    ghostCol.b = smoothstep(size - chr, size - 0.01 - chr, d);
+                    
+                    float hollow = smoothstep(0.0, size * 0.8, d);
+                    ghostCol *= 0.5 + 0.5 * hollow;
+                    
+                    float alpha = 0.1 * gStr * (1.0 - t * 0.5);
+                    f += ghostCol * alpha * colGhost;
+                }
+            }
+
+            return f * intensity;
+        }
+
+        void main() {
+            vec2 uv = acScreenNorm;
+            vec2 aspectVec = vec2(acLayerSize.x / acLayerSize.y, 1.0);
+            
+             
+            vec2 cUV = (uv - 0.5) * aspectVec;
+            
+             
+            vec2 lightPos = (vec2(posX, 1.0 - posY) - 0.5) * aspectVec;
+
+             
+            vec3 col = texture2DCv(inputImg.texture, uv).rgb;
+            
+             
+            vec3 flare = lensFlare(cUV, lightPos);
+            col += flare;
+
+             
+            col = col * 0.8;
+            const float a = 2.51;
+            const float b = 0.03;
+            const float c = 2.43;
+            const float d = 0.59;
+            const float e = 0.14;
+            col = _nv_clamp((col*(a*col+b))/(col*(c*col+d)+e), 0.0, 1.0);
+            
+             
+            col = pow(col, vec3(1.0/2.2));
+
+            gl_FragColor = vec4(col, 1.0);
+        }
+
+  ]]></shader>
+</effect>

@@ -1,0 +1,235 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<effect id="editorshub.nova.d9f659fdf0cb4cedbe5a465e" name="New Lensflare" desc="Lens flare port with controls matching New Lensflare UI" category="procedural" tags="lensflare, glow, glare,procedural,editorshub,nova-port" thumb="editorshub_nova/thumb/thumb_newflate.webp">
+  <params>
+    <texture id="inputImg" srcType="content"/>
+    <xyz id="position" label="Position" default="0,0,100" type="translate"/>
+    <spinner id="progressc" label="Orient X" default="1.0" min="-10.0" max="10.0" step="0.01" type="percent"/>
+    <spinner id="progressd" label="Orient Y" default="0.0" min="0.0" max="10.0" step="0.025" type="percent"/>
+    <spinner id="progresse" label="Strength" default="0.25" min="0.1" max="10.0" step="0.01" type="percent"/>
+    <spinner id="progressa" label="Reflection" default="1.8" min="0.0" max="1000.0" step="0.01" type="percent"/>
+    <spinner id="progressb" label="Luminance" default="1.0" min="0.0" max="10.0" step="0.01" type="percent"/>
+    <spinner id="alpha" label="Alpha" default="1.0" min="0.0" max="1.0" step="0.01" type="percent"/>
+    <color id="color1" label="Flare Color" default="#FF703D33" alpha="true"/>
+    <color id="color3" label="Base Color" default="#FF4C3305" alpha="true"/>
+    <color id="color4" label="Secondary Color" default="#FF3380CC" alpha="true"/>
+    <selector id="blendMode" label="Blending Mode" style="radio" default="0">
+      <choice value="0" label="NORMAL"/>
+      <choice value="1" label="MULTIPLY"/>
+      <choice value="2" label="SCREEN"/>
+    </selector>
+  </params>
+  <shader type="fragment" precision="high"><![CDATA[
+#define NV_LEVE 1
+
+int _nv_min(int a, int b) { return a < b ? a : b; }
+ivec2 _nv_min(ivec2 a, ivec2 b) { return ivec2(a.x < b.x ? a.x : b.x, a.y < b.y ? a.y : b.y); }
+ivec2 _nv_min(ivec2 a, int b) { return ivec2(a.x < b ? a.x : b, a.y < b ? a.y : b); }
+ivec3 _nv_min(ivec3 a, ivec3 b) { return ivec3(a.x < b.x ? a.x : b.x, a.y < b.y ? a.y : b.y, a.z < b.z ? a.z : b.z); }
+ivec3 _nv_min(ivec3 a, int b) { return ivec3(a.x < b ? a.x : b, a.y < b ? a.y : b, a.z < b ? a.z : b); }
+ivec4 _nv_min(ivec4 a, ivec4 b) { return ivec4(a.x < b.x ? a.x : b.x, a.y < b.y ? a.y : b.y, a.z < b.z ? a.z : b.z, a.w < b.w ? a.w : b.w); }
+ivec4 _nv_min(ivec4 a, int b) { return ivec4(a.x < b ? a.x : b, a.y < b ? a.y : b, a.z < b ? a.z : b, a.w < b ? a.w : b); }
+float _nv_min(float a, float b) { return min(a, b); }
+vec2 _nv_min(vec2 a, vec2 b) { return min(a, b); }
+vec2 _nv_min(vec2 a, float b) { return min(a, b); }
+vec3 _nv_min(vec3 a, vec3 b) { return min(a, b); }
+vec3 _nv_min(vec3 a, float b) { return min(a, b); }
+vec4 _nv_min(vec4 a, vec4 b) { return min(a, b); }
+vec4 _nv_min(vec4 a, float b) { return min(a, b); }
+
+int _nv_max(int a, int b) { return a > b ? a : b; }
+ivec2 _nv_max(ivec2 a, ivec2 b) { return ivec2(a.x > b.x ? a.x : b.x, a.y > b.y ? a.y : b.y); }
+ivec2 _nv_max(ivec2 a, int b) { return ivec2(a.x > b ? a.x : b, a.y > b ? a.y : b); }
+ivec3 _nv_max(ivec3 a, ivec3 b) { return ivec3(a.x > b.x ? a.x : b.x, a.y > b.y ? a.y : b.y, a.z > b.z ? a.z : b.z); }
+ivec3 _nv_max(ivec3 a, int b) { return ivec3(a.x > b ? a.x : b, a.y > b ? a.y : b, a.z > b ? a.z : b); }
+ivec4 _nv_max(ivec4 a, ivec4 b) { return ivec4(a.x > b.x ? a.x : b.x, a.y > b.y ? a.y : b.y, a.z > b.z ? a.z : b.z, a.w > b.w ? a.w : b.w); }
+ivec4 _nv_max(ivec4 a, int b) { return ivec4(a.x > b ? a.x : b, a.y > b ? a.y : b, a.z > b ? a.z : b, a.w > b ? a.w : b); }
+float _nv_max(float a, float b) { return max(a, b); }
+vec2 _nv_max(vec2 a, vec2 b) { return max(a, b); }
+vec2 _nv_max(vec2 a, float b) { return max(a, b); }
+vec3 _nv_max(vec3 a, vec3 b) { return max(a, b); }
+vec3 _nv_max(vec3 a, float b) { return max(a, b); }
+vec4 _nv_max(vec4 a, vec4 b) { return max(a, b); }
+vec4 _nv_max(vec4 a, float b) { return max(a, b); }
+
+int _nv_clamp(int x, int lo, int hi) { return x < lo ? lo : (x > hi ? hi : x); }
+ivec2 _nv_clamp(ivec2 x, ivec2 lo, ivec2 hi) { return _nv_min(_nv_max(x, lo), hi); }
+ivec2 _nv_clamp(ivec2 x, int lo, int hi) { return _nv_min(_nv_max(x, lo), hi); }
+ivec3 _nv_clamp(ivec3 x, ivec3 lo, ivec3 hi) { return _nv_min(_nv_max(x, lo), hi); }
+ivec3 _nv_clamp(ivec3 x, int lo, int hi) { return _nv_min(_nv_max(x, lo), hi); }
+ivec4 _nv_clamp(ivec4 x, ivec4 lo, ivec4 hi) { return _nv_min(_nv_max(x, lo), hi); }
+ivec4 _nv_clamp(ivec4 x, int lo, int hi) { return _nv_min(_nv_max(x, lo), hi); }
+float _nv_clamp(float x, float lo, float hi) { return clamp(x, lo, hi); }
+vec2 _nv_clamp(vec2 x, vec2 lo, vec2 hi) { return clamp(x, lo, hi); }
+vec2 _nv_clamp(vec2 x, float lo, float hi) { return clamp(x, lo, hi); }
+vec3 _nv_clamp(vec3 x, vec3 lo, vec3 hi) { return clamp(x, lo, hi); }
+vec3 _nv_clamp(vec3 x, float lo, float hi) { return clamp(x, lo, hi); }
+vec4 _nv_clamp(vec4 x, vec4 lo, vec4 hi) { return clamp(x, lo, hi); }
+vec4 _nv_clamp(vec4 x, float lo, float hi) { return clamp(x, lo, hi); }
+
+int _nv_abs(int x) { return x < 0 ? -x : x; }
+ivec2 _nv_abs(ivec2 x) { return ivec2(_nv_abs(x.x), _nv_abs(x.y)); }
+ivec3 _nv_abs(ivec3 x) { return ivec3(_nv_abs(x.x), _nv_abs(x.y), _nv_abs(x.z)); }
+ivec4 _nv_abs(ivec4 x) { return ivec4(_nv_abs(x.x), _nv_abs(x.y), _nv_abs(x.z), _nv_abs(x.w)); }
+float _nv_abs(float x) { return abs(x); }
+vec2 _nv_abs(vec2 x) { return abs(x); }
+vec3 _nv_abs(vec3 x) { return abs(x); }
+vec4 _nv_abs(vec4 x) { return abs(x); }
+
+float _nv_mix(float a, float b, float t) { return mix(a, b, t); }
+float _nv_mix(float a, float b, bool t) { return t ? b : a; }
+int _nv_mix(int a, int b, bool t) { return t ? b : a; }
+bool _nv_mix(bool a, bool b, bool t) { return t ? b : a; }
+vec2 _nv_mix(vec2 a, vec2 b, float t) { return mix(a, b, t); }
+vec2 _nv_mix(vec2 a, vec2 b, vec2 t) { return mix(a, b, t); }
+vec2 _nv_mix(vec2 a, vec2 b, bvec2 t) { return vec2(t.x ? b.x : a.x, t.y ? b.y : a.y); }
+vec2 _nv_mix(vec2 a, vec2 b, bool t) { return t ? b : a; }
+ivec2 _nv_mix(ivec2 a, ivec2 b, bvec2 t) { return ivec2(t.x ? b.x : a.x, t.y ? b.y : a.y); }
+ivec2 _nv_mix(ivec2 a, ivec2 b, bool t) { return t ? b : a; }
+vec3 _nv_mix(vec3 a, vec3 b, float t) { return mix(a, b, t); }
+vec3 _nv_mix(vec3 a, vec3 b, vec3 t) { return mix(a, b, t); }
+vec3 _nv_mix(vec3 a, vec3 b, bvec3 t) { return vec3(t.x ? b.x : a.x, t.y ? b.y : a.y, t.z ? b.z : a.z); }
+vec3 _nv_mix(vec3 a, vec3 b, bool t) { return t ? b : a; }
+ivec3 _nv_mix(ivec3 a, ivec3 b, bvec3 t) { return ivec3(t.x ? b.x : a.x, t.y ? b.y : a.y, t.z ? b.z : a.z); }
+ivec3 _nv_mix(ivec3 a, ivec3 b, bool t) { return t ? b : a; }
+vec4 _nv_mix(vec4 a, vec4 b, float t) { return mix(a, b, t); }
+vec4 _nv_mix(vec4 a, vec4 b, vec4 t) { return mix(a, b, t); }
+vec4 _nv_mix(vec4 a, vec4 b, bvec4 t) { return vec4(t.x ? b.x : a.x, t.y ? b.y : a.y, t.z ? b.z : a.z, t.w ? b.w : a.w); }
+vec4 _nv_mix(vec4 a, vec4 b, bool t) { return t ? b : a; }
+ivec4 _nv_mix(ivec4 a, ivec4 b, bvec4 t) { return ivec4(t.x ? b.x : a.x, t.y ? b.y : a.y, t.z ? b.z : a.z, t.w ? b.w : a.w); }
+ivec4 _nv_mix(ivec4 a, ivec4 b, bool t) { return t ? b : a; }
+
+const float PI = 3.14159265359;
+const vec3 suncolor = vec3(0.643,0.494,0.867);
+
+float getSun(vec2 uv){ return (length(uv) < 0.009) ? 1.0 : 0.0; }
+
+vec3 lensflares(vec2 uv, vec2 pos, out vec3 sunflare, out vec3 lensflare){
+    vec2 main = uv - pos;
+    vec2 uvd = uv * (length(uv));
+
+    float ang = atan(main.y, main.x);
+    float dist = length(main);
+    dist = pow(dist, 0.1);
+
+    float f0 = 1.0 / (length(uv - pos) * 25.0 + 1.0);
+    f0 = pow(f0, 2.0);
+    f0 = f0 + f0 * (sin((ang + 1.0/18.0) * 12.0) * 0.1 + dist * 0.1 + 0.8);
+
+    float f2  = _nv_max(1.0/(1.0 + 32.0*pow(length(uvd + 0.8*pos),  2.0)), 0.0) * 0.25;
+    float f22 = _nv_max(1.0/(1.0 + 32.0*pow(length(uvd + 0.85*pos), 2.0)), 0.0) * 0.23;
+    float f23 = _nv_max(1.0/(1.0 + 32.0*pow(length(uvd + 0.9*pos),  2.0)), 0.0) * 0.21;
+
+    vec2 uvx = _nv_mix(uv, uvd, -0.5);
+    float f4  = _nv_max(0.01 - pow(length(uvx + 0.4*pos),  2.4), 0.0) * 6.0;
+    float f42 = _nv_max(0.01 - pow(length(uvx + 0.45*pos), 2.4), 0.0) * 5.0;
+    float f43 = _nv_max(0.01 - pow(length(uvx + 0.5*pos),  2.4), 0.0) * 3.0;
+
+    uvx = _nv_mix(uv, uvd, -0.4);
+    float f5  = _nv_max(0.01 - pow(length(uvx + 0.2*pos),  5.5), 0.0) * 2.0;
+    float f52 = _nv_max(0.01 - pow(length(uvx + 0.4*pos),  5.5), 0.0) * 2.0;
+    float f53 = _nv_max(0.01 - pow(length(uvx + 0.6*pos),  5.5), 0.0) * 2.0;
+
+    uvx = _nv_mix(uv, uvd, -0.5);
+    float f6  = _nv_max(0.01 - pow(length(uvx - 0.3*pos), 1.6), 0.0) * 6.0;
+    float f62 = _nv_max(0.01 - pow(length(uvx - 0.325*pos),1.6), 0.0) * 3.0;
+    float f63 = _nv_max(0.01 - pow(length(uvx - 0.35*pos), 1.6), 0.0) * 5.0;
+
+    sunflare = vec3(f0);
+    lensflare = vec3(f2+f4+f5+f6, f22+f42+f52+f62, f23+f43+f53+f63);
+    return sunflare + lensflare;
+}
+
+vec3 anflares1(vec2 uv, float intensity, float stretch, float brightness){
+    uv.x *= 1.0 / _nv_max(intensity*stretch, 1e-3);
+    uv.y *= 0.5;
+    return vec3(smoothstep(0.009, 0.0, length(uv))) * brightness;
+}
+
+vec3 anflares2(vec2 uv, float threshold, float intensity, float stretch, float brightness){
+    threshold = 1.0 - threshold;
+    vec3 hdr = vec3(getSun(uv));
+    hdr = vec3(floor(threshold + pow(hdr.r, 1.0)));
+    float d = _nv_max(intensity, 1e-3);
+    float c = _nv_max(intensity * stretch, 0.0);
+    const int STEPS = 64;
+    for (int k = 0; k <= STEPS; k++){
+        float i = float(k) * (c / float(STEPS));
+        float texL = getSun(uv + vec2(i/d, 0.0));
+        float texR = getSun(uv - vec2(i/d, 0.0));
+        float w = (c > 0.0) ? (1.0 - i / c) : 0.0;
+        hdr += floor(threshold + pow(_nv_max(texL, texR), 4.0)) * _nv_max(w, 0.0);
+    }
+    return hdr * brightness;
+}
+
+vec3 applyBlend(vec3 base, vec3 over, float a, int mode){
+    vec3 outc = base;
+    if (mode == 0){  
+        outc = _nv_mix(base, over, a);
+    } else if (mode == 1){  
+        outc = _nv_mix(base, base * over, a);
+    } else if (mode == 2){  
+        vec3 screen = 1.0 - (1.0 - base) * (1.0 - over);
+        outc = _nv_mix(base, screen, a);
+    }
+    return outc;
+}
+
+void main(){
+    vec2 R = acScreenSize;
+    vec2 uv = acScreenNorm - 0.5;
+    uv.x *= R.x / _nv_max(R.y, 1.0);
+
+     
+    vec2 pos01 = _nv_clamp(vec2(position.x, position.y) / 100.0, 0.0, 1.0);
+    vec2 mouse = pos01 - 0.5;
+    mouse.x *= R.x / _nv_max(R.y, 1.0);
+
+     
+    mouse += vec2(progressc * 0.05, progressd * 0.05);
+
+    vec3 col = vec3(0.0);
+
+    vec3 sun, sunflare, lensflare;
+    vec3 flare = lensflares(uv * 1.5, mouse * 1.5, sunflare, lensflare);
+
+     
+    vec3 anflare = pow(anflares2(uv - mouse, 0.5, 400.0, 0.9, 0.1), vec3(4.0));
+
+    vec3 tint1 = color1.rgb;
+    vec3 tintBase = color3.rgb;
+    vec3 tintSec = color4.rgb;
+
+    float refl = progressa;       
+    float lumin = progressb;      
+    float Strength = progresse;   
+
+    vec3 flareCol = (flare + anflare) * suncolor * 2.0;
+    flareCol *= lumin;
+    flareCol = _nv_mix(flareCol, flareCol * tint1, 0.6);
+    flareCol += sunflare * tintBase * 0.5;
+    flareCol += lensflare * tintSec * 0.25 * refl;
+
+    vec3 src = texture2DCv(inputImg.texture, acScreenNorm).rgb;
+
+     
+    flareCol = pow(_nv_max(flareCol, 0.0), vec3(1.0/2.2));
+
+    float a = _nv_clamp(alpha * Strength, 0.0, 1.0);
+     
+    float bmode = float(blendMode);
+    float wN = 1.0 - step(0.5, _nv_abs(bmode - 0.0));  
+    float wM = 1.0 - step(0.5, _nv_abs(bmode - 1.0));  
+    float wS = 1.0 - step(0.5, _nv_abs(bmode - 2.0));  
+
+    vec3 colNormal   = _nv_mix(src, flareCol, a);
+    vec3 colMultiply = _nv_mix(src, src * flareCol, a);
+    vec3 screenMix   = 1.0 - (1.0 - src) * (1.0 - flareCol);
+    vec3 colScreen   = _nv_mix(src, screenMix, a);
+
+    vec3 outc = colNormal * wN + colMultiply * wM + colScreen * wS;
+    gl_FragColor = vec4(outc, 1.0);
+}
+
+  ]]></shader>
+</effect>

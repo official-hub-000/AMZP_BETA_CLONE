@@ -1,0 +1,245 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<effect id="editorshub.nova.e04a5d01e88990f4c2eba03e" name="Bokeh Parallax" desc="Amazing New Extra FX from the Modder" category="procedural" tags="other,procedural,editorshub,nova-port" thumb="editorshub_nova/thumb/thumb_SKEXNXX_bokeh.webp">
+  <params>
+    <texture id="inputImg" srcType="content"/>
+    <spinner id="progressa" label="Evolution" default="1.0" min="0.0" max="100.0" step="0.025" type="percent"/>
+    <spinner id="progressb" label="Scale" default="15.0" min="1.0" max="20.0" step="0.025" type="percent"/>
+    <spinner id="bright" label="Brightness" default="1.0" min="1.0" max="3.0" step="0.01" type="percent"/>
+    <spinner id="alpha" label="Alpha" default="1.0" min="0.0" max="1.0" step="0.01" type="percent"/>
+    <spinner id="angle" label="Rotate" default="0.0" min="-3600.0" max="3600.0" step="0.5" type="angle"/>
+    <color id="color1" label="FG Color 1" default="#FF661933" alpha="true"/>
+    <color id="color2" label="FG Color 2" default="#FF330066" alpha="true"/>
+    <color id="color3" label="BG Color 1" default="#FF4C194C" alpha="true"/>
+    <color id="color4" label="BG Color 2" default="#FF196680" alpha="true"/>
+    <selector id="blendMode" label="Blending Mode" style="radio" default="0">
+      <choice value="0" label="NORMAL"/>
+      <choice value="1" label="MULTIPLY"/>
+      <choice value="2" label="SCREEN"/>
+    </selector>
+  </params>
+  <shader type="fragment" precision="high"><![CDATA[
+#define NV_LEVE 1
+
+int _nv_min(int a, int b) { return a < b ? a : b; }
+ivec2 _nv_min(ivec2 a, ivec2 b) { return ivec2(a.x < b.x ? a.x : b.x, a.y < b.y ? a.y : b.y); }
+ivec2 _nv_min(ivec2 a, int b) { return ivec2(a.x < b ? a.x : b, a.y < b ? a.y : b); }
+ivec3 _nv_min(ivec3 a, ivec3 b) { return ivec3(a.x < b.x ? a.x : b.x, a.y < b.y ? a.y : b.y, a.z < b.z ? a.z : b.z); }
+ivec3 _nv_min(ivec3 a, int b) { return ivec3(a.x < b ? a.x : b, a.y < b ? a.y : b, a.z < b ? a.z : b); }
+ivec4 _nv_min(ivec4 a, ivec4 b) { return ivec4(a.x < b.x ? a.x : b.x, a.y < b.y ? a.y : b.y, a.z < b.z ? a.z : b.z, a.w < b.w ? a.w : b.w); }
+ivec4 _nv_min(ivec4 a, int b) { return ivec4(a.x < b ? a.x : b, a.y < b ? a.y : b, a.z < b ? a.z : b, a.w < b ? a.w : b); }
+float _nv_min(float a, float b) { return min(a, b); }
+vec2 _nv_min(vec2 a, vec2 b) { return min(a, b); }
+vec2 _nv_min(vec2 a, float b) { return min(a, b); }
+vec3 _nv_min(vec3 a, vec3 b) { return min(a, b); }
+vec3 _nv_min(vec3 a, float b) { return min(a, b); }
+vec4 _nv_min(vec4 a, vec4 b) { return min(a, b); }
+vec4 _nv_min(vec4 a, float b) { return min(a, b); }
+
+int _nv_max(int a, int b) { return a > b ? a : b; }
+ivec2 _nv_max(ivec2 a, ivec2 b) { return ivec2(a.x > b.x ? a.x : b.x, a.y > b.y ? a.y : b.y); }
+ivec2 _nv_max(ivec2 a, int b) { return ivec2(a.x > b ? a.x : b, a.y > b ? a.y : b); }
+ivec3 _nv_max(ivec3 a, ivec3 b) { return ivec3(a.x > b.x ? a.x : b.x, a.y > b.y ? a.y : b.y, a.z > b.z ? a.z : b.z); }
+ivec3 _nv_max(ivec3 a, int b) { return ivec3(a.x > b ? a.x : b, a.y > b ? a.y : b, a.z > b ? a.z : b); }
+ivec4 _nv_max(ivec4 a, ivec4 b) { return ivec4(a.x > b.x ? a.x : b.x, a.y > b.y ? a.y : b.y, a.z > b.z ? a.z : b.z, a.w > b.w ? a.w : b.w); }
+ivec4 _nv_max(ivec4 a, int b) { return ivec4(a.x > b ? a.x : b, a.y > b ? a.y : b, a.z > b ? a.z : b, a.w > b ? a.w : b); }
+float _nv_max(float a, float b) { return max(a, b); }
+vec2 _nv_max(vec2 a, vec2 b) { return max(a, b); }
+vec2 _nv_max(vec2 a, float b) { return max(a, b); }
+vec3 _nv_max(vec3 a, vec3 b) { return max(a, b); }
+vec3 _nv_max(vec3 a, float b) { return max(a, b); }
+vec4 _nv_max(vec4 a, vec4 b) { return max(a, b); }
+vec4 _nv_max(vec4 a, float b) { return max(a, b); }
+
+int _nv_clamp(int x, int lo, int hi) { return x < lo ? lo : (x > hi ? hi : x); }
+ivec2 _nv_clamp(ivec2 x, ivec2 lo, ivec2 hi) { return _nv_min(_nv_max(x, lo), hi); }
+ivec2 _nv_clamp(ivec2 x, int lo, int hi) { return _nv_min(_nv_max(x, lo), hi); }
+ivec3 _nv_clamp(ivec3 x, ivec3 lo, ivec3 hi) { return _nv_min(_nv_max(x, lo), hi); }
+ivec3 _nv_clamp(ivec3 x, int lo, int hi) { return _nv_min(_nv_max(x, lo), hi); }
+ivec4 _nv_clamp(ivec4 x, ivec4 lo, ivec4 hi) { return _nv_min(_nv_max(x, lo), hi); }
+ivec4 _nv_clamp(ivec4 x, int lo, int hi) { return _nv_min(_nv_max(x, lo), hi); }
+float _nv_clamp(float x, float lo, float hi) { return clamp(x, lo, hi); }
+vec2 _nv_clamp(vec2 x, vec2 lo, vec2 hi) { return clamp(x, lo, hi); }
+vec2 _nv_clamp(vec2 x, float lo, float hi) { return clamp(x, lo, hi); }
+vec3 _nv_clamp(vec3 x, vec3 lo, vec3 hi) { return clamp(x, lo, hi); }
+vec3 _nv_clamp(vec3 x, float lo, float hi) { return clamp(x, lo, hi); }
+vec4 _nv_clamp(vec4 x, vec4 lo, vec4 hi) { return clamp(x, lo, hi); }
+vec4 _nv_clamp(vec4 x, float lo, float hi) { return clamp(x, lo, hi); }
+
+int _nv_abs(int x) { return x < 0 ? -x : x; }
+ivec2 _nv_abs(ivec2 x) { return ivec2(_nv_abs(x.x), _nv_abs(x.y)); }
+ivec3 _nv_abs(ivec3 x) { return ivec3(_nv_abs(x.x), _nv_abs(x.y), _nv_abs(x.z)); }
+ivec4 _nv_abs(ivec4 x) { return ivec4(_nv_abs(x.x), _nv_abs(x.y), _nv_abs(x.z), _nv_abs(x.w)); }
+float _nv_abs(float x) { return abs(x); }
+vec2 _nv_abs(vec2 x) { return abs(x); }
+vec3 _nv_abs(vec3 x) { return abs(x); }
+vec4 _nv_abs(vec4 x) { return abs(x); }
+
+float _nv_mix(float a, float b, float t) { return mix(a, b, t); }
+float _nv_mix(float a, float b, bool t) { return t ? b : a; }
+int _nv_mix(int a, int b, bool t) { return t ? b : a; }
+bool _nv_mix(bool a, bool b, bool t) { return t ? b : a; }
+vec2 _nv_mix(vec2 a, vec2 b, float t) { return mix(a, b, t); }
+vec2 _nv_mix(vec2 a, vec2 b, vec2 t) { return mix(a, b, t); }
+vec2 _nv_mix(vec2 a, vec2 b, bvec2 t) { return vec2(t.x ? b.x : a.x, t.y ? b.y : a.y); }
+vec2 _nv_mix(vec2 a, vec2 b, bool t) { return t ? b : a; }
+ivec2 _nv_mix(ivec2 a, ivec2 b, bvec2 t) { return ivec2(t.x ? b.x : a.x, t.y ? b.y : a.y); }
+ivec2 _nv_mix(ivec2 a, ivec2 b, bool t) { return t ? b : a; }
+vec3 _nv_mix(vec3 a, vec3 b, float t) { return mix(a, b, t); }
+vec3 _nv_mix(vec3 a, vec3 b, vec3 t) { return mix(a, b, t); }
+vec3 _nv_mix(vec3 a, vec3 b, bvec3 t) { return vec3(t.x ? b.x : a.x, t.y ? b.y : a.y, t.z ? b.z : a.z); }
+vec3 _nv_mix(vec3 a, vec3 b, bool t) { return t ? b : a; }
+ivec3 _nv_mix(ivec3 a, ivec3 b, bvec3 t) { return ivec3(t.x ? b.x : a.x, t.y ? b.y : a.y, t.z ? b.z : a.z); }
+ivec3 _nv_mix(ivec3 a, ivec3 b, bool t) { return t ? b : a; }
+vec4 _nv_mix(vec4 a, vec4 b, float t) { return mix(a, b, t); }
+vec4 _nv_mix(vec4 a, vec4 b, vec4 t) { return mix(a, b, t); }
+vec4 _nv_mix(vec4 a, vec4 b, bvec4 t) { return vec4(t.x ? b.x : a.x, t.y ? b.y : a.y, t.z ? b.z : a.z, t.w ? b.w : a.w); }
+vec4 _nv_mix(vec4 a, vec4 b, bool t) { return t ? b : a; }
+ivec4 _nv_mix(ivec4 a, ivec4 b, bvec4 t) { return ivec4(t.x ? b.x : a.x, t.y ? b.y : a.y, t.z ? b.z : a.z, t.w ? b.w : a.w); }
+ivec4 _nv_mix(ivec4 a, ivec4 b, bool t) { return t ? b : a; }
+
+vec4 fragColor;
+
+mat2 rot2m(float a){
+        
+	float s = sin(a);
+	float c = cos(a);
+	
+	return mat2(c, -s, s, c);
+    }
+    
+    vec2 l2s( vec2 v ) {
+        return (vec4(v,0.,1.)*acLayerToScreen).xy;
+    }
+    
+   #define fragCoord gl_FragCoord
+    
+    
+   
+   const float MATH_PI	= float( 3.14159265359 );
+    
+    void Rotate( inout vec2 p, float a ) 
+    {
+    	p = cos( a ) * p + sin( a ) * vec2( p.y, -p.x );
+    }
+    
+    float Circle( vec2 p, float r )
+    {
+        return ( length( p / r ) - 1.0 ) * r;
+    }
+    
+    float Rand( vec2 c )
+    {
+    	return fract( sin( dot( c.xy, vec2( 12.9898, 78.233 ) ) ) * 43758.5453 );
+    }
+    
+    float saturate( float x )
+    {
+    	return _nv_clamp( x, 0.0, 1.0 );
+    }
+    
+    void BokehLayer( inout vec3 color, vec2 p, vec3 c )   
+    {
+        float wrap = 450.0;    
+        if ( mod( floor( p.y / wrap + 0.5 ), 2.0 ) == 0.0 )
+        {
+            p.x += wrap * 0.5;
+        }    
+        
+        vec2 p2 = mod( p + 0.5 * wrap, wrap ) - 0.5 * wrap;
+        vec2 cell = floor( p / wrap + 0.5 );
+        float cellR = Rand( cell );
+            
+        c *= fract( cellR * 3.33 + 3.33 );    
+        float radius = _nv_mix( 30.0, 70.0, fract( cellR * 7.77 + 7.77 ) );
+        p2.x *= _nv_mix( 0.9, 1.1, fract( cellR * 11.13 + 11.13 ) );
+        p2.y *= _nv_mix( 0.9, 1.1, fract( cellR * 17.17 + 17.17 ) );
+        
+        float sdf = Circle( p2, radius );
+        float circle = 1.0 - smoothstep( 0.0, 1.0, sdf * 0.04 );
+        float glow	 = exp( -sdf * 0.025 ) * 0.3 * ( 1.0 - circle );
+        color += c * ( circle + glow );
+    }
+   
+    
+    void ehNovaMain()
+    {
+            
+        vec4 texColor = texture2DCv(inputImg.texture,acScreenNorm);
+        vec4 texColorX = vec4(0.0,0.0,0.0,1.0) * texColor.a;
+        
+        vec2 syamjaidtz;
+         
+        syamjaidtz = acScreenNorm;
+          
+         
+         
+         
+         
+
+         
+        syamjaidtz *= rot2m((0.0+angle)*0.0174533);
+         
+
+        
+         
+
+    	vec4 fragColor;
+    	
+    	vec2 uv = syamjaidtz;
+    	vec2 p = ( 2.0 * fragCoord.xy - syamjaidtz ) / acScreenSize.x * (progressb * 100.0);
+        
+         
+    	vec3 color = _nv_mix( vec3( color3.rgb ), vec3( color4.rgb ), dot( uv, vec2( 0.2, 0.7 ) ) );
+    	 
+    
+        float time = progressa - 15.0;
+        
+        Rotate( p, 0.2 + time * 0.03 );
+        BokehLayer( color, p + vec2( -50.0 * time +  0.0, 0.0  ), 3.0 * vec3( color1.rgb ) );
+         
+    	Rotate( p, 0.3 - time * 0.05 );
+        BokehLayer( color, p + vec2( -70.0 * time + 33.0, -33.0 ), 3.5 * vec3( 0.6, 0.4, 0.2 ) );
+    	Rotate( p, 0.5 + time * 0.07 );
+        BokehLayer( color, p + vec2( -60.0 * time + 55.0, 55.0 ), 3.0 * vec3( 0.4, 0.3, 0.2 ) );
+        Rotate( p, 0.9 - time * 0.03 );
+        BokehLayer( color, p + vec2( -25.0 * time + 77.0, 77.0 ), 3.0 * vec3( 0.4, 0.2, 0.1 ) );    
+        Rotate( p, 0.0 + time * 0.05 );
+        BokehLayer( color, p + vec2( -15.0 * time + 99.0, 99.0 ), 3.0 * vec3( color2.rgb ) );     
+         
+    
+    	fragColor = vec4( color, 1.0 );
+        
+    	     
+             
+             
+             
+    	     
+    	vec4 factor = _nv_mix(texColorX,fragColor,alpha);
+    	
+        vec4 resultfinal;
+        if( blendMode==0 ) {                 
+            resultfinal = (factor * bright) * texColor.a;
+        } else if( blendMode==1 ) {          
+            factor *= bright;
+            vec4 c = factor + vec4(1.)*(1.-factor.a);
+            resultfinal = vec4((texColor.rgb/_nv_max(texColor.a,1e-5))*c.rgb,1.0) * texColor.a;
+        } else if( blendMode==2 ) {          
+            factor *= bright;
+            resultfinal = vec4( 1.-((1.-(texColor.rgb/_nv_max(texColor.a,1e-5)))*(1.-factor.rgb)),1.0) * texColor.a;
+        }
+            
+    	gl_FragColor = resultfinal;
+    }
+
+
+    
+void main() {
+    
+    fragColor = vec4(0.0);
+    
+    ehNovaMain();
+    gl_FragColor = fragColor;
+}
+
+  ]]></shader>
+</effect>

@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<effect id="editorshub.nova.48cfa75a6318544596bba7d6" name="Extrude 3D" desc="Turns text and images into a real solid with thickness that rotates with the layer, lit and seen by the camera." category="stylize" tags="extrusão 3d,extrude 3d,3d,profundidade,espessura,texto 3d,letra 3d,sólido,volume,giro,malha,drawing,editorshub,nova-port" thumb="editorshub_nova/thumb/prontas_nova.effect.extrude3d.webp">
+  <params>
+    <texture id="inputImg" srcType="content"/>
+    <slider id="depth" label="Depth" default="80.0" min="0.0" max="800.0" step="1.0"/>
+    <selector id="sideMode" label="Side color" style="dropdown" default="0">
+      <choice value="0" label="The layer's edge"/>
+      <choice value="1" label="Solid Color"/>
+    </selector>
+    <color id="sideColor" label="Solid color (and back)" default="#FF5B6CFF" alpha="true"/>
+    <slider id="faceLight" label="Front light" default="0.3" min="0.0" max="1.0" step="0.01"/>
+    <spinner id="lightAngle" label="Light direction" default="135.0" min="0.0" max="360.0" step="1.0" type="angle"/>
+    <slider id="ambient" label="Ambient light" default="0.35" min="0.0" max="1.0" step="0.01"/>
+    <slider id="shine" label="Reflection brightness" default="0.3" min="0.0" max="1.0" step="0.01"/>
+    <slider id="rim" label="Rim light" default="0.2" min="0.0" max="1.0" step="0.01"/>
+    <slider id="reflection" label="Environment reflection" default="0.0" min="0.0" max="1.0" step="0.01"/>
+    <slider id="metal" label="Metal" default="0.0" min="0.0" max="1.0" step="0.01"/>
+    <switch id="ao" label="Ambient Occlusion" default="false"/>
+    <slider id="aoIntensity" label="Intensity" default="1.0" min="0.0" max="2.0" step="0.01"/>
+    <slider id="aoRadius" label="Radius" default="0.5" min="0.05" max="2.0" step="0.01"/>
+    <slider id="aoContact" label="Contact AO" default="0.5" min="0.0" max="1.0" step="0.01"/>
+    <selector id="aoQuality" label="Quality" style="dropdown" default="1">
+      <choice value="0" label="Draft"/>
+      <choice value="1" label="Preview"/>
+      <choice value="2" label="High"/>
+      <choice value="3" label="Export"/>
+    </selector>
+  </params>
+  <shader type="fragment" precision="high"><![CDATA[
+void main() {
+    vec4 fg = texture2DCv(inputImg.texture, acScreenNorm);
+    float rad = lightAngle * 0.01745329;
+    vec2 stepUv = vec2(cos(rad), sin(rad)) * clamp(depth, 0.0, 64.0) / max(acPreviewSize, vec2(1.0)) / 8.0;
+    vec4 side = vec4(0.0);
+    for (int i = 8; i >= 1; i--) {
+        vec4 s = texture2DCv(inputImg.texture, clamp(acScreenNorm - stepUv * float(i), 0.0, 1.0));
+        float shade = 0.45 + 0.55 * (1.0 - float(i) / 8.0);
+        vec4 sc = vec4(sideColor.rgb * s.a * shade, s.a);
+        side = sc + side * (1.0 - sc.a);
+    }
+    gl_FragColor = fg + side * (1.0 - fg.a);
+}
+  ]]></shader>
+</effect>

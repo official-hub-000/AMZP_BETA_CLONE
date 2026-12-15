@@ -43,7 +43,7 @@
     .line 44
     iget-object v0, p0, Lcom/nextmotion/EditorsHubFxBrowser$1;->this$0:Lcom/nextmotion/EditorsHubFxBrowser;
 
-    invoke-static {v0}, Lcom/nextmotion/EditorsHubFxBrowser;->access$12(Lcom/nextmotion/EditorsHubFxBrowser;)Landroid/app/Dialog;
+    invoke-static {v0}, Lcom/nextmotion/EditorsHubFxBrowser;->access$13(Lcom/nextmotion/EditorsHubFxBrowser;)Landroid/app/Dialog;
 
     move-result-object v0
 

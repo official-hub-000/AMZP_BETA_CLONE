@@ -63,11 +63,11 @@
 
     move-result-object v1
 
-    invoke-static {v0, v1}, Lcom/nextmotion/EditorsHubFxBrowser;->access$19(Lcom/nextmotion/EditorsHubFxBrowser;Ljava/lang/String;)V
+    invoke-static {v0, v1}, Lcom/nextmotion/EditorsHubFxBrowser;->access$20(Lcom/nextmotion/EditorsHubFxBrowser;Ljava/lang/String;)V
 
     iget-object v0, p0, Lcom/nextmotion/EditorsHubFxBrowser$7;->this$0:Lcom/nextmotion/EditorsHubFxBrowser;
 
-    invoke-static {v0}, Lcom/nextmotion/EditorsHubFxBrowser;->access$18(Lcom/nextmotion/EditorsHubFxBrowser;)V
+    invoke-static {v0}, Lcom/nextmotion/EditorsHubFxBrowser;->access$19(Lcom/nextmotion/EditorsHubFxBrowser;)V
 
     return-void
 .end method

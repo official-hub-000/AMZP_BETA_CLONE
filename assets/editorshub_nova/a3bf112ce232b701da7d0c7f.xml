@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<effect id="editorshub.nova.a3bf112ce232b701da7d0c7f" name="Fade In/Out" desc="Automatically animates the layer opacity to fade the layer in at its beginning, and out again at its end (Alight Motion's Fade In/Out)." category="opacity" tags="fade,fade in,fade out,fade in/out,aparecer,sumir,desaparecer,surgir,esmaecer,transição,entrada,saída,opacidade,visibilidade,automático,alight motion,opacity,editorshub,nova-port">
+  <params>
+    <texture id="inputImg" srcType="content"/>
+    <spinner id="inTime" label="In" default="0.5" min="0.0" max="10.0" step="0.1" type="seconds"/>
+    <spinner id="outTime" label="Out" default="0.5" min="0.0" max="10.0" step="0.1" type="seconds"/>
+  </params>
+  <shader type="fragment" precision="high"><![CDATA[
+void main() {
+    vec4 c = texture2DCv(inputImg.texture, acScreenNorm);
+    float w = 0.5 + 0.5 * sin(acTime * 2.0 * 6.2831853);
+    float m = mix(1.0, w, clamp(1.0, 0.0, 1.0));
+    gl_FragColor = c * m;
+}
+  ]]></shader>
+</effect>

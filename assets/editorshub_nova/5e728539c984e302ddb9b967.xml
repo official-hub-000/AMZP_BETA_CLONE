@@ -1,0 +1,480 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<effect id="editorshub.nova.5e728539c984e302ddb9b967" name="Chill CC 2" desc="Ready-made color grade (snow's preset)." category="other" tags="cc,color,cor,looks,grade,preset,chill-cc-2,utility,editorshub,nova-port">
+  <params>
+    <texture id="inputImg" srcType="content"/>
+    <texture id="atlas" srcType="image" src="editorshub_nova/tex/looks_chill-cc-2.png"/>
+    <texture id="x1" srcType="buffer"/>
+    <texture id="x1_1" srcType="buffer"/>
+    <texture id="x1_2" srcType="buffer"/>
+    <texture id="x1_3" srcType="buffer"/>
+    <texture id="x1_4" srcType="buffer"/>
+    <texture id="x1_5" srcType="buffer"/>
+    <texture id="x1_6" srcType="buffer"/>
+    <texture id="x1_7" srcType="buffer"/>
+    <texture id="x1_8" srcType="buffer"/>
+    <texture id="g1" srcType="buffer"/>
+    <texture id="f1_1" srcType="buffer"/>
+    <texture id="f1_2" srcType="buffer"/>
+    <texture id="f1_3" srcType="buffer"/>
+    <texture id="f1_4" srcType="buffer"/>
+    <texture id="f1_5" srcType="buffer"/>
+    <texture id="f1_6" srcType="buffer"/>
+    <texture id="f1_7" srcType="buffer"/>
+    <texture id="f1_8" srcType="buffer"/>
+    <texture id="x3" srcType="buffer"/>
+    <texture id="x3_1" srcType="buffer"/>
+    <texture id="x3_2" srcType="buffer"/>
+    <texture id="x3_3" srcType="buffer"/>
+    <texture id="x3_4" srcType="buffer"/>
+    <texture id="x3_5" srcType="buffer"/>
+    <texture id="x3_6" srcType="buffer"/>
+    <texture id="x3_7" srcType="buffer"/>
+    <texture id="x3_8" srcType="buffer"/>
+    <texture id="g3" srcType="buffer"/>
+    <texture id="f3_1" srcType="buffer"/>
+    <texture id="f3_2" srcType="buffer"/>
+    <texture id="f3_3" srcType="buffer"/>
+    <texture id="f3_4" srcType="buffer"/>
+    <texture id="f3_5" srcType="buffer"/>
+    <texture id="f3_6" srcType="buffer"/>
+    <texture id="f3_7" srcType="buffer"/>
+    <texture id="f3_8" srcType="buffer"/>
+    <slider id="uIntensidade" label="Intensity" default="1.0" min="0.0" max="1.0" step="0.01"/>
+    <slider id="uGlow" label="Brightness" default="1.0" min="0.0" max="2.0" step="0.01"/>
+    <slider id="uDetalhe" label="Detail" default="1.0" min="0.0" max="2.0" step="0.01"/>
+  </params>
+  <passes>
+    <pass target="x1"/>
+    <pass target="x1_1"/>
+    <pass target="x1_2"/>
+    <pass target="x1_3"/>
+    <pass target="x1_4"/>
+    <pass target="x1_5"/>
+    <pass target="x1_6"/>
+    <pass target="x1_7"/>
+    <pass target="x1_8"/>
+    <pass target="g1"/>
+    <pass target="f1_1"/>
+    <pass target="f1_2"/>
+    <pass target="f1_3"/>
+    <pass target="f1_4"/>
+    <pass target="f1_5"/>
+    <pass target="f1_6"/>
+    <pass target="f1_7"/>
+    <pass target="f1_8"/>
+    <pass target="x3"/>
+    <pass target="x3_1"/>
+    <pass target="x3_2"/>
+    <pass target="x3_3"/>
+    <pass target="x3_4"/>
+    <pass target="x3_5"/>
+    <pass target="x3_6"/>
+    <pass target="x3_7"/>
+    <pass target="x3_8"/>
+    <pass target="g3"/>
+    <pass target="f3_1"/>
+    <pass target="f3_2"/>
+    <pass target="f3_3"/>
+    <pass target="f3_4"/>
+    <pass target="f3_5"/>
+    <pass target="f3_6"/>
+    <pass target="f3_7"/>
+    <pass target="f3_8"/>
+    <pass/>
+  </passes>
+  <shader type="fragment" precision="high"><![CDATA[
+#define NV_LEVE 1
+
+vec4 ehNovaSample(sampler2D s, highp vec2 st) {
+    vec4 c = texture2DCv(s, st);
+    return c.a > 0.00001 ? vec4(c.rgb / c.a, c.a) : vec4(0.0);
+}
+vec4 ehNovaSample(sampler2D s, highp vec3 uvw) {
+    vec3 c = clamp(uvw, 0.0, 1.0) * 15.0;
+    float b0 = floor(c.b);
+    float b1 = min(b0 + 1.0, 15.0);
+    vec2 uv0 = vec2((b0 * 16.0 + c.r + 0.5) / 256.0, (c.g + 0.5) / 16.0);
+    vec2 uv1 = vec2((b1 * 16.0 + c.r + 0.5) / 256.0, (c.g + 0.5) / 16.0);
+    return mix(ehNovaSample(s, uv0), ehNovaSample(s, uv1), c.b - b0);
+}
+
+#define acEscalaDePixel (acPreviewSize.x / max(acScreenSize.x, 1.0))
+
+int _nv_min(int a, int b) { return a < b ? a : b; }
+ivec2 _nv_min(ivec2 a, ivec2 b) { return ivec2(a.x < b.x ? a.x : b.x, a.y < b.y ? a.y : b.y); }
+ivec2 _nv_min(ivec2 a, int b) { return ivec2(a.x < b ? a.x : b, a.y < b ? a.y : b); }
+ivec3 _nv_min(ivec3 a, ivec3 b) { return ivec3(a.x < b.x ? a.x : b.x, a.y < b.y ? a.y : b.y, a.z < b.z ? a.z : b.z); }
+ivec3 _nv_min(ivec3 a, int b) { return ivec3(a.x < b ? a.x : b, a.y < b ? a.y : b, a.z < b ? a.z : b); }
+ivec4 _nv_min(ivec4 a, ivec4 b) { return ivec4(a.x < b.x ? a.x : b.x, a.y < b.y ? a.y : b.y, a.z < b.z ? a.z : b.z, a.w < b.w ? a.w : b.w); }
+ivec4 _nv_min(ivec4 a, int b) { return ivec4(a.x < b ? a.x : b, a.y < b ? a.y : b, a.z < b ? a.z : b, a.w < b ? a.w : b); }
+float _nv_min(float a, float b) { return min(a, b); }
+vec2 _nv_min(vec2 a, vec2 b) { return min(a, b); }
+vec2 _nv_min(vec2 a, float b) { return min(a, b); }
+vec3 _nv_min(vec3 a, vec3 b) { return min(a, b); }
+vec3 _nv_min(vec3 a, float b) { return min(a, b); }
+vec4 _nv_min(vec4 a, vec4 b) { return min(a, b); }
+vec4 _nv_min(vec4 a, float b) { return min(a, b); }
+
+int _nv_max(int a, int b) { return a > b ? a : b; }
+ivec2 _nv_max(ivec2 a, ivec2 b) { return ivec2(a.x > b.x ? a.x : b.x, a.y > b.y ? a.y : b.y); }
+ivec2 _nv_max(ivec2 a, int b) { return ivec2(a.x > b ? a.x : b, a.y > b ? a.y : b); }
+ivec3 _nv_max(ivec3 a, ivec3 b) { return ivec3(a.x > b.x ? a.x : b.x, a.y > b.y ? a.y : b.y, a.z > b.z ? a.z : b.z); }
+ivec3 _nv_max(ivec3 a, int b) { return ivec3(a.x > b ? a.x : b, a.y > b ? a.y : b, a.z > b ? a.z : b); }
+ivec4 _nv_max(ivec4 a, ivec4 b) { return ivec4(a.x > b.x ? a.x : b.x, a.y > b.y ? a.y : b.y, a.z > b.z ? a.z : b.z, a.w > b.w ? a.w : b.w); }
+ivec4 _nv_max(ivec4 a, int b) { return ivec4(a.x > b ? a.x : b, a.y > b ? a.y : b, a.z > b ? a.z : b, a.w > b ? a.w : b); }
+float _nv_max(float a, float b) { return max(a, b); }
+vec2 _nv_max(vec2 a, vec2 b) { return max(a, b); }
+vec2 _nv_max(vec2 a, float b) { return max(a, b); }
+vec3 _nv_max(vec3 a, vec3 b) { return max(a, b); }
+vec3 _nv_max(vec3 a, float b) { return max(a, b); }
+vec4 _nv_max(vec4 a, vec4 b) { return max(a, b); }
+vec4 _nv_max(vec4 a, float b) { return max(a, b); }
+
+int _nv_clamp(int x, int lo, int hi) { return x < lo ? lo : (x > hi ? hi : x); }
+ivec2 _nv_clamp(ivec2 x, ivec2 lo, ivec2 hi) { return _nv_min(_nv_max(x, lo), hi); }
+ivec2 _nv_clamp(ivec2 x, int lo, int hi) { return _nv_min(_nv_max(x, lo), hi); }
+ivec3 _nv_clamp(ivec3 x, ivec3 lo, ivec3 hi) { return _nv_min(_nv_max(x, lo), hi); }
+ivec3 _nv_clamp(ivec3 x, int lo, int hi) { return _nv_min(_nv_max(x, lo), hi); }
+ivec4 _nv_clamp(ivec4 x, ivec4 lo, ivec4 hi) { return _nv_min(_nv_max(x, lo), hi); }
+ivec4 _nv_clamp(ivec4 x, int lo, int hi) { return _nv_min(_nv_max(x, lo), hi); }
+float _nv_clamp(float x, float lo, float hi) { return clamp(x, lo, hi); }
+vec2 _nv_clamp(vec2 x, vec2 lo, vec2 hi) { return clamp(x, lo, hi); }
+vec2 _nv_clamp(vec2 x, float lo, float hi) { return clamp(x, lo, hi); }
+vec3 _nv_clamp(vec3 x, vec3 lo, vec3 hi) { return clamp(x, lo, hi); }
+vec3 _nv_clamp(vec3 x, float lo, float hi) { return clamp(x, lo, hi); }
+vec4 _nv_clamp(vec4 x, vec4 lo, vec4 hi) { return clamp(x, lo, hi); }
+vec4 _nv_clamp(vec4 x, float lo, float hi) { return clamp(x, lo, hi); }
+
+int _nv_abs(int x) { return x < 0 ? -x : x; }
+ivec2 _nv_abs(ivec2 x) { return ivec2(_nv_abs(x.x), _nv_abs(x.y)); }
+ivec3 _nv_abs(ivec3 x) { return ivec3(_nv_abs(x.x), _nv_abs(x.y), _nv_abs(x.z)); }
+ivec4 _nv_abs(ivec4 x) { return ivec4(_nv_abs(x.x), _nv_abs(x.y), _nv_abs(x.z), _nv_abs(x.w)); }
+float _nv_abs(float x) { return abs(x); }
+vec2 _nv_abs(vec2 x) { return abs(x); }
+vec3 _nv_abs(vec3 x) { return abs(x); }
+vec4 _nv_abs(vec4 x) { return abs(x); }
+
+float _nv_mix(float a, float b, float t) { return mix(a, b, t); }
+float _nv_mix(float a, float b, bool t) { return t ? b : a; }
+int _nv_mix(int a, int b, bool t) { return t ? b : a; }
+bool _nv_mix(bool a, bool b, bool t) { return t ? b : a; }
+vec2 _nv_mix(vec2 a, vec2 b, float t) { return mix(a, b, t); }
+vec2 _nv_mix(vec2 a, vec2 b, vec2 t) { return mix(a, b, t); }
+vec2 _nv_mix(vec2 a, vec2 b, bvec2 t) { return vec2(t.x ? b.x : a.x, t.y ? b.y : a.y); }
+vec2 _nv_mix(vec2 a, vec2 b, bool t) { return t ? b : a; }
+ivec2 _nv_mix(ivec2 a, ivec2 b, bvec2 t) { return ivec2(t.x ? b.x : a.x, t.y ? b.y : a.y); }
+ivec2 _nv_mix(ivec2 a, ivec2 b, bool t) { return t ? b : a; }
+vec3 _nv_mix(vec3 a, vec3 b, float t) { return mix(a, b, t); }
+vec3 _nv_mix(vec3 a, vec3 b, vec3 t) { return mix(a, b, t); }
+vec3 _nv_mix(vec3 a, vec3 b, bvec3 t) { return vec3(t.x ? b.x : a.x, t.y ? b.y : a.y, t.z ? b.z : a.z); }
+vec3 _nv_mix(vec3 a, vec3 b, bool t) { return t ? b : a; }
+ivec3 _nv_mix(ivec3 a, ivec3 b, bvec3 t) { return ivec3(t.x ? b.x : a.x, t.y ? b.y : a.y, t.z ? b.z : a.z); }
+ivec3 _nv_mix(ivec3 a, ivec3 b, bool t) { return t ? b : a; }
+vec4 _nv_mix(vec4 a, vec4 b, float t) { return mix(a, b, t); }
+vec4 _nv_mix(vec4 a, vec4 b, vec4 t) { return mix(a, b, t); }
+vec4 _nv_mix(vec4 a, vec4 b, bvec4 t) { return vec4(t.x ? b.x : a.x, t.y ? b.y : a.y, t.z ? b.z : a.z, t.w ? b.w : a.w); }
+vec4 _nv_mix(vec4 a, vec4 b, bool t) { return t ? b : a; }
+ivec4 _nv_mix(ivec4 a, ivec4 b, bvec4 t) { return ivec4(t.x ? b.x : a.x, t.y ? b.y : a.y, t.z ? b.z : a.z, t.w ? b.w : a.w); }
+ivec4 _nv_mix(ivec4 a, ivec4 b, bool t) { return t ? b : a; }
+
+vec4 fragColor;
+
+float acDeltaNivel() {
+    vec2 tam = vec2(ivec2(_nv_max(inputImg.size, vec2(1.0)))) / _nv_max(acEscalaDePixel, 0.05);
+    return log2(_nv_max(_nv_min(tam.x, tam.y), 16.0) / 1080.0);
+}
+
+vec3 paraLuz(vec3 c) {
+    vec3 alto = pow(_nv_max(c + 0.055, 0.0) / 1.055, vec3(2.4));
+    return _nv_mix(c / 12.92, alto, step(vec3(0.04045), c));
+}
+
+vec3 paraTela(vec3 l) {
+    vec3 s = _nv_max(l, 0.0);
+    return _nv_mix(s * 12.92, 1.055 * pow(s, vec3(1.0 / 2.4)) - 0.055, step(vec3(0.0031308), s));
+}
+
+ 
+vec3 lut(vec3 c, float linha0) {
+    vec2 tam = vec2(ivec2(_nv_max(atlas.size, vec2(1.0))));
+    vec3 p = _nv_clamp(c, 0.0, 1.0) * 32.0;
+    float b0 = floor(p.b);
+    float b1 = _nv_min(b0 + 1.0, 32.0);
+    float t = p.b - b0;
+    float v = (linha0 + p.g + 0.5) / tam.y;
+    vec3 a = ehNovaSample(atlas.texture, vec2((b0 * 33.0 + p.r + 0.5) / tam.x, v)).rgb;
+    vec3 d = ehNovaSample(atlas.texture, vec2((b1 * 33.0 + p.r + 0.5) / tam.x, v)).rgb;
+    return _nv_mix(a, d, t);
+}
+
+ 
+vec3 descer(sampler2D origem, vec2 _nvsz_origem) {
+    ivec2 tamI = ivec2(_nv_max(_nvsz_origem, vec2(1.0)));
+    vec2 p = acScreenNorm * vec2(tamI);
+    vec2 t0 = floor(p) - 2.0;
+    vec3 soma = vec3(0.0);
+    float pesos = 0.0;
+    for (int j = 0; j < 4; j++) {
+        for (int i = 0; i < 4; i++) {
+            vec2 t = t0 + vec2(float(i), float(j));
+            vec2 w = _nv_max(2.0 - _nv_abs(t + 0.5 - p), 0.0);
+            float peso = w.x * w.y;
+            soma += ehNovaSample(origem, (vec2(_nv_clamp(ivec2(t), ivec2(0), tamI - 1)) + 0.5) / _nv_max(_nvsz_origem, vec2(1.0))).rgb * peso;
+            pesos += peso;
+        }
+    }
+    return soma / _nv_max(pesos, 0.0001);
+}
+
+ 
+float ruidoDoPixel() {
+    return fract(52.9829189 * fract(dot(gl_FragCoord.xy, vec2(0.06711056, 0.00583715)))) - 0.5;
+}
+vec4 guardar(vec3 luz) { return vec4(sqrt(_nv_max(luz, 0.0)) + ruidoDoPixel() / 255.0, 1.0); }
+vec3 abrir(vec3 g) { return g * g; }
+
+vec3 cortar(vec3 c, float limiar, float joelho) {
+    float vista = dot(c, vec3(0.2126, 0.7152, 0.0722));
+    float t = _nv_clamp((vista - limiar) / _nv_max(joelho, 0.0001), 0.0, 1.0);
+    return paraLuz(c) * (t * t * (3.0 - 2.0 * t));
+}
+
+vec4 descerComCorte(sampler2D origem, vec2 _nvsz_origem, float limiar, float joelho) {
+    ivec2 tamI = ivec2(_nv_max(_nvsz_origem, vec2(1.0)));
+    vec2 p = acScreenNorm * vec2(tamI);
+    vec2 t0 = floor(p) - 2.0;
+    vec3 soma = vec3(0.0);
+    float pesos = 0.0;
+    for (int j = 0; j < 4; j++) {
+        for (int i = 0; i < 4; i++) {
+            vec2 t = t0 + vec2(float(i), float(j));
+            vec2 w = _nv_max(2.0 - _nv_abs(t + 0.5 - p), 0.0);
+            float peso = w.x * w.y;
+            soma += cortar(ehNovaSample(origem, (vec2(_nv_clamp(ivec2(t), ivec2(0), tamI - 1)) + 0.5) / _nv_max(_nvsz_origem, vec2(1.0))).rgb, limiar, joelho) * peso;
+            pesos += peso;
+        }
+    }
+    return guardar(soma / _nv_max(pesos, 0.0001));
+}
+
+vec4 descerLuz(sampler2D origem, vec2 _nvsz_origem) {
+    ivec2 tamI = ivec2(_nv_max(_nvsz_origem, vec2(1.0)));
+    vec2 p = acScreenNorm * vec2(tamI);
+    vec2 t0 = floor(p) - 2.0;
+    vec3 soma = vec3(0.0);
+    float pesos = 0.0;
+    for (int j = 0; j < 4; j++) {
+        for (int i = 0; i < 4; i++) {
+            vec2 t = t0 + vec2(float(i), float(j));
+            vec2 w = _nv_max(2.0 - _nv_abs(t + 0.5 - p), 0.0);
+            float peso = w.x * w.y;
+            soma += abrir(ehNovaSample(origem, (vec2(_nv_clamp(ivec2(t), ivec2(0), tamI - 1)) + 0.5) / _nv_max(_nvsz_origem, vec2(1.0))).rgb) * peso;
+            pesos += peso;
+        }
+    }
+    return guardar(soma / _nv_max(pesos, 0.0001));
+}
+
+ 
+vec3 lerLiso(sampler2D t, vec2 _nvsz_t, vec2 uv) {
+    vec2 tam = vec2(ivec2(_nv_max(_nvsz_t, vec2(1.0))));
+    vec2 p = uv * tam - 0.5;
+    vec2 i = floor(p);
+    vec2 f = p - i;
+    vec2 f2 = f * f;
+    vec2 f3 = f2 * f;
+    vec2 w0 = (1.0 - 3.0 * f + 3.0 * f2 - f3) / 6.0;
+    vec2 w1 = (4.0 - 6.0 * f2 + 3.0 * f3) / 6.0;
+    vec2 w2 = (1.0 + 3.0 * f + 3.0 * f2 - 3.0 * f3) / 6.0;
+    vec2 w3 = f3 / 6.0;
+    vec2 g0 = w0 + w1;
+    vec2 g1 = w2 + w3;
+    vec2 a = (i - 1.0 + w1 / _nv_max(g0, 0.0001) + 0.5) / tam;
+    vec2 b = (i + 1.0 + w3 / _nv_max(g1, 0.0001) + 0.5) / tam;
+    return ehNovaSample(t, vec2(a.x, a.y)).rgb * g0.x * g0.y
+         + ehNovaSample(t, vec2(b.x, a.y)).rgb * g1.x * g0.y
+         + ehNovaSample(t, vec2(a.x, b.y)).rgb * g0.x * g1.y
+         + ehNovaSample(t, vec2(b.x, b.y)).rgb * g1.x * g1.y;
+}
+
+
+vec3 nivelX1(float n, vec2 uv) {
+    n = _nv_clamp(n, 1.0, 8.0);
+    float a = floor(n);
+    float t = n - a;
+    vec3 r = vec3(0.0);
+    if (a == 1.0) r = lerLiso(x1_1.texture, x1_1.size, uv) * (1.0 - t) + lerLiso(x1_2.texture, x1_2.size, uv) * t;
+    if (a == 2.0) r = lerLiso(x1_2.texture, x1_2.size, uv) * (1.0 - t) + lerLiso(x1_3.texture, x1_3.size, uv) * t;
+    if (a == 3.0) r = lerLiso(x1_3.texture, x1_3.size, uv) * (1.0 - t) + lerLiso(x1_4.texture, x1_4.size, uv) * t;
+    if (a == 4.0) r = lerLiso(x1_4.texture, x1_4.size, uv) * (1.0 - t) + lerLiso(x1_5.texture, x1_5.size, uv) * t;
+    if (a == 5.0) r = lerLiso(x1_5.texture, x1_5.size, uv) * (1.0 - t) + lerLiso(x1_6.texture, x1_6.size, uv) * t;
+    if (a == 6.0) r = lerLiso(x1_6.texture, x1_6.size, uv) * (1.0 - t) + lerLiso(x1_7.texture, x1_7.size, uv) * t;
+    if (a == 7.0) r = lerLiso(x1_7.texture, x1_7.size, uv) * (1.0 - t) + lerLiso(x1_8.texture, x1_8.size, uv) * t;
+    if (a == 8.0) r = lerLiso(x1_8.texture, x1_8.size, uv) * (1.0 - t);
+    return r;
+}
+
+vec3 nivelF1_luz(float n, vec2 uv) {
+    n = _nv_clamp(n, 1.0, 8.0);
+    float a = floor(n);
+    float t = n - a;
+    vec3 r = vec3(0.0);
+    if (a == 1.0) r = abrir(lerLiso(f1_1.texture, f1_1.size, uv)) * (1.0 - t) + abrir(lerLiso(f1_2.texture, f1_2.size, uv)) * t;
+    if (a == 2.0) r = abrir(lerLiso(f1_2.texture, f1_2.size, uv)) * (1.0 - t) + abrir(lerLiso(f1_3.texture, f1_3.size, uv)) * t;
+    if (a == 3.0) r = abrir(lerLiso(f1_3.texture, f1_3.size, uv)) * (1.0 - t) + abrir(lerLiso(f1_4.texture, f1_4.size, uv)) * t;
+    if (a == 4.0) r = abrir(lerLiso(f1_4.texture, f1_4.size, uv)) * (1.0 - t) + abrir(lerLiso(f1_5.texture, f1_5.size, uv)) * t;
+    if (a == 5.0) r = abrir(lerLiso(f1_5.texture, f1_5.size, uv)) * (1.0 - t) + abrir(lerLiso(f1_6.texture, f1_6.size, uv)) * t;
+    if (a == 6.0) r = abrir(lerLiso(f1_6.texture, f1_6.size, uv)) * (1.0 - t) + abrir(lerLiso(f1_7.texture, f1_7.size, uv)) * t;
+    if (a == 7.0) r = abrir(lerLiso(f1_7.texture, f1_7.size, uv)) * (1.0 - t) + abrir(lerLiso(f1_8.texture, f1_8.size, uv)) * t;
+    if (a == 8.0) r = abrir(lerLiso(f1_8.texture, f1_8.size, uv)) * (1.0 - t);
+    return r;
+}
+
+vec3 popDe1(vec2 uv) {
+    vec3 x = ehNovaSample(x1.texture, uv).rgb;
+    vec3 g = x;
+    vec3 n0 = nivelX1(0.0 + 1.0 + acDeltaNivel(), uv);
+    vec3 n1 = nivelX1(1.0 + 1.0 + acDeltaNivel(), uv);
+    vec3 n2 = nivelX1(2.0 + 1.0 + acDeltaNivel(), uv);
+    vec3 n3 = nivelX1(3.0 + 1.0 + acDeltaNivel(), uv);
+    vec3 n4 = nivelX1(4.0 + 1.0 + acDeltaNivel(), uv);
+    vec3 n5 = nivelX1(5.0 + 1.0 + acDeltaNivel(), uv);
+    vec3 n6 = nivelX1(6.0 + 1.0 + acDeltaNivel(), uv);
+    vec3 n7 = nivelX1(7.0 + 1.0 + acDeltaNivel(), uv);
+    g = g + uDetalhe * (0.218108 * n0 * (1.0 - g) + -0.069995 * (g - n1) + -0.084335 * n1 * (1.0 - g) + 0.025144 * (g - n2) + -0.048654 * n2 * (1.0 - g) + 0.024440 * (g - n3) + 0.037401 * n3 * (1.0 - g) + 0.073091 * (g - n4) + -0.152882 * n4 * (1.0 - g) + 0.046694 * (g - n5) + 0.105658 * n5 * (1.0 - g) + 0.016512 * (g - n6) + 0.039768 * n6 * (1.0 - g) + -0.061039 * (g - n7) + -0.079503 * n7 * (1.0 - g));
+    return _nv_clamp(g, 0.0, 1.0);
+}
+
+vec3 saida1(vec2 uv) {
+    vec3 lin = paraLuz(ehNovaSample(g1.texture, uv).rgb);
+    vec3 luz = uGlow * (vec3(0.000000, 0.007405, 0.000000) * nivelF1_luz(3.0 + 1.0 + acDeltaNivel(), uv) + vec3(0.007079, 0.004874, 0.005184) * nivelF1_luz(4.0 + 1.0 + acDeltaNivel(), uv) + vec3(0.007666, 0.000000, 0.000000) * nivelF1_luz(5.0 + 1.0 + acDeltaNivel(), uv));
+    lin += luz;
+    return paraTela(lin);
+}
+
+vec3 nivelX3(float n, vec2 uv) {
+    n = _nv_clamp(n, 1.0, 8.0);
+    float a = floor(n);
+    float t = n - a;
+    vec3 r = vec3(0.0);
+    if (a == 1.0) r = lerLiso(x3_1.texture, x3_1.size, uv) * (1.0 - t) + lerLiso(x3_2.texture, x3_2.size, uv) * t;
+    if (a == 2.0) r = lerLiso(x3_2.texture, x3_2.size, uv) * (1.0 - t) + lerLiso(x3_3.texture, x3_3.size, uv) * t;
+    if (a == 3.0) r = lerLiso(x3_3.texture, x3_3.size, uv) * (1.0 - t) + lerLiso(x3_4.texture, x3_4.size, uv) * t;
+    if (a == 4.0) r = lerLiso(x3_4.texture, x3_4.size, uv) * (1.0 - t) + lerLiso(x3_5.texture, x3_5.size, uv) * t;
+    if (a == 5.0) r = lerLiso(x3_5.texture, x3_5.size, uv) * (1.0 - t) + lerLiso(x3_6.texture, x3_6.size, uv) * t;
+    if (a == 6.0) r = lerLiso(x3_6.texture, x3_6.size, uv) * (1.0 - t) + lerLiso(x3_7.texture, x3_7.size, uv) * t;
+    if (a == 7.0) r = lerLiso(x3_7.texture, x3_7.size, uv) * (1.0 - t) + lerLiso(x3_8.texture, x3_8.size, uv) * t;
+    if (a == 8.0) r = lerLiso(x3_8.texture, x3_8.size, uv) * (1.0 - t);
+    return r;
+}
+
+vec3 nivelF3_luz(float n, vec2 uv) {
+    n = _nv_clamp(n, 1.0, 8.0);
+    float a = floor(n);
+    float t = n - a;
+    vec3 r = vec3(0.0);
+    if (a == 1.0) r = abrir(lerLiso(f3_1.texture, f3_1.size, uv)) * (1.0 - t) + abrir(lerLiso(f3_2.texture, f3_2.size, uv)) * t;
+    if (a == 2.0) r = abrir(lerLiso(f3_2.texture, f3_2.size, uv)) * (1.0 - t) + abrir(lerLiso(f3_3.texture, f3_3.size, uv)) * t;
+    if (a == 3.0) r = abrir(lerLiso(f3_3.texture, f3_3.size, uv)) * (1.0 - t) + abrir(lerLiso(f3_4.texture, f3_4.size, uv)) * t;
+    if (a == 4.0) r = abrir(lerLiso(f3_4.texture, f3_4.size, uv)) * (1.0 - t) + abrir(lerLiso(f3_5.texture, f3_5.size, uv)) * t;
+    if (a == 5.0) r = abrir(lerLiso(f3_5.texture, f3_5.size, uv)) * (1.0 - t) + abrir(lerLiso(f3_6.texture, f3_6.size, uv)) * t;
+    if (a == 6.0) r = abrir(lerLiso(f3_6.texture, f3_6.size, uv)) * (1.0 - t) + abrir(lerLiso(f3_7.texture, f3_7.size, uv)) * t;
+    if (a == 7.0) r = abrir(lerLiso(f3_7.texture, f3_7.size, uv)) * (1.0 - t) + abrir(lerLiso(f3_8.texture, f3_8.size, uv)) * t;
+    if (a == 8.0) r = abrir(lerLiso(f3_8.texture, f3_8.size, uv)) * (1.0 - t);
+    return r;
+}
+
+vec3 popDe3(vec2 uv) {
+    vec3 x = ehNovaSample(x3.texture, uv).rgb;
+    vec3 g = x;
+    g = g + (nivelX3(float(5) + 1.0 + acDeltaNivel(), uv) - g) * ehNovaSample(atlas.texture, vec2((0.0 + _nv_clamp(uv.x * 16.0, 0.5, 16.0 - 0.5)) / 1089.0, (66.0 + _nv_clamp(uv.y * 9.0, 0.5, 9.0 - 0.5)) / 108.0)).rgb.r * uDetalhe;
+    vec3 n0 = nivelX3(0.0 + 1.0 + acDeltaNivel(), uv);
+    vec3 n1 = nivelX3(1.0 + 1.0 + acDeltaNivel(), uv);
+    vec3 n2 = nivelX3(2.0 + 1.0 + acDeltaNivel(), uv);
+    vec3 n3 = nivelX3(3.0 + 1.0 + acDeltaNivel(), uv);
+    vec3 n4 = nivelX3(4.0 + 1.0 + acDeltaNivel(), uv);
+    vec3 n5 = nivelX3(5.0 + 1.0 + acDeltaNivel(), uv);
+    vec3 n6 = nivelX3(6.0 + 1.0 + acDeltaNivel(), uv);
+    vec3 n7 = nivelX3(7.0 + 1.0 + acDeltaNivel(), uv);
+    g = g + uDetalhe * (-0.513495 * (g - n0) + 0.164581 * n0 * (1.0 - g) + -0.075211 * (g - n1) + -0.117476 * n1 * (1.0 - g) + 0.018326 * (g - n2) + -0.000868 * n2 * (1.0 - g) + 0.011632 * (g - n3) + 0.122585 * n3 * (1.0 - g) + -0.080510 * (g - n4) + -0.441585 * n4 * (1.0 - g) + 0.185998 * (g - n5) + 0.488323 * n5 * (1.0 - g) + -0.062707 * (g - n6) + -0.216096 * n6 * (1.0 - g) + -0.078248 * (g - n7) + 0.020206 * n7 * (1.0 - g));
+    return _nv_clamp(g, 0.0, 1.0);
+}
+
+vec3 saida3(vec2 uv) {
+    vec3 lin = paraLuz(ehNovaSample(g3.texture, uv).rgb);
+    vec3 luz = uGlow * (vec3(0.045346, 0.046369, 0.033115) * nivelF3_luz(0.0 + 1.0 + acDeltaNivel(), uv) + vec3(0.000000, 0.000000, 0.008020) * nivelF3_luz(5.0 + 1.0 + acDeltaNivel(), uv) + vec3(0.000000, 0.000000, 0.002052) * nivelF3_luz(6.0 + 1.0 + acDeltaNivel(), uv) + vec3(0.105550, 0.095239, 0.119557) * nivelF3_luz(7.0 + 1.0 + acDeltaNivel(), uv));
+    lin += luz;
+    return paraTela(lin);
+}
+
+vec3 antes1(vec2 uv) {
+    vec3 c = _nv_clamp(ehNovaSample(inputImg.texture, uv).rgb, 0.0, 1.0);
+    c = lut(c, 0.0);
+    return c;
+}
+
+vec3 antes3(vec2 uv) {
+    vec3 c = saida1(uv);
+    c = lut(c, 33.0);
+    return c;
+}
+
+vec3 fim(vec2 uv) {
+    vec3 c = saida3(uv);
+    c = lut(c, 75.0);
+    return c;
+}
+
+void ehNovaMain() {
+    if (acPass == 0) { fragColor = vec4(antes1(acScreenNorm), 1.0); return; }
+    if (acPass == 1) { fragColor = vec4(descer(x1.texture, x1.size), 1.0); return; }
+    if (acPass == 2) { fragColor = vec4(descer(x1_1.texture, x1_1.size), 1.0); return; }
+    if (acPass == 3) { fragColor = vec4(descer(x1_2.texture, x1_2.size), 1.0); return; }
+    if (acPass == 4) { fragColor = vec4(descer(x1_3.texture, x1_3.size), 1.0); return; }
+    if (acPass == 5) { fragColor = vec4(descer(x1_4.texture, x1_4.size), 1.0); return; }
+    if (acPass == 6) { fragColor = vec4(descer(x1_5.texture, x1_5.size), 1.0); return; }
+    if (acPass == 7) { fragColor = vec4(descer(x1_6.texture, x1_6.size), 1.0); return; }
+    if (acPass == 8) { fragColor = vec4(descer(x1_7.texture, x1_7.size), 1.0); return; }
+    if (acPass == 9) { fragColor = vec4(popDe1(acScreenNorm), 1.0); return; }
+    if (acPass == 10) { fragColor = descerComCorte(g1.texture, g1.size, 0.300000, 0.150000); return; }
+    if (acPass == 11) { fragColor = descerLuz(f1_1.texture, f1_1.size); return; }
+    if (acPass == 12) { fragColor = descerLuz(f1_2.texture, f1_2.size); return; }
+    if (acPass == 13) { fragColor = descerLuz(f1_3.texture, f1_3.size); return; }
+    if (acPass == 14) { fragColor = descerLuz(f1_4.texture, f1_4.size); return; }
+    if (acPass == 15) { fragColor = descerLuz(f1_5.texture, f1_5.size); return; }
+    if (acPass == 16) { fragColor = descerLuz(f1_6.texture, f1_6.size); return; }
+    if (acPass == 17) { fragColor = descerLuz(f1_7.texture, f1_7.size); return; }
+    if (acPass == 18) { fragColor = vec4(antes3(acScreenNorm), 1.0); return; }
+    if (acPass == 19) { fragColor = vec4(descer(x3.texture, x3.size), 1.0); return; }
+    if (acPass == 20) { fragColor = vec4(descer(x3_1.texture, x3_1.size), 1.0); return; }
+    if (acPass == 21) { fragColor = vec4(descer(x3_2.texture, x3_2.size), 1.0); return; }
+    if (acPass == 22) { fragColor = vec4(descer(x3_3.texture, x3_3.size), 1.0); return; }
+    if (acPass == 23) { fragColor = vec4(descer(x3_4.texture, x3_4.size), 1.0); return; }
+    if (acPass == 24) { fragColor = vec4(descer(x3_5.texture, x3_5.size), 1.0); return; }
+    if (acPass == 25) { fragColor = vec4(descer(x3_6.texture, x3_6.size), 1.0); return; }
+    if (acPass == 26) { fragColor = vec4(descer(x3_7.texture, x3_7.size), 1.0); return; }
+    if (acPass == 27) { fragColor = vec4(popDe3(acScreenNorm), 1.0); return; }
+    if (acPass == 28) { fragColor = descerComCorte(g3.texture, g3.size, 0.000000, 0.450000); return; }
+    if (acPass == 29) { fragColor = descerLuz(f3_1.texture, f3_1.size); return; }
+    if (acPass == 30) { fragColor = descerLuz(f3_2.texture, f3_2.size); return; }
+    if (acPass == 31) { fragColor = descerLuz(f3_3.texture, f3_3.size); return; }
+    if (acPass == 32) { fragColor = descerLuz(f3_4.texture, f3_4.size); return; }
+    if (acPass == 33) { fragColor = descerLuz(f3_5.texture, f3_5.size); return; }
+    if (acPass == 34) { fragColor = descerLuz(f3_6.texture, f3_6.size); return; }
+    if (acPass == 35) { fragColor = descerLuz(f3_7.texture, f3_7.size); return; }
+    vec4 base = ehNovaSample(inputImg.texture, acScreenNorm);
+    fragColor = vec4(_nv_mix(base.rgb, fim(acScreenNorm), uIntensidade), base.a);
+}
+
+    
+void main() {
+    
+    fragColor = vec4(0.0);
+    
+    ehNovaMain();
+    vec4 c = fragColor;
+    gl_FragColor = vec4(c.rgb * c.a, c.a);
+}
+
+  ]]></shader>
+</effect>

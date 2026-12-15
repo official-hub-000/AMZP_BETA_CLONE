@@ -1,0 +1,140 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<effect id="editorshub.nova.b6ea0c1437efc3d92d134899" name="Effect Stylize Circulate (NV)" desc="NodeVideo effect 'NodeVideo/Effect_Stylize_circulate', decompiled do bundle .unity3d." category="other" tags="nodevideo,nv,unity,asset-store,utility,editorshub,nova-port" thumb="editorshub_nova/thumb/prontas_nv.effect.nodevideo-effect-stylize-circulate.webp">
+  <params>
+    <texture id="inputImg" srcType="content"/>
+    <texture id="Mask" srcType="content"/>
+    <slider id="_use_inner_mask" label="Use Inner Mask" default="0.0" min="0.0" max="1.0" step="1.0" type="integer"/>
+    <slider id="_b_clip_mask" label="B Clip Mask" default="0.0" min="0.0" max="1.0" step="1.0" type="integer"/>
+    <slider id="_show_inner_mask" label="Show Inner Mask" default="0.0" min="0.0" max="1.0" step="1.0" type="integer"/>
+    <slider id="_scale" label="Scale" default="0.5" min="0.0" max="1.0" step="0.01"/>
+    <slider id="_brightness" label="Brightness" default="1.0" min="1.0" max="4.0" step="0.01"/>
+    <slider id="_fill" label="Fill" default="0.45" min="0.0" max="2.0" step="0.01"/>
+    <slider id="_blend" label="Blend" default="1.0" min="0.0" max="1.0" step="0.01"/>
+  </params>
+  <shader type="fragment" precision="high"><![CDATA[
+#define NV_LEVE 1
+
+vec4 ehNovaSample(sampler2D s, highp vec2 st) {
+    vec4 c = texture2DCv(s, st);
+    return c.a > 0.00001 ? vec4(c.rgb / c.a, c.a) : vec4(0.0);
+}
+vec4 ehNovaSample(sampler2D s, highp vec3 uvw) {
+    vec3 c = clamp(uvw, 0.0, 1.0) * 15.0;
+    float b0 = floor(c.b);
+    float b1 = min(b0 + 1.0, 15.0);
+    vec2 uv0 = vec2((b0 * 16.0 + c.r + 0.5) / 256.0, (c.g + 0.5) / 16.0);
+    vec2 uv1 = vec2((b1 * 16.0 + c.r + 0.5) / 256.0, (c.g + 0.5) / 16.0);
+    return mix(ehNovaSample(s, uv0), ehNovaSample(s, uv1), c.b - b0);
+}
+
+#define acTamanhoDaTela max(acScreenSize, vec2(1.0))
+
+highp float _nv_round(highp float x) { return floor(x + 0.5); }
+highp vec2 _nv_round(highp vec2 x) { return floor(x + 0.5); }
+highp vec3 _nv_round(highp vec3 x) { return floor(x + 0.5); }
+highp vec4 _nv_round(highp vec4 x) { return floor(x + 0.5); }
+highp float _nv_trunc(highp float x) { return x < 0.0 ? -floor(-x) : floor(x); }
+highp vec2 _nv_trunc(highp vec2 x) { return vec2(_nv_trunc(x.x), _nv_trunc(x.y)); }
+highp vec3 _nv_trunc(highp vec3 x) { return vec3(_nv_trunc(x.x), _nv_trunc(x.y), _nv_trunc(x.z)); }
+highp vec4 _nv_trunc(highp vec4 x) { return vec4(_nv_trunc(x.x), _nv_trunc(x.y), _nv_trunc(x.z), _nv_trunc(x.w)); }
+highp float _nv_tanh(highp float x) { highp float c = clamp(x, -20.0, 20.0); highp float e = exp(2.0 * c); return (e - 1.0) / (e + 1.0); }
+highp vec2 _nv_tanh(highp vec2 x) { return vec2(_nv_tanh(x.x), _nv_tanh(x.y)); }
+highp vec3 _nv_tanh(highp vec3 x) { return vec3(_nv_tanh(x.x), _nv_tanh(x.y), _nv_tanh(x.z)); }
+highp vec4 _nv_tanh(highp vec4 x) { return vec4(_nv_tanh(x.x), _nv_tanh(x.y), _nv_tanh(x.z), _nv_tanh(x.w)); }
+highp float _nv_sinh(highp float x) { highp float c = clamp(x, -20.0, 20.0); return 0.5 * (exp(c) - exp(-c)); }
+highp vec2 _nv_sinh(highp vec2 x) { return vec2(_nv_sinh(x.x), _nv_sinh(x.y)); }
+highp vec3 _nv_sinh(highp vec3 x) { return vec3(_nv_sinh(x.x), _nv_sinh(x.y), _nv_sinh(x.z)); }
+highp vec4 _nv_sinh(highp vec4 x) { return vec4(_nv_sinh(x.x), _nv_sinh(x.y), _nv_sinh(x.z), _nv_sinh(x.w)); }
+highp float _nv_cosh(highp float x) { highp float c = clamp(x, -20.0, 20.0); return 0.5 * (exp(c) + exp(-c)); }
+highp vec2 _nv_cosh(highp vec2 x) { return vec2(_nv_cosh(x.x), _nv_cosh(x.y)); }
+highp vec3 _nv_cosh(highp vec3 x) { return vec3(_nv_cosh(x.x), _nv_cosh(x.y), _nv_cosh(x.z)); }
+highp vec4 _nv_cosh(highp vec4 x) { return vec4(_nv_cosh(x.x), _nv_cosh(x.y), _nv_cosh(x.z), _nv_cosh(x.w)); }
+highp float _nv_asinh(highp float x) { return log(x + sqrt(x * x + 1.0)); }
+highp vec2 _nv_asinh(highp vec2 x) { return vec2(_nv_asinh(x.x), _nv_asinh(x.y)); }
+highp vec3 _nv_asinh(highp vec3 x) { return vec3(_nv_asinh(x.x), _nv_asinh(x.y), _nv_asinh(x.z)); }
+highp vec4 _nv_asinh(highp vec4 x) { return vec4(_nv_asinh(x.x), _nv_asinh(x.y), _nv_asinh(x.z), _nv_asinh(x.w)); }
+highp float _nv_acosh(highp float x) { highp float c = max(x, 1.0); return log(c + sqrt(c * c - 1.0)); }
+highp float _nv_atanh(highp float x) { highp float c = clamp(x, -0.999999, 0.999999); return 0.5 * log((1.0 + c) / (1.0 - c)); }
+bool _nv_isnan(highp float x) { return !(x == x); }
+bvec2 _nv_isnan(highp vec2 x) { return bvec2(_nv_isnan(x.x), _nv_isnan(x.y)); }
+bvec3 _nv_isnan(highp vec3 x) { return bvec3(_nv_isnan(x.x), _nv_isnan(x.y), _nv_isnan(x.z)); }
+bvec4 _nv_isnan(highp vec4 x) { return bvec4(_nv_isnan(x.x), _nv_isnan(x.y), _nv_isnan(x.z), _nv_isnan(x.w)); }
+bool _nv_isinf(highp float x) { return abs(x) > 3.4e38; }
+bvec2 _nv_isinf(highp vec2 x) { return bvec2(_nv_isinf(x.x), _nv_isinf(x.y)); }
+bvec3 _nv_isinf(highp vec3 x) { return bvec3(_nv_isinf(x.x), _nv_isinf(x.y), _nv_isinf(x.z)); }
+bvec4 _nv_isinf(highp vec4 x) { return bvec4(_nv_isinf(x.x), _nv_isinf(x.y), _nv_isinf(x.z), _nv_isinf(x.w)); }
+
+vec4 fragColor;
+
+#define _resolution acTamanhoDaTela
+vec4 u_xlat0;
+vec2 u_xlat1;
+bvec2 u_xlatb1;
+vec4 u_xlat2;
+vec4 u_xlat3;
+vec4 u_xlat4;
+vec4 u_xlat5;
+float u_xlat7;
+vec2 u_xlat12;
+vec2 u_xlat13;
+void ehNovaMain()
+{
+    u_xlat0.xy = acScreenNorm.xy + vec2(-0.5, -0.5);
+    u_xlat0.xy = u_xlat0.xy * _resolution.xy;
+    u_xlat12.xy = _resolution.xy * vec2(_scale);
+    u_xlat12.xy = u_xlat12.xy * vec2(0.100000001, 0.100000001);
+    u_xlat0.xy = u_xlat0.xy / u_xlat12.yy;
+    u_xlat1.xy = _resolution.xy * vec2(0.5, 0.5) + u_xlat0.xy;
+    u_xlat13.xy = _nv_trunc(u_xlat1.xy);
+    u_xlat1.xy = (-u_xlat13.xy) + u_xlat1.xy;
+    u_xlat1.xy = u_xlat1.xy + vec2(-0.5, -0.5);
+    u_xlat1.x = dot(u_xlat1.xy, u_xlat1.xy);
+    u_xlat1.x = sqrt(u_xlat1.x);
+    u_xlat1.x = (-u_xlat1.x) + _fill;
+    u_xlat1.x = u_xlat12.y * u_xlat1.x;
+    u_xlat1.x = u_xlat1.x * 1.44269502;
+    u_xlat7 = exp2(u_xlat1.x);
+    u_xlat1.x = exp2((-u_xlat1.x));
+    u_xlat13.x = (-u_xlat1.x) + u_xlat7;
+    u_xlat1.x = u_xlat1.x + u_xlat7;
+    u_xlat1.x = float(1.0) / u_xlat1.x;
+    u_xlat1.x = u_xlat1.x * u_xlat13.x;
+    u_xlat0.xy = _nv_trunc(u_xlat0.xy);
+    u_xlat12.xy = u_xlat12.yy / u_xlat12.xy;
+    u_xlat0.xy = u_xlat12.xy * u_xlat0.xy;
+    u_xlat12.x = _scale * 0.100000001;
+    u_xlat2 = ehNovaSample(inputImg.texture, acScreenNorm.xy);
+    u_xlat0.xy = u_xlat0.xy * u_xlat12.xx + vec2(0.5, 0.5);
+    u_xlat0 = ehNovaSample(inputImg.texture, u_xlat0.xy);
+    u_xlat0 = u_xlat0 * vec4(vec4(_brightness, _brightness, _brightness, _brightness));
+    u_xlat0 = u_xlat0 * u_xlat1.xxxx;
+    u_xlat1.x = (-_blend) + 1.0;
+    u_xlat0 = u_xlat0 * vec4(vec4(_blend, _blend, _blend, _blend));
+    u_xlat0 = u_xlat2 * u_xlat1.xxxx + u_xlat0;
+    if(int(_use_inner_mask) != 0) {
+        u_xlatb1.xy = equal(ivec4(int(int(floor(_show_inner_mask + 0.5))), int(_b_clip_mask), int(int(floor(_show_inner_mask + 0.5))), int(int(floor(_show_inner_mask + 0.5)))), ivec4(1, 1, 0, 0)).xy;
+        u_xlat3 = (u_xlatb1.x) ? vec4(1.0, 0.0, 1.0, 1.0) : u_xlat0;
+        u_xlat4 = ehNovaSample(Mask.texture, acScreenNorm.xy);
+        u_xlat5 = (-u_xlat4) + vec4(1.0, 1.0, 1.0, 1.0);
+        u_xlat2 = u_xlat2 * u_xlat5;
+        u_xlat2 = u_xlat3 * u_xlat4 + u_xlat2;
+        u_xlat1.x = u_xlat4.x * u_xlat2.w;
+        fragColor.w = (u_xlatb1.y) ? u_xlat1.x : u_xlat2.w;
+        fragColor.xyz = u_xlat2.xyz;
+    } else {
+        fragColor = u_xlat0;
+    }
+    return;
+}
+    
+void main() {
+    
+    fragColor = vec4(0.0);
+    
+    ehNovaMain();
+    vec4 c = fragColor;
+    gl_FragColor = vec4(c.rgb * c.a, c.a);
+}
+
+  ]]></shader>
+</effect>

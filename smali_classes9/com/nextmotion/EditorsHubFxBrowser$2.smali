@@ -45,7 +45,7 @@
 
     iget-object v0, p0, Lcom/nextmotion/EditorsHubFxBrowser$2;->this$0:Lcom/nextmotion/EditorsHubFxBrowser;
 
-    invoke-static {v0}, Lcom/nextmotion/EditorsHubFxBrowser;->access$13(Lcom/nextmotion/EditorsHubFxBrowser;)Z
+    invoke-static {v0}, Lcom/nextmotion/EditorsHubFxBrowser;->access$14(Lcom/nextmotion/EditorsHubFxBrowser;)Z
 
     move-result v0
 
@@ -54,13 +54,13 @@
     const/4 v0, 0x0
 
     :goto_b
-    invoke-static {v1, v0}, Lcom/nextmotion/EditorsHubFxBrowser;->access$14(Lcom/nextmotion/EditorsHubFxBrowser;Z)V
+    invoke-static {v1, v0}, Lcom/nextmotion/EditorsHubFxBrowser;->access$15(Lcom/nextmotion/EditorsHubFxBrowser;Z)V
 
     check-cast p1, Landroid/widget/TextView;
 
     iget-object v0, p0, Lcom/nextmotion/EditorsHubFxBrowser$2;->this$0:Lcom/nextmotion/EditorsHubFxBrowser;
 
-    invoke-static {v0}, Lcom/nextmotion/EditorsHubFxBrowser;->access$13(Lcom/nextmotion/EditorsHubFxBrowser;)Z
+    invoke-static {v0}, Lcom/nextmotion/EditorsHubFxBrowser;->access$14(Lcom/nextmotion/EditorsHubFxBrowser;)Z
 
     move-result v0
 
@@ -73,7 +73,7 @@
 
     iget-object v0, p0, Lcom/nextmotion/EditorsHubFxBrowser$2;->this$0:Lcom/nextmotion/EditorsHubFxBrowser;
 
-    invoke-static {v0}, Lcom/nextmotion/EditorsHubFxBrowser;->access$15(Lcom/nextmotion/EditorsHubFxBrowser;)V
+    invoke-static {v0}, Lcom/nextmotion/EditorsHubFxBrowser;->access$16(Lcom/nextmotion/EditorsHubFxBrowser;)V
 
     return-void
 

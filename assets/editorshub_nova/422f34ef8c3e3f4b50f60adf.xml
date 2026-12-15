@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<effect id="editorshub.nova.422f34ef8c3e3f4b50f60adf" name="Random Displacement" desc="Automatically moves the layer smoothly but randomly over time" category="transform" tags="transform,shake,propAdjust,parenting,camera,transform,editorshub,nova-port" auto-transform="true">
+  <params>
+    <spinner id="mag" label="Magnitude" default="50.0" min="0.0" max="2000.0" step="1.0"/>
+    <spinner id="evolution" label="Evolution" default="0.0" min="0.0" max="2000.0" step="0.01"/>
+    <spinner id="seed" label="Seed" default="0.0" min="0.0" max="5.0" step="0.01"/>
+    <spinner id="scatter" label="Scatter" default="0.5" min="0.0" max="2.0" step="0.01" type="percent"/>
+  </params>
+  <script><![CDATA[
+
+
+        function animate(env,el,p) {
+            let dx = AM.simplexNoise(el.transform.location.x * p.scatter / 50.0 + p.seed*54623.245, el.transform.location.y * p.scatter / 500.0, p.evolution + p.seed*49235.319798);
+            let dy = AM.simplexNoise(el.transform.location.x * p.scatter / 50.0, el.transform.location.y * p.scatter / 500.0 + p.seed*8723.5647, p.evolution+7468.329 + p.seed*19337.940385);
+            dx *= p.mag;
+            dy *= p.mag;
+            el.transform.location.x += dx;
+            el.transform.location.y += dy;
+            return el;
+        }
+
+    
+  ]]></script>
+</effect>

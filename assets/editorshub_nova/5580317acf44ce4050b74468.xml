@@ -1,18 +1,29 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<effect id="editorshub.nova.5580317acf44ce4050b74468" name="Drag Glitch (Blurrr)" desc="Horizontal dragged blocks with RGB slit — soft datamosh." category="stylize" tags="blurr,glitch,drag,datamosh,rgb,editorshub,nova-port">
-<params>
-<texture id="inputImg" srcType="content"/>
-<spinner id="intensity" label="Intensity" min="0.0" max="1.0" step="0.01" default="0.5"/>
-<spinner id="blockSize" label="Size" min="2.0" max="80.0" step="1.0" default="24.0"/>
-<spinner id="speed" label="Speed" min="0.0" max="4.0" step="0.05" default="0.6"/>
-<spinner id="rgbSplit" label="RGB split" min="0.0" max="0.08" step="0.001" default="0.01"/>
-</params>
-<shader type="fragment" precision="high"><![CDATA[
-vec4 ehNovaOutput;
-vec4 ehNovaSample(sampler2D tex, vec2 uv) {
-    vec4 c = texture2DCv(tex, uv);
+<effect id="editorshub.nova.5580317acf44ce4050b74468" name="Drag Glitch (Blurrr)" desc="Horizontal dragged blocks with RGB slit — soft datamosh." category="blur" tags="blurr,glitch,drag,datamosh,rgb,blur,editorshub,nova-port" thumb="editorshub_nova/thumb/prontas_nova.effect.blurr.drag_glitch.webp">
+  <params>
+    <texture id="inputImg" srcType="content"/>
+    <slider id="intensity" label="Intensity" default="0.5" min="0.0" max="1.0" step="0.01"/>
+    <slider id="blockSize" label="Size" default="24.0" min="2.0" max="80.0" step="1.0"/>
+    <slider id="speed" label="Speed" default="0.6" min="0.0" max="4.0" step="0.05"/>
+    <slider id="rgbSplit" label="RGB split" default="0.01" min="0.0" max="0.08" step="0.001"/>
+  </params>
+  <shader type="fragment" precision="high"><![CDATA[
+#define NV_LEVE 1
+
+vec4 ehNovaSample(sampler2D s, highp vec2 st) {
+    vec4 c = texture2DCv(s, st);
     return c.a > 0.00001 ? vec4(c.rgb / c.a, c.a) : vec4(0.0);
 }
+vec4 ehNovaSample(sampler2D s, highp vec3 uvw) {
+    vec3 c = clamp(uvw, 0.0, 1.0) * 15.0;
+    float b0 = floor(c.b);
+    float b1 = min(b0 + 1.0, 15.0);
+    vec2 uv0 = vec2((b0 * 16.0 + c.r + 0.5) / 256.0, (c.g + 0.5) / 16.0);
+    vec2 uv1 = vec2((b1 * 16.0 + c.r + 0.5) / 256.0, (c.g + 0.5) / 16.0);
+    return mix(ehNovaSample(s, uv0), ehNovaSample(s, uv1), c.b - b0);
+}
+
+vec4 fragColor;
 
 float h11(float x) { return fract(sin(x * 437.113) * 23421.631); }
 
@@ -27,15 +38,17 @@ void ehNovaMain() {
     float g = ehNovaSample(inputImg.texture, s).g;
     float b = ehNovaSample(inputImg.texture, s - vec2(rgbSplit, 0.0)).b;
     float a = ehNovaSample(inputImg.texture, s).a;
-    ehNovaOutput = vec4(r, g, b, a);
+    fragColor = vec4(r, g, b, a);
 }
-
+    
 void main() {
-    ehNovaOutput = vec4(0.0);
+    
+    fragColor = vec4(0.0);
+    
     ehNovaMain();
-    vec4 c = clamp(ehNovaOutput, 0.0, 1.0);
+    vec4 c = fragColor;
     gl_FragColor = vec4(c.rgb * c.a, c.a);
 }
 
-]]></shader>
+  ]]></shader>
 </effect>

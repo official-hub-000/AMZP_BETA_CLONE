@@ -85,7 +85,7 @@ class NativePresetContracts(unittest.TestCase):
         self.assertIn('Boolean.toString(!((Boolean)enabled).booleanValue())',source)
         effect=ET.parse(ROOT/'assets/editorshub_nova/a131c4934e953c9b31a5c5cd.xml').getroot()
         self.assertIn('EFFECT_ID="'+effect.get('id')+'"',source)
-        self.assertEqual({p.get('id') for p in effect.find('params') if p.tag in ('color','spinner')},
+        self.assertEqual({p.get('id') for p in effect.find('params') if p.tag in ('color','spinner','slider')},
                          {'mapBlackTo','mapWhiteTo','amountToTint'})
         codec=self.source('EditorsHubPresetCodec')
         self.assertIn('EditorsHubPresetJson.decode(xml)',codec)

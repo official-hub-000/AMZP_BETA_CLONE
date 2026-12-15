@@ -43,6 +43,20 @@ public final class EditorsHubFxCatalogTest {
         check(EditorsHubFxCatalog.matches(labels,groups,origins,assets,preset,favorites,"NOVA","Basic","Nova").get(0)==1,"combined provider/category/query");
         check(EditorsHubFxCatalog.matches(labels,groups,origins,assets,preset,favorites,"Nova","Glow","All providers").isEmpty(),"no cross-category search leak");
         favorites.clear();check(EditorsHubFxCatalog.matches(labels,groups,origins,assets,preset,favorites,"",null,"Favorites").isEmpty(),"empty favorites");
-        System.out.println("PASS: "+checks+" catalogue/path/search/native-index checks; all 230 native XML and WebP paths present (not Android rendering/apply tests)");
+        check("editorshub_nova/thumb/sample.webp".equals(EditorsHubFxCatalog.previewPath("editorshub_nova/abc.xml","editorshub_nova/thumb/sample.webp")),"bundled Nova thumb accepted");
+        for(String badThumb:new String[]{null,"","editorshub_nova/thumb/../x.webp","editorshub_nova/thumb/a/b.webp","editorshub_nova/thumb/x.png","file:///tmp/x.webp"}){
+            check(EditorsHubFxCatalog.previewPath("editorshub_nova/abc.xml",badThumb)==null,"unsafe Nova thumb accepted: "+badThumb);
+        }
+        String novaIndex=new String(Files.readAllBytes(Paths.get("assets/editorshub_nova/index.json")),StandardCharsets.UTF_8);
+        Matcher novaThumbs=Pattern.compile("\"thumb\"\\s*:\\s*\"([^\"]+)\"").matcher(novaIndex);int novaThumbCount=0;
+        while(novaThumbs.find()){
+            String nt=novaThumbs.group(1);novaThumbCount++;
+            check(nt.equals(EditorsHubFxCatalog.previewPath("editorshub_nova/x.xml",nt)),"Nova thumb rejected by catalog: "+nt);
+            check(Files.isRegularFile(Paths.get("assets",nt)),"missing Nova thumb file: "+nt);
+            byte[] nb=Files.readAllBytes(Paths.get("assets",nt));
+            check(nb.length>12&&nb[0]=='R'&&nb[1]=='I'&&nb[2]=='F'&&nb[8]=='W'&&nb[9]=='E'&&nb[10]=='B'&&nb[11]=='P',"invalid Nova WebP header: "+nt);
+        }
+        check(novaThumbCount>=1300,"expected >=1300 Nova entries with thumbnails, got "+novaThumbCount);
+        System.out.println("PASS: "+checks+" catalogue/path/search/native-index checks; all 230 native XML/WebP + "+novaThumbCount+" Nova WebP paths present");
     }
 }

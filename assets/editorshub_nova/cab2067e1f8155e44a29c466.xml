@@ -1,0 +1,124 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<effect id="editorshub.nova.cab2067e1f8155e44a29c466" name="Manual Shake" desc="Moves the layer randomly over time within specified parameters." category="transform" tags="other,transform,editorshub,nova-port" thumb="editorshub_nova/thumb/thumb_SKEXNXX_efek.webp">
+  <params>
+    <spinner id="mag" label="Amplitude" default="4.0" min="0.0" max="20.0" step="0.01"/>
+    <spinner id="freq" label="Frequency" default="2.0" min="0.0" max="10.0" step="0.01"/>
+    <slider id="zdist" label="Z Dist" default="1.0" min="0.001" max="5.0" step="0.01"/>
+    <slider id="rot" label="Rotate" default="0.0" min="-180.0" max="180.0" step="0.01"/>
+    <section text="Shake Settings"/>
+    <tip text="Here you can create own shake"/>
+    <section text="X Shake"/>
+    <spinner id="xmag" label="X Amplitude" default="15.0" min="0.0" max="100.0" step="0.05"/>
+    <spinner id="xfreq" label="X Frequency" default="12.0" min="0.0" max="100.0" step="0.05"/>
+    <spinner id="xoffset" label="X Offset" default="0.0" min="-10000.0" max="10000.0" step="0.1"/>
+    <selector id="xtype" label="X Type" style="radio" default="1">
+      <choice value="0" label="cos"/>
+      <choice value="1" label="sin"/>
+      <choice value="2" label="trian"/>
+      <choice value="3" label="noise"/>
+    </selector>
+    <section text="Y Shake"/>
+    <spinner id="ymag" label="Y Amplitude" default="40.0" min="0.0" max="100.0" step="0.05"/>
+    <spinner id="yfreq" label="Y Frequency" default="18.0" min="0.0" max="100.0" step="0.05"/>
+    <spinner id="yoffset" label="Y Offset" default="0.0" min="-10000.0" max="10000.0" step="0.1"/>
+    <selector id="ytype" label="Y Type" style="radio" default="1">
+      <choice value="0" label="cos"/>
+      <choice value="1" label="sin"/>
+      <choice value="2" label="trian"/>
+      <choice value="3" label="noise"/>
+    </selector>
+    <section text="Z shake"/>
+    <spinner id="zmag" label="Z Amplitude" default="1.0" min="0.0" max="100.0" step="0.05"/>
+    <spinner id="zfreq" label="Z Frequency" default="10.0" min="0.0" max="100.0" step="0.05"/>
+    <spinner id="zoffset" label="Z Offset" default="0.0" min="-10000.0" max="10000.0" step="0.1"/>
+    <selector id="ztype" label="Z Type" style="radio" default="1">
+      <choice value="0" label="cos"/>
+      <choice value="1" label="sin"/>
+      <choice value="2" label="trian"/>
+      <choice value="3" label="noise"/>
+    </selector>
+    <section text="Tilt shake"/>
+    <spinner id="tmag" label="Tilt Amplitude" default="10.0" min="0.0" max="100.0" step="0.05"/>
+    <spinner id="tfreq" label="Tilt Frequency" default="40.0" min="0.0" max="100.0" step="0.05"/>
+    <spinner id="toffset" label="Tilt Offset" default="0.0" min="-10000.0" max="10000.0" step="0.1"/>
+    <selector id="ttype" label="Tilt Type" style="radio" default="1">
+      <choice value="0" label="cos"/>
+      <choice value="1" label="sin"/>
+      <choice value="2" label="trian"/>
+      <choice value="3" label="noise"/>
+    </selector>
+  </params>
+  <script><![CDATA[
+
+
+        function animate(env,el,p) {
+            let t = env.time;
+            var zd = p.zdist;
+            var dx = p.xmag/10;
+            var dy = p.ymag/10;
+            var dt = p.tmag/10;
+            var dz = p.zmag/50;
+            var dzz;
+            let m;
+
+            let absTimeSeconds = env.frame/env.fps;
+            let evolution = (absTimeSeconds * 1.0) - 1.0;
+            
+            //m = Math.sin(t * env.duration * p.freq * 3.14159);
+
+            if (p.xtype == 0) {
+            mx = Math.cos(t * env.duration * p.freq * (p.xfreq/10) * 3.14159 + p.xoffset);
+            } else if (p.xtype == 1) {
+            mx = Math.sin(t * env.duration * p.freq * (p.xfreq/10) * 3.14159 + p.xoffset);
+            } else if (p.xtype == 2) {
+            mx = AM.triangle(t * env.duration * p.freq * (p.xfreq/10) / 2.0 + p.xoffset);
+            } else {
+            mx = AM.simplexNoise(el.transform.location.x * (p.freq * (p.xfreq/10)), el.transform.location.y * (p.freq * (p.xfreq/10)), evolution + 49235.319798 + p.xoffset);
+            };
+
+            if (p.ytype == 0) {
+            my = Math.cos(t * env.duration * p.freq * (p.yfreq/10) * 3.14159 + p.yoffset);
+            } else if (p.ytype == 1) {
+            my = Math.sin(t * env.duration * p.freq * (p.yfreq/10) * 3.14159 + p.yoffset);
+            } else if (p.ytype == 2) {
+            my = AM.triangle(t * env.duration * p.freq * (p.yfreq/10) / 2.0 + p.yoffset);
+            } else {
+            my = AM.simplexNoise(el.transform.location.x * (p.freq * (p.yfreq/10)), el.transform.location.y * (p.freq * (p.yfreq/10)), evolution + 17337.940385 + p.yoffset);
+            };
+
+            if (p.ztype == 0) {
+            mz = Math.cos(t * env.duration * p.freq * (p.zfreq/10) * 3.14159 + p.zoffset);
+            } else if (p.ztype == 1) {
+            mz = Math.sin(t * env.duration * p.freq * (p.zfreq/10) * 3.14159 + p.zoffset);
+            } else if (p.ztype == 2) {
+            mz = AM.triangle(t * env.duration * p.freq * (p.zfreq/10) / 2.0 + p.zoffset);
+            } else {
+            mz = AM.simplexNoise(el.transform.location.x * (p.freq * (p.zfreq/10)), el.transform.location.y * (p.freq * (p.zfreq/10)), evolution + 21576.940385 + p.zoffset);
+            };
+
+            if (p.ttype == 0) {
+            mt = Math.cos(t * env.duration * p.freq * (p.tfreq/10) * 3.14159 + p.toffset);
+            } else if (p.ttype == 1) {
+            mt = Math.sin(t * env.duration * p.freq * (p.tfreq/10) * 3.14159 + p.toffset);
+            } else if (p.ttype == 2) {
+            mt = AM.triangle(t * env.duration * p.freq * (p.tfreq/10) / 2.0 + p.toffset);
+            } else {
+            mt = AM.simplexNoise(el.transform.location.x * (p.freq * (p.tfreq/10)), el.transform.location.y * (p.freq * (p.tfreq/10)), evolution + 35321.940385 + p.toffset);
+            };
+
+            dx *= dx * mx * p.mag;
+            dy *= dy * my * p.mag;
+            dt *= dt * mt * p.mag;
+            dz *= dz * mz * p.mag;
+            dzz = zd + dz - 1;
+            el.transform.location.x += dx;
+            el.transform.location.y += dy;
+            el.transform.angle += p.rot + dt;
+            el.transform.scale.x += dzz;
+            el.transform.scale.y += dzz;
+            return el;
+        }
+
+    
+  ]]></script>
+</effect>

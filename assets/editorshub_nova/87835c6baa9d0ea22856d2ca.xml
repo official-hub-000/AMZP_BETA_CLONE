@@ -1,0 +1,1330 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<effect id="editorshub.nova.87835c6baa9d0ea22856d2ca" name="Fill Assetstore Card Wipe (NV)" desc="NodeVideo effect 'NodeVideo/Fill_AssetStore_card_wipe', decompiled do bundle .unity3d." category="other" tags="nodevideo,nv,unity,asset-store,utility,editorshub,nova-port" thumb="editorshub_nova/thumb/prontas_nv.effect.nodevideo-fill-assetstore-card-wipe.webp">
+  <params>
+    <texture id="inputImg" srcType="content"/>
+    <texture id="gradient_layer" srcType="content"/>
+    <texture id="back_layer" srcType="content"/>
+    <texture id="Mask" srcType="content"/>
+    <slider id="_use_inner_mask" label="Use Inner Mask" default="0.0" min="0.0" max="1.0" step="1.0" type="integer"/>
+    <slider id="_b_clip_mask" label="B Clip Mask" default="0.0" min="0.0" max="1.0" step="1.0" type="integer"/>
+    <slider id="_show_inner_mask" label="Show Inner Mask" default="0.0" min="0.0" max="1.0" step="1.0" type="integer"/>
+    <slider id="_rows" label="Rows" default="10.0" min="1.0" max="30.0" step="0.01"/>
+    <slider id="_columns" label="Columns" default="10.0" min="1.0" max="30.0" step="0.01"/>
+    <slider id="_card_scale" label="Card Scale" default="1.0" min="0.0" max="2.0" step="0.01"/>
+    <slider id="_transition" label="Transition" default="0.0" min="0.0" max="4.0" step="0.01"/>
+    <slider id="_transition_width" label="Transition Width" default="1.0" min="0.0" max="5.0" step="0.01"/>
+    <slider id="_flip_axis" label="Flip Axis" default="0.0" min="0.0" max="2.0" step="1.0" type="integer"/>
+    <slider id="_flip_direction" label="Flip Direction" default="0.0" min="0.0" max="2.0" step="1.0" type="integer"/>
+    <slider id="_seed" label="Seed" default="0.0" min="0.0" max="2.0" step="0.01"/>
+    <slider id="_timing_randomness" label="Timing Randomness" default="0.0" min="0.0" max="2.0" step="0.01"/>
+    <slider id="_flip_order" label="Flip Order" default="3.0" min="0.0" max="4.0" step="1.0" type="integer"/>
+    <slider id="_enable_position_jitter" label="Enable Position Jitter" default="0.0" min="0.0" max="1.0" step="1.0" type="integer"/>
+    <slider id="_position_jitter_amount_x" label="Position Jitter Amount X" default="1.0" min="0.0" max="2.0" step="0.01"/>
+    <slider id="_position_jitter_speed_x" label="Position Jitter Speed X" default="0.3" min="0.0" max="2.0" step="0.01"/>
+    <slider id="_position_jitter_amount_y" label="Position Jitter Amount Y" default="1.0" min="0.0" max="2.0" step="0.01"/>
+    <slider id="_position_jitter_speed_y" label="Position Jitter Speed Y" default="0.3" min="0.0" max="2.0" step="0.01"/>
+    <slider id="_position_jitter_amount_z" label="Position Jitter Amount Z" default="1.0" min="0.0" max="2.0" step="0.01"/>
+    <slider id="_position_jitter_speed_z" label="Position Jitter Speed Z" default="0.3" min="0.0" max="2.0" step="0.01"/>
+    <slider id="_position_jitter_amount" label="Position Jitter Amount" default="0.5" min="0.0" max="2.0" step="0.01"/>
+    <slider id="_enable_rotation_jitter" label="Enable Rotation Jitter" default="0.0" min="0.0" max="1.0" step="1.0" type="integer"/>
+    <slider id="_flip_jitter_amount" label="Flip Jitter Amount" default="1.0" min="0.0" max="2.0" step="0.01"/>
+    <slider id="_flip_jitter_speed" label="Flip Jitter Speed" default="1.0" min="0.0" max="2.0" step="0.01"/>
+    <slider id="_rotate_jitter_amount" label="Rotate Jitter Amount" default="0.5" min="0.0" max="2.0" step="0.01"/>
+    <slider id="_rotate_jitter_speed" label="Rotate Jitter Speed" default="1.0" min="0.0" max="2.0" step="0.01"/>
+    <slider id="_fade" label="Fade" default="0.8" min="0.0" max="2.0" step="0.01"/>
+    <slider id="_back_layer_self_picked" label="Back Layer Self Picked" default="0.0" min="0.0" max="10.0" step="1.0" type="integer"/>
+  </params>
+  <shader type="fragment" precision="high"><![CDATA[
+#define NV_LEVE 1
+
+vec4 ehNovaSample(sampler2D s, highp vec2 st) {
+    vec4 c = texture2DCv(s, st);
+    return c.a > 0.00001 ? vec4(c.rgb / c.a, c.a) : vec4(0.0);
+}
+vec4 ehNovaSample(sampler2D s, highp vec3 uvw) {
+    vec3 c = clamp(uvw, 0.0, 1.0) * 15.0;
+    float b0 = floor(c.b);
+    float b1 = min(b0 + 1.0, 15.0);
+    vec2 uv0 = vec2((b0 * 16.0 + c.r + 0.5) / 256.0, (c.g + 0.5) / 16.0);
+    vec2 uv1 = vec2((b1 * 16.0 + c.r + 0.5) / 256.0, (c.g + 0.5) / 16.0);
+    return mix(ehNovaSample(s, uv0), ehNovaSample(s, uv1), c.b - b0);
+}
+
+int _nv_min(int a, int b) { return a < b ? a : b; }
+ivec2 _nv_min(ivec2 a, ivec2 b) { return ivec2(a.x < b.x ? a.x : b.x, a.y < b.y ? a.y : b.y); }
+ivec2 _nv_min(ivec2 a, int b) { return ivec2(a.x < b ? a.x : b, a.y < b ? a.y : b); }
+ivec3 _nv_min(ivec3 a, ivec3 b) { return ivec3(a.x < b.x ? a.x : b.x, a.y < b.y ? a.y : b.y, a.z < b.z ? a.z : b.z); }
+ivec3 _nv_min(ivec3 a, int b) { return ivec3(a.x < b ? a.x : b, a.y < b ? a.y : b, a.z < b ? a.z : b); }
+ivec4 _nv_min(ivec4 a, ivec4 b) { return ivec4(a.x < b.x ? a.x : b.x, a.y < b.y ? a.y : b.y, a.z < b.z ? a.z : b.z, a.w < b.w ? a.w : b.w); }
+ivec4 _nv_min(ivec4 a, int b) { return ivec4(a.x < b ? a.x : b, a.y < b ? a.y : b, a.z < b ? a.z : b, a.w < b ? a.w : b); }
+float _nv_min(float a, float b) { return min(a, b); }
+vec2 _nv_min(vec2 a, vec2 b) { return min(a, b); }
+vec2 _nv_min(vec2 a, float b) { return min(a, b); }
+vec3 _nv_min(vec3 a, vec3 b) { return min(a, b); }
+vec3 _nv_min(vec3 a, float b) { return min(a, b); }
+vec4 _nv_min(vec4 a, vec4 b) { return min(a, b); }
+vec4 _nv_min(vec4 a, float b) { return min(a, b); }
+
+int _nv_max(int a, int b) { return a > b ? a : b; }
+ivec2 _nv_max(ivec2 a, ivec2 b) { return ivec2(a.x > b.x ? a.x : b.x, a.y > b.y ? a.y : b.y); }
+ivec2 _nv_max(ivec2 a, int b) { return ivec2(a.x > b ? a.x : b, a.y > b ? a.y : b); }
+ivec3 _nv_max(ivec3 a, ivec3 b) { return ivec3(a.x > b.x ? a.x : b.x, a.y > b.y ? a.y : b.y, a.z > b.z ? a.z : b.z); }
+ivec3 _nv_max(ivec3 a, int b) { return ivec3(a.x > b ? a.x : b, a.y > b ? a.y : b, a.z > b ? a.z : b); }
+ivec4 _nv_max(ivec4 a, ivec4 b) { return ivec4(a.x > b.x ? a.x : b.x, a.y > b.y ? a.y : b.y, a.z > b.z ? a.z : b.z, a.w > b.w ? a.w : b.w); }
+ivec4 _nv_max(ivec4 a, int b) { return ivec4(a.x > b ? a.x : b, a.y > b ? a.y : b, a.z > b ? a.z : b, a.w > b ? a.w : b); }
+float _nv_max(float a, float b) { return max(a, b); }
+vec2 _nv_max(vec2 a, vec2 b) { return max(a, b); }
+vec2 _nv_max(vec2 a, float b) { return max(a, b); }
+vec3 _nv_max(vec3 a, vec3 b) { return max(a, b); }
+vec3 _nv_max(vec3 a, float b) { return max(a, b); }
+vec4 _nv_max(vec4 a, vec4 b) { return max(a, b); }
+vec4 _nv_max(vec4 a, float b) { return max(a, b); }
+
+int _nv_clamp(int x, int lo, int hi) { return x < lo ? lo : (x > hi ? hi : x); }
+ivec2 _nv_clamp(ivec2 x, ivec2 lo, ivec2 hi) { return _nv_min(_nv_max(x, lo), hi); }
+ivec2 _nv_clamp(ivec2 x, int lo, int hi) { return _nv_min(_nv_max(x, lo), hi); }
+ivec3 _nv_clamp(ivec3 x, ivec3 lo, ivec3 hi) { return _nv_min(_nv_max(x, lo), hi); }
+ivec3 _nv_clamp(ivec3 x, int lo, int hi) { return _nv_min(_nv_max(x, lo), hi); }
+ivec4 _nv_clamp(ivec4 x, ivec4 lo, ivec4 hi) { return _nv_min(_nv_max(x, lo), hi); }
+ivec4 _nv_clamp(ivec4 x, int lo, int hi) { return _nv_min(_nv_max(x, lo), hi); }
+float _nv_clamp(float x, float lo, float hi) { return clamp(x, lo, hi); }
+vec2 _nv_clamp(vec2 x, vec2 lo, vec2 hi) { return clamp(x, lo, hi); }
+vec2 _nv_clamp(vec2 x, float lo, float hi) { return clamp(x, lo, hi); }
+vec3 _nv_clamp(vec3 x, vec3 lo, vec3 hi) { return clamp(x, lo, hi); }
+vec3 _nv_clamp(vec3 x, float lo, float hi) { return clamp(x, lo, hi); }
+vec4 _nv_clamp(vec4 x, vec4 lo, vec4 hi) { return clamp(x, lo, hi); }
+vec4 _nv_clamp(vec4 x, float lo, float hi) { return clamp(x, lo, hi); }
+
+int _nv_abs(int x) { return x < 0 ? -x : x; }
+ivec2 _nv_abs(ivec2 x) { return ivec2(_nv_abs(x.x), _nv_abs(x.y)); }
+ivec3 _nv_abs(ivec3 x) { return ivec3(_nv_abs(x.x), _nv_abs(x.y), _nv_abs(x.z)); }
+ivec4 _nv_abs(ivec4 x) { return ivec4(_nv_abs(x.x), _nv_abs(x.y), _nv_abs(x.z), _nv_abs(x.w)); }
+float _nv_abs(float x) { return abs(x); }
+vec2 _nv_abs(vec2 x) { return abs(x); }
+vec3 _nv_abs(vec3 x) { return abs(x); }
+vec4 _nv_abs(vec4 x) { return abs(x); }
+
+float _nv_mix(float a, float b, float t) { return mix(a, b, t); }
+float _nv_mix(float a, float b, bool t) { return t ? b : a; }
+int _nv_mix(int a, int b, bool t) { return t ? b : a; }
+bool _nv_mix(bool a, bool b, bool t) { return t ? b : a; }
+vec2 _nv_mix(vec2 a, vec2 b, float t) { return mix(a, b, t); }
+vec2 _nv_mix(vec2 a, vec2 b, vec2 t) { return mix(a, b, t); }
+vec2 _nv_mix(vec2 a, vec2 b, bvec2 t) { return vec2(t.x ? b.x : a.x, t.y ? b.y : a.y); }
+vec2 _nv_mix(vec2 a, vec2 b, bool t) { return t ? b : a; }
+ivec2 _nv_mix(ivec2 a, ivec2 b, bvec2 t) { return ivec2(t.x ? b.x : a.x, t.y ? b.y : a.y); }
+ivec2 _nv_mix(ivec2 a, ivec2 b, bool t) { return t ? b : a; }
+vec3 _nv_mix(vec3 a, vec3 b, float t) { return mix(a, b, t); }
+vec3 _nv_mix(vec3 a, vec3 b, vec3 t) { return mix(a, b, t); }
+vec3 _nv_mix(vec3 a, vec3 b, bvec3 t) { return vec3(t.x ? b.x : a.x, t.y ? b.y : a.y, t.z ? b.z : a.z); }
+vec3 _nv_mix(vec3 a, vec3 b, bool t) { return t ? b : a; }
+ivec3 _nv_mix(ivec3 a, ivec3 b, bvec3 t) { return ivec3(t.x ? b.x : a.x, t.y ? b.y : a.y, t.z ? b.z : a.z); }
+ivec3 _nv_mix(ivec3 a, ivec3 b, bool t) { return t ? b : a; }
+vec4 _nv_mix(vec4 a, vec4 b, float t) { return mix(a, b, t); }
+vec4 _nv_mix(vec4 a, vec4 b, vec4 t) { return mix(a, b, t); }
+vec4 _nv_mix(vec4 a, vec4 b, bvec4 t) { return vec4(t.x ? b.x : a.x, t.y ? b.y : a.y, t.z ? b.z : a.z, t.w ? b.w : a.w); }
+vec4 _nv_mix(vec4 a, vec4 b, bool t) { return t ? b : a; }
+ivec4 _nv_mix(ivec4 a, ivec4 b, bvec4 t) { return ivec4(t.x ? b.x : a.x, t.y ? b.y : a.y, t.z ? b.z : a.z, t.w ? b.w : a.w); }
+ivec4 _nv_mix(ivec4 a, ivec4 b, bool t) { return t ? b : a; }
+
+highp float _nv_u(highp float x) {
+    highp float v = floor(x);
+    v = mod(v, 4294967296.0);
+    return v < 0.0 ? v + 4294967296.0 : v;
+}
+highp float _nv_u(int x) { return _nv_u(float(x)); }
+highp float _nv_u(bool x) { return x ? 1.0 : 0.0; }
+highp vec2 _nv_uv2(highp float x) { return vec2(_nv_u(x)); }
+highp vec2 _nv_uv2(int x) { return vec2(_nv_u(x)); }
+highp vec2 _nv_uv2(bool x) { return vec2(x ? 1.0 : 0.0); }
+highp vec2 _nv_uv2(highp vec2 v) { return vec2(_nv_u(v.x), _nv_u(v.y)); }
+highp vec2 _nv_uv2(ivec2 v) { return vec2(_nv_u(v.x), _nv_u(v.y)); }
+highp vec2 _nv_uv2(bvec2 v) { return vec2(v.x ? 1.0 : 0.0, v.y ? 1.0 : 0.0); }
+highp vec2 _nv_uv2(highp float x, highp float y) { return vec2(_nv_u(x), _nv_u(y)); }
+highp vec2 _nv_uv2(int x, int y) { return vec2(_nv_u(x), _nv_u(y)); }
+highp vec3 _nv_uv3(highp float x) { return vec3(_nv_u(x)); }
+highp vec3 _nv_uv3(int x) { return vec3(_nv_u(x)); }
+highp vec3 _nv_uv3(bool x) { return vec3(x ? 1.0 : 0.0); }
+highp vec3 _nv_uv3(highp vec3 v) { return vec3(_nv_u(v.x), _nv_u(v.y), _nv_u(v.z)); }
+highp vec3 _nv_uv3(ivec3 v) { return vec3(_nv_u(v.x), _nv_u(v.y), _nv_u(v.z)); }
+highp vec3 _nv_uv3(bvec3 v) { return vec3(v.x ? 1.0 : 0.0, v.y ? 1.0 : 0.0, v.z ? 1.0 : 0.0); }
+highp vec3 _nv_uv3(highp vec2 a, highp float b) { return vec3(_nv_u(a.x), _nv_u(a.y), _nv_u(b)); }
+highp vec3 _nv_uv3(highp float a, highp vec2 b) { return vec3(_nv_u(a), _nv_u(b.x), _nv_u(b.y)); }
+highp vec3 _nv_uv3(highp float x, highp float y, highp float z) { return vec3(_nv_u(x), _nv_u(y), _nv_u(z)); }
+highp vec3 _nv_uv3(int x, int y, int z) { return vec3(_nv_u(x), _nv_u(y), _nv_u(z)); }
+highp vec4 _nv_uv4(highp float x) { return vec4(_nv_u(x)); }
+highp vec4 _nv_uv4(int x) { return vec4(_nv_u(x)); }
+highp vec4 _nv_uv4(bool x) { return vec4(x ? 1.0 : 0.0); }
+highp vec4 _nv_uv4(highp vec4 v) { return vec4(_nv_u(v.x), _nv_u(v.y), _nv_u(v.z), _nv_u(v.w)); }
+highp vec4 _nv_uv4(ivec4 v) { return vec4(_nv_u(v.x), _nv_u(v.y), _nv_u(v.z), _nv_u(v.w)); }
+highp vec4 _nv_uv4(bvec4 v) { return vec4(v.x ? 1.0 : 0.0, v.y ? 1.0 : 0.0, v.z ? 1.0 : 0.0, v.w ? 1.0 : 0.0); }
+highp vec4 _nv_uv4(highp vec3 a, highp float b) { return vec4(_nv_u(a.x), _nv_u(a.y), _nv_u(a.z), _nv_u(b)); }
+highp vec4 _nv_uv4(highp vec2 a, highp vec2 b) { return vec4(_nv_u(a.x), _nv_u(a.y), _nv_u(b.x), _nv_u(b.y)); }
+highp vec4 _nv_uv4(highp vec2 a, highp float b, highp float c) { return vec4(_nv_u(a.x), _nv_u(a.y), _nv_u(b), _nv_u(c)); }
+highp vec4 _nv_uv4(highp float a, highp float b, highp float c, highp float d) { return vec4(_nv_u(a), _nv_u(b), _nv_u(c), _nv_u(d)); }
+highp vec4 _nv_uv4(int a, int b, int c, int d) { return vec4(_nv_u(a), _nv_u(b), _nv_u(c), _nv_u(d)); }
+
+int _nv_mod(int a, int b) { return b == 0 ? 0 : a - (a / b) * b; }
+ivec2 _nv_mod(ivec2 a, ivec2 b) { return ivec2(_nv_mod(a.x, b.x), _nv_mod(a.y, b.y)); }
+ivec2 _nv_mod(ivec2 a, int b) { return ivec2(_nv_mod(a.x, b), _nv_mod(a.y, b)); }
+ivec3 _nv_mod(ivec3 a, ivec3 b) { return ivec3(_nv_mod(a.x, b.x), _nv_mod(a.y, b.y), _nv_mod(a.z, b.z)); }
+ivec3 _nv_mod(ivec3 a, int b) { return ivec3(_nv_mod(a.x, b), _nv_mod(a.y, b), _nv_mod(a.z, b)); }
+ivec4 _nv_mod(ivec4 a, ivec4 b) { return ivec4(_nv_mod(a.x, b.x), _nv_mod(a.y, b.y), _nv_mod(a.z, b.z), _nv_mod(a.w, b.w)); }
+ivec4 _nv_mod(ivec4 a, int b) { return ivec4(_nv_mod(a.x, b), _nv_mod(a.y, b), _nv_mod(a.z, b), _nv_mod(a.w, b)); }
+highp float _nv_mod(highp float a, highp float b) { return b == 0.0 ? 0.0 : floor(mod(_nv_u(a), max(_nv_u(b), 1.0))); }
+highp float _nv_mod(highp float a, int b) { return _nv_mod(a, float(b)); }
+highp float _nv_mod(int a, highp float b) { return _nv_mod(float(a), b); }
+highp vec2 _nv_mod(highp vec2 a, highp vec2 b) { return vec2(_nv_mod(a.x, b.x), _nv_mod(a.y, b.y)); }
+highp vec2 _nv_mod(highp vec2 a, highp float b) { return vec2(_nv_mod(a.x, b), _nv_mod(a.y, b)); }
+highp vec2 _nv_mod(highp vec2 a, int b) { return _nv_mod(a, float(b)); }
+highp vec3 _nv_mod(highp vec3 a, highp vec3 b) { return vec3(_nv_mod(a.x, b.x), _nv_mod(a.y, b.y), _nv_mod(a.z, b.z)); }
+highp vec3 _nv_mod(highp vec3 a, highp float b) { return vec3(_nv_mod(a.x, b), _nv_mod(a.y, b), _nv_mod(a.z, b)); }
+highp vec3 _nv_mod(highp vec3 a, int b) { return _nv_mod(a, float(b)); }
+highp vec4 _nv_mod(highp vec4 a, highp vec4 b) { return vec4(_nv_mod(a.x, b.x), _nv_mod(a.y, b.y), _nv_mod(a.z, b.z), _nv_mod(a.w, b.w)); }
+highp vec4 _nv_mod(highp vec4 a, highp float b) { return vec4(_nv_mod(a.x, b), _nv_mod(a.y, b), _nv_mod(a.z, b), _nv_mod(a.w, b)); }
+highp vec4 _nv_mod(highp vec4 a, int b) { return _nv_mod(a, float(b)); }
+
+highp float _nv_shl_f(highp float a, highp float b) {
+    highp float s = clamp(floor(b), 0.0, 31.0);
+    return _nv_u(_nv_u(a) * exp2(s));
+}
+highp float _nv_shr_f(highp float a, highp float b) {
+    highp float s = clamp(floor(b), 0.0, 31.0);
+    return floor(_nv_u(a) / exp2(s));
+}
+int _nv_shl(int a, int b) { return int(_nv_shl_f(float(a), float(b))); }
+int _nv_shr(int a, int b) {
+    int s = b < 0 ? 0 : (b > 30 ? 30 : b);
+    float p = exp2(float(s));
+    return int(floor(float(a) / p));
+}
+highp float _nv_shl(highp float a, highp float b) { return _nv_shl_f(a, b); }
+highp float _nv_shl(highp float a, int b) { return _nv_shl_f(a, float(b)); }
+highp float _nv_shl(int a, highp float b) { return _nv_shl_f(float(a), b); }
+highp float _nv_shr(highp float a, highp float b) { return _nv_shr_f(a, b); }
+highp float _nv_shr(highp float a, int b) { return _nv_shr_f(a, float(b)); }
+highp float _nv_shr(int a, highp float b) { return _nv_shr_f(float(a), b); }
+ivec2 _nv_shl(ivec2 a, int b) { return ivec2(_nv_shl(a.x, b), _nv_shl(a.y, b)); }
+ivec2 _nv_shl(ivec2 a, ivec2 b) { return ivec2(_nv_shl(a.x, b.x), _nv_shl(a.y, b.y)); }
+ivec3 _nv_shl(ivec3 a, int b) { return ivec3(_nv_shl(a.x, b), _nv_shl(a.y, b), _nv_shl(a.z, b)); }
+ivec3 _nv_shl(ivec3 a, ivec3 b) { return ivec3(_nv_shl(a.x, b.x), _nv_shl(a.y, b.y), _nv_shl(a.z, b.z)); }
+ivec4 _nv_shl(ivec4 a, int b) { return ivec4(_nv_shl(a.x, b), _nv_shl(a.y, b), _nv_shl(a.z, b), _nv_shl(a.w, b)); }
+ivec4 _nv_shl(ivec4 a, ivec4 b) { return ivec4(_nv_shl(a.x, b.x), _nv_shl(a.y, b.y), _nv_shl(a.z, b.z), _nv_shl(a.w, b.w)); }
+ivec2 _nv_shr(ivec2 a, int b) { return ivec2(_nv_shr(a.x, b), _nv_shr(a.y, b)); }
+ivec2 _nv_shr(ivec2 a, ivec2 b) { return ivec2(_nv_shr(a.x, b.x), _nv_shr(a.y, b.y)); }
+ivec3 _nv_shr(ivec3 a, int b) { return ivec3(_nv_shr(a.x, b), _nv_shr(a.y, b), _nv_shr(a.z, b)); }
+ivec3 _nv_shr(ivec3 a, ivec3 b) { return ivec3(_nv_shr(a.x, b.x), _nv_shr(a.y, b.y), _nv_shr(a.z, b.z)); }
+ivec4 _nv_shr(ivec4 a, int b) { return ivec4(_nv_shr(a.x, b), _nv_shr(a.y, b), _nv_shr(a.z, b), _nv_shr(a.w, b)); }
+ivec4 _nv_shr(ivec4 a, ivec4 b) { return ivec4(_nv_shr(a.x, b.x), _nv_shr(a.y, b.y), _nv_shr(a.z, b.z), _nv_shr(a.w, b.w)); }
+highp vec2 _nv_shl(highp vec2 a, highp float b) { return vec2(_nv_shl_f(a.x, b), _nv_shl_f(a.y, b)); }
+highp vec2 _nv_shl(highp vec2 a, int b) { return _nv_shl(a, float(b)); }
+highp vec2 _nv_shl(highp vec2 a, highp vec2 b) { return vec2(_nv_shl_f(a.x, b.x), _nv_shl_f(a.y, b.y)); }
+highp vec3 _nv_shl(highp vec3 a, highp float b) { return vec3(_nv_shl_f(a.x, b), _nv_shl_f(a.y, b), _nv_shl_f(a.z, b)); }
+highp vec3 _nv_shl(highp vec3 a, int b) { return _nv_shl(a, float(b)); }
+highp vec3 _nv_shl(highp vec3 a, highp vec3 b) { return vec3(_nv_shl_f(a.x, b.x), _nv_shl_f(a.y, b.y), _nv_shl_f(a.z, b.z)); }
+highp vec4 _nv_shl(highp vec4 a, highp float b) { return vec4(_nv_shl_f(a.x, b), _nv_shl_f(a.y, b), _nv_shl_f(a.z, b), _nv_shl_f(a.w, b)); }
+highp vec4 _nv_shl(highp vec4 a, int b) { return _nv_shl(a, float(b)); }
+highp vec4 _nv_shl(highp vec4 a, highp vec4 b) { return vec4(_nv_shl_f(a.x, b.x), _nv_shl_f(a.y, b.y), _nv_shl_f(a.z, b.z), _nv_shl_f(a.w, b.w)); }
+highp vec2 _nv_shr(highp vec2 a, highp float b) { return vec2(_nv_shr_f(a.x, b), _nv_shr_f(a.y, b)); }
+highp vec2 _nv_shr(highp vec2 a, int b) { return _nv_shr(a, float(b)); }
+highp vec2 _nv_shr(highp vec2 a, highp vec2 b) { return vec2(_nv_shr_f(a.x, b.x), _nv_shr_f(a.y, b.y)); }
+highp vec3 _nv_shr(highp vec3 a, highp float b) { return vec3(_nv_shr_f(a.x, b), _nv_shr_f(a.y, b), _nv_shr_f(a.z, b)); }
+highp vec3 _nv_shr(highp vec3 a, int b) { return _nv_shr(a, float(b)); }
+highp vec3 _nv_shr(highp vec3 a, highp vec3 b) { return vec3(_nv_shr_f(a.x, b.x), _nv_shr_f(a.y, b.y), _nv_shr_f(a.z, b.z)); }
+highp vec4 _nv_shr(highp vec4 a, highp float b) { return vec4(_nv_shr_f(a.x, b), _nv_shr_f(a.y, b), _nv_shr_f(a.z, b), _nv_shr_f(a.w, b)); }
+highp vec4 _nv_shr(highp vec4 a, int b) { return _nv_shr(a, float(b)); }
+highp vec4 _nv_shr(highp vec4 a, highp vec4 b) { return vec4(_nv_shr_f(a.x, b.x), _nv_shr_f(a.y, b.y), _nv_shr_f(a.z, b.z), _nv_shr_f(a.w, b.w)); }
+
+highp float _nv_bitop(highp float a, highp float b, int op) {
+    highp float ua = _nv_u(a);
+    highp float ub = _nv_u(b);
+    highp float res = 0.0;
+    highp float bit = 1.0;
+    for (int i = 0; i < 32; i++) {
+        if (ua == 0.0 && ub == 0.0) break;
+        highp float ba = mod(ua, 2.0) >= 1.0 ? 1.0 : 0.0;
+        highp float bb = mod(ub, 2.0) >= 1.0 ? 1.0 : 0.0;
+        ua = floor(ua * 0.5);
+        ub = floor(ub * 0.5);
+        highp float br = (op == 0) ? (ba * bb) : (op == 1 ? max(ba, bb) : abs(ba - bb));
+        res += br * bit;
+        bit *= 2.0;
+    }
+    return res;
+}
+int _nv_and(int a, int b) { return int(_nv_bitop(float(a), float(b), 0)); }
+int _nv_or(int a, int b) { return int(_nv_bitop(float(a), float(b), 1)); }
+int _nv_xor(int a, int b) { return int(_nv_bitop(float(a), float(b), 2)); }
+int _nv_not(int a) { return -1 - a; }
+highp float _nv_and(highp float a, highp float b) { return _nv_bitop(a, b, 0); }
+highp float _nv_and(highp float a, int b) { return _nv_bitop(a, float(b), 0); }
+highp float _nv_and(int a, highp float b) { return _nv_bitop(float(a), b, 0); }
+highp float _nv_or(highp float a, highp float b) { return _nv_bitop(a, b, 1); }
+highp float _nv_or(highp float a, int b) { return _nv_bitop(a, float(b), 1); }
+highp float _nv_or(int a, highp float b) { return _nv_bitop(float(a), b, 1); }
+highp float _nv_xor(highp float a, highp float b) { return _nv_bitop(a, b, 2); }
+highp float _nv_xor(highp float a, int b) { return _nv_bitop(a, float(b), 2); }
+highp float _nv_xor(int a, highp float b) { return _nv_bitop(float(a), b, 2); }
+highp float _nv_not(highp float a) { return 4294967295.0 - _nv_u(a); }
+ivec2 _nv_and(ivec2 a, ivec2 b) { return ivec2(_nv_and(a.x, b.x), _nv_and(a.y, b.y)); }
+ivec2 _nv_and(ivec2 a, int b) { return ivec2(_nv_and(a.x, b), _nv_and(a.y, b)); }
+ivec3 _nv_and(ivec3 a, ivec3 b) { return ivec3(_nv_and(a.x, b.x), _nv_and(a.y, b.y), _nv_and(a.z, b.z)); }
+ivec3 _nv_and(ivec3 a, int b) { return ivec3(_nv_and(a.x, b), _nv_and(a.y, b), _nv_and(a.z, b)); }
+ivec4 _nv_and(ivec4 a, ivec4 b) { return ivec4(_nv_and(a.x, b.x), _nv_and(a.y, b.y), _nv_and(a.z, b.z), _nv_and(a.w, b.w)); }
+ivec4 _nv_and(ivec4 a, int b) { return ivec4(_nv_and(a.x, b), _nv_and(a.y, b), _nv_and(a.z, b), _nv_and(a.w, b)); }
+ivec2 _nv_or(ivec2 a, ivec2 b) { return ivec2(_nv_or(a.x, b.x), _nv_or(a.y, b.y)); }
+ivec2 _nv_or(ivec2 a, int b) { return ivec2(_nv_or(a.x, b), _nv_or(a.y, b)); }
+ivec3 _nv_or(ivec3 a, ivec3 b) { return ivec3(_nv_or(a.x, b.x), _nv_or(a.y, b.y), _nv_or(a.z, b.z)); }
+ivec3 _nv_or(ivec3 a, int b) { return ivec3(_nv_or(a.x, b), _nv_or(a.y, b), _nv_or(a.z, b)); }
+ivec4 _nv_or(ivec4 a, ivec4 b) { return ivec4(_nv_or(a.x, b.x), _nv_or(a.y, b.y), _nv_or(a.z, b.z), _nv_or(a.w, b.w)); }
+ivec4 _nv_or(ivec4 a, int b) { return ivec4(_nv_or(a.x, b), _nv_or(a.y, b), _nv_or(a.z, b), _nv_or(a.w, b)); }
+ivec2 _nv_xor(ivec2 a, ivec2 b) { return ivec2(_nv_xor(a.x, b.x), _nv_xor(a.y, b.y)); }
+ivec2 _nv_xor(ivec2 a, int b) { return ivec2(_nv_xor(a.x, b), _nv_xor(a.y, b)); }
+ivec3 _nv_xor(ivec3 a, ivec3 b) { return ivec3(_nv_xor(a.x, b.x), _nv_xor(a.y, b.y), _nv_xor(a.z, b.z)); }
+ivec3 _nv_xor(ivec3 a, int b) { return ivec3(_nv_xor(a.x, b), _nv_xor(a.y, b), _nv_xor(a.z, b)); }
+ivec4 _nv_xor(ivec4 a, ivec4 b) { return ivec4(_nv_xor(a.x, b.x), _nv_xor(a.y, b.y), _nv_xor(a.z, b.z), _nv_xor(a.w, b.w)); }
+ivec4 _nv_xor(ivec4 a, int b) { return ivec4(_nv_xor(a.x, b), _nv_xor(a.y, b), _nv_xor(a.z, b), _nv_xor(a.w, b)); }
+highp vec2 _nv_and(highp vec2 a, highp vec2 b) { return vec2(_nv_and(a.x, b.x), _nv_and(a.y, b.y)); }
+highp vec2 _nv_and(highp vec2 a, highp float b) { return vec2(_nv_and(a.x, b), _nv_and(a.y, b)); }
+highp vec2 _nv_and(highp vec2 a, int b) { return _nv_and(a, float(b)); }
+highp vec3 _nv_and(highp vec3 a, highp vec3 b) { return vec3(_nv_and(a.x, b.x), _nv_and(a.y, b.y), _nv_and(a.z, b.z)); }
+highp vec3 _nv_and(highp vec3 a, highp float b) { return vec3(_nv_and(a.x, b), _nv_and(a.y, b), _nv_and(a.z, b)); }
+highp vec3 _nv_and(highp vec3 a, int b) { return _nv_and(a, float(b)); }
+highp vec4 _nv_and(highp vec4 a, highp vec4 b) { return vec4(_nv_and(a.x, b.x), _nv_and(a.y, b.y), _nv_and(a.z, b.z), _nv_and(a.w, b.w)); }
+highp vec4 _nv_and(highp vec4 a, highp float b) { return vec4(_nv_and(a.x, b), _nv_and(a.y, b), _nv_and(a.z, b), _nv_and(a.w, b)); }
+highp vec4 _nv_and(highp vec4 a, int b) { return _nv_and(a, float(b)); }
+highp vec2 _nv_or(highp vec2 a, highp vec2 b) { return vec2(_nv_or(a.x, b.x), _nv_or(a.y, b.y)); }
+highp vec2 _nv_or(highp vec2 a, highp float b) { return vec2(_nv_or(a.x, b), _nv_or(a.y, b)); }
+highp vec2 _nv_or(highp vec2 a, int b) { return _nv_or(a, float(b)); }
+highp vec3 _nv_or(highp vec3 a, highp vec3 b) { return vec3(_nv_or(a.x, b.x), _nv_or(a.y, b.y), _nv_or(a.z, b.z)); }
+highp vec3 _nv_or(highp vec3 a, highp float b) { return vec3(_nv_or(a.x, b), _nv_or(a.y, b), _nv_or(a.z, b)); }
+highp vec3 _nv_or(highp vec3 a, int b) { return _nv_or(a, float(b)); }
+highp vec4 _nv_or(highp vec4 a, highp vec4 b) { return vec4(_nv_or(a.x, b.x), _nv_or(a.y, b.y), _nv_or(a.z, b.z), _nv_or(a.w, b.w)); }
+highp vec4 _nv_or(highp vec4 a, highp float b) { return vec4(_nv_or(a.x, b), _nv_or(a.y, b), _nv_or(a.z, b), _nv_or(a.w, b)); }
+highp vec4 _nv_or(highp vec4 a, int b) { return _nv_or(a, float(b)); }
+highp vec2 _nv_xor(highp vec2 a, highp vec2 b) { return vec2(_nv_xor(a.x, b.x), _nv_xor(a.y, b.y)); }
+highp vec2 _nv_xor(highp vec2 a, highp float b) { return vec2(_nv_xor(a.x, b), _nv_xor(a.y, b)); }
+highp vec2 _nv_xor(highp vec2 a, int b) { return _nv_xor(a, float(b)); }
+highp vec3 _nv_xor(highp vec3 a, highp vec3 b) { return vec3(_nv_xor(a.x, b.x), _nv_xor(a.y, b.y), _nv_xor(a.z, b.z)); }
+highp vec3 _nv_xor(highp vec3 a, highp float b) { return vec3(_nv_xor(a.x, b), _nv_xor(a.y, b), _nv_xor(a.z, b)); }
+highp vec3 _nv_xor(highp vec3 a, int b) { return _nv_xor(a, float(b)); }
+highp vec4 _nv_xor(highp vec4 a, highp vec4 b) { return vec4(_nv_xor(a.x, b.x), _nv_xor(a.y, b.y), _nv_xor(a.z, b.z), _nv_xor(a.w, b.w)); }
+highp vec4 _nv_xor(highp vec4 a, highp float b) { return vec4(_nv_xor(a.x, b), _nv_xor(a.y, b), _nv_xor(a.z, b), _nv_xor(a.w, b)); }
+highp vec4 _nv_xor(highp vec4 a, int b) { return _nv_xor(a, float(b)); }
+highp vec2 _nv_not(highp vec2 a) { return vec2(_nv_not(a.x), _nv_not(a.y)); }
+highp vec3 _nv_not(highp vec3 a) { return vec3(_nv_not(a.x), _nv_not(a.y), _nv_not(a.z)); }
+highp vec4 _nv_not(highp vec4 a) { return vec4(_nv_not(a.x), _nv_not(a.y), _nv_not(a.z), _nv_not(a.w)); }
+ivec2 _nv_not(ivec2 a) { return ivec2(_nv_not(a.x), _nv_not(a.y)); }
+ivec3 _nv_not(ivec3 a) { return ivec3(_nv_not(a.x), _nv_not(a.y), _nv_not(a.z)); }
+ivec4 _nv_not(ivec4 a) { return ivec4(_nv_not(a.x), _nv_not(a.y), _nv_not(a.z), _nv_not(a.w)); }
+
+highp float _nv_floatBitsToUint(highp float x) {
+    if (x == 0.0) return 0.0;
+    highp float s = x < 0.0 ? 2147483648.0 : 0.0;
+    highp float ax = abs(x);
+    highp float e = floor(log2(ax));
+    highp float m = floor((ax / exp2(e) - 1.0) * 8388608.0 + 0.5);
+    highp float be = clamp(e + 127.0, 0.0, 255.0);
+    return s + be * 8388608.0 + clamp(m, 0.0, 8388607.0);
+}
+highp vec2 _nv_floatBitsToUint(highp vec2 v) { return vec2(_nv_floatBitsToUint(v.x), _nv_floatBitsToUint(v.y)); }
+highp vec3 _nv_floatBitsToUint(highp vec3 v) { return vec3(_nv_floatBitsToUint(v.x), _nv_floatBitsToUint(v.y), _nv_floatBitsToUint(v.z)); }
+highp vec4 _nv_floatBitsToUint(highp vec4 v) { return vec4(_nv_floatBitsToUint(v.x), _nv_floatBitsToUint(v.y), _nv_floatBitsToUint(v.z), _nv_floatBitsToUint(v.w)); }
+highp float _nv_uintBitsToFloat(highp float u) {
+    highp float v = _nv_u(u);
+    highp float s = v >= 2147483648.0 ? -1.0 : 1.0;
+    if (v >= 2147483648.0) v -= 2147483648.0;
+    highp float e = floor(v / 8388608.0);
+    highp float m = mod(v, 8388608.0);
+    if (e == 0.0) return s * (m / 8388608.0) * exp2(-126.0);
+    if (e >= 255.0) return s * 3.4028234e38;
+    return s * (1.0 + m / 8388608.0) * exp2(e - 127.0);
+}
+highp float _nv_uintBitsToFloat(int u) { return _nv_uintBitsToFloat(float(u)); }
+highp vec2 _nv_uintBitsToFloat(highp vec2 v) { return vec2(_nv_uintBitsToFloat(v.x), _nv_uintBitsToFloat(v.y)); }
+highp vec3 _nv_uintBitsToFloat(highp vec3 v) { return vec3(_nv_uintBitsToFloat(v.x), _nv_uintBitsToFloat(v.y), _nv_uintBitsToFloat(v.z)); }
+highp vec4 _nv_uintBitsToFloat(highp vec4 v) { return vec4(_nv_uintBitsToFloat(v.x), _nv_uintBitsToFloat(v.y), _nv_uintBitsToFloat(v.z), _nv_uintBitsToFloat(v.w)); }
+int _nv_floatBitsToInt(highp float x) { return int(_nv_floatBitsToUint(x)); }
+ivec2 _nv_floatBitsToInt(highp vec2 x) { return ivec2(_nv_floatBitsToInt(x.x), _nv_floatBitsToInt(x.y)); }
+ivec3 _nv_floatBitsToInt(highp vec3 x) { return ivec3(_nv_floatBitsToInt(x.x), _nv_floatBitsToInt(x.y), _nv_floatBitsToInt(x.z)); }
+ivec4 _nv_floatBitsToInt(highp vec4 x) { return ivec4(_nv_floatBitsToInt(x.x), _nv_floatBitsToInt(x.y), _nv_floatBitsToInt(x.z), _nv_floatBitsToInt(x.w)); }
+highp float _nv_intBitsToFloat(int x) { return _nv_uintBitsToFloat(x < 0 ? float(x) + 4294967296.0 : float(x)); }
+highp float _nv_intBitsToFloat(highp float x) { return _nv_uintBitsToFloat(x); }
+highp vec2 _nv_intBitsToFloat(ivec2 x) { return vec2(_nv_intBitsToFloat(x.x), _nv_intBitsToFloat(x.y)); }
+highp vec3 _nv_intBitsToFloat(ivec3 x) { return vec3(_nv_intBitsToFloat(x.x), _nv_intBitsToFloat(x.y), _nv_intBitsToFloat(x.z)); }
+highp vec4 _nv_intBitsToFloat(ivec4 x) { return vec4(_nv_intBitsToFloat(x.x), _nv_intBitsToFloat(x.y), _nv_intBitsToFloat(x.z), _nv_intBitsToFloat(x.w)); }
+highp float _nv_packUnorm4x8(highp vec4 v) {
+    highp vec4 b = floor(clamp(v, 0.0, 1.0) * 255.0 + 0.5);
+    return b.x + b.y * 256.0 + b.z * 65536.0 + b.w * 16777216.0;
+}
+highp vec4 _nv_unpackUnorm4x8(highp float p) {
+    highp float v = _nv_u(p);
+    return mod(floor(vec4(v, v / 256.0, v / 65536.0, v / 16777216.0)), 256.0) / 255.0;
+}
+highp float _nv_packHalf2x16(highp vec2 v) {
+    highp vec2 b = floor(clamp(v * 0.5 + 0.5, 0.0, 1.0) * 65535.0 + 0.5);
+    return b.x + b.y * 65536.0;
+}
+highp vec2 _nv_unpackHalf2x16(highp float p) {
+    highp float v = _nv_u(p);
+    return (mod(floor(vec2(v, v / 65536.0)), 65536.0) / 65535.0) * 2.0 - 1.0;
+}
+highp float _nv_packUnorm2x16(highp vec2 v) {
+    highp vec2 b = floor(clamp(v, 0.0, 1.0) * 65535.0 + 0.5);
+    return b.x + b.y * 65536.0;
+}
+highp vec2 _nv_unpackUnorm2x16(highp float p) {
+    highp float v = _nv_u(p);
+    return mod(floor(vec2(v, v / 65536.0)), 65536.0) / 65535.0;
+}
+highp float _nv_packSnorm2x16(highp vec2 v) { return _nv_packHalf2x16(v); }
+highp vec2 _nv_unpackSnorm2x16(highp float p) { return _nv_unpackHalf2x16(p); }
+
+vec4 fragColor;
+
+#define _cur_time acTime
+vec4 u_xlat0;
+float u_xlat1;
+ivec2 u_xlati1;
+bvec2 u_xlatb1;
+vec4 u_xlat2;
+vec4 u_xlat3;
+vec4 u_xlat4;
+vec3 u_xlat5;
+vec4 u_xlat6;
+vec4 u_xlat7;
+vec4 u_xlat8;
+vec4 u_xlat9;
+vec4 u_xlat10;
+vec4 u_xlat11;
+vec4 u_xlat12;
+vec4 u_xlat13;
+vec4 u_xlat14;
+vec4 u_xlat15;
+vec4 u_xlat16;
+vec4 u_xlat17;
+vec4 u_xlat18;
+vec4 u_xlat19;
+vec4 u_xlat20;
+vec4 u_xlat21;
+vec4 u_xlat22;
+vec4 u_xlat23;
+vec2 u_xlat24;
+vec2 u_xlat25;
+vec4 u_xlat26;
+int u_xlati27;
+vec4 u_xlat28;
+vec4 u_xlat29;
+bool u_xlatb29;
+vec4 u_xlat30;
+vec4 u_xlat31;
+bvec3 u_xlatb31;
+vec4 u_xlat32;
+bvec3 u_xlatb32;
+vec4 u_xlat33;
+bvec3 u_xlatb33;
+vec4 u_xlat34;
+vec4 u_xlat35;
+vec4 u_xlat36;
+vec4 u_xlat37;
+vec4 u_xlat38;
+bvec4 u_xlatb38;
+vec4 u_xlat39;
+bvec4 u_xlatb39;
+vec4 u_xlat40;
+bvec4 u_xlatb40;
+vec4 u_xlat41;
+float u_xlat46;
+bool u_xlatb46;
+float u_xlat47;
+bool u_xlatb47;
+vec2 u_xlat49;
+bool u_xlatb49;
+vec2 u_xlat50;
+vec2 u_xlat51;
+vec2 u_xlat52;
+bool u_xlatb53;
+float u_xlat67;
+bool u_xlatb67;
+vec3 u_xlat69;
+bool u_xlatb69;
+float u_xlat70;
+bool u_xlatb70;
+vec3 u_xlat71;
+float u_xlat84;
+ivec2 u_xlati85;
+ivec2 u_xlati86;
+float u_xlat91;
+float u_xlat92;
+float u_xlat108;
+int u_xlati109;
+vec2 u_xlat111;
+ivec2 u_xlati111;
+vec2 u_xlat112;
+vec2 u_xlat113;
+bool u_xlatb126;
+int u_xlati129;
+int u_xlati130;
+float u_xlat131;
+bool u_xlatb131;
+int u_xlati150;
+int u_xlati151;
+int u_xlati153;
+bool u_xlatb154;
+void ehNovaMain()
+{
+    u_xlat0.xy = vec2(1.0, 1.0) / vec2(_columns, _rows);
+    u_xlat84 = _transition_width + _transition_width;
+    u_xlati1.xy = ivec2(int(int(floor(_flip_axis + 0.5))), int(_flip_direction)) + ivec2(int(4294967294.0), int(4294967294.0));
+    u_xlati85.xy = ivec2(_nv_uv2(lessThan(ivec4(0, 0, 0, 0), u_xlati1.xyxy).xy) * 4294967295.0);
+    u_xlati1.xy = ivec2(_nv_uv2(lessThan(u_xlati1.xyxx, ivec4(0, 0, 0, 0)).xy) * 4294967295.0);
+    u_xlati1.xy = (-u_xlati85.xy) + u_xlati1.xy;
+    u_xlati1.xy = _nv_max((-u_xlati1.xy), u_xlati1.xy);
+    u_xlati1.xy = (-u_xlati1.xy) + ivec2(1, 1);
+    u_xlati85.xy = (-u_xlati1.xy) + ivec2(1, 1);
+    u_xlati85.xy = u_xlati85.xy * ivec2(int(int(floor(_flip_axis + 0.5))), int(_flip_direction));
+    u_xlatb126 = 0.00100000005<_timing_randomness;
+    u_xlat2.xy = vec2(_columns, _rows) + vec2(-1.0, -1.0);
+    u_xlat3.x = _seed * 2.0 + 213.897003;
+    u_xlat3.y = float(653.453003);
+    u_xlat3.z = float(253.098007);
+    u_xlat4.x = float(0.0);
+    u_xlat4.z = float(1.0);
+    u_xlat5.x = float(0.0);
+    u_xlat5.z = float(1.0);
+    u_xlat6.z = 2.0;
+    u_xlat7.x = float(0.0);
+    u_xlat7.w = float(1.0);
+    u_xlat8.x = float(0.0);
+    u_xlat8.w = float(1.0);
+    u_xlat9.x = float(0.0);
+    u_xlat9.w = float(1.0);
+    u_xlat10.x = float(0.0);
+    u_xlat10.w = float(1.0);
+    u_xlat11.x = float(0.0);
+    u_xlat11.w = float(1.0);
+    u_xlat12.x = float(0.0);
+    u_xlat12.w = float(1.0);
+    u_xlat13.x = float(0.0);
+    u_xlat13.w = float(1.0);
+    u_xlat14.x = float(0.0);
+    u_xlat14.w = float(1.0);
+    u_xlat15.x = float(0.0);
+    u_xlat15.w = float(1.0);
+    u_xlat16.x = float(0.0);
+    u_xlat16.w = float(1.0);
+    u_xlat17.x = float(0.0);
+    u_xlat17.w = float(1.0);
+    u_xlat18.x = float(0.0);
+    u_xlat18.w = float(1.0);
+    u_xlat19.x = float(0.0);
+    u_xlat19.w = float(1.0);
+    u_xlat20.x = float(0.0);
+    u_xlat20.w = float(1.0);
+    u_xlat21.x = float(0.0);
+    u_xlat21.w = float(1.0);
+    u_xlat22.x = float(0.0);
+    u_xlat22.y = float(0.0);
+    u_xlat22.z = float(0.0);
+    u_xlat22.w = float(0.0);
+    u_xlati86.xy = ivec2(int(int(floor(_flip_order + 0.5))), int(_enable_position_jitter));
+    u_xlati129 = int(_enable_rotation_jitter);
+    u_xlati130 = int(_back_layer_self_picked);
+    u_xlat23.x = 0.0;
+    while(true){
+        u_xlatb131 = u_xlat23.x>=_columns;
+        if(u_xlatb131){break;}
+        u_xlat24.y = u_xlat23.x / _columns;
+        u_xlat25.x = u_xlat23.x / u_xlat2.x;
+        u_xlat131 = u_xlat25.x + (-_transition);
+        u_xlat108 = (-u_xlat23.x) / u_xlat2.x;
+        u_xlat108 = u_xlat108 + (-_transition);
+        u_xlat108 = u_xlat108 + 1.0;
+        u_xlat26 = u_xlat22;
+        u_xlati150 = u_xlati86.x;
+        u_xlati109 = u_xlati86.y;
+        u_xlati151 = u_xlati129;
+        u_xlati27 = u_xlati130;
+        u_xlat23.y = 0.0;
+        while(true){
+            u_xlatb69 = u_xlat23.y>=_rows;
+            if(u_xlatb69){break;}
+            u_xlat24.x = u_xlat23.y / _rows;
+            u_xlat69.xyz = u_xlat3.xyz * u_xlat23.xyx;
+            u_xlat69.xyz = fract(u_xlat69.xyz);
+            u_xlat28.xyz = u_xlat69.yzx + vec3(vec3(_seed, _seed, _seed));
+            u_xlat28.xyz = u_xlat28.xyz + vec3(79.7600021, 79.7600021, 79.7600021);
+            u_xlat28.x = dot(u_xlat69.xyz, u_xlat28.xyz);
+            u_xlat69.xyz = u_xlat69.xyz + u_xlat28.xxx;
+            u_xlat69.x = u_xlat69.y + u_xlat69.x;
+            u_xlat69.x = u_xlat69.z * u_xlat69.x;
+            u_xlat28.xyz = u_xlat3.xyz * u_xlat23.yxy;
+            u_xlat28.xyz = fract(u_xlat28.xyz);
+            u_xlat29.xyz = u_xlat28.yzx + vec3(vec3(_seed, _seed, _seed));
+            u_xlat29.xyz = u_xlat29.xyz + vec3(79.7600021, 79.7600021, 79.7600021);
+            u_xlat111.x = dot(u_xlat28.xyz, u_xlat29.xyz);
+            u_xlat28.xyz = u_xlat111.xxx + u_xlat28.xyz;
+            u_xlat111.x = u_xlat28.y + u_xlat28.x;
+            u_xlat69.y = u_xlat28.z * u_xlat111.x;
+            u_xlat69.xy = fract(u_xlat69.xy);
+            u_xlat111.xy = u_xlat69.yx + u_xlat69.yx;
+            u_xlati111.xy = ivec2(u_xlat111.xy);
+            u_xlati153 = u_xlati1.x * u_xlati111.y + u_xlati85.x;
+            u_xlati111.x = u_xlati1.y * u_xlati111.x + u_xlati85.y;
+            if(u_xlati150 == 0) {
+                u_xlat28.x = u_xlat131;
+            } else {
+                u_xlatb70 = u_xlati150==1;
+                if(u_xlatb70){
+                    u_xlat28.x = u_xlat108;
+                } else {
+                    u_xlatb70 = u_xlati150==2;
+                    if(u_xlatb70){
+                        u_xlat70 = u_xlat23.y / u_xlat2.y;
+                        u_xlat28.x = u_xlat70 + (-_transition);
+                    } else {
+                        u_xlatb70 = u_xlati150==3;
+                        if(u_xlatb70){
+                            u_xlat70 = (-u_xlat23.y) / u_xlat2.y;
+                            u_xlat70 = u_xlat70 + (-_transition);
+                            u_xlat28.x = u_xlat70 + 1.0;
+                        } else {
+                            u_xlat25.y = u_xlat23.y / u_xlat2.y;
+                            u_xlat67 = ehNovaSample(gradient_layer.texture, u_xlat25.xy).x;
+                            u_xlat67 = u_xlat67 * 2.0 + (-_transition);
+                            u_xlat28.x = u_xlat67 + 1.0;
+                        }
+                    }
+                }
+            }
+            u_xlat67 = u_xlat28.x / u_xlat84;
+            u_xlat67 = u_xlat67 + 0.5;
+            u_xlat28.x = dot(u_xlat23.xy, vec2(0.366025418, 0.366025418));
+            u_xlat28.xy = u_xlat23.xy + u_xlat28.xx;
+            u_xlat28.xy = floor(u_xlat28.xy);
+            u_xlat112.xy = u_xlat23.xy + (-u_xlat28.xy);
+            u_xlat29.x = dot(u_xlat28.xy, vec2(0.211324871, 0.211324871));
+            u_xlat112.xy = u_xlat112.xy + u_xlat29.xx;
+            u_xlatb29 = u_xlat112.y<u_xlat112.x;
+            u_xlat30 = u_xlat112.xyxy + vec4(0.211324871, 0.211324871, -0.577350259, -0.577350259);
+            u_xlat29 = (bool(u_xlatb29)) ? vec4(1.0, 0.0, -1.0, -0.0) : vec4(0.0, 1.0, -0.0, -1.0);
+            u_xlat30.xy = u_xlat29.zw + u_xlat30.xy;
+            u_xlat113.xy = u_xlat28.xy * vec2(0.00346020772, 0.00346020772);
+            u_xlat113.xy = floor(u_xlat113.xy);
+            u_xlat28.xy = (-u_xlat113.xy) * vec2(289.0, 289.0) + u_xlat28.xy;
+            u_xlat4.y = u_xlat29.y;
+            u_xlat71.xyz = u_xlat4.xyz + u_xlat28.yyy;
+            u_xlat31.xyz = u_xlat71.xyz * u_xlat71.xyz;
+            u_xlat71.xyz = u_xlat31.xyz * vec3(34.0, 34.0, 34.0) + u_xlat71.xyz;
+            u_xlat31.xyz = u_xlat71.xyz * vec3(0.00346020772, 0.00346020772, 0.00346020772);
+            u_xlat31.xyz = floor(u_xlat31.xyz);
+            u_xlat71.xyz = (-u_xlat31.xyz) * vec3(289.0, 289.0, 289.0) + u_xlat71.xyz;
+            u_xlat71.xyz = u_xlat28.xxx + u_xlat71.xyz;
+            u_xlat5.y = u_xlat29.x;
+            u_xlat29.xyz = u_xlat5.xyz + u_xlat71.xyz;
+            u_xlat31.xyz = u_xlat29.xyz * u_xlat29.xyz;
+            u_xlat29.xyz = u_xlat31.xyz * vec3(34.0, 34.0, 34.0) + u_xlat29.xyz;
+            u_xlat31.xyz = u_xlat29.xyz * vec3(0.00346020772, 0.00346020772, 0.00346020772);
+            u_xlat31.xyz = floor(u_xlat31.xyz);
+            u_xlat29.xyz = (-u_xlat31.xyz) * vec3(289.0, 289.0, 289.0) + u_xlat29.xyz;
+            u_xlat31.x = dot(u_xlat112.xy, u_xlat112.xy);
+            u_xlat31.y = dot(u_xlat30.xy, u_xlat30.xy);
+            u_xlat31.z = dot(u_xlat30.zw, u_xlat30.zw);
+            u_xlat31.xyz = (-u_xlat31.xyz) + vec3(0.5, 0.5, 0.5);
+            u_xlat31.xyz = _nv_max(u_xlat31.xyz, vec3(0.0, 0.0, 0.0));
+            u_xlat31.xyz = u_xlat31.xyz * u_xlat31.xyz;
+            u_xlat31.xyz = u_xlat31.xyz * u_xlat31.xyz;
+            u_xlat29.xyz = u_xlat29.xyz * vec3(0.024390243, 0.024390243, 0.024390243);
+            u_xlat29.xyz = fract(u_xlat29.xyz);
+            u_xlat32.xyz = u_xlat29.xyz * vec3(2.0, 2.0, 2.0) + vec3(-1.0, -1.0, -1.0);
+            u_xlat33.xyz = _nv_abs(u_xlat32.xyz) + vec3(-0.5, -0.5, -0.5);
+            u_xlat29.xyz = u_xlat29.xyz * vec3(2.0, 2.0, 2.0) + vec3(-0.5, -0.5, -0.5);
+            u_xlat29.xyz = floor(u_xlat29.xyz);
+            u_xlat29.xyz = (-u_xlat29.xyz) + u_xlat32.xyz;
+            u_xlat32.xyz = u_xlat33.xyz * u_xlat33.xyz;
+            u_xlat32.xyz = u_xlat29.xyz * u_xlat29.xyz + u_xlat32.xyz;
+            u_xlat32.xyz = (-u_xlat32.xyz) * vec3(0.853734732, 0.853734732, 0.853734732) + vec3(1.79284286, 1.79284286, 1.79284286);
+            u_xlat31.xyz = u_xlat31.xyz * u_xlat32.xyz;
+            u_xlat46 = u_xlat112.y * u_xlat33.x;
+            u_xlat28.x = u_xlat29.x * u_xlat112.x + u_xlat46;
+            u_xlat29.xw = u_xlat30.yw * u_xlat33.yz;
+            u_xlat28.yz = u_xlat29.yz * u_xlat30.xz + u_xlat29.xw;
+            u_xlat46 = dot(u_xlat31.xyz, u_xlat28.xyz);
+            u_xlat46 = u_xlat46 * _timing_randomness;
+            u_xlat46 = u_xlat46 * 130.0 + u_xlat67;
+            u_xlat46 = (u_xlatb126) ? u_xlat46 : u_xlat67;
+            u_xlat47 = u_xlat46;
+            u_xlat47 = _nv_clamp(u_xlat47, 0.0, 1.0);
+            u_xlat67 = u_xlat47 * -2.0 + 3.0;
+            u_xlat47 = u_xlat47 * u_xlat47;
+            u_xlat28.x = u_xlat47 * u_xlat67;
+            u_xlatb154 = u_xlat28.x>=0.5;
+            u_xlat28.y = u_xlatb154 ? 1.0 : float(0.0);
+            u_xlat47 = u_xlat67 * u_xlat47 + -0.5;
+            u_xlat28.z = _nv_abs(u_xlat47) + _nv_abs(u_xlat47);
+            u_xlat46 = u_xlat46 + -1.0;
+            u_xlat46 = (-u_xlat46);
+            u_xlat46 = _nv_clamp(u_xlat46, 0.0, 1.0);
+            u_xlat47 = u_xlat46 * -2.0 + 3.0;
+            u_xlat46 = u_xlat46 * u_xlat46;
+            u_xlat67 = (-u_xlat47) * u_xlat46 + 1.0;
+            u_xlatb67 = u_xlat67>=0.5;
+            u_xlat29.z = u_xlatb67 ? 1.0 : float(0.0);
+            u_xlat29.xy = vec2(u_xlat47) * vec2(u_xlat46) + vec2(-0.5, 1.0);
+            u_xlat29.w = _nv_abs(u_xlat29.x) + _nv_abs(u_xlat29.x);
+            u_xlat28.xyz = (u_xlati111.x != 0) ? u_xlat29.yzw : u_xlat28.xyz;
+            u_xlat46 = log2(u_xlat28.z);
+            u_xlat46 = u_xlat46 * _fade;
+            u_xlat46 = exp2(u_xlat46);
+            u_xlatb47 = 0<u_xlati109;
+            if(u_xlatb47){
+                u_xlat23.zw = vec2(vec2(_cur_time, _cur_time)) * vec2(_position_jitter_speed_x, _position_jitter_speed_y) + u_xlat69.xx;
+                u_xlat47 = dot(u_xlat23.xyz, vec3(0.333333343, 0.333333343, 0.333333343));
+                u_xlat29.xyz = vec3(u_xlat47) + u_xlat23.xyz;
+                u_xlat29.xyz = floor(u_xlat29.xyz);
+                u_xlat30.xyz = u_xlat23.xyz + (-u_xlat29.xyz);
+                u_xlat47 = dot(u_xlat29.xyz, vec3(0.166666672, 0.166666672, 0.166666672));
+                u_xlat30.xyz = vec3(u_xlat47) + u_xlat30.xyz;
+                u_xlatb31.xyz = greaterThanEqual(u_xlat30.zxyz, u_xlat30.xyzx).xyz;
+                u_xlat32.x = u_xlatb31.y ? float(1.0) : 0.0;
+                u_xlat32.y = u_xlatb31.z ? float(1.0) : 0.0;
+                u_xlat32.z = u_xlatb31.x ? float(1.0) : 0.0;
+;
+                u_xlat31.x = (u_xlatb31.x) ? float(0.0) : float(1.0);
+                u_xlat31.y = (u_xlatb31.y) ? float(0.0) : float(1.0);
+                u_xlat31.z = (u_xlatb31.z) ? float(0.0) : float(1.0);
+                u_xlat33.xyz = _nv_min(u_xlat31.xyz, u_xlat32.xyz);
+                u_xlat31.xyz = _nv_max(u_xlat31.xyz, u_xlat32.xyz);
+                u_xlat32.xyz = u_xlat30.xyz + (-u_xlat33.xyz);
+                u_xlat32.xyz = u_xlat32.xyz + vec3(0.166666672, 0.166666672, 0.166666672);
+                u_xlat34.xyz = u_xlat30.xyz + (-u_xlat31.xyz);
+                u_xlat34.xyz = u_xlat34.xyz + vec3(0.333333343, 0.333333343, 0.333333343);
+                u_xlat35.xyz = u_xlat30.xyz + vec3(-0.5, -0.5, -0.5);
+                u_xlat36.xyz = u_xlat29.xyz * vec3(0.00346020772, 0.00346020772, 0.00346020772);
+                u_xlat36.xyz = floor(u_xlat36.xyz);
+                u_xlat29.xyz = (-u_xlat36.xyz) * vec3(289.0, 289.0, 289.0) + u_xlat29.xyz;
+                u_xlat7.y = u_xlat33.z;
+                u_xlat7.z = u_xlat31.z;
+                u_xlat36 = u_xlat7 + u_xlat29.zzzz;
+                u_xlat37 = u_xlat36 * u_xlat36;
+                u_xlat36 = u_xlat37 * vec4(34.0, 34.0, 34.0, 34.0) + u_xlat36;
+                u_xlat37 = u_xlat36 * vec4(0.00346020772, 0.00346020772, 0.00346020772, 0.00346020772);
+                u_xlat37 = floor(u_xlat37);
+                u_xlat36 = (-u_xlat37) * vec4(289.0, 289.0, 289.0, 289.0) + u_xlat36;
+                u_xlat36 = u_xlat29.yyyy + u_xlat36;
+                u_xlat8.y = u_xlat33.y;
+                u_xlat8.z = u_xlat31.y;
+                u_xlat36 = u_xlat8 + u_xlat36;
+                u_xlat37 = u_xlat36 * u_xlat36;
+                u_xlat36 = u_xlat37 * vec4(34.0, 34.0, 34.0, 34.0) + u_xlat36;
+                u_xlat37 = u_xlat36 * vec4(0.00346020772, 0.00346020772, 0.00346020772, 0.00346020772);
+                u_xlat37 = floor(u_xlat37);
+                u_xlat36 = (-u_xlat37) * vec4(289.0, 289.0, 289.0, 289.0) + u_xlat36;
+                u_xlat29 = u_xlat29.xxxx + u_xlat36;
+                u_xlat9.y = u_xlat33.x;
+                u_xlat9.z = u_xlat31.x;
+                u_xlat29 = u_xlat9 + u_xlat29;
+                u_xlat31 = u_xlat29 * u_xlat29;
+                u_xlat29 = u_xlat31 * vec4(34.0, 34.0, 34.0, 34.0) + u_xlat29;
+                u_xlat31 = u_xlat29 * vec4(0.00346020772, 0.00346020772, 0.00346020772, 0.00346020772);
+                u_xlat31 = floor(u_xlat31);
+                u_xlat29 = (-u_xlat31) * vec4(289.0, 289.0, 289.0, 289.0) + u_xlat29;
+                u_xlat31 = u_xlat29 * vec4(0.0204081647, 0.0204081647, 0.0204081647, 0.0204081647);
+                u_xlat31 = floor(u_xlat31);
+                u_xlat29 = (-u_xlat31) * vec4(49.0, 49.0, 49.0, 49.0) + u_xlat29;
+                u_xlat31 = u_xlat29 * vec4(0.142857149, 0.142857149, 0.142857149, 0.142857149);
+                u_xlat31 = floor(u_xlat31);
+                u_xlat29 = (-u_xlat31) * vec4(7.0, 7.0, 7.0, 7.0) + u_xlat29;
+                u_xlat31 = u_xlat31 * vec4(0.285714298, 0.285714298, 0.285714298, 0.285714298) + vec4(-0.928571403, -0.928571403, -0.928571403, -0.928571403);
+                u_xlat29 = u_xlat29.xzyw * vec4(0.285714298, 0.285714298, 0.285714298, 0.285714298) + vec4(-0.928571403, -0.928571403, -0.928571403, -0.928571403);
+                u_xlat33 = -_nv_abs(u_xlat31) + vec4(1.0, 1.0, 1.0, 1.0);
+                u_xlat33 = -_nv_abs(u_xlat29.xzwy) + u_xlat33.xywz;
+                u_xlat36.xz = floor(u_xlat31.xy);
+                u_xlat36.yw = floor(u_xlat29.xz);
+                u_xlat36 = u_xlat36 * vec4(2.0, 2.0, 2.0, 2.0) + vec4(1.0, 1.0, 1.0, 1.0);
+                u_xlat37.xz = floor(u_xlat31.zw);
+                u_xlat37.yw = floor(u_xlat29.yw);
+                u_xlat37 = u_xlat37 * vec4(2.0, 2.0, 2.0, 2.0) + vec4(1.0, 1.0, 1.0, 1.0);
+                u_xlatb38 = greaterThanEqual(vec4(0.0, 0.0, 0.0, 0.0), u_xlat33.xywz);
+                u_xlat38.x = (u_xlatb38.x) ? float(-1.0) : float(-0.0);
+                u_xlat38.y = (u_xlatb38.y) ? float(-1.0) : float(-0.0);
+                u_xlat38.z = (u_xlatb38.z) ? float(-1.0) : float(-0.0);
+                u_xlat38.w = (u_xlatb38.w) ? float(-1.0) : float(-0.0);
+                u_xlat39.xz = u_xlat31.xy;
+                u_xlat39.yw = u_xlat29.xz;
+                u_xlat36 = u_xlat36.zwxy * u_xlat38.yyxx + u_xlat39.zwxy;
+                u_xlat29.xz = u_xlat31.zw;
+                u_xlat29 = u_xlat37 * u_xlat38.zzww + u_xlat29;
+                u_xlat31.xy = u_xlat36.zw;
+                u_xlat31.z = u_xlat33.x;
+                u_xlat47 = dot(u_xlat31.xyz, u_xlat31.xyz);
+                u_xlat36.z = u_xlat33.y;
+                u_xlat49.x = dot(u_xlat36.xyz, u_xlat36.xyz);
+                u_xlat37.xy = u_xlat29.xy;
+                u_xlat37.z = u_xlat33.w;
+                u_xlat91 = dot(u_xlat37.xyz, u_xlat37.xyz);
+                u_xlat33.xy = u_xlat29.zw;
+                u_xlat50.x = dot(u_xlat33.xyz, u_xlat33.xyz);
+                u_xlat47 = inversesqrt(u_xlat47);
+                u_xlat49.x = inversesqrt(u_xlat49.x);
+                u_xlat91 = inversesqrt(u_xlat91);
+                u_xlat50.x = inversesqrt(u_xlat50.x);
+                u_xlat29.xyz = vec3(u_xlat47) * u_xlat31.xyz;
+                u_xlat31.xyz = u_xlat49.xxx * u_xlat36.xyz;
+                u_xlat36.xyz = vec3(u_xlat91) * u_xlat37.xyz;
+                u_xlat33.xyz = u_xlat50.xxx * u_xlat33.xyz;
+                u_xlat37.x = dot(u_xlat30.xyz, u_xlat30.xyz);
+                u_xlat37.y = dot(u_xlat32.xyz, u_xlat32.xyz);
+                u_xlat37.z = dot(u_xlat34.xyz, u_xlat34.xyz);
+                u_xlat37.w = dot(u_xlat35.xyz, u_xlat35.xyz);
+                u_xlat37 = (-u_xlat37) + vec4(0.600000024, 0.600000024, 0.600000024, 0.600000024);
+                u_xlat37 = _nv_max(u_xlat37, vec4(0.0, 0.0, 0.0, 0.0));
+                u_xlat37 = u_xlat37 * u_xlat37;
+                u_xlat37 = u_xlat37 * u_xlat37;
+                u_xlat29.x = dot(u_xlat29.xyz, u_xlat30.xyz);
+                u_xlat29.y = dot(u_xlat31.xyz, u_xlat32.xyz);
+                u_xlat29.z = dot(u_xlat36.xyz, u_xlat34.xyz);
+                u_xlat29.w = dot(u_xlat33.xyz, u_xlat35.xyz);
+                u_xlat47 = dot(u_xlat37, u_xlat29);
+                u_xlat47 = u_xlat47 * _position_jitter_amount_x;
+                u_xlat29.xyz = u_xlat23.xyw + vec3(0.0, 0.0, 10.0);
+                u_xlat49.x = dot(u_xlat29.xyz, vec3(0.333333343, 0.333333343, 0.333333343));
+                u_xlat30.xyz = u_xlat49.xxx + u_xlat29.xyz;
+                u_xlat30.xyz = floor(u_xlat30.xyz);
+                u_xlat31.xyz = u_xlat29.xyz + (-u_xlat30.xyz);
+                u_xlat49.x = dot(u_xlat30.xyz, vec3(0.166666672, 0.166666672, 0.166666672));
+                u_xlat31.xyz = u_xlat49.xxx + u_xlat31.xyz;
+                u_xlatb32.xyz = greaterThanEqual(u_xlat31.zxyz, u_xlat31.xyzx).xyz;
+                u_xlat33.x = u_xlatb32.y ? float(1.0) : 0.0;
+                u_xlat33.y = u_xlatb32.z ? float(1.0) : 0.0;
+                u_xlat33.z = u_xlatb32.x ? float(1.0) : 0.0;
+;
+                u_xlat32.x = (u_xlatb32.x) ? float(0.0) : float(1.0);
+                u_xlat32.y = (u_xlatb32.y) ? float(0.0) : float(1.0);
+                u_xlat32.z = (u_xlatb32.z) ? float(0.0) : float(1.0);
+                u_xlat34.xyz = _nv_min(u_xlat32.xyz, u_xlat33.xyz);
+                u_xlat32.xyz = _nv_max(u_xlat32.xyz, u_xlat33.xyz);
+                u_xlat33.xyz = u_xlat31.xyz + (-u_xlat34.xyz);
+                u_xlat33.xyz = u_xlat33.xyz + vec3(0.166666672, 0.166666672, 0.166666672);
+                u_xlat35.xyz = u_xlat31.xyz + (-u_xlat32.xyz);
+                u_xlat35.xyz = u_xlat35.xyz + vec3(0.333333343, 0.333333343, 0.333333343);
+                u_xlat36.xyz = u_xlat31.xyz + vec3(-0.5, -0.5, -0.5);
+                u_xlat37.xyz = u_xlat30.xyz * vec3(0.00346020772, 0.00346020772, 0.00346020772);
+                u_xlat37.xyz = floor(u_xlat37.xyz);
+                u_xlat30.xyz = (-u_xlat37.xyz) * vec3(289.0, 289.0, 289.0) + u_xlat30.xyz;
+                u_xlat10.y = u_xlat34.z;
+                u_xlat10.z = u_xlat32.z;
+                u_xlat37 = u_xlat10 + u_xlat30.zzzz;
+                u_xlat38 = u_xlat37 * u_xlat37;
+                u_xlat37 = u_xlat38 * vec4(34.0, 34.0, 34.0, 34.0) + u_xlat37;
+                u_xlat38 = u_xlat37 * vec4(0.00346020772, 0.00346020772, 0.00346020772, 0.00346020772);
+                u_xlat38 = floor(u_xlat38);
+                u_xlat37 = (-u_xlat38) * vec4(289.0, 289.0, 289.0, 289.0) + u_xlat37;
+                u_xlat37 = u_xlat30.yyyy + u_xlat37;
+                u_xlat11.y = u_xlat34.y;
+                u_xlat11.z = u_xlat32.y;
+                u_xlat37 = u_xlat11 + u_xlat37;
+                u_xlat38 = u_xlat37 * u_xlat37;
+                u_xlat37 = u_xlat38 * vec4(34.0, 34.0, 34.0, 34.0) + u_xlat37;
+                u_xlat38 = u_xlat37 * vec4(0.00346020772, 0.00346020772, 0.00346020772, 0.00346020772);
+                u_xlat38 = floor(u_xlat38);
+                u_xlat37 = (-u_xlat38) * vec4(289.0, 289.0, 289.0, 289.0) + u_xlat37;
+                u_xlat30 = u_xlat30.xxxx + u_xlat37;
+                u_xlat12.y = u_xlat34.x;
+                u_xlat12.z = u_xlat32.x;
+                u_xlat30 = u_xlat12 + u_xlat30;
+                u_xlat32 = u_xlat30 * u_xlat30;
+                u_xlat30 = u_xlat32 * vec4(34.0, 34.0, 34.0, 34.0) + u_xlat30;
+                u_xlat32 = u_xlat30 * vec4(0.00346020772, 0.00346020772, 0.00346020772, 0.00346020772);
+                u_xlat32 = floor(u_xlat32);
+                u_xlat30 = (-u_xlat32) * vec4(289.0, 289.0, 289.0, 289.0) + u_xlat30;
+                u_xlat32 = u_xlat30 * vec4(0.0204081647, 0.0204081647, 0.0204081647, 0.0204081647);
+                u_xlat32 = floor(u_xlat32);
+                u_xlat30 = (-u_xlat32) * vec4(49.0, 49.0, 49.0, 49.0) + u_xlat30;
+                u_xlat32 = u_xlat30 * vec4(0.142857149, 0.142857149, 0.142857149, 0.142857149);
+                u_xlat32 = floor(u_xlat32);
+                u_xlat30 = (-u_xlat32) * vec4(7.0, 7.0, 7.0, 7.0) + u_xlat30;
+                u_xlat32 = u_xlat32 * vec4(0.285714298, 0.285714298, 0.285714298, 0.285714298) + vec4(-0.928571403, -0.928571403, -0.928571403, -0.928571403);
+                u_xlat30 = u_xlat30.xzyw * vec4(0.285714298, 0.285714298, 0.285714298, 0.285714298) + vec4(-0.928571403, -0.928571403, -0.928571403, -0.928571403);
+                u_xlat34 = -_nv_abs(u_xlat32) + vec4(1.0, 1.0, 1.0, 1.0);
+                u_xlat34 = -_nv_abs(u_xlat30.xzwy) + u_xlat34.xywz;
+                u_xlat37.xz = floor(u_xlat32.xy);
+                u_xlat37.yw = floor(u_xlat30.xz);
+                u_xlat37 = u_xlat37 * vec4(2.0, 2.0, 2.0, 2.0) + vec4(1.0, 1.0, 1.0, 1.0);
+                u_xlat38.xz = floor(u_xlat32.zw);
+                u_xlat38.yw = floor(u_xlat30.yw);
+                u_xlat38 = u_xlat38 * vec4(2.0, 2.0, 2.0, 2.0) + vec4(1.0, 1.0, 1.0, 1.0);
+                u_xlatb39 = greaterThanEqual(vec4(0.0, 0.0, 0.0, 0.0), u_xlat34.xywz);
+                u_xlat39.x = (u_xlatb39.x) ? float(-1.0) : float(-0.0);
+                u_xlat39.y = (u_xlatb39.y) ? float(-1.0) : float(-0.0);
+                u_xlat39.z = (u_xlatb39.z) ? float(-1.0) : float(-0.0);
+                u_xlat39.w = (u_xlatb39.w) ? float(-1.0) : float(-0.0);
+                u_xlat40.xz = u_xlat32.xy;
+                u_xlat40.yw = u_xlat30.xz;
+                u_xlat37 = u_xlat37.zwxy * u_xlat39.yyxx + u_xlat40.zwxy;
+                u_xlat30.xz = u_xlat32.zw;
+                u_xlat30 = u_xlat38 * u_xlat39.zzww + u_xlat30;
+                u_xlat32.xy = u_xlat37.zw;
+                u_xlat32.z = u_xlat34.x;
+                u_xlat49.x = dot(u_xlat32.xyz, u_xlat32.xyz);
+                u_xlat37.z = u_xlat34.y;
+                u_xlat91 = dot(u_xlat37.xyz, u_xlat37.xyz);
+                u_xlat38.xy = u_xlat30.xy;
+                u_xlat38.z = u_xlat34.w;
+                u_xlat50.x = dot(u_xlat38.xyz, u_xlat38.xyz);
+                u_xlat34.xy = u_xlat30.zw;
+                u_xlat92 = dot(u_xlat34.xyz, u_xlat34.xyz);
+                u_xlat49.x = inversesqrt(u_xlat49.x);
+                u_xlat91 = inversesqrt(u_xlat91);
+                u_xlat50.x = inversesqrt(u_xlat50.x);
+                u_xlat92 = inversesqrt(u_xlat92);
+                u_xlat30.xyz = u_xlat49.xxx * u_xlat32.xyz;
+                u_xlat32.xyz = vec3(u_xlat91) * u_xlat37.xyz;
+                u_xlat37.xyz = u_xlat50.xxx * u_xlat38.xyz;
+                u_xlat34.xyz = vec3(u_xlat92) * u_xlat34.xyz;
+                u_xlat38.x = dot(u_xlat31.xyz, u_xlat31.xyz);
+                u_xlat38.y = dot(u_xlat33.xyz, u_xlat33.xyz);
+                u_xlat38.z = dot(u_xlat35.xyz, u_xlat35.xyz);
+                u_xlat38.w = dot(u_xlat36.xyz, u_xlat36.xyz);
+                u_xlat38 = (-u_xlat38) + vec4(0.600000024, 0.600000024, 0.600000024, 0.600000024);
+                u_xlat38 = _nv_max(u_xlat38, vec4(0.0, 0.0, 0.0, 0.0));
+                u_xlat38 = u_xlat38 * u_xlat38;
+                u_xlat38 = u_xlat38 * u_xlat38;
+                u_xlat30.x = dot(u_xlat30.xyz, u_xlat31.xyz);
+                u_xlat30.y = dot(u_xlat32.xyz, u_xlat33.xyz);
+                u_xlat30.z = dot(u_xlat37.xyz, u_xlat35.xyz);
+                u_xlat30.w = dot(u_xlat34.xyz, u_xlat36.xyz);
+                u_xlat49.x = dot(u_xlat38, u_xlat30);
+                u_xlat91 = _cur_time * _position_jitter_speed_z + u_xlat69.x;
+                u_xlat29.w = u_xlat91 + 20.0;
+                u_xlat91 = dot(u_xlat29.xyw, vec3(0.333333343, 0.333333343, 0.333333343));
+                u_xlat30.xyz = vec3(u_xlat91) + u_xlat29.xyw;
+                u_xlat30.xyz = floor(u_xlat30.xyz);
+                u_xlat29.xyz = u_xlat29.xyw + (-u_xlat30.xyz);
+                u_xlat91 = dot(u_xlat30.xyz, vec3(0.166666672, 0.166666672, 0.166666672));
+                u_xlat29.xyz = vec3(u_xlat91) + u_xlat29.xyz;
+                u_xlatb31.xyz = greaterThanEqual(u_xlat29.zxyz, u_xlat29.xyzx).xyz;
+                u_xlat32.x = u_xlatb31.y ? float(1.0) : 0.0;
+                u_xlat32.y = u_xlatb31.z ? float(1.0) : 0.0;
+                u_xlat32.z = u_xlatb31.x ? float(1.0) : 0.0;
+;
+                u_xlat31.x = (u_xlatb31.x) ? float(0.0) : float(1.0);
+                u_xlat31.y = (u_xlatb31.y) ? float(0.0) : float(1.0);
+                u_xlat31.z = (u_xlatb31.z) ? float(0.0) : float(1.0);
+                u_xlat33.xyz = _nv_min(u_xlat31.xyz, u_xlat32.xyz);
+                u_xlat31.xyz = _nv_max(u_xlat31.xyz, u_xlat32.xyz);
+                u_xlat32.xyz = u_xlat29.xyz + (-u_xlat33.xyz);
+                u_xlat32.xyz = u_xlat32.xyz + vec3(0.166666672, 0.166666672, 0.166666672);
+                u_xlat34.xyz = u_xlat29.xyz + (-u_xlat31.xyz);
+                u_xlat34.xyz = u_xlat34.xyz + vec3(0.333333343, 0.333333343, 0.333333343);
+                u_xlat35.xyz = u_xlat29.xyz + vec3(-0.5, -0.5, -0.5);
+                u_xlat36.xyz = u_xlat30.xyz * vec3(0.00346020772, 0.00346020772, 0.00346020772);
+                u_xlat36.xyz = floor(u_xlat36.xyz);
+                u_xlat30.xyz = (-u_xlat36.xyz) * vec3(289.0, 289.0, 289.0) + u_xlat30.xyz;
+                u_xlat13.y = u_xlat33.z;
+                u_xlat13.z = u_xlat31.z;
+                u_xlat36 = u_xlat13 + u_xlat30.zzzz;
+                u_xlat37 = u_xlat36 * u_xlat36;
+                u_xlat36 = u_xlat37 * vec4(34.0, 34.0, 34.0, 34.0) + u_xlat36;
+                u_xlat37 = u_xlat36 * vec4(0.00346020772, 0.00346020772, 0.00346020772, 0.00346020772);
+                u_xlat37 = floor(u_xlat37);
+                u_xlat36 = (-u_xlat37) * vec4(289.0, 289.0, 289.0, 289.0) + u_xlat36;
+                u_xlat36 = u_xlat30.yyyy + u_xlat36;
+                u_xlat14.y = u_xlat33.y;
+                u_xlat14.z = u_xlat31.y;
+                u_xlat36 = u_xlat14 + u_xlat36;
+                u_xlat37 = u_xlat36 * u_xlat36;
+                u_xlat36 = u_xlat37 * vec4(34.0, 34.0, 34.0, 34.0) + u_xlat36;
+                u_xlat37 = u_xlat36 * vec4(0.00346020772, 0.00346020772, 0.00346020772, 0.00346020772);
+                u_xlat37 = floor(u_xlat37);
+                u_xlat36 = (-u_xlat37) * vec4(289.0, 289.0, 289.0, 289.0) + u_xlat36;
+                u_xlat30 = u_xlat30.xxxx + u_xlat36;
+                u_xlat15.y = u_xlat33.x;
+                u_xlat15.z = u_xlat31.x;
+                u_xlat30 = u_xlat15 + u_xlat30;
+                u_xlat31 = u_xlat30 * u_xlat30;
+                u_xlat30 = u_xlat31 * vec4(34.0, 34.0, 34.0, 34.0) + u_xlat30;
+                u_xlat31 = u_xlat30 * vec4(0.00346020772, 0.00346020772, 0.00346020772, 0.00346020772);
+                u_xlat31 = floor(u_xlat31);
+                u_xlat30 = (-u_xlat31) * vec4(289.0, 289.0, 289.0, 289.0) + u_xlat30;
+                u_xlat31 = u_xlat30 * vec4(0.0204081647, 0.0204081647, 0.0204081647, 0.0204081647);
+                u_xlat31 = floor(u_xlat31);
+                u_xlat30 = (-u_xlat31) * vec4(49.0, 49.0, 49.0, 49.0) + u_xlat30;
+                u_xlat31 = u_xlat30 * vec4(0.142857149, 0.142857149, 0.142857149, 0.142857149);
+                u_xlat31 = floor(u_xlat31);
+                u_xlat30 = (-u_xlat31) * vec4(7.0, 7.0, 7.0, 7.0) + u_xlat30;
+                u_xlat31 = u_xlat31 * vec4(0.285714298, 0.285714298, 0.285714298, 0.285714298) + vec4(-0.928571403, -0.928571403, -0.928571403, -0.928571403);
+                u_xlat30 = u_xlat30.xzyw * vec4(0.285714298, 0.285714298, 0.285714298, 0.285714298) + vec4(-0.928571403, -0.928571403, -0.928571403, -0.928571403);
+                u_xlat33 = -_nv_abs(u_xlat31) + vec4(1.0, 1.0, 1.0, 1.0);
+                u_xlat33 = -_nv_abs(u_xlat30.xzwy) + u_xlat33.xywz;
+                u_xlat36.xz = floor(u_xlat31.xy);
+                u_xlat36.yw = floor(u_xlat30.xz);
+                u_xlat36 = u_xlat36 * vec4(2.0, 2.0, 2.0, 2.0) + vec4(1.0, 1.0, 1.0, 1.0);
+                u_xlat37.xz = floor(u_xlat31.zw);
+                u_xlat37.yw = floor(u_xlat30.yw);
+                u_xlat37 = u_xlat37 * vec4(2.0, 2.0, 2.0, 2.0) + vec4(1.0, 1.0, 1.0, 1.0);
+                u_xlatb38 = greaterThanEqual(vec4(0.0, 0.0, 0.0, 0.0), u_xlat33.xywz);
+                u_xlat38.x = (u_xlatb38.x) ? float(-1.0) : float(-0.0);
+                u_xlat38.y = (u_xlatb38.y) ? float(-1.0) : float(-0.0);
+                u_xlat38.z = (u_xlatb38.z) ? float(-1.0) : float(-0.0);
+                u_xlat38.w = (u_xlatb38.w) ? float(-1.0) : float(-0.0);
+                u_xlat39.xz = u_xlat31.xy;
+                u_xlat39.yw = u_xlat30.xz;
+                u_xlat36 = u_xlat36.zwxy * u_xlat38.yyxx + u_xlat39.zwxy;
+                u_xlat30.xz = u_xlat31.zw;
+                u_xlat30 = u_xlat37 * u_xlat38.zzww + u_xlat30;
+                u_xlat31.xy = u_xlat36.zw;
+                u_xlat31.z = u_xlat33.x;
+                u_xlat91 = dot(u_xlat31.xyz, u_xlat31.xyz);
+                u_xlat36.z = u_xlat33.y;
+                u_xlat50.x = dot(u_xlat36.xyz, u_xlat36.xyz);
+                u_xlat37.xy = u_xlat30.xy;
+                u_xlat37.z = u_xlat33.w;
+                u_xlat92 = dot(u_xlat37.xyz, u_xlat37.xyz);
+                u_xlat33.xy = u_xlat30.zw;
+                u_xlat51.x = dot(u_xlat33.xyz, u_xlat33.xyz);
+                u_xlat91 = inversesqrt(u_xlat91);
+                u_xlat50.x = inversesqrt(u_xlat50.x);
+                u_xlat92 = inversesqrt(u_xlat92);
+                u_xlat51.x = inversesqrt(u_xlat51.x);
+                u_xlat30.xyz = vec3(u_xlat91) * u_xlat31.xyz;
+                u_xlat31.xyz = u_xlat50.xxx * u_xlat36.xyz;
+                u_xlat36.xyz = vec3(u_xlat92) * u_xlat37.xyz;
+                u_xlat33.xyz = u_xlat51.xxx * u_xlat33.xyz;
+                u_xlat37.x = dot(u_xlat29.xyz, u_xlat29.xyz);
+                u_xlat37.y = dot(u_xlat32.xyz, u_xlat32.xyz);
+                u_xlat37.z = dot(u_xlat34.xyz, u_xlat34.xyz);
+                u_xlat37.w = dot(u_xlat35.xyz, u_xlat35.xyz);
+                u_xlat37 = (-u_xlat37) + vec4(0.600000024, 0.600000024, 0.600000024, 0.600000024);
+                u_xlat37 = _nv_max(u_xlat37, vec4(0.0, 0.0, 0.0, 0.0));
+                u_xlat37 = u_xlat37 * u_xlat37;
+                u_xlat37 = u_xlat37 * u_xlat37;
+                u_xlat29.x = dot(u_xlat30.xyz, u_xlat29.xyz);
+                u_xlat29.y = dot(u_xlat31.xyz, u_xlat32.xyz);
+                u_xlat29.z = dot(u_xlat36.xyz, u_xlat34.xyz);
+                u_xlat29.w = dot(u_xlat33.xyz, u_xlat35.xyz);
+                u_xlat49.y = dot(u_xlat37, u_xlat29);
+                u_xlat49.xy = u_xlat49.xy * vec2(_position_jitter_amount_y, _position_jitter_amount_z);
+                u_xlat47 = u_xlat47 * _position_jitter_amount;
+                u_xlat29.x = u_xlat47 * 42.0;
+                u_xlat47 = u_xlat49.x * _position_jitter_amount;
+                u_xlat29.y = u_xlat47 * 42.0;
+                u_xlat47 = u_xlat49.y * _position_jitter_amount;
+                u_xlat47 = u_xlat47 * 42.0 + 1.0;
+            } else {
+                u_xlat29.x = float(0.0);
+                u_xlat29.y = float(0.0);
+                u_xlat47 = 1.0;
+            }
+            u_xlatb49 = 0<u_xlati151;
+            if(u_xlatb49){
+                u_xlat49.xy = vec2(vec2(_cur_time, _cur_time)) * vec2(_flip_jitter_speed, _rotate_jitter_speed) + u_xlat69.xx;
+                u_xlat30.xy = u_xlat49.xy + vec2(5.0, 15.0);
+                u_xlat30.zw = u_xlat23.xy;
+                u_xlat49.x = dot(u_xlat30.zwx, vec3(0.333333343, 0.333333343, 0.333333343));
+                u_xlat31.xyz = u_xlat49.xxx + u_xlat30.zwx;
+                u_xlat31.xyz = floor(u_xlat31.xyz);
+                u_xlat32.xyz = u_xlat30.zwx + (-u_xlat31.xyz);
+                u_xlat49.x = dot(u_xlat31.xyz, vec3(0.166666672, 0.166666672, 0.166666672));
+                u_xlat32.xyz = u_xlat49.xxx + u_xlat32.xyz;
+                u_xlatb33.xyz = greaterThanEqual(u_xlat32.zxyz, u_xlat32.xyzx).xyz;
+                u_xlat34.x = u_xlatb33.y ? float(1.0) : 0.0;
+                u_xlat34.y = u_xlatb33.z ? float(1.0) : 0.0;
+                u_xlat34.z = u_xlatb33.x ? float(1.0) : 0.0;
+;
+                u_xlat33.x = (u_xlatb33.x) ? float(0.0) : float(1.0);
+                u_xlat33.y = (u_xlatb33.y) ? float(0.0) : float(1.0);
+                u_xlat33.z = (u_xlatb33.z) ? float(0.0) : float(1.0);
+                u_xlat35.xyz = _nv_min(u_xlat33.xyz, u_xlat34.xyz);
+                u_xlat33.xyz = _nv_max(u_xlat33.xyz, u_xlat34.xyz);
+                u_xlat34.xyz = u_xlat32.xyz + (-u_xlat35.xyz);
+                u_xlat34.xyz = u_xlat34.xyz + vec3(0.166666672, 0.166666672, 0.166666672);
+                u_xlat36.xyz = u_xlat32.xyz + (-u_xlat33.xyz);
+                u_xlat36.xyz = u_xlat36.xyz + vec3(0.333333343, 0.333333343, 0.333333343);
+                u_xlat37.xyz = u_xlat32.xyz + vec3(-0.5, -0.5, -0.5);
+                u_xlat38.xyz = u_xlat31.xyz * vec3(0.00346020772, 0.00346020772, 0.00346020772);
+                u_xlat38.xyz = floor(u_xlat38.xyz);
+                u_xlat31.xyz = (-u_xlat38.xyz) * vec3(289.0, 289.0, 289.0) + u_xlat31.xyz;
+                u_xlat16.y = u_xlat35.z;
+                u_xlat16.z = u_xlat33.z;
+                u_xlat38 = u_xlat16 + u_xlat31.zzzz;
+                u_xlat39 = u_xlat38 * u_xlat38;
+                u_xlat38 = u_xlat39 * vec4(34.0, 34.0, 34.0, 34.0) + u_xlat38;
+                u_xlat39 = u_xlat38 * vec4(0.00346020772, 0.00346020772, 0.00346020772, 0.00346020772);
+                u_xlat39 = floor(u_xlat39);
+                u_xlat38 = (-u_xlat39) * vec4(289.0, 289.0, 289.0, 289.0) + u_xlat38;
+                u_xlat38 = u_xlat31.yyyy + u_xlat38;
+                u_xlat17.y = u_xlat35.y;
+                u_xlat17.z = u_xlat33.y;
+                u_xlat38 = u_xlat17 + u_xlat38;
+                u_xlat39 = u_xlat38 * u_xlat38;
+                u_xlat38 = u_xlat39 * vec4(34.0, 34.0, 34.0, 34.0) + u_xlat38;
+                u_xlat39 = u_xlat38 * vec4(0.00346020772, 0.00346020772, 0.00346020772, 0.00346020772);
+                u_xlat39 = floor(u_xlat39);
+                u_xlat38 = (-u_xlat39) * vec4(289.0, 289.0, 289.0, 289.0) + u_xlat38;
+                u_xlat31 = u_xlat31.xxxx + u_xlat38;
+                u_xlat18.y = u_xlat35.x;
+                u_xlat18.z = u_xlat33.x;
+                u_xlat31 = u_xlat18 + u_xlat31;
+                u_xlat33 = u_xlat31 * u_xlat31;
+                u_xlat31 = u_xlat33 * vec4(34.0, 34.0, 34.0, 34.0) + u_xlat31;
+                u_xlat33 = u_xlat31 * vec4(0.00346020772, 0.00346020772, 0.00346020772, 0.00346020772);
+                u_xlat33 = floor(u_xlat33);
+                u_xlat31 = (-u_xlat33) * vec4(289.0, 289.0, 289.0, 289.0) + u_xlat31;
+                u_xlat33 = u_xlat31 * vec4(0.0204081647, 0.0204081647, 0.0204081647, 0.0204081647);
+                u_xlat33 = floor(u_xlat33);
+                u_xlat31 = (-u_xlat33) * vec4(49.0, 49.0, 49.0, 49.0) + u_xlat31;
+                u_xlat33 = u_xlat31 * vec4(0.142857149, 0.142857149, 0.142857149, 0.142857149);
+                u_xlat33 = floor(u_xlat33);
+                u_xlat31 = (-u_xlat33) * vec4(7.0, 7.0, 7.0, 7.0) + u_xlat31;
+                u_xlat33 = u_xlat33 * vec4(0.285714298, 0.285714298, 0.285714298, 0.285714298) + vec4(-0.928571403, -0.928571403, -0.928571403, -0.928571403);
+                u_xlat31 = u_xlat31.xzyw * vec4(0.285714298, 0.285714298, 0.285714298, 0.285714298) + vec4(-0.928571403, -0.928571403, -0.928571403, -0.928571403);
+                u_xlat35 = -_nv_abs(u_xlat33) + vec4(1.0, 1.0, 1.0, 1.0);
+                u_xlat35 = -_nv_abs(u_xlat31.xzwy) + u_xlat35.xywz;
+                u_xlat38.xz = floor(u_xlat33.xy);
+                u_xlat38.yw = floor(u_xlat31.xz);
+                u_xlat38 = u_xlat38 * vec4(2.0, 2.0, 2.0, 2.0) + vec4(1.0, 1.0, 1.0, 1.0);
+                u_xlat39.xz = floor(u_xlat33.zw);
+                u_xlat39.yw = floor(u_xlat31.yw);
+                u_xlat39 = u_xlat39 * vec4(2.0, 2.0, 2.0, 2.0) + vec4(1.0, 1.0, 1.0, 1.0);
+                u_xlatb40 = greaterThanEqual(vec4(0.0, 0.0, 0.0, 0.0), u_xlat35.xywz);
+                u_xlat40.x = (u_xlatb40.x) ? float(-1.0) : float(-0.0);
+                u_xlat40.y = (u_xlatb40.y) ? float(-1.0) : float(-0.0);
+                u_xlat40.z = (u_xlatb40.z) ? float(-1.0) : float(-0.0);
+                u_xlat40.w = (u_xlatb40.w) ? float(-1.0) : float(-0.0);
+                u_xlat41.xz = u_xlat33.xy;
+                u_xlat41.yw = u_xlat31.xz;
+                u_xlat38 = u_xlat38.zwxy * u_xlat40.yyxx + u_xlat41.zwxy;
+                u_xlat31.xz = u_xlat33.zw;
+                u_xlat31 = u_xlat39 * u_xlat40.zzww + u_xlat31;
+                u_xlat33.xy = u_xlat38.zw;
+                u_xlat33.z = u_xlat35.x;
+                u_xlat49.x = dot(u_xlat33.xyz, u_xlat33.xyz);
+                u_xlat38.z = u_xlat35.y;
+                u_xlat91 = dot(u_xlat38.xyz, u_xlat38.xyz);
+                u_xlat39.xy = u_xlat31.xy;
+                u_xlat39.z = u_xlat35.w;
+                u_xlat50.x = dot(u_xlat39.xyz, u_xlat39.xyz);
+                u_xlat35.xy = u_xlat31.zw;
+                u_xlat92 = dot(u_xlat35.xyz, u_xlat35.xyz);
+                u_xlat49.x = inversesqrt(u_xlat49.x);
+                u_xlat91 = inversesqrt(u_xlat91);
+                u_xlat50.x = inversesqrt(u_xlat50.x);
+                u_xlat92 = inversesqrt(u_xlat92);
+                u_xlat31.xyz = u_xlat49.xxx * u_xlat33.xyz;
+                u_xlat33.xyz = vec3(u_xlat91) * u_xlat38.xyz;
+                u_xlat38.xyz = u_xlat50.xxx * u_xlat39.xyz;
+                u_xlat35.xyz = vec3(u_xlat92) * u_xlat35.xyz;
+                u_xlat39.x = dot(u_xlat32.xyz, u_xlat32.xyz);
+                u_xlat39.y = dot(u_xlat34.xyz, u_xlat34.xyz);
+                u_xlat39.z = dot(u_xlat36.xyz, u_xlat36.xyz);
+                u_xlat39.w = dot(u_xlat37.xyz, u_xlat37.xyz);
+                u_xlat39 = (-u_xlat39) + vec4(0.600000024, 0.600000024, 0.600000024, 0.600000024);
+                u_xlat39 = _nv_max(u_xlat39, vec4(0.0, 0.0, 0.0, 0.0));
+                u_xlat39 = u_xlat39 * u_xlat39;
+                u_xlat39 = u_xlat39 * u_xlat39;
+                u_xlat31.x = dot(u_xlat31.xyz, u_xlat32.xyz);
+                u_xlat31.y = dot(u_xlat33.xyz, u_xlat34.xyz);
+                u_xlat31.z = dot(u_xlat38.xyz, u_xlat36.xyz);
+                u_xlat31.w = dot(u_xlat35.xyz, u_xlat37.xyz);
+                u_xlat49.x = dot(u_xlat39, u_xlat31);
+                u_xlat49.x = u_xlat49.x * _flip_jitter_amount;
+                u_xlat91 = dot(u_xlat30.zwy, vec3(0.333333343, 0.333333343, 0.333333343));
+                u_xlat31.xyz = vec3(u_xlat91) + u_xlat30.zwy;
+                u_xlat31.xyz = floor(u_xlat31.xyz);
+                u_xlat30.xyz = u_xlat30.zwy + (-u_xlat31.xyz);
+                u_xlat91 = dot(u_xlat31.xyz, vec3(0.166666672, 0.166666672, 0.166666672));
+                u_xlat30.xyz = vec3(u_xlat91) + u_xlat30.xyz;
+                u_xlatb32.xyz = greaterThanEqual(u_xlat30.zxyz, u_xlat30.xyzx).xyz;
+                u_xlat33.x = u_xlatb32.y ? float(1.0) : 0.0;
+                u_xlat33.y = u_xlatb32.z ? float(1.0) : 0.0;
+                u_xlat33.z = u_xlatb32.x ? float(1.0) : 0.0;
+;
+                u_xlat32.x = (u_xlatb32.x) ? float(0.0) : float(1.0);
+                u_xlat32.y = (u_xlatb32.y) ? float(0.0) : float(1.0);
+                u_xlat32.z = (u_xlatb32.z) ? float(0.0) : float(1.0);
+                u_xlat34.xyz = _nv_min(u_xlat32.xyz, u_xlat33.xyz);
+                u_xlat32.xyz = _nv_max(u_xlat32.xyz, u_xlat33.xyz);
+                u_xlat33.xyz = u_xlat30.xyz + (-u_xlat34.xyz);
+                u_xlat33.xyz = u_xlat33.xyz + vec3(0.166666672, 0.166666672, 0.166666672);
+                u_xlat35.xyz = u_xlat30.xyz + (-u_xlat32.xyz);
+                u_xlat35.xyz = u_xlat35.xyz + vec3(0.333333343, 0.333333343, 0.333333343);
+                u_xlat36.xyz = u_xlat30.xyz + vec3(-0.5, -0.5, -0.5);
+                u_xlat37.xyz = u_xlat31.xyz * vec3(0.00346020772, 0.00346020772, 0.00346020772);
+                u_xlat37.xyz = floor(u_xlat37.xyz);
+                u_xlat31.xyz = (-u_xlat37.xyz) * vec3(289.0, 289.0, 289.0) + u_xlat31.xyz;
+                u_xlat19.y = u_xlat34.z;
+                u_xlat19.z = u_xlat32.z;
+                u_xlat37 = u_xlat19 + u_xlat31.zzzz;
+                u_xlat38 = u_xlat37 * u_xlat37;
+                u_xlat37 = u_xlat38 * vec4(34.0, 34.0, 34.0, 34.0) + u_xlat37;
+                u_xlat38 = u_xlat37 * vec4(0.00346020772, 0.00346020772, 0.00346020772, 0.00346020772);
+                u_xlat38 = floor(u_xlat38);
+                u_xlat37 = (-u_xlat38) * vec4(289.0, 289.0, 289.0, 289.0) + u_xlat37;
+                u_xlat37 = u_xlat31.yyyy + u_xlat37;
+                u_xlat20.y = u_xlat34.y;
+                u_xlat20.z = u_xlat32.y;
+                u_xlat37 = u_xlat20 + u_xlat37;
+                u_xlat38 = u_xlat37 * u_xlat37;
+                u_xlat37 = u_xlat38 * vec4(34.0, 34.0, 34.0, 34.0) + u_xlat37;
+                u_xlat38 = u_xlat37 * vec4(0.00346020772, 0.00346020772, 0.00346020772, 0.00346020772);
+                u_xlat38 = floor(u_xlat38);
+                u_xlat37 = (-u_xlat38) * vec4(289.0, 289.0, 289.0, 289.0) + u_xlat37;
+                u_xlat31 = u_xlat31.xxxx + u_xlat37;
+                u_xlat21.y = u_xlat34.x;
+                u_xlat21.z = u_xlat32.x;
+                u_xlat31 = u_xlat21 + u_xlat31;
+                u_xlat32 = u_xlat31 * u_xlat31;
+                u_xlat31 = u_xlat32 * vec4(34.0, 34.0, 34.0, 34.0) + u_xlat31;
+                u_xlat32 = u_xlat31 * vec4(0.00346020772, 0.00346020772, 0.00346020772, 0.00346020772);
+                u_xlat32 = floor(u_xlat32);
+                u_xlat31 = (-u_xlat32) * vec4(289.0, 289.0, 289.0, 289.0) + u_xlat31;
+                u_xlat32 = u_xlat31 * vec4(0.0204081647, 0.0204081647, 0.0204081647, 0.0204081647);
+                u_xlat32 = floor(u_xlat32);
+                u_xlat31 = (-u_xlat32) * vec4(49.0, 49.0, 49.0, 49.0) + u_xlat31;
+                u_xlat32 = u_xlat31 * vec4(0.142857149, 0.142857149, 0.142857149, 0.142857149);
+                u_xlat32 = floor(u_xlat32);
+                u_xlat31 = (-u_xlat32) * vec4(7.0, 7.0, 7.0, 7.0) + u_xlat31;
+                u_xlat32 = u_xlat32 * vec4(0.285714298, 0.285714298, 0.285714298, 0.285714298) + vec4(-0.928571403, -0.928571403, -0.928571403, -0.928571403);
+                u_xlat31 = u_xlat31.xzyw * vec4(0.285714298, 0.285714298, 0.285714298, 0.285714298) + vec4(-0.928571403, -0.928571403, -0.928571403, -0.928571403);
+                u_xlat34 = -_nv_abs(u_xlat32) + vec4(1.0, 1.0, 1.0, 1.0);
+                u_xlat34 = -_nv_abs(u_xlat31.xzwy) + u_xlat34.xywz;
+                u_xlat37.xz = floor(u_xlat32.xy);
+                u_xlat37.yw = floor(u_xlat31.xz);
+                u_xlat37 = u_xlat37 * vec4(2.0, 2.0, 2.0, 2.0) + vec4(1.0, 1.0, 1.0, 1.0);
+                u_xlat38.xz = floor(u_xlat32.zw);
+                u_xlat38.yw = floor(u_xlat31.yw);
+                u_xlat38 = u_xlat38 * vec4(2.0, 2.0, 2.0, 2.0) + vec4(1.0, 1.0, 1.0, 1.0);
+                u_xlatb39 = greaterThanEqual(vec4(0.0, 0.0, 0.0, 0.0), u_xlat34.xywz);
+                u_xlat39.x = (u_xlatb39.x) ? float(-1.0) : float(-0.0);
+                u_xlat39.y = (u_xlatb39.y) ? float(-1.0) : float(-0.0);
+                u_xlat39.z = (u_xlatb39.z) ? float(-1.0) : float(-0.0);
+                u_xlat39.w = (u_xlatb39.w) ? float(-1.0) : float(-0.0);
+                u_xlat40.xz = u_xlat32.xy;
+                u_xlat40.yw = u_xlat31.xz;
+                u_xlat37 = u_xlat37.zwxy * u_xlat39.yyxx + u_xlat40.zwxy;
+                u_xlat31.xz = u_xlat32.zw;
+                u_xlat31 = u_xlat38 * u_xlat39.zzww + u_xlat31;
+                u_xlat32.xy = u_xlat37.zw;
+                u_xlat32.z = u_xlat34.x;
+                u_xlat91 = dot(u_xlat32.xyz, u_xlat32.xyz);
+                u_xlat37.z = u_xlat34.y;
+                u_xlat50.x = dot(u_xlat37.xyz, u_xlat37.xyz);
+                u_xlat38.xy = u_xlat31.xy;
+                u_xlat38.z = u_xlat34.w;
+                u_xlat92 = dot(u_xlat38.xyz, u_xlat38.xyz);
+                u_xlat34.xy = u_xlat31.zw;
+                u_xlat51.x = dot(u_xlat34.xyz, u_xlat34.xyz);
+                u_xlat91 = inversesqrt(u_xlat91);
+                u_xlat50.x = inversesqrt(u_xlat50.x);
+                u_xlat92 = inversesqrt(u_xlat92);
+                u_xlat51.x = inversesqrt(u_xlat51.x);
+                u_xlat31.xyz = vec3(u_xlat91) * u_xlat32.xyz;
+                u_xlat32.xyz = u_xlat50.xxx * u_xlat37.xyz;
+                u_xlat37.xyz = vec3(u_xlat92) * u_xlat38.xyz;
+                u_xlat34.xyz = u_xlat51.xxx * u_xlat34.xyz;
+                u_xlat38.x = dot(u_xlat30.xyz, u_xlat30.xyz);
+                u_xlat38.y = dot(u_xlat33.xyz, u_xlat33.xyz);
+                u_xlat38.z = dot(u_xlat35.xyz, u_xlat35.xyz);
+                u_xlat38.w = dot(u_xlat36.xyz, u_xlat36.xyz);
+                u_xlat38 = (-u_xlat38) + vec4(0.600000024, 0.600000024, 0.600000024, 0.600000024);
+                u_xlat38 = _nv_max(u_xlat38, vec4(0.0, 0.0, 0.0, 0.0));
+                u_xlat38 = u_xlat38 * u_xlat38;
+                u_xlat38 = u_xlat38 * u_xlat38;
+                u_xlat30.x = dot(u_xlat31.xyz, u_xlat30.xyz);
+                u_xlat30.y = dot(u_xlat32.xyz, u_xlat33.xyz);
+                u_xlat30.z = dot(u_xlat37.xyz, u_xlat35.xyz);
+                u_xlat30.w = dot(u_xlat34.xyz, u_xlat36.xyz);
+                u_xlat91 = dot(u_xlat38, u_xlat30);
+                u_xlat49.y = u_xlat91 * _rotate_jitter_amount;
+                u_xlat49.xy = u_xlat49.xy * vec2(7560.0, 7560.0);
+            } else {
+                u_xlat49.x = float(0.0);
+                u_xlat49.y = float(0.0);
+            }
+            u_xlat49.x = u_xlat28.x * 180.0 + u_xlat49.x;
+            u_xlat50.xy = u_xlat0.xy * vec2(u_xlat47);
+            u_xlat51.xy = u_xlat50.xy * vec2(0.5, 0.5);
+            u_xlat50.xy = u_xlat50.yx * vec2(0.5, 0.5) + u_xlat24.xy;
+            u_xlat50.xy = u_xlat29.yx + u_xlat50.xy;
+            u_xlat52.xy = (-u_xlat50.yx) + acScreenNorm.xy;
+            u_xlatb53 = 0.100000001<u_xlat49.y;
+            u_xlat91 = u_xlat49.y * 0.0174532942;
+            u_xlat24.x = sin(u_xlat91);
+            u_xlat28.x = cos(u_xlat91);
+            u_xlat30.x = sin((-u_xlat91));
+            u_xlat30.y = u_xlat28.x;
+            u_xlat31.x = dot(u_xlat30.yx, u_xlat52.xy);
+            u_xlat30.z = u_xlat24.x;
+            u_xlat31.y = dot(u_xlat30.zy, u_xlat52.xy);
+            u_xlat52.xy = (bool(u_xlatb53)) ? u_xlat31.xy : u_xlat52.xy;
+            u_xlat52.xy = u_xlat52.xy / vec2(u_xlat47);
+            u_xlat6.xy = (-u_xlat29.xy) + u_xlat52.xy;
+            u_xlat47 = u_xlat49.x * 0.0174532942;
+            u_xlat29.x = sin(u_xlat47);
+            u_xlat24.x = cos(u_xlat47);
+            u_xlat47 = u_xlat24.x + u_xlat24.x;
+            u_xlat47 = float(1.0) / u_xlat47;
+            u_xlat49.x = u_xlat47 + u_xlat47;
+            u_xlat29.y = u_xlat24.x;
+            u_xlat52.xy = vec2(u_xlat47) * u_xlat29.xy;
+            u_xlat29.xy = u_xlat6.yx * u_xlat49.xx;
+            u_xlat47 = dot(u_xlat6.yz, u_xlat52.xy);
+            u_xlat6.w = u_xlat29.x;
+            u_xlat49.xy = u_xlat6.xw / vec2(u_xlat47);
+            u_xlat47 = dot(u_xlat6.xz, u_xlat52.xy);
+            u_xlat29.z = u_xlat6.y;
+            u_xlat6.xy = u_xlat29.yz / vec2(u_xlat47);
+            u_xlat6.xy = (int(u_xlati153) != 0) ? u_xlat6.xy : u_xlat49.xy;
+            u_xlat29.zw = u_xlat50.yx + u_xlat6.xy;
+            u_xlat29.xy = u_xlat50.xy + (-u_xlat6.yx);
+            u_xlat49.xy = (int(u_xlati153) != 0) ? u_xlat29.yw : u_xlat29.zx;
+            u_xlat29 = ehNovaSample(inputImg.texture, u_xlat29.zw);
+            if(u_xlati27 == 0) {
+                u_xlat30 = ehNovaSample(back_layer.texture, u_xlat49.xy);
+            } else {
+                u_xlat30 = ehNovaSample(inputImg.texture, u_xlat49.xy);
+            }
+            u_xlat30 = (-u_xlat29) + u_xlat30;
+            u_xlat28 = u_xlat28.yyyy * u_xlat30 + u_xlat29;
+            u_xlat28.xyz = vec3(u_xlat46) * u_xlat28.xyz;
+            u_xlat6.xy = (-u_xlat51.xy) * vec2(vec2(_card_scale, _card_scale)) + _nv_abs(u_xlat6.xy);
+            u_xlat46 = _nv_max(u_xlat6.y, u_xlat6.x);
+            u_xlat46 = _nv_min(u_xlat46, 1.0);
+            u_xlatb46 = u_xlat46>=9.99999997e-07;
+            u_xlat46 = (u_xlatb46) ? 0.0 : 1.0;
+            u_xlat28 = (-u_xlat26) + u_xlat28;
+            u_xlat26 = vec4(u_xlat46) * u_xlat28 + u_xlat26;
+            u_xlat23.y = u_xlat23.y + 1.0;
+        }
+        u_xlat22 = u_xlat26;
+        u_xlat23.x = u_xlat23.x + 1.0;
+    }
+    if(int(_use_inner_mask) != 0) {
+        u_xlat0 = ehNovaSample(inputImg.texture, acScreenNorm.xy);
+        u_xlatb1.xy = equal(ivec4(int(int(floor(_show_inner_mask + 0.5))), int(_b_clip_mask), int(int(floor(_show_inner_mask + 0.5))), int(int(floor(_show_inner_mask + 0.5)))), ivec4(1, 1, 0, 0)).xy;
+        u_xlat2 = (u_xlatb1.x) ? vec4(1.0, 0.0, 1.0, 1.0) : u_xlat22;
+        u_xlat3 = ehNovaSample(Mask.texture, acScreenNorm.xy);
+        u_xlat4 = (-u_xlat3) + vec4(1.0, 1.0, 1.0, 1.0);
+        u_xlat0 = u_xlat0 * u_xlat4;
+        u_xlat0 = u_xlat2 * u_xlat3 + u_xlat0;
+        u_xlat1 = u_xlat3.x * u_xlat0.w;
+        fragColor.w = (u_xlatb1.y) ? u_xlat1 : u_xlat0.w;
+        fragColor.xyz = u_xlat0.xyz;
+    } else {
+        fragColor = u_xlat22;
+    }
+    return;
+}
+    
+void main() {
+    
+    fragColor = vec4(0.0);
+    
+    ehNovaMain();
+    vec4 c = fragColor;
+    gl_FragColor = vec4(c.rgb * c.a, c.a);
+}
+
+  ]]></shader>
+</effect>

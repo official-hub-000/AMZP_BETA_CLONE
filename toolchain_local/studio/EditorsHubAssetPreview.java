@@ -81,16 +81,19 @@ public final class EditorsHubAssetPreview extends ImageView implements View.OnAt
     /** Isolated so API24-27 never load ImageDecoder/AnimatedImageDrawable. */
     private static final class Api28 {
         static android.graphics.drawable.Drawable decode(Context context,String path){
-            if(!path.startsWith("effects/thumb/amzp_")||!path.endsWith(".webp")||path.contains(".."))return null;
+            if(!allowedAsset(path))return null;
             try{return android.graphics.ImageDecoder.decodeDrawable(android.graphics.ImageDecoder.createSource(context.getAssets(),path),new android.graphics.ImageDecoder.OnHeaderDecodedListener(){public void onHeaderDecoded(android.graphics.ImageDecoder decoder,android.graphics.ImageDecoder.ImageInfo info,android.graphics.ImageDecoder.Source source){decoder.setTargetSize(160,160);}});}
             catch(IOException ignored){return null;}catch(IllegalArgumentException ignored){return null;}
         }
         static void start(android.graphics.drawable.Drawable drawable){if(drawable instanceof android.graphics.drawable.AnimatedImageDrawable){android.graphics.drawable.AnimatedImageDrawable animated=(android.graphics.drawable.AnimatedImageDrawable)drawable;animated.setRepeatCount(android.graphics.drawable.AnimatedImageDrawable.REPEAT_INFINITE);if(!animated.isRunning())animated.start();}}
         static void stop(android.graphics.drawable.Drawable drawable){if(drawable instanceof android.graphics.drawable.AnimatedImageDrawable)((android.graphics.drawable.AnimatedImageDrawable)drawable).stop();}
     }
+    private static boolean allowedAsset(String path){
+        return path!=null&&path.endsWith(".webp")&&!path.contains("..")&&(path.startsWith("effects/thumb/amzp_")||path.startsWith("editorshub_nova/thumb/"));
+    }
     private static Bitmap decode(Context context,String path){
         // Only known packaged catalogue paths. No network, file URIs or project writes.
-        if(!path.startsWith("effects/thumb/amzp_")||!path.endsWith(".webp")||path.contains(".."))return null;
+        if(!allowedAsset(path))return null;
         try{
             BitmapFactory.Options bounds=new BitmapFactory.Options();bounds.inJustDecodeBounds=true;
             InputStream in=context.getAssets().open(path);try{BitmapFactory.decodeStream(in,null,bounds);}finally{in.close();}

@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<effect id="editorshub.nova.08c7b6516db1092adc977b43" name="Stretch Axis" desc="Stretches the layer in an arbitrary direction." category="transform" tags="transform,raster,transform,editorshub,nova-port">
+  <params>
+    <texture id="inputImg" srcType="content"/>
+    <spinner id="scale" label="Scale" default="1.0" min="0.01" max="50.0" step="0.01"/>
+    <spinner id="angle" label="Angle" default="0.0" min="0.0" max="3600.0" step="0.5" type="angle"/>
+    <switch id="contentOnly" label="Mask To Layer" default="false"/>
+  </params>
+  <shader type="fragment" precision="high"><![CDATA[
+#define NV_LEVE 1
+
+void main() {
+            float rad = angle * 0.0174533;
+            mat2 rot = mat2(cos(rad),-sin(rad),sin(rad),cos(rad));
+            mat2 invrot = mat2(cos(-rad),-sin(-rad),sin(-rad),cos(-rad));
+            vec2 sampleCoord = ((((acLayerNorm - 0.5) * rot) * vec2((1.0/scale), 1.0)) * invrot) + 0.5;
+            sampleCoord = (vec4(sampleCoord,0.0,1.0) * acLayerToScreen).xy;
+            if( contentOnly ) {
+                vec4 texColor = texture2DCv(inputImg.texture,acScreenNorm);
+                vec4 newColor = texture2DCv(inputImg.texture,sampleCoord) * texColor.a;
+                gl_FragColor = newColor;
+            } else {
+                gl_FragColor = texture2DCv(inputImg.texture,sampleCoord);
+            }
+        }
+
+  ]]></shader>
+</effect>

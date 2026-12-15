@@ -49,15 +49,15 @@
 
     iget-object v1, p0, Lcom/nextmotion/EditorsHubFxBrowser$10;->val$name:Ljava/lang/String;
 
-    invoke-static {v0, v1}, Lcom/nextmotion/EditorsHubFxBrowser;->access$24(Lcom/nextmotion/EditorsHubFxBrowser;Ljava/lang/String;)V
+    invoke-static {v0, v1}, Lcom/nextmotion/EditorsHubFxBrowser;->access$25(Lcom/nextmotion/EditorsHubFxBrowser;Ljava/lang/String;)V
 
     iget-object v0, p0, Lcom/nextmotion/EditorsHubFxBrowser$10;->this$0:Lcom/nextmotion/EditorsHubFxBrowser;
 
-    invoke-static {v0}, Lcom/nextmotion/EditorsHubFxBrowser;->access$25(Lcom/nextmotion/EditorsHubFxBrowser;)V
+    invoke-static {v0}, Lcom/nextmotion/EditorsHubFxBrowser;->access$26(Lcom/nextmotion/EditorsHubFxBrowser;)V
 
     iget-object v0, p0, Lcom/nextmotion/EditorsHubFxBrowser$10;->this$0:Lcom/nextmotion/EditorsHubFxBrowser;
 
-    invoke-static {v0}, Lcom/nextmotion/EditorsHubFxBrowser;->access$18(Lcom/nextmotion/EditorsHubFxBrowser;)V
+    invoke-static {v0}, Lcom/nextmotion/EditorsHubFxBrowser;->access$19(Lcom/nextmotion/EditorsHubFxBrowser;)V
 
     return-void
 .end method

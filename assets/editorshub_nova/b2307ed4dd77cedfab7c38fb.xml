@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<effect id="editorshub.nova.b2307ed4dd77cedfab7c38fb" name="Light Particle (Ultra Motion)" desc="Twinkling sparks on the layer's highlights." category="stylize" tags="ultramotion,particle,sparkle,twinkle,light,drawing,editorshub,nova-port" thumb="editorshub_nova/thumb/prontas_nova.effect.ultramotion.lightparticle.webp">
+  <params>
+    <texture id="inputImg" srcType="content"/>
+    <slider id="density" label="Density" default="140.0" min="10.0" max="400.0" step="5.0"/>
+    <slider id="size" label="Size" default="0.5" min="0.1" max="2.0" step="0.05"/>
+    <slider id="threshold" label="Threshold" default="0.6" min="0.0" max="1.0" step="0.01"/>
+    <slider id="speed" label="Speed" default="2.0" min="0.0" max="8.0" step="0.1"/>
+    <color id="tint" label="Color" default="#FFFFF6A8" alpha="true"/>
+  </params>
+  <passes>
+    <pass/>
+  </passes>
+  <shader type="fragment" precision="high"><![CDATA[
+#define NV_LEVE 1
+
+vec4 ehNovaSample(sampler2D s, highp vec2 st) {
+    vec4 c = texture2DCv(s, st);
+    return c.a > 0.00001 ? vec4(c.rgb / c.a, c.a) : vec4(0.0);
+}
+vec4 ehNovaSample(sampler2D s, highp vec3 uvw) {
+    vec3 c = clamp(uvw, 0.0, 1.0) * 15.0;
+    float b0 = floor(c.b);
+    float b1 = min(b0 + 1.0, 15.0);
+    vec2 uv0 = vec2((b0 * 16.0 + c.r + 0.5) / 256.0, (c.g + 0.5) / 16.0);
+    vec2 uv1 = vec2((b1 * 16.0 + c.r + 0.5) / 256.0, (c.g + 0.5) / 16.0);
+    return mix(ehNovaSample(s, uv0), ehNovaSample(s, uv1), c.b - b0);
+}
+
+vec4 fragColor;
+
+const vec3 LUMA = vec3(0.2126, 0.7152, 0.0722);
+
+float hash21(vec2 p) {
+    p = fract(p * vec2(123.34, 456.21));
+    p += dot(p, p + 45.32);
+    return fract(p.x * p.y);
+}
+
+void ehNovaMain() {
+    vec4 orig = ehNovaSample(inputImg.texture, acScreenNorm);
+    vec2 g = acScreenNorm * density;
+    vec2 cell = floor(g);
+    vec2 f = fract(g) - 0.5;
+
+    float r = hash21(cell);
+    float r2 = hash21(cell + 13.7);
+    float fase = r * 6.2831853;
+    float piscar = 0.5 + 0.5 * sin(acTime * speed + fase);
+    vec2 pos = (vec2(r, r2) - 0.5) * 0.6;
+    float d = length(f - pos);
+    float ponto = smoothstep(0.32 * size, 0.0, d) * piscar;
+
+     
+    float l = dot(orig.rgb, LUMA);
+    float onde = smoothstep(threshold, threshold + 0.2, l);
+
+    vec3 cor = orig.rgb + tint.rgb * tint.a * ponto * onde * 1.5;
+    fragColor = vec4(cor, orig.a);
+}
+    
+void main() {
+    
+    fragColor = vec4(0.0);
+    
+    ehNovaMain();
+    vec4 c = fragColor;
+    gl_FragColor = vec4(c.rgb * c.a, c.a);
+}
+
+  ]]></shader>
+</effect>

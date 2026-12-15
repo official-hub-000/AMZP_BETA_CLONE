@@ -1,0 +1,266 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<effect id="editorshub.nova.7eb4e1a49c7295289ba87eef" name="Split Cubes Raymarch" desc="Raymarched spinning split cubes with BPM-driven ticks (Shadertoy port)" category="procedural" tags="raymarch, cubes, bpm,procedural,editorshub,nova-port" thumb="editorshub_nova/thumb/thumb_rubic.webp">
+  <params>
+    <texture id="inputImg" srcType="content"/>
+    <section text="TIME"/>
+    <spinner id="BPM" label="Beats Per Minute" default="180.0" min="1.0" max="300.0" step="1.0"/>
+    <section text="RAYMARCH"/>
+    <spinner id="STEPS" label="Max Steps" default="100.0" min="1.0" max="200.0" step="1.0"/>
+    <spinner id="EPS" label="Hit Epsilon" default="0.001" min="0.0001" max="0.01" step="0.0001"/>
+    <spinner id="MAX_DIST" label="Max Distance" default="10.0" min="1.0" max="50.0" step="0.1"/>
+    <section text="SCENE"/>
+    <spinner id="SPIN_SCALE" label="Spin Scale" default="1.0" min="0.0" max="2.0" step="0.01"/>
+  </params>
+  <shader type="fragment" precision="high"><![CDATA[
+#define NV_LEVE 1
+
+int _nv_min(int a, int b) { return a < b ? a : b; }
+ivec2 _nv_min(ivec2 a, ivec2 b) { return ivec2(a.x < b.x ? a.x : b.x, a.y < b.y ? a.y : b.y); }
+ivec2 _nv_min(ivec2 a, int b) { return ivec2(a.x < b ? a.x : b, a.y < b ? a.y : b); }
+ivec3 _nv_min(ivec3 a, ivec3 b) { return ivec3(a.x < b.x ? a.x : b.x, a.y < b.y ? a.y : b.y, a.z < b.z ? a.z : b.z); }
+ivec3 _nv_min(ivec3 a, int b) { return ivec3(a.x < b ? a.x : b, a.y < b ? a.y : b, a.z < b ? a.z : b); }
+ivec4 _nv_min(ivec4 a, ivec4 b) { return ivec4(a.x < b.x ? a.x : b.x, a.y < b.y ? a.y : b.y, a.z < b.z ? a.z : b.z, a.w < b.w ? a.w : b.w); }
+ivec4 _nv_min(ivec4 a, int b) { return ivec4(a.x < b ? a.x : b, a.y < b ? a.y : b, a.z < b ? a.z : b, a.w < b ? a.w : b); }
+float _nv_min(float a, float b) { return min(a, b); }
+vec2 _nv_min(vec2 a, vec2 b) { return min(a, b); }
+vec2 _nv_min(vec2 a, float b) { return min(a, b); }
+vec3 _nv_min(vec3 a, vec3 b) { return min(a, b); }
+vec3 _nv_min(vec3 a, float b) { return min(a, b); }
+vec4 _nv_min(vec4 a, vec4 b) { return min(a, b); }
+vec4 _nv_min(vec4 a, float b) { return min(a, b); }
+
+int _nv_max(int a, int b) { return a > b ? a : b; }
+ivec2 _nv_max(ivec2 a, ivec2 b) { return ivec2(a.x > b.x ? a.x : b.x, a.y > b.y ? a.y : b.y); }
+ivec2 _nv_max(ivec2 a, int b) { return ivec2(a.x > b ? a.x : b, a.y > b ? a.y : b); }
+ivec3 _nv_max(ivec3 a, ivec3 b) { return ivec3(a.x > b.x ? a.x : b.x, a.y > b.y ? a.y : b.y, a.z > b.z ? a.z : b.z); }
+ivec3 _nv_max(ivec3 a, int b) { return ivec3(a.x > b ? a.x : b, a.y > b ? a.y : b, a.z > b ? a.z : b); }
+ivec4 _nv_max(ivec4 a, ivec4 b) { return ivec4(a.x > b.x ? a.x : b.x, a.y > b.y ? a.y : b.y, a.z > b.z ? a.z : b.z, a.w > b.w ? a.w : b.w); }
+ivec4 _nv_max(ivec4 a, int b) { return ivec4(a.x > b ? a.x : b, a.y > b ? a.y : b, a.z > b ? a.z : b, a.w > b ? a.w : b); }
+float _nv_max(float a, float b) { return max(a, b); }
+vec2 _nv_max(vec2 a, vec2 b) { return max(a, b); }
+vec2 _nv_max(vec2 a, float b) { return max(a, b); }
+vec3 _nv_max(vec3 a, vec3 b) { return max(a, b); }
+vec3 _nv_max(vec3 a, float b) { return max(a, b); }
+vec4 _nv_max(vec4 a, vec4 b) { return max(a, b); }
+vec4 _nv_max(vec4 a, float b) { return max(a, b); }
+
+int _nv_clamp(int x, int lo, int hi) { return x < lo ? lo : (x > hi ? hi : x); }
+ivec2 _nv_clamp(ivec2 x, ivec2 lo, ivec2 hi) { return _nv_min(_nv_max(x, lo), hi); }
+ivec2 _nv_clamp(ivec2 x, int lo, int hi) { return _nv_min(_nv_max(x, lo), hi); }
+ivec3 _nv_clamp(ivec3 x, ivec3 lo, ivec3 hi) { return _nv_min(_nv_max(x, lo), hi); }
+ivec3 _nv_clamp(ivec3 x, int lo, int hi) { return _nv_min(_nv_max(x, lo), hi); }
+ivec4 _nv_clamp(ivec4 x, ivec4 lo, ivec4 hi) { return _nv_min(_nv_max(x, lo), hi); }
+ivec4 _nv_clamp(ivec4 x, int lo, int hi) { return _nv_min(_nv_max(x, lo), hi); }
+float _nv_clamp(float x, float lo, float hi) { return clamp(x, lo, hi); }
+vec2 _nv_clamp(vec2 x, vec2 lo, vec2 hi) { return clamp(x, lo, hi); }
+vec2 _nv_clamp(vec2 x, float lo, float hi) { return clamp(x, lo, hi); }
+vec3 _nv_clamp(vec3 x, vec3 lo, vec3 hi) { return clamp(x, lo, hi); }
+vec3 _nv_clamp(vec3 x, float lo, float hi) { return clamp(x, lo, hi); }
+vec4 _nv_clamp(vec4 x, vec4 lo, vec4 hi) { return clamp(x, lo, hi); }
+vec4 _nv_clamp(vec4 x, float lo, float hi) { return clamp(x, lo, hi); }
+
+int _nv_abs(int x) { return x < 0 ? -x : x; }
+ivec2 _nv_abs(ivec2 x) { return ivec2(_nv_abs(x.x), _nv_abs(x.y)); }
+ivec3 _nv_abs(ivec3 x) { return ivec3(_nv_abs(x.x), _nv_abs(x.y), _nv_abs(x.z)); }
+ivec4 _nv_abs(ivec4 x) { return ivec4(_nv_abs(x.x), _nv_abs(x.y), _nv_abs(x.z), _nv_abs(x.w)); }
+float _nv_abs(float x) { return abs(x); }
+vec2 _nv_abs(vec2 x) { return abs(x); }
+vec3 _nv_abs(vec3 x) { return abs(x); }
+vec4 _nv_abs(vec4 x) { return abs(x); }
+
+float _nv_mix(float a, float b, float t) { return mix(a, b, t); }
+float _nv_mix(float a, float b, bool t) { return t ? b : a; }
+int _nv_mix(int a, int b, bool t) { return t ? b : a; }
+bool _nv_mix(bool a, bool b, bool t) { return t ? b : a; }
+vec2 _nv_mix(vec2 a, vec2 b, float t) { return mix(a, b, t); }
+vec2 _nv_mix(vec2 a, vec2 b, vec2 t) { return mix(a, b, t); }
+vec2 _nv_mix(vec2 a, vec2 b, bvec2 t) { return vec2(t.x ? b.x : a.x, t.y ? b.y : a.y); }
+vec2 _nv_mix(vec2 a, vec2 b, bool t) { return t ? b : a; }
+ivec2 _nv_mix(ivec2 a, ivec2 b, bvec2 t) { return ivec2(t.x ? b.x : a.x, t.y ? b.y : a.y); }
+ivec2 _nv_mix(ivec2 a, ivec2 b, bool t) { return t ? b : a; }
+vec3 _nv_mix(vec3 a, vec3 b, float t) { return mix(a, b, t); }
+vec3 _nv_mix(vec3 a, vec3 b, vec3 t) { return mix(a, b, t); }
+vec3 _nv_mix(vec3 a, vec3 b, bvec3 t) { return vec3(t.x ? b.x : a.x, t.y ? b.y : a.y, t.z ? b.z : a.z); }
+vec3 _nv_mix(vec3 a, vec3 b, bool t) { return t ? b : a; }
+ivec3 _nv_mix(ivec3 a, ivec3 b, bvec3 t) { return ivec3(t.x ? b.x : a.x, t.y ? b.y : a.y, t.z ? b.z : a.z); }
+ivec3 _nv_mix(ivec3 a, ivec3 b, bool t) { return t ? b : a; }
+vec4 _nv_mix(vec4 a, vec4 b, float t) { return mix(a, b, t); }
+vec4 _nv_mix(vec4 a, vec4 b, vec4 t) { return mix(a, b, t); }
+vec4 _nv_mix(vec4 a, vec4 b, bvec4 t) { return vec4(t.x ? b.x : a.x, t.y ? b.y : a.y, t.z ? b.z : a.z, t.w ? b.w : a.w); }
+vec4 _nv_mix(vec4 a, vec4 b, bool t) { return t ? b : a; }
+ivec4 _nv_mix(ivec4 a, ivec4 b, bvec4 t) { return ivec4(t.x ? b.x : a.x, t.y ? b.y : a.y, t.z ? b.z : a.z, t.w ? b.w : a.w); }
+ivec4 _nv_mix(ivec4 a, ivec4 b, bool t) { return t ? b : a; }
+
+#define PI 3.14159265359
+#define HALFPI (PI*0.5)
+
+vec2 rot2(vec2 a, float b){
+    float c = cos(b), s = sin(b);
+    return vec2(a.x*c - a.y*s, a.x*s + a.y*c);
+}
+
+float sdBox(vec3 p, vec3 r){
+    vec3 d = _nv_abs(p) - r;
+    return _nv_min(_nv_max(d.x, _nv_max(d.y, d.z)), 0.0) + length(_nv_max(d, 0.0));
+}
+
+float sdRoundBox(vec3 p, vec3 r, float rr){
+    return sdBox(p, r - vec3(rr)) - rr;
+}
+
+float tick(float t){
+    t = smoothstep(0.0, 1.0, t);
+    t = smoothstep(0.0, 1.0, t);
+    return t;
+}
+
+float noise1(float a){
+    return fract(a * 123.4762831);
+}
+
+float hash2(vec2 a){
+    return fract(sin(dot(a, vec2(4.43243, 12.4762)) * 13.43762));
+}
+
+vec2 splitScene(vec3 p, float spinScale, float SPEED){
+    float time = acTime * SPEED;
+    float t = tick(fract(time));
+    float mode = noise1(floor(time)) * 3.0;
+
+    float axisDirection = (fract(mode) < 0.5) ? -1.0 : 1.0;
+    float spinDirection = (mod(mode, 0.5) < 0.25) ? -1.0 : 1.0;
+    t *= spinDirection;
+
+    float clipDist = 0.0;
+    if (mode < 1.0){
+        p.yz = rot2(p.yz, t * HALFPI * spinScale);
+        clipDist = p.x * axisDirection - 0.5;
+    } else if (mode < 2.0){
+        p.xz = rot2(p.xz, t * HALFPI * spinScale);
+        clipDist = p.y * axisDirection - 0.5;
+    } else {
+        p.xy = rot2(p.xy, t * HALFPI * spinScale);
+        clipDist = p.z * axisDirection - 0.5;
+    }
+    clipDist *= (1.0 - spinScale * 2.0);
+
+    vec3 lp = mod(p + 0.5, 1.0) - 0.5;
+    float distCubes = _nv_max(
+        sdBox(p, vec3(1.5)),
+        sdRoundBox(lp, vec3(0.48), 0.04)
+    );
+
+    vec3 stickerSize = vec3(0.4, 0.4, 1.0);
+    float stickerRadius = 0.05;
+    float distStickers = _nv_min(
+        _nv_min(
+            sdRoundBox(lp, stickerSize.xyz, stickerRadius),
+            sdRoundBox(lp, stickerSize.yzx, stickerRadius)
+        ),
+        sdRoundBox(lp, stickerSize.zxy, stickerRadius)
+    );
+    distStickers = _nv_max(distStickers, -sdBox(p, vec3(1.4)));
+
+    distCubes = _nv_max(distCubes, clipDist);
+
+    float color = 0.0;
+    color += floor(p.x + 1.5) * 3.0;
+    color += floor(p.y + 1.5) * 7.0;
+    color += floor(p.z + 1.5) * 11.0;
+    color += mode;
+
+    return vec2(distCubes, (distStickers < 0.0) ? (1.0 + color) : 0.0);
+}
+
+vec2 sceneSDF(vec3 p, float SPEED){
+    vec2 a = splitScene(p, 0.0, SPEED);
+    vec2 b = splitScene(p, SPIN_SCALE, SPEED);
+    return (a.x < b.x) ? vec2(a.x, a.y) : vec2(b.x, b.y);
+}
+
+vec3 colorForIndex(int idx){
+     
+    if (idx == 0) return vec3(1.0, 0.0, 0.0);
+    if (idx == 1) return vec3(1.0, 1.0, 0.0);
+    if (idx == 2) return vec3(0.0, 1.0, 0.0);
+    if (idx == 3) return vec3(1.0, 1.0, 1.0);
+    if (idx == 4) return vec3(0.0, 0.0, 1.0);
+    return vec3(1.0, 0.5, 0.0);
+}
+
+void main(){
+    vec2 R = acScreenSize;
+    vec2 uv = acScreenNorm - 0.5;
+    uv.x *= R.x / _nv_max(R.y, 1.0);
+
+    float SPEED = _nv_max(BPM, 1.0) / 60.0;
+
+    vec3 cam = vec3(0.0, 0.0, -10.0);
+    vec3 dir = normalize(vec3(uv, 1.5));
+
+    float angYZ = sin(acTime) * 0.3 + 0.3;
+    cam.yz = rot2(cam.yz, angYZ);
+    dir.yz = rot2(dir.yz, angYZ);
+
+    float angXZ = acTime * 0.5;
+    cam.xz = rot2(cam.xz, angXZ);
+    dir.xz = rot2(dir.xz, angXZ);
+
+    float t = 0.0;
+    vec2 k = vec2(0.0);
+
+    int maxSteps = int(_nv_clamp(STEPS, 1.0, 200.0));
+    const int MAX_IT = 200;
+    for (int i = 0; i < MAX_IT; ++i){
+        if (i >= maxSteps) break;
+        k = sceneSDF(cam + dir * t, SPEED);
+        t += k.x;
+        if (k.x < EPS) break;
+        if (t > MAX_DIST){
+            k.y = -1.0;
+            break;
+        }
+    }
+
+    vec3 h = cam + dir * t;
+    vec2 o = vec2(0.001, 0.0);
+    vec3 n = normalize(vec3(
+        sceneSDF(h + vec3(o.x, o.y, o.y), SPEED).x - sceneSDF(h - vec3(o.x, o.y, o.y), SPEED).x,
+        sceneSDF(h + vec3(o.y, o.x, o.y), SPEED).x - sceneSDF(h - vec3(o.y, o.x, o.y), SPEED).x,
+        sceneSDF(h + vec3(o.y, o.y, o.x), SPEED).x - sceneSDF(h - vec3(o.y, o.y, o.x), SPEED).x
+    ));
+    float mat = k.y;
+
+    vec3 outc;
+    if (_nv_abs(mat) < 1e-6){
+        float fresnel = pow(1.0 - dot(-dir, n), 5.0);
+        fresnel = _nv_mix(0.0016, 0.1, fresnel);
+        outc = vec3(fresnel);
+    } else if (mat < -0.5){
+        vec2 luv = uv * (1.0 - length(uv) * 0.2);
+        vec2 c = floor(luv * 10.0 + acTime);
+        vec2 u = fract(luv * 10.0 + acTime) - 0.5;
+        int colorIndex = int(floor(hash2(c + 0.1 * floor(acTime * SPEED)) * 6.0 + 1e-4));
+        colorIndex = _nv_clamp(colorIndex, 0, 5);
+        float d = sdRoundBox(vec3(u, 0.0), vec3(0.46), 0.05);
+        float mask = smoothstep(0.0, 0.01, -d);
+        float vignette = smoothstep(1.0, 0.3, length(luv)) * 0.7;
+        outc = colorForIndex(colorIndex) * mask * vignette;
+    } else {
+        float m = mod(mat, 6.0);
+         
+        m += (step(0.1, n.x) + 0.0) * float(_nv_abs(n.x) > 0.1);
+        m += (step(0.1, n.y) + 2.0) * float(_nv_abs(n.y) > 0.1);
+        m += (step(0.1, n.z) + 4.0) * float(_nv_abs(n.z) > 0.1);
+        int idx = int(mod(m, 6.0));
+        outc = colorForIndex(idx);
+    }
+
+    outc = pow(_nv_max(outc, 0.0), vec3(0.4545));
+    outc = pow(outc, vec3(1.2, 1.1, 1.0));
+
+    gl_FragColor = vec4(outc, 1.0);
+}
+
+  ]]></shader>
+</effect>

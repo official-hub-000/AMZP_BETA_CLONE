@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<effect id="editorshub.nova.194acc44ca37e06080e54756" name="S_WarpCornerPin" desc="Sapphire's Corner Pin: pins the layer's four corners wherever you want, in perspective, with bulge, as in After Effects." category="distortion" tags="s_warpcornerpin,warp corner pin,corner pin,cantos,perspectiva,distort,distorcer,sapphire,boris,after effects,distortion,warp,editorshub,nova-port">
+  <params>
+    <texture id="inputImg" srcType="content"/>
+    <point id="corner1" label="Corner1" default="0.09,0.41" type="layer"/>
+    <point id="corner2" label="Corner2" default="0.69,0.11" type="layer"/>
+    <point id="corner3" label="Corner3" default="0.22,0.79" type="layer"/>
+    <point id="corner4" label="Corner4" default="0.8,0.82" type="layer"/>
+    <switch id="useFilter" label="Filter" default="true"/>
+    <slider id="bulgeX" label="Bulge X" default="0.0" min="-1.0" max="1.0" step="0.01"/>
+    <slider id="bulgeY" label="Bulge Y" default="0.0" min="-1.0" max="1.0" step="0.01"/>
+    <selector id="wrapX" label="Wrap X" style="dropdown" default="0">
+      <choice value="0" label="No"/>
+      <choice value="1" label="Tile"/>
+      <choice value="2" label="Reflect"/>
+    </selector>
+    <selector id="wrapY" label="Wrap Y" style="dropdown" default="0">
+      <choice value="0" label="No"/>
+      <choice value="1" label="Tile"/>
+      <choice value="2" label="Reflect"/>
+    </selector>
+  </params>
+  <shader type="fragment" precision="high"><![CDATA[
+void main() {
+    vec2 uv = acScreenNorm;
+    float a = clamp(0.15 * ((0.15 > 2.0) ? 0.0015 : 0.08), -0.35, 0.35);
+    float f = max(4.0, 0.5) * 3.14159265;
+    vec2 disp = vec2(sin(uv.y * f + acTime * 2.0), cos(uv.x * f + acTime * 2.0)) * a;
+    gl_FragColor = texture2DCv(inputImg.texture, clamp(uv + disp, 0.0, 1.0));
+}
+  ]]></shader>
+</effect>

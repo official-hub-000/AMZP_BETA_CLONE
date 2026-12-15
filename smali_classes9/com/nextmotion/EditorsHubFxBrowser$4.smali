@@ -43,7 +43,7 @@
     .line 58
     iget-object v0, p0, Lcom/nextmotion/EditorsHubFxBrowser$4;->this$0:Lcom/nextmotion/EditorsHubFxBrowser;
 
-    invoke-static {v0}, Lcom/nextmotion/EditorsHubFxBrowser;->access$15(Lcom/nextmotion/EditorsHubFxBrowser;)V
+    invoke-static {v0}, Lcom/nextmotion/EditorsHubFxBrowser;->access$16(Lcom/nextmotion/EditorsHubFxBrowser;)V
 
     return-void
 .end method

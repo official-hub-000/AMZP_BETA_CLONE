@@ -164,7 +164,7 @@
     .registers 3
 
     .prologue
-    .line 91
+    .line 94
     invoke-static {p0, p1}, Lcom/nextmotion/EditorsHubAssetPreview;->decode(Landroid/content/Context;Ljava/lang/String;)Landroid/graphics/Bitmap;
 
     move-result-object v0
@@ -180,6 +180,18 @@
     sget-object v0, Lcom/nextmotion/EditorsHubAssetPreview;->CACHE:Landroid/util/LruCache;
 
     return-object v0
+.end method
+
+.method static synthetic access$10(Ljava/lang/String;)Z
+    .registers 2
+
+    .prologue
+    .line 91
+    invoke-static {p0}, Lcom/nextmotion/EditorsHubAssetPreview;->allowedAsset(Ljava/lang/String;)Z
+
+    move-result v0
+
+    return v0
 .end method
 
 .method static synthetic access$2(Lcom/nextmotion/EditorsHubAssetPreview;)J
@@ -262,6 +274,57 @@
     return-void
 .end method
 
+.method private static allowedAsset(Ljava/lang/String;)Z
+    .registers 2
+
+    .prologue
+    .line 92
+    if-eqz p0, :cond_24
+
+    const-string v0, ".webp"
+
+    invoke-virtual {p0, v0}, Ljava/lang/String;->endsWith(Ljava/lang/String;)Z
+
+    move-result v0
+
+    if-eqz v0, :cond_24
+
+    const-string v0, ".."
+
+    invoke-virtual {p0, v0}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
+
+    move-result v0
+
+    if-nez v0, :cond_24
+
+    const-string v0, "effects/thumb/amzp_"
+
+    invoke-virtual {p0, v0}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
+
+    move-result v0
+
+    if-nez v0, :cond_22
+
+    const-string v0, "editorshub_nova/thumb/"
+
+    invoke-virtual {p0, v0}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
+
+    move-result v0
+
+    if-eqz v0, :cond_24
+
+    :cond_22
+    const/4 v0, 0x1
+
+    :goto_23
+    return v0
+
+    :cond_24
+    const/4 v0, 0x0
+
+    goto :goto_23
+.end method
+
 .method private applyStill(Landroid/graphics/Bitmap;)V
     .registers 3
 
@@ -285,7 +348,7 @@
     .registers 5
 
     .prologue
-    .line 103
+    .line 106
     iget-wide v0, p0, Lcom/nextmotion/EditorsHubAssetPreview;->generation:J
 
     const-wide/16 v2, 0x1
@@ -333,39 +396,21 @@
     .prologue
     const/4 v0, 0x0
 
-    .line 93
-    const-string v1, "effects/thumb/amzp_"
-
-    invoke-virtual {p1, v1}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
+    .line 96
+    invoke-static {p1}, Lcom/nextmotion/EditorsHubAssetPreview;->allowedAsset(Ljava/lang/String;)Z
 
     move-result v1
 
-    if-eqz v1, :cond_19
+    if-nez v1, :cond_8
 
-    const-string v1, ".webp"
-
-    invoke-virtual {p1, v1}, Ljava/lang/String;->endsWith(Ljava/lang/String;)Z
-
-    move-result v1
-
-    if-eqz v1, :cond_19
-
-    const-string v1, ".."
-
-    invoke-virtual {p1, v1}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
-
-    move-result v1
-
-    if-eqz v1, :cond_1a
-
-    .line 101
-    :cond_19
-    :goto_19
+    .line 104
+    :cond_7
+    :goto_7
     return-object v0
 
-    .line 95
-    :cond_1a
-    :try_start_1a
+    .line 98
+    :cond_8
+    :try_start_8
     new-instance v1, Landroid/graphics/BitmapFactory$Options;
 
     invoke-direct {v1}, Landroid/graphics/BitmapFactory$Options;-><init>()V
@@ -374,38 +419,38 @@
 
     iput-boolean v2, v1, Landroid/graphics/BitmapFactory$Options;->inJustDecodeBounds:Z
 
-    .line 96
+    .line 99
     invoke-virtual {p0}, Landroid/content/Context;->getAssets()Landroid/content/res/AssetManager;
 
     move-result-object v2
 
     invoke-virtual {v2, p1}, Landroid/content/res/AssetManager;->open(Ljava/lang/String;)Ljava/io/InputStream;
-    :try_end_29
-    .catch Ljava/io/IOException; {:try_start_1a .. :try_end_29} :catch_6b
-    .catch Ljava/lang/IllegalArgumentException; {:try_start_1a .. :try_end_29} :catch_72
+    :try_end_17
+    .catch Ljava/io/IOException; {:try_start_8 .. :try_end_17} :catch_59
+    .catch Ljava/lang/IllegalArgumentException; {:try_start_8 .. :try_end_17} :catch_60
 
     move-result-object v2
 
     const/4 v3, 0x0
 
-    :try_start_2b
+    :try_start_19
     invoke-static {v2, v3, v1}, Landroid/graphics/BitmapFactory;->decodeStream(Ljava/io/InputStream;Landroid/graphics/Rect;Landroid/graphics/BitmapFactory$Options;)Landroid/graphics/Bitmap;
-    :try_end_2e
-    .catchall {:try_start_2b .. :try_end_2e} :catchall_66
+    :try_end_1c
+    .catchall {:try_start_19 .. :try_end_1c} :catchall_54
 
-    :try_start_2e
+    :try_start_1c
     invoke-virtual {v2}, Ljava/io/InputStream;->close()V
 
-    .line 97
+    .line 100
     iget v2, v1, Landroid/graphics/BitmapFactory$Options;->outWidth:I
 
-    if-lez v2, :cond_19
+    if-lez v2, :cond_7
 
     iget v2, v1, Landroid/graphics/BitmapFactory$Options;->outHeight:I
 
-    if-lez v2, :cond_19
+    if-lez v2, :cond_7
 
-    .line 98
+    .line 101
     new-instance v2, Landroid/graphics/BitmapFactory$Options;
 
     invoke-direct {v2}, Landroid/graphics/BitmapFactory$Options;-><init>()V
@@ -428,69 +473,69 @@
 
     iput-object v1, v2, Landroid/graphics/BitmapFactory$Options;->inPreferredConfig:Landroid/graphics/Bitmap$Config;
 
-    .line 99
+    .line 102
     iget v1, v2, Landroid/graphics/BitmapFactory$Options;->inSampleSize:I
 
-    if-eqz v1, :cond_19
+    if-eqz v1, :cond_7
 
-    .line 100
+    .line 103
     invoke-virtual {p0}, Landroid/content/Context;->getAssets()Landroid/content/res/AssetManager;
 
     move-result-object v1
 
     invoke-virtual {v1, p1}, Landroid/content/res/AssetManager;->open(Ljava/lang/String;)Ljava/io/InputStream;
-    :try_end_5b
-    .catch Ljava/io/IOException; {:try_start_2e .. :try_end_5b} :catch_6b
-    .catch Ljava/lang/IllegalArgumentException; {:try_start_2e .. :try_end_5b} :catch_72
+    :try_end_49
+    .catch Ljava/io/IOException; {:try_start_1c .. :try_end_49} :catch_59
+    .catch Ljava/lang/IllegalArgumentException; {:try_start_1c .. :try_end_49} :catch_60
 
     move-result-object v3
 
     const/4 v1, 0x0
 
-    :try_start_5d
+    :try_start_4b
     invoke-static {v3, v1, v2}, Landroid/graphics/BitmapFactory;->decodeStream(Ljava/io/InputStream;Landroid/graphics/Rect;Landroid/graphics/BitmapFactory$Options;)Landroid/graphics/Bitmap;
-    :try_end_60
-    .catchall {:try_start_5d .. :try_end_60} :catchall_6d
+    :try_end_4e
+    .catchall {:try_start_4b .. :try_end_4e} :catchall_5b
 
     move-result-object v1
 
-    :try_start_61
+    :try_start_4f
     invoke-virtual {v3}, Ljava/io/InputStream;->close()V
 
     move-object v0, v1
 
-    goto :goto_19
+    goto :goto_7
 
-    .line 96
-    :catchall_66
+    .line 99
+    :catchall_54
     move-exception v1
 
     invoke-virtual {v2}, Ljava/io/InputStream;->close()V
 
     throw v1
 
-    .line 101
-    :catch_6b
+    .line 104
+    :catch_59
     move-exception v1
 
-    goto :goto_19
+    goto :goto_7
 
-    .line 100
-    :catchall_6d
+    .line 103
+    :catchall_5b
     move-exception v1
 
     invoke-virtual {v3}, Ljava/io/InputStream;->close()V
 
     throw v1
-    :try_end_72
-    .catch Ljava/io/IOException; {:try_start_61 .. :try_end_72} :catch_6b
-    .catch Ljava/lang/IllegalArgumentException; {:try_start_61 .. :try_end_72} :catch_72
+    :try_end_60
+    .catch Ljava/io/IOException; {:try_start_4f .. :try_end_60} :catch_59
+    .catch Ljava/lang/IllegalArgumentException; {:try_start_4f .. :try_end_60} :catch_60
 
-    .line 101
-    :catch_72
+    .line 104
+    :catch_60
     move-exception v1
 
-    goto :goto_19
+    goto :goto_7
 .end method
 
 .method private load()V
@@ -833,7 +878,7 @@
     .registers 2
 
     .prologue
-    .line 104
+    .line 107
     invoke-direct {p0}, Lcom/nextmotion/EditorsHubAssetPreview;->load()V
 
     return-void
@@ -845,7 +890,7 @@
     .prologue
     const/4 v0, 0x0
 
-    .line 105
+    .line 108
     invoke-direct {p0}, Lcom/nextmotion/EditorsHubAssetPreview;->cancel()V
 
     invoke-direct {p0}, Lcom/nextmotion/EditorsHubAssetPreview;->pauseAnimation()V

@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<effect id="editorshub.nova.2954113937a8939be5ad8775" name="Scale Assist" desc="Applies additional layer scale on top of the scale set in Move &amp; Transform (Alight Motion's Scale Assist)." category="distortion" tags="assistência de escala,assistencia de escala,escala,esticar,achatar,squash,stretch,tamanho,largura,altura,transformação,scale,scale assist,alight motion,distortion,warp,editorshub,nova-port" thumb="editorshub_nova/thumb/prontas_nova.effect.am-scale-assist.webp">
+  <params>
+    <texture id="inputImg" srcType="content"/>
+    <selector id="axis" label="Axis" style="radio" default="3">
+      <choice value="0" label="X"/>
+      <choice value="1" label="Y"/>
+      <choice value="2" label="X,Y"/>
+      <choice value="3" label="X,-Y"/>
+    </selector>
+    <spinner id="scale" label="Scale" default="1.0" min="0.0" max="1000.0" step="0.001" type="percent"/>
+    <spinner id="damp" label="Damping" default="1.0" min="0.0" max="1000.0" step="0.01" type="percent"/>
+  </params>
+  <shader type="fragment" precision="high"><![CDATA[
+void main() {
+    float w = sin(acTime * 2.0 * 6.2831853);
+    float rad = 0.0 * 0.01745329;
+    vec2 delta = vec2(cos(rad), sin(rad)) * (w * 25.0) / max(acPreviewSize, vec2(1.0));
+    vec2 uv = acScreenNorm - delta;
+    if (uv.x < 0.0 || uv.x > 1.0 || uv.y < 0.0 || uv.y > 1.0) {
+        gl_FragColor = vec4(0.0);
+    } else {
+        gl_FragColor = texture2DCv(inputImg.texture, uv);
+    }
+}
+  ]]></shader>
+</effect>

@@ -1,17 +1,28 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<effect id="editorshub.nova.1b317350bd2e1183a3859044" name="Glitch Slice (Ultra Motion)" desc="Horizontal slices shifted randomly per interval." category="stylize" tags="ultramotion,glitch,slice,shift,digital,editorshub,nova-port">
-<params>
-<texture id="inputImg" srcType="content"/>
-<spinner id="slices" label="Slices" min="4.0" max="120.0" step="1.0" default="30.0"/>
-<spinner id="amount" label="Intensity" min="0.0" max="0.3" step="0.001" default="0.06"/>
-<spinner id="speed" label="Speed" min="0.0" max="30.0" step="0.5" default="6.0"/>
-</params>
-<shader type="fragment" precision="high"><![CDATA[
-vec4 ehNovaOutput;
-vec4 ehNovaSample(sampler2D tex, vec2 uv) {
-    vec4 c = texture2DCv(tex, uv);
+<effect id="editorshub.nova.1b317350bd2e1183a3859044" name="Glitch Slice (Ultra Motion)" desc="Horizontal slices shifted randomly per interval." category="stylize" tags="ultramotion,glitch,slice,shift,digital,drawing,editorshub,nova-port" thumb="editorshub_nova/thumb/prontas_nova.effect.ultramotion.glitch_slice.webp">
+  <params>
+    <texture id="inputImg" srcType="content"/>
+    <slider id="slices" label="Slices" default="30.0" min="4.0" max="120.0" step="1.0"/>
+    <slider id="amount" label="Intensity" default="0.06" min="0.0" max="0.3" step="0.001"/>
+    <slider id="speed" label="Speed" default="6.0" min="0.0" max="30.0" step="0.5"/>
+  </params>
+  <shader type="fragment" precision="high"><![CDATA[
+#define NV_LEVE 1
+
+vec4 ehNovaSample(sampler2D s, highp vec2 st) {
+    vec4 c = texture2DCv(s, st);
     return c.a > 0.00001 ? vec4(c.rgb / c.a, c.a) : vec4(0.0);
 }
+vec4 ehNovaSample(sampler2D s, highp vec3 uvw) {
+    vec3 c = clamp(uvw, 0.0, 1.0) * 15.0;
+    float b0 = floor(c.b);
+    float b1 = min(b0 + 1.0, 15.0);
+    vec2 uv0 = vec2((b0 * 16.0 + c.r + 0.5) / 256.0, (c.g + 0.5) / 16.0);
+    vec2 uv1 = vec2((b1 * 16.0 + c.r + 0.5) / 256.0, (c.g + 0.5) / 16.0);
+    return mix(ehNovaSample(s, uv0), ehNovaSample(s, uv1), c.b - b0);
+}
+
+vec4 fragColor;
 
 float h11(float x) { return fract(sin(x * 523.713) * 17345.133); }
 
@@ -21,15 +32,17 @@ void ehNovaMain() {
     float t = floor(acTime * speed);
     float ativo = step(0.65, h11(row + t));
     float shift = (h11(row * 2.3 + t) - 0.5) * 2.0 * amount * ativo;
-    ehNovaOutput = ehNovaSample(inputImg.texture, vec2(fract(uv.x + shift), uv.y));
+    fragColor = ehNovaSample(inputImg.texture, vec2(fract(uv.x + shift), uv.y));
 }
-
+    
 void main() {
-    ehNovaOutput = vec4(0.0);
+    
+    fragColor = vec4(0.0);
+    
     ehNovaMain();
-    vec4 c = clamp(ehNovaOutput, 0.0, 1.0);
+    vec4 c = fragColor;
     gl_FragColor = vec4(c.rgb * c.a, c.a);
 }
 
-]]></shader>
+  ]]></shader>
 </effect>

@@ -1,0 +1,166 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<effect id="editorshub.nova.7e06aab2b447f37de07ce8d5" name="Polygon Tunnel Arrow" desc="Tunnel grid with rotating rect+triangle arrows (Shadertoy port)" category="procedural" tags="tunnel, polygon, grid,procedural,editorshub,nova-port" thumb="editorshub_nova/thumb/thumb_arrowtunnel.webp">
+  <params>
+    <texture id="inputImg" srcType="content"/>
+    <section text="TIME"/>
+    <spinner id="SPEED" label="Time Speed" default="0.5" min="0.0" max="5.0" step="0.001"/>
+    <section text="TUNNEL"/>
+    <spinner id="TWIST_K" label="Twist Amount" default="0.07" min="0.0" max="1.0" step="0.001"/>
+    <spinner id="TWIST_FREQ" label="Twist Freq" default="1.0" min="0.0" max="8.0" step="0.01"/>
+    <spinner id="PHASE" label="Round/Rect Phase" default="2.0" min="0.0" max="10.0" step="0.01"/>
+    <section text="GRID"/>
+    <spinner id="GRID_SCALE" label="Grid Scale" default="7.0" min="1.0" max="20.0" step="0.1"/>
+    <spinner id="GRID_PHASE" label="Grid Phase Amp" default="5.0" min="0.0" max="10.0" step="0.01"/>
+    <spinner id="PREWARP_AMP" label="Pre-warp Amp" default="0.25" min="0.0" max="1.0" step="0.001"/>
+    <spinner id="PREWARP_FREQ" label="Pre-warp Freq" default="2.0" min="0.0" max="10.0" step="0.01"/>
+    <section text="SHAPES"/>
+    <spinner id="ROT" label="Draw Rotation (rad)" default="1.5708" min="-6.283" max="6.283" step="0.0001"/>
+    <spinner id="RECT_SIZE" label="Rect Size" default="0.12" min="0.01" max="0.5" step="0.001"/>
+    <spinner id="TRI_SIZE" label="Tri Size" default="0.12" min="0.01" max="0.5" step="0.001"/>
+    <spinner id="RECT_OFF_Y" label="Rect Offset Y" default="-0.08" min="-0.5" max="0.5" step="0.001"/>
+    <point id="TRI_OFFSET" label="Tri Offset" default="-0.047,0.15" type="layer"/>
+    <section text="LOOK"/>
+    <spinner id="COLOR_GAIN" label="Color Gain" default="1.5" min="0.0" max="5.0" step="0.01"/>
+    <spinner id="OUTER_BIAS" label="Outer Bias" default="0.15" min="0.0" max="1.0" step="0.001"/>
+    <spinner id="GAMMA" label="Gamma" default="1.0" min="0.2" max="2.2" step="0.01"/>
+  </params>
+  <shader type="fragment" precision="high"><![CDATA[
+#define NV_LEVE 1
+
+int _nv_min(int a, int b) { return a < b ? a : b; }
+ivec2 _nv_min(ivec2 a, ivec2 b) { return ivec2(a.x < b.x ? a.x : b.x, a.y < b.y ? a.y : b.y); }
+ivec2 _nv_min(ivec2 a, int b) { return ivec2(a.x < b ? a.x : b, a.y < b ? a.y : b); }
+ivec3 _nv_min(ivec3 a, ivec3 b) { return ivec3(a.x < b.x ? a.x : b.x, a.y < b.y ? a.y : b.y, a.z < b.z ? a.z : b.z); }
+ivec3 _nv_min(ivec3 a, int b) { return ivec3(a.x < b ? a.x : b, a.y < b ? a.y : b, a.z < b ? a.z : b); }
+ivec4 _nv_min(ivec4 a, ivec4 b) { return ivec4(a.x < b.x ? a.x : b.x, a.y < b.y ? a.y : b.y, a.z < b.z ? a.z : b.z, a.w < b.w ? a.w : b.w); }
+ivec4 _nv_min(ivec4 a, int b) { return ivec4(a.x < b ? a.x : b, a.y < b ? a.y : b, a.z < b ? a.z : b, a.w < b ? a.w : b); }
+float _nv_min(float a, float b) { return min(a, b); }
+vec2 _nv_min(vec2 a, vec2 b) { return min(a, b); }
+vec2 _nv_min(vec2 a, float b) { return min(a, b); }
+vec3 _nv_min(vec3 a, vec3 b) { return min(a, b); }
+vec3 _nv_min(vec3 a, float b) { return min(a, b); }
+vec4 _nv_min(vec4 a, vec4 b) { return min(a, b); }
+vec4 _nv_min(vec4 a, float b) { return min(a, b); }
+
+int _nv_max(int a, int b) { return a > b ? a : b; }
+ivec2 _nv_max(ivec2 a, ivec2 b) { return ivec2(a.x > b.x ? a.x : b.x, a.y > b.y ? a.y : b.y); }
+ivec2 _nv_max(ivec2 a, int b) { return ivec2(a.x > b ? a.x : b, a.y > b ? a.y : b); }
+ivec3 _nv_max(ivec3 a, ivec3 b) { return ivec3(a.x > b.x ? a.x : b.x, a.y > b.y ? a.y : b.y, a.z > b.z ? a.z : b.z); }
+ivec3 _nv_max(ivec3 a, int b) { return ivec3(a.x > b ? a.x : b, a.y > b ? a.y : b, a.z > b ? a.z : b); }
+ivec4 _nv_max(ivec4 a, ivec4 b) { return ivec4(a.x > b.x ? a.x : b.x, a.y > b.y ? a.y : b.y, a.z > b.z ? a.z : b.z, a.w > b.w ? a.w : b.w); }
+ivec4 _nv_max(ivec4 a, int b) { return ivec4(a.x > b ? a.x : b, a.y > b ? a.y : b, a.z > b ? a.z : b, a.w > b ? a.w : b); }
+float _nv_max(float a, float b) { return max(a, b); }
+vec2 _nv_max(vec2 a, vec2 b) { return max(a, b); }
+vec2 _nv_max(vec2 a, float b) { return max(a, b); }
+vec3 _nv_max(vec3 a, vec3 b) { return max(a, b); }
+vec3 _nv_max(vec3 a, float b) { return max(a, b); }
+vec4 _nv_max(vec4 a, vec4 b) { return max(a, b); }
+vec4 _nv_max(vec4 a, float b) { return max(a, b); }
+
+int _nv_clamp(int x, int lo, int hi) { return x < lo ? lo : (x > hi ? hi : x); }
+ivec2 _nv_clamp(ivec2 x, ivec2 lo, ivec2 hi) { return _nv_min(_nv_max(x, lo), hi); }
+ivec2 _nv_clamp(ivec2 x, int lo, int hi) { return _nv_min(_nv_max(x, lo), hi); }
+ivec3 _nv_clamp(ivec3 x, ivec3 lo, ivec3 hi) { return _nv_min(_nv_max(x, lo), hi); }
+ivec3 _nv_clamp(ivec3 x, int lo, int hi) { return _nv_min(_nv_max(x, lo), hi); }
+ivec4 _nv_clamp(ivec4 x, ivec4 lo, ivec4 hi) { return _nv_min(_nv_max(x, lo), hi); }
+ivec4 _nv_clamp(ivec4 x, int lo, int hi) { return _nv_min(_nv_max(x, lo), hi); }
+float _nv_clamp(float x, float lo, float hi) { return clamp(x, lo, hi); }
+vec2 _nv_clamp(vec2 x, vec2 lo, vec2 hi) { return clamp(x, lo, hi); }
+vec2 _nv_clamp(vec2 x, float lo, float hi) { return clamp(x, lo, hi); }
+vec3 _nv_clamp(vec3 x, vec3 lo, vec3 hi) { return clamp(x, lo, hi); }
+vec3 _nv_clamp(vec3 x, float lo, float hi) { return clamp(x, lo, hi); }
+vec4 _nv_clamp(vec4 x, vec4 lo, vec4 hi) { return clamp(x, lo, hi); }
+vec4 _nv_clamp(vec4 x, float lo, float hi) { return clamp(x, lo, hi); }
+
+int _nv_abs(int x) { return x < 0 ? -x : x; }
+ivec2 _nv_abs(ivec2 x) { return ivec2(_nv_abs(x.x), _nv_abs(x.y)); }
+ivec3 _nv_abs(ivec3 x) { return ivec3(_nv_abs(x.x), _nv_abs(x.y), _nv_abs(x.z)); }
+ivec4 _nv_abs(ivec4 x) { return ivec4(_nv_abs(x.x), _nv_abs(x.y), _nv_abs(x.z), _nv_abs(x.w)); }
+float _nv_abs(float x) { return abs(x); }
+vec2 _nv_abs(vec2 x) { return abs(x); }
+vec3 _nv_abs(vec3 x) { return abs(x); }
+vec4 _nv_abs(vec4 x) { return abs(x); }
+
+float _nv_mix(float a, float b, float t) { return mix(a, b, t); }
+float _nv_mix(float a, float b, bool t) { return t ? b : a; }
+int _nv_mix(int a, int b, bool t) { return t ? b : a; }
+bool _nv_mix(bool a, bool b, bool t) { return t ? b : a; }
+vec2 _nv_mix(vec2 a, vec2 b, float t) { return mix(a, b, t); }
+vec2 _nv_mix(vec2 a, vec2 b, vec2 t) { return mix(a, b, t); }
+vec2 _nv_mix(vec2 a, vec2 b, bvec2 t) { return vec2(t.x ? b.x : a.x, t.y ? b.y : a.y); }
+vec2 _nv_mix(vec2 a, vec2 b, bool t) { return t ? b : a; }
+ivec2 _nv_mix(ivec2 a, ivec2 b, bvec2 t) { return ivec2(t.x ? b.x : a.x, t.y ? b.y : a.y); }
+ivec2 _nv_mix(ivec2 a, ivec2 b, bool t) { return t ? b : a; }
+vec3 _nv_mix(vec3 a, vec3 b, float t) { return mix(a, b, t); }
+vec3 _nv_mix(vec3 a, vec3 b, vec3 t) { return mix(a, b, t); }
+vec3 _nv_mix(vec3 a, vec3 b, bvec3 t) { return vec3(t.x ? b.x : a.x, t.y ? b.y : a.y, t.z ? b.z : a.z); }
+vec3 _nv_mix(vec3 a, vec3 b, bool t) { return t ? b : a; }
+ivec3 _nv_mix(ivec3 a, ivec3 b, bvec3 t) { return ivec3(t.x ? b.x : a.x, t.y ? b.y : a.y, t.z ? b.z : a.z); }
+ivec3 _nv_mix(ivec3 a, ivec3 b, bool t) { return t ? b : a; }
+vec4 _nv_mix(vec4 a, vec4 b, float t) { return mix(a, b, t); }
+vec4 _nv_mix(vec4 a, vec4 b, vec4 t) { return mix(a, b, t); }
+vec4 _nv_mix(vec4 a, vec4 b, bvec4 t) { return vec4(t.x ? b.x : a.x, t.y ? b.y : a.y, t.z ? b.z : a.z, t.w ? b.w : a.w); }
+vec4 _nv_mix(vec4 a, vec4 b, bool t) { return t ? b : a; }
+ivec4 _nv_mix(ivec4 a, ivec4 b, bvec4 t) { return ivec4(t.x ? b.x : a.x, t.y ? b.y : a.y, t.z ? b.z : a.z, t.w ? b.w : a.w); }
+ivec4 _nv_mix(ivec4 a, ivec4 b, bool t) { return t ? b : a; }
+
+#define PI 3.141592653589793
+#define TAU 6.283185307179586
+
+float polygon(vec2 p, float vertices, float size){
+    float a = atan(p.x, p.y) + 0.2;
+    float b = TAU / _nv_max(vertices, 1.0);
+    return cos(floor(0.5 + a / b) * b - a) * length(p) - size;
+}
+
+mat2 rot2(float r){ return mat2(cos(r), sin(r), -sin(r), cos(r)); }
+
+void main(){
+    float time = acTime * SPEED;
+    vec2 R = acScreenSize;
+    vec2 frag = acScreenNorm * R;
+
+     
+    vec2 p = (-R + 2.0 * frag) / _nv_max(R.y, 1.0);
+    vec2 uvOrig = p;
+
+     
+    float rotZ = 1.0 - TWIST_K * sin(TWIST_FREQ * sin(length(p * 1.5)));
+    p *= rot2(rotZ);
+
+     
+    float a = atan(p.y, p.x);
+    float rSquare = pow(pow(p.x*p.x, 4.0) + pow(p.y*p.y, 4.0), 1.0/8.0);
+    float rRound = length(p);
+    float r = _nv_mix(rSquare, rRound, 0.5 + 0.5 * sin(time * PHASE));
+    vec2 uv = vec2(0.3 / _nv_max(r, 1e-4) + time, a / PI);
+
+     
+    uv += vec2(0.0, PREWARP_AMP * sin(time + uv.x * PREWARP_FREQ));
+    vec2 uvDraw = fract(uv * GRID_SCALE + GRID_PHASE * sin(time)) - 0.5;
+
+     
+    uvDraw *= rot2(ROT);
+
+    float antialias = 8.0 / _nv_max(R.y, 1.0);
+    float col = 0.0;
+
+     
+    vec2 rectPos = uvDraw + vec2(0.0, RECT_OFF_Y);
+    col = _nv_max(col, smoothstep(antialias, 0.0, polygon(rectPos, 4.0, RECT_SIZE)));
+
+     
+    vec2 triPos = uvDraw + TRI_OFFSET;
+    col = _nv_max(col, smoothstep(antialias, 0.0, polygon(triPos, 3.0, TRI_SIZE)));
+
+     
+    col = col * r * COLOR_GAIN;
+    col += OUTER_BIAS * length(uvOrig);
+
+    vec3 outc = vec3(col);
+    outc = pow(_nv_max(outc, 0.0), vec3(GAMMA));
+    gl_FragColor = vec4(outc, 1.0);
+}
+
+  ]]></shader>
+</effect>

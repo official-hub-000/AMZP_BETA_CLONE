@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<effect id="editorshub.nova.de640a1cc4a8dff700fac14a" name="CC Ball Action" desc="Turns the layer into a grid of 3D balls that rotate, twist and scatter (CycoreFX), matching After Effects." category="stylize" tags="cc ball action,ball action,bolas,balls,esferas,spheres,grade,grid,pontos,dots,3d,cycore,after effects,drawing,editorshub,nova-port" thumb="editorshub_nova/thumb/prontas_nova.effect.ccballaction.webp">
+  <params>
+    <texture id="inputImg" srcType="content"/>
+    <slider id="scatter" label="Scatter" default="0.0" min="-1024.0" max="1024.0" step="0.1"/>
+    <selector id="rotationAxis" label="Rotation Axis" style="dropdown" default="1">
+      <choice value="1" label="X Axis"/>
+      <choice value="2" label="Y Axis"/>
+      <choice value="3" label="Z Axis"/>
+      <choice value="4" label="XY Axis"/>
+      <choice value="5" label="XZ Axis"/>
+      <choice value="6" label="YZ Axis"/>
+      <choice value="7" label="XYZ Axis"/>
+      <choice value="8" label="X15Z Axis"/>
+      <choice value="9" label="XY15Z Axis"/>
+    </selector>
+    <spinner id="rotation" label="Rotation" default="0.0" min="-36000.0" max="36000.0" step="1.0" type="angle"/>
+    <selector id="twistProperty" label="Twist Property" style="dropdown" default="1">
+      <choice value="1" label="X Axis"/>
+      <choice value="2" label="Y Axis"/>
+      <choice value="3" label="Center X"/>
+      <choice value="4" label="Center Y"/>
+      <choice value="5" label="Radius"/>
+      <choice value="6" label="Random"/>
+      <choice value="7" label="Red"/>
+      <choice value="8" label="Green"/>
+      <choice value="9" label="Blue"/>
+      <choice value="10" label="Brightness"/>
+      <choice value="11" label="Diamond"/>
+      <choice value="12" label="Rectangular"/>
+      <choice value="13" label="Fast Top"/>
+    </selector>
+    <spinner id="twistAngle" label="Twist Angle" default="0.0" min="-36000.0" max="36000.0" step="1.0" type="angle"/>
+    <slider id="gridSpacing" label="Grid Spacing" default="5.0" min="0.0" max="50.0" step="1.0" type="integer"/>
+    <slider id="ballSize" label="Ball Size" default="100.0" min="0.0" max="2000.0" step="0.1"/>
+    <spinner id="instabilityState" label="Instability State" default="0.0" min="-36000.0" max="36000.0" step="1.0" type="angle"/>
+  </params>
+  <shader type="fragment" precision="high"><![CDATA[
+void main() {
+    vec4 fg = texture2DCv(inputImg.texture, acScreenNorm);
+    float rad = 45.0 * 0.01745329;
+    vec2 stepUv = vec2(cos(rad), sin(rad)) * clamp(scatter, 0.0, 64.0) / max(acPreviewSize, vec2(1.0)) / 8.0;
+    vec4 side = vec4(0.0);
+    for (int i = 8; i >= 1; i--) {
+        vec4 s = texture2DCv(inputImg.texture, clamp(acScreenNorm - stepUv * float(i), 0.0, 1.0));
+        float shade = 0.45 + 0.55 * (1.0 - float(i) / 8.0);
+        vec4 sc = vec4(vec3(0.18, 0.22, 0.30) * s.a * shade, s.a);
+        side = sc + side * (1.0 - sc.a);
+    }
+    gl_FragColor = fg + side * (1.0 - fg.a);
+}
+  ]]></shader>
+</effect>

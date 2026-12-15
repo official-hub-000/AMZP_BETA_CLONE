@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<effect id="editorshub.nova.49bfa2ab3385e594d6e6c136" name="Looks: Grad Exposure" desc="Magic Bullet Looks' Grad Exposure tool: exposure in stops falling off along a line, like a graduated filter in front of the lens." category="color" tags="magic bullet,looks,red giant,grad exposure,gradient,exposição,exposure,degradê,degrade,filtro degradê,graduated filter,nd,céu,stops,color,lighting,editorshub,nova-port">
+  <params>
+    <texture id="inputImg" srcType="content"/>
+    <slider id="stops" label="Stops" default="1.0" min="-5.0" max="5.0" step="0.01"/>
+    <slider id="x1" label="X1" default="0.0" min="-100.0" max="100.0" step="0.1"/>
+    <slider id="y1" label="Y1" default="-50.0" min="-100.0" max="100.0" step="0.1"/>
+    <slider id="x2" label="X2" default="0.0" min="-100.0" max="100.0" step="0.1"/>
+    <slider id="y2" label="Y2" default="50.0" min="-100.0" max="100.0" step="0.1"/>
+    <slider id="falloff" label="Falloff" default="0.5" min="0.0" max="1.0" step="0.001"/>
+    <slider id="strength" label="Strength" default="100.0" min="0.0" max="100.0" step="0.1"/>
+    <slider id="red" label="Red" default="1.0" min="0.0" max="1.0" step="0.001"/>
+    <slider id="green" label="Green" default="1.0" min="0.0" max="1.0" step="0.001"/>
+    <slider id="blue" label="Blue" default="1.0" min="0.0" max="1.0" step="0.001"/>
+  </params>
+  <shader type="fragment" precision="high"><![CDATA[
+void main() {
+    vec4 src = texture2DCv(inputImg.texture, acScreenNorm);
+    vec3 base = src.a > 0.0001 ? src.rgb / src.a : vec3(0.0);
+    vec3 c = base * exp2(clamp(stops, -8.0, 8.0) * 0.25);
+    c = max(c * vec3(1.0, 1.0, 1.0) + vec3(0.0, 0.0, 0.0) * 0.25, vec3(0.0));
+    c = pow(c, 1.0 / max(vec3(1.0, 1.0, 1.0), vec3(0.05)));
+    c += vec3(0.0 * 0.002, -0.0 * 0.0015, -0.0 * 0.002);
+    c = (c - 0.5) * max(1.0 + 0.0 * 0.01, 0.0) + 0.5;
+    float lum = dot(c, vec3(0.2126, 0.7152, 0.0722));
+    c = mix(vec3(lum), c, clamp(100.0 * 0.01, 0.0, 3.0));
+    float r2 = dot(acScreenNorm - vec2(0.5), acScreenNorm - vec2(0.5));
+    c *= clamp(1.0 - (0.0 * 0.004) * r2 * 2.5, 0.15, 1.85);
+    vec3 outRgb = mix(base, clamp(c, 0.0, 1.0), clamp(strength * 0.01, 0.0, 1.0));
+    gl_FragColor = vec4(outRgb * src.a, src.a);
+}
+  ]]></shader>
+</effect>

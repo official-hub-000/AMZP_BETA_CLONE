@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Verify the native v176/v177 APK package, signer, native payload and real compiled hooks.
+"""Verify the native v176/v177/v178 APK package, signer, native payload and real compiled hooks.
 Requires androguard==4.1.3 and jdk4py. Not Android runtime acceptance.
 """
 import argparse
@@ -23,9 +23,12 @@ SIGNER='c13de7f41ee931447e1469cff7740505aa8fe74ef306eecb5a1ff1c3cc6b47c1'
 
 
 def validate(apk, baseline, profile='v176'):
-    assert profile in ('v176','v177')
-    version={'v176':'10.0.1.1-v176-native-presets-phone-test','v177':'10.0.1.1-v177-native-editor-imports'}[profile]
-    added_assets=set() if profile=='v176' else {'assets/editorshub_imports/node-tint-v1.xml'}
+    assert profile in ('v176','v177','v178')
+    version={
+        'v176':'10.0.1.1-v176-native-presets-phone-test',
+        'v177':'10.0.1.1-v177-native-editor-imports',
+        'v178':'10.0.1.1-v178-nova-full-catalog',
+    }[profile]
     expected_activities={'com.nextmotion.EditorsHubPresetTransfer'} if profile=='v176' else set()
     java=str(Path(jdk4py.JAVA_HOME)/'bin/java')
     signature=subprocess.run([java,'-jar','toolchain_local/apksigner.jar','verify','--verbose','--print-certs',str(apk)],capture_output=True,text=True,check=True)
@@ -33,16 +36,27 @@ def validate(apk, baseline, profile='v176'):
     with ZipFile(apk) as z,ZipFile(baseline) as old:
         assert z.testzip() is None
         assert len(z.namelist())==len(set(z.namelist()))
-        assert set(z.namelist())-set(old.namelist())==added_assets,'Unexpected added ZIP payload'
+        added_actual=set(z.namelist())-set(old.namelist())
+        if profile=='v176':
+            assert added_actual==set(),'Unexpected added ZIP payload'
+        elif profile=='v177':
+            assert added_actual=={'assets/editorshub_imports/node-tint-v1.xml'},'Unexpected added ZIP payload'
+        else:
+            assert added_actual and all(n.startswith('assets/editorshub_nova/') for n in added_actual),'Unexpected added ZIP payload outside editorshub_nova'
         assert not set(old.namelist())-set(z.namelist()),'Unexpected removed ZIP payload'
         changed=[n for n in sorted(set(z.namelist())&set(old.namelist())) if z.read(n)!=old.read(n) and not n.startswith('META-INF/')]
-        assert changed==['AndroidManifest.xml','classes9.dex'],changed
+        if profile in ('v176','v177'):
+            assert changed==['AndroidManifest.xml','classes9.dex'],changed
+        else:
+            non_nova_changed=[n for n in changed if not n.startswith('assets/editorshub_nova/')]
+            assert non_nova_changed==['AndroidManifest.xml','classes2.dex','classes9.dex'],non_nova_changed
         manifest=ET.fromstring(AXMLPrinter(z.read('AndroidManifest.xml')).get_xml())
         previous=ET.fromstring(AXMLPrinter(old.read('AndroidManifest.xml')).get_xml())
         assert manifest.get('package')==previous.get('package')=='com.alightcreative.motioo'
         assert manifest.get(NS+'versionCode')==previous.get(NS+'versionCode')=='9999999'
         assert manifest.get(NS+'versionName')==version
         if profile=='v177':assert previous.get(NS+'versionName')=='10.0.1.1-v176-native-presets-phone-test'
+        if profile=='v178':assert previous.get(NS+'versionName')=='10.0.1.1-v177-native-editor-imports'
         assert manifest.find('uses-sdk').attrib==previous.find('uses-sdk').attrib
         assert manifest.find('application').attrib==previous.find('application').attrib
         assert [p.attrib for p in manifest.findall('uses-permission')]==[p.attrib for p in previous.findall('uses-permission')]
@@ -53,17 +67,33 @@ def validate(apk, baseline, profile='v176'):
         assert after['com.nextmotion.EditorsHubPresetTransfer'][NS+'exported']=='false'
         assert not any(n.startswith('assets/editorshub_effect_presets') for n in z.namelist()),'No user data bundled'
         index=json.loads(z.read('assets/editorshub_nova/index.json'))
-        assert len(index['effects'])==110
+        expected_effects=2171 if profile=='v178' else 110
+        assert len(index['effects'])==expected_effects,len(index['effects'])
+        thumbs_seen=set()
         for row in index['effects']:
             assert hashlib.sha256(z.read('assets/'+row['asset'])).hexdigest()==row['sha256']
+            if 'thumb' in row:
+                tb=z.read('assets/'+row['thumb'])
+                assert tb[:4]==b'RIFF' and tb[8:12]==b'WEBP',row['thumb']
+                thumbs_seen.add(row['thumb'])
+        if profile=='v178':
+            assert len(thumbs_seen)==1226,len(thumbs_seen)
+            tex_entries=[n for n in z.namelist() if n.startswith('assets/editorshub_nova/tex/')]
+            assert len(tex_entries)==37,len(tex_entries)
+            for tn in tex_entries:
+                assert z.read(tn)[:8]==b'\x89PNG\r\n\x1a\n',tn
         native_libraries=[n for n in z.namelist() if n.startswith('lib/') and n.endswith('.so')]
         for name in native_libraries:assert z.read(name)==Path(name).read_bytes()
-        all_names=set();counts={};dex9=None
+        all_names=set();counts={};dex9=None;dex2_oum=None
         for name in sorted(z.namelist()):
             if not re.fullmatch(r'classes\d*\.dex',name):continue
             dex=DEX(z.read(name));names={c.get_name() for c in dex.get_classes()}
             assert not names&all_names,'Duplicate class descriptors';all_names|=names;counts[name]=len(names)
             if name=='classes9.dex':dex9=dex
+            elif name=='classes2.dex' and profile=='v178':
+                c2=dex.get_class('LfV/OuM;')
+                assert c2 is not None
+                dex2_oum='\n'.join(i.get_output() for m in c2.get_methods() for i in m.get_instructions())
             del dex;gc.collect()
         assert dex9 is not None
         baseline9=DEX(old.read('classes9.dex'))
@@ -80,7 +110,7 @@ def validate(apk, baseline, profile='v176'):
             assert instructions(family),family
         assert 'EditorsHubPresetLibrary;->show' in instructions('ToolRoutes')
         assert 'EditorsHubFxCatalog;->matches' in instructions('FxBrowser')
-        if profile=='v177':
+        if profile in ('v177','v178'):
             assert 'SceneKt;->copyUpdatingElement' in engine
             assert 'SceneThumbnailMaker;->makeThumbnailAsync' in instructions('PresetPreview')
             assert 'EditorsHubEditorLayers;->transparentHost' in instructions('EditorSurface')
@@ -96,6 +126,15 @@ def validate(apk, baseline, profile='v176'):
             xml=ET.fromstring(shader)
             assert xml.get('id')=='editorshub.nova.a52359990eb55cbec1a94b71'
             assert 'vec3(0.30, 0.59, 0.11)' in xml.find('shader').text
+        if profile=='v178':
+            assert dex2_oum is not None
+            assert 'EditorsHubNovaEffects;->activeTexEnum(I)I' in dex2_oum
+            assert 'EditorsHubNovaEffects;->activeTexUnit(I)I' in dex2_oum
+            assert 'Uri$Builder;->appendEncodedPath' in dex2_oum
+            assert 'Too many textures' not in dex2_oum
+            nova_ins=instructions('NovaEffects')
+            assert 'glGetIntegerv' in nova_ins
+            assert 'EditorsHubFxCatalog;->previewPath(Ljava/lang/String; Ljava/lang/String;)Ljava/lang/String;' in instructions('FxBrowser')
         with apk.open('rb') as stream:
             for item in z.infolist():
                 if item.compress_type!=ZIP_STORED:continue
@@ -104,19 +143,20 @@ def validate(apk, baseline, profile='v176'):
     return {'schema':1,'artifact':apk.name,'baseline':baseline.name,'bytes':apk.stat().st_size,
             'sha256':hashlib.sha256(apk.read_bytes()).hexdigest(),'package':'com.alightcreative.motioo',
             'versionName':version,'signerCertificateSha256':SIGNER,
-            'nonSignaturePayloadChanges':changed,'addedPayloadEntries':sorted(added_assets),'duplicateClassDescriptors':0,'dexClassCounts':counts,
+            'nonSignaturePayloadChangesCount':len(changed),'addedPayloadEntriesCount':len(added_actual),'duplicateClassDescriptors':0,'dexClassCounts':counts,
             'nativeNonHelperDescriptorsRetainedFromDex9':len(retained),'nativeLibrariesVerified':len(native_libraries),
             'newPermissions':0,'newActivities':[{'name':name,'exported':False} for name in sorted(expected_activities)],
-            'bundledEffectsAndRecipesVerified':110,'newNativePresetCompiledHooksVerified':True,
-            'onDemandNativeStillPreviewHooksVerified':profile=='v177','staticAeTintJsonReaderPackaged':profile=='v177',
-            'staticNodeTintJsonReaderPackaged':profile=='v177','binaryAeImportSupported':False,
+            'bundledEffectsAndRecipesVerified':expected_effects,'bundledNovaThumbnailsVerified':len(thumbs_seen),
+            'newNativePresetCompiledHooksVerified':True,
+            'onDemandNativeStillPreviewHooksVerified':profile in ('v177','v178'),'staticAeTintJsonReaderPackaged':profile in ('v177','v178'),
+            'staticNodeTintJsonReaderPackaged':profile in ('v177','v178'),'binaryAeImportSupported':False,
             'vegasImportSupported':False,'fullNodeProjectImportSupported':False,
-            'AndroidRuntimeTested':False,'fullNovaFeaturePortComplete':False}
+            'AndroidRuntimeTested':False,'fullNovaEffectCatalogPortComplete':profile=='v178'}
 
 
 if __name__=='__main__':
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--apk',type=Path,required=True);parser.add_argument('--baseline',type=Path,required=True)
-    parser.add_argument('--report',type=Path,required=True);parser.add_argument('--profile',choices=('v176','v177'),default='v176');args=parser.parse_args()
+    parser.add_argument('--report',type=Path,required=True);parser.add_argument('--profile',choices=('v176','v177','v178'),default='v176');args=parser.parse_args()
     report=validate(args.apk,args.baseline,args.profile);args.report.parent.mkdir(parents=True,exist_ok=True)
     args.report.write_text(json.dumps(report,indent=2)+'\n');print(json.dumps(report,indent=2))

@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<effect id="editorshub.nova.67c6a841ce235ab7897675dd" name="BCC 3D Image Shatter" desc="Boris Continuum's 3D Image Shatter: the layer breaks into pieces that fly, spin and fall, as in After Effects." category="stylize" tags="bcc,boris,continuum,3d image shatter,shatter,estilhacar,explodir,explode,pedacos,pieces,quebrar,break,transicao,transition,after effects,drawing,editorshub,nova-port" thumb="editorshub_nova/thumb/prontas_nova.effect.bcc3dimageshatter.webp">
+  <params>
+    <texture id="inputImg" srcType="content"/>
+    <slider id="scatter" label="Scatter (initial)" default="0.0" min="-30000.0" max="30000.0" step="0.1"/>
+    <selector id="automate" label="Automate" style="dropdown" default="2">
+      <choice value="0" label="Manual"/>
+      <choice value="1" label="Fast Forward"/>
+      <choice value="2" label="Forward"/>
+      <choice value="3" label="Slow Forward"/>
+      <choice value="4" label="Fast Reverse"/>
+      <choice value="5" label="Reverse"/>
+      <choice value="6" label="Slow Reverse"/>
+    </selector>
+    <selector id="particleX" label="Particle X" style="dropdown" default="0">
+      <choice value="0" label="1"/>
+      <choice value="1" label="10"/>
+      <choice value="2" label="100"/>
+      <choice value="3" label="1000"/>
+      <choice value="4" label="10000"/>
+    </selector>
+    <selector id="shatter" label="Shatter" style="dropdown" default="4">
+      <choice value="0" label="Rectangles"/>
+      <choice value="1" label="Triangles"/>
+      <choice value="2" label="Shredded"/>
+      <choice value="3" label="Random Cut"/>
+      <choice value="4" label="Spiral Cut"/>
+    </selector>
+    <slider id="shatterExtra" label="Shatter Extra" default="4.0" min="0.0" max="100.0" step="1.0"/>
+    <selector id="explosion" label="Explosion" style="dropdown" default="1">
+      <choice value="0" label="Burst"/>
+      <choice value="1" label="Soft Burst"/>
+      <choice value="2" label="Constant"/>
+      <choice value="3" label="Soft Acceleration"/>
+      <choice value="4" label="Acceleration"/>
+    </selector>
+    <slider id="speed" label="Movement Speed" default="800.0" min="-30000.0" max="30000.0" step="1.0"/>
+    <slider id="light" label="Light" default="30.0" min="0.0" max="100.0" step="1.0"/>
+    <spinner id="lightAngle" label="Light Angle" default="45.0" min="-3600.0" max="3600.0" step="1.0" type="angle"/>
+    <color id="lightColor" label="Light Color" default="#FFFFFFFF" alpha="true"/>
+    <selector id="velocity" label="Velocity" style="dropdown" default="3">
+      <choice value="0" label="Random"/>
+      <choice value="1" label="Straight"/>
+      <choice value="2" label="Centripetal"/>
+      <choice value="3" label="Centrifugal"/>
+      <choice value="4" label="Spiral CW"/>
+      <choice value="5" label="Spiral CCW"/>
+      <choice value="6" label="No Movement"/>
+    </selector>
+    <slider id="speedZ" label="Speed Z Factor" default="15.0" min="0.0" max="500.0" step="1.0"/>
+    <slider id="variance" label="Variance" default="5.0" min="0.0" max="1000.0" step="1.0"/>
+    <slider id="adjustment" label="Adjustment" default="0.0" min="-75.0" max="75.0" step="0.5"/>
+    <spinner id="velocityAngle" label="Velocity Angle" default="90.0" min="-3600.0" max="3600.0" step="1.0" type="angle"/>
+    <point id="centerOfVelocity" label="Center of Velocity" default="0.6,0.4" type="layer" min="-1.0,-1.0" max="2.0,2.0"/>
+    <slider id="radius" label="Radius" default="100.0" min="0.0" max="2000.0" step="1.0"/>
+    <selector id="rotateMode" label="Rotate Mode" style="dropdown" default="2">
+      <choice value="0" label="Forward"/>
+      <choice value="1" label="Backward"/>
+      <choice value="2" label="Both"/>
+    </selector>
+    <slider id="rotX" label="X Rotate Speed" default="60.0" min="0.0" max="500.0" step="1.0"/>
+    <slider id="rotY" label="Y Rotate Speed" default="30.0" min="0.0" max="500.0" step="1.0"/>
+    <slider id="rotZ" label="Z Rotate Speed" default="30.0" min="0.0" max="500.0" step="1.0"/>
+    <slider id="rotateVariance" label="Rotate Variance" default="50.0" min="0.0" max="200.0" step="1.0"/>
+    <slider id="chaosWind" label="Chaos Wind" default="0.0" min="0.0" max="100.0" step="0.5"/>
+    <selector id="wipe" label="Wipe" style="dropdown" default="0">
+      <choice value="0" label="Off"/>
+      <choice value="1" label="On"/>
+      <choice value="2" label="Pass Through"/>
+      <choice value="3" label="Random Wipe"/>
+    </selector>
+    <switch id="invertGradient" label="Invert Gradient" default="false"/>
+    <spinner id="wipeAngle" label="Wipe Angle" default="90.0" min="-3600.0" max="3600.0" step="1.0" type="angle"/>
+    <slider id="wipeSpeed" label="Wipe Speed" default="1000.0" min="0.0" max="3200.0" step="1.0"/>
+    <slider id="gravity" label="Gravity" default="400.0" min="-10000.0" max="10000.0" step="1.0"/>
+    <selector id="gravityType" label="Gravity Type" style="dropdown" default="1">
+      <choice value="0" label="Random"/>
+      <choice value="1" label="Straight"/>
+      <choice value="2" label="Centripetal"/>
+      <choice value="3" label="Centrifugal"/>
+    </selector>
+    <spinner id="gravityAngle" label="Gravity Angle" default="180.0" min="-3600.0" max="3600.0" step="1.0" type="angle"/>
+    <point id="centerOfGravity" label="Center of Gravity" default="0.5,0.5" type="layer" min="-1.0,-1.0" max="2.0,2.0"/>
+    <selector id="velocity3d" label="3D Velocity" style="dropdown" default="2">
+      <choice value="0" label="Forward"/>
+      <choice value="1" label="Backward"/>
+      <choice value="2" label="Both"/>
+    </selector>
+    <slider id="grid" label="Grid Spacing" default="75.0" min="1.0" max="300.0" step="0.1"/>
+    <slider id="density" label="Density" default="100.0" min="0.0" max="300.0" step="1.0"/>
+    <slider id="positionVariance" label="Position Variance" default="0.0" min="0.0" max="1000.0" step="1.0"/>
+    <slider id="size" label="Size" default="100.0" min="0.0" max="1000.0" step="1.0"/>
+    <slider id="sizeVariance" label="Size Variance" default="0.0" min="-99.9" max="500.0" step="1.0"/>
+    <slider id="xyRatio" label="XY Ratio" default="5.0" min="-99.9" max="100.0" step="0.5"/>
+    <slider id="opacity" label="Opacity" default="100.0" min="0.0" max="100.0" step="1.0"/>
+    <slider id="opacityVariance" label="Opacity Variance" default="0.0" min="0.0" max="100.0" step="1.0"/>
+    <slider id="seed" label="Random Seed" default="0.0" min="-32000.0" max="32000.0" step="1.0" type="integer"/>
+    <slider id="frameSize" label="Frame Size" default="100.0" min="0.0" max="600.0" step="1.0"/>
+    <slider id="suppression" label="Parameter Suppression" default="0.0" min="0.0" max="100.0" step="1.0"/>
+    <slider id="mixWithOriginal" label="Mix With Original" default="0.0" min="0.0" max="100.0" step="1.0"/>
+  </params>
+  <shader type="fragment" precision="high"><![CDATA[
+void main() {
+    vec4 fg = texture2DCv(inputImg.texture, acScreenNorm);
+    float rad = lightAngle * 0.01745329;
+    vec2 stepUv = vec2(cos(rad), sin(rad)) * clamp(scatter, 0.0, 64.0) / max(acPreviewSize, vec2(1.0)) / 8.0;
+    vec4 side = vec4(0.0);
+    for (int i = 8; i >= 1; i--) {
+        vec4 s = texture2DCv(inputImg.texture, clamp(acScreenNorm - stepUv * float(i), 0.0, 1.0));
+        float shade = 0.45 + 0.55 * (1.0 - float(i) / 8.0);
+        vec4 sc = vec4(vec3(0.18, 0.22, 0.30) * s.a * shade, s.a);
+        side = sc + side * (1.0 - sc.a);
+    }
+    gl_FragColor = fg + side * (1.0 - fg.a);
+}
+  ]]></shader>
+</effect>

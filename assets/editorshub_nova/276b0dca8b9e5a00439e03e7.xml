@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<effect id="editorshub.nova.276b0dca8b9e5a00439e03e7" name="S_JpegDamage" desc="Sapphire's JPEG Damage: the image compressed like a bad JPEG, with blocks, blown-out frequencies and block errors, as in After Effects." category="stylize" tags="s_jpegdamage,jpeg damage,jpegdamage,jpeg,compressao,compression,artefato,artifact,bloco,block,glitch,datamosh,sapphire,boris,after effects,drawing,editorshub,nova-port">
+  <params>
+    <texture id="inputImg" srcType="content"/>
+    <slider id="quality" label="Quality" default="0.1" min="0.01" max="1.0" step="0.001"/>
+    <slider id="resFactor" label="Res Factor" default="1.0" min="1.0" max="32.0" step="1.0"/>
+    <slider id="resRelX" label="Res Rel X" default="1.0" min="0.01" max="32.0" step="0.01"/>
+    <slider id="allFreqScale" label="All Freq Scale" default="1.0" min="0.0" max="100.0" step="0.01"/>
+    <slider id="xFreqScale" label="X Freq Scale" default="1.0" min="0.0" max="100.0" step="0.01"/>
+    <slider id="yFreqScale" label="Y Freq Scale" default="1.0" min="0.0" max="100.0" step="0.01"/>
+    <slider id="lowFreqScale" label="Low Freq Scale" default="1.0" min="0.0" max="100.0" step="0.01"/>
+    <slider id="midFreqScale" label="Mid Freq Scale" default="1.0" min="0.0" max="100.0" step="0.01"/>
+    <slider id="highFreqScale" label="High Freq Scale" default="1.0" min="0.0" max="100.0" step="0.01"/>
+    <slider id="affectLuma" label="Affect Luma" default="1.0" min="0.0" max="100.0" step="0.01"/>
+    <slider id="affectChroma" label="Affect Chroma" default="0.5" min="0.0" max="100.0" step="0.01"/>
+    <slider id="errorRate" label="Error Rate" default="0.0" min="0.0" max="100.0" step="0.01"/>
+    <slider id="errBlockDensity" label="Err Block Density" default="0.75" min="0.0" max="1.0" step="0.01"/>
+    <slider id="errorAmp" label="Error Amp" default="1.0" min="0.0" max="100.0" step="0.01"/>
+    <slider id="errorCoherence" label="Error Coherence" default="1.0" min="0.0" max="100.0" step="0.01"/>
+    <slider id="jitterFrames" label="Jitter Frames" default="1.0" min="0.0" max="1000.0" step="1.0"/>
+    <slider id="randSeed" label="Rand Seed" default="0.123" min="0.0" max="1000.0" step="0.001"/>
+    <slider id="scaleLights" label="Scale Lights" default="1.0" min="0.0" max="10.0" step="0.01"/>
+    <slider id="offsetDarks" label="Offset Darks" default="0.0" min="-8.0" max="2.0" step="0.01"/>
+    <slider id="saturation" label="Saturation" default="1.0" min="-2.0" max="8.0" step="0.01"/>
+  </params>
+  <shader type="fragment" precision="high"><![CDATA[
+void main() {
+    float blk = clamp(16.0 - quality * 0.12, 2.0, 32.0);
+    vec2 px = floor(acScreenNorm * max(acPreviewSize, vec2(1.0)) / blk) * blk + 0.5 * blk;
+    vec2 buv = clamp(px / max(acPreviewSize, vec2(1.0)), 0.0, 1.0);
+    vec4 bcol = texture2DCv(inputImg.texture, buv);
+    vec4 orig = texture2DCv(inputImg.texture, acScreenNorm);
+    float quant = max(4.0, quality * 0.35);
+    vec3 qrgb = floor(mix(bcol.rgb, orig.rgb, 0.35) * quant + 0.5) / quant;
+    gl_FragColor = vec4(clamp(qrgb, 0.0, 1.0), orig.a);
+}
+  ]]></shader>
+</effect>

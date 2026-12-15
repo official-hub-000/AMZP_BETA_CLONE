@@ -1,15 +1,26 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<effect id="editorshub.nova.d9c6234cdc690bca02033608" name="Low Poly Triangulate (Ultra Motion)" desc="Stylizes the image into a flat triangle mesh." category="stylize" tags="ultramotion,lowpoly,triangle,mesh,geometric,editorshub,nova-port">
-<params>
-<texture id="inputImg" srcType="content"/>
-<spinner id="scale" label="Scale" min="5.0" max="100.0" step="1.0" default="30.0"/>
-</params>
-<shader type="fragment" precision="high"><![CDATA[
-vec4 ehNovaOutput;
-vec4 ehNovaSample(sampler2D tex, vec2 uv) {
-    vec4 c = texture2DCv(tex, uv);
+<effect id="editorshub.nova.d9c6234cdc690bca02033608" name="Low Poly Triangulate (Ultra Motion)" desc="Stylizes the image into a flat triangle mesh." category="stylize" tags="ultramotion,lowpoly,triangle,mesh,geometric,drawing,editorshub,nova-port" thumb="editorshub_nova/thumb/prontas_nova.effect.ultramotion.low_poly_triangulate.webp">
+  <params>
+    <texture id="inputImg" srcType="content"/>
+    <slider id="scale" label="Scale" default="30.0" min="5.0" max="100.0" step="1.0"/>
+  </params>
+  <shader type="fragment" precision="high"><![CDATA[
+#define NV_LEVE 1
+
+vec4 ehNovaSample(sampler2D s, highp vec2 st) {
+    vec4 c = texture2DCv(s, st);
     return c.a > 0.00001 ? vec4(c.rgb / c.a, c.a) : vec4(0.0);
 }
+vec4 ehNovaSample(sampler2D s, highp vec3 uvw) {
+    vec3 c = clamp(uvw, 0.0, 1.0) * 15.0;
+    float b0 = floor(c.b);
+    float b1 = min(b0 + 1.0, 15.0);
+    vec2 uv0 = vec2((b0 * 16.0 + c.r + 0.5) / 256.0, (c.g + 0.5) / 16.0);
+    vec2 uv1 = vec2((b1 * 16.0 + c.r + 0.5) / 256.0, (c.g + 0.5) / 16.0);
+    return mix(ehNovaSample(s, uv0), ehNovaSample(s, uv1), c.b - b0);
+}
+
+vec4 fragColor;
 
 void ehNovaMain() {
     vec2 uv = acScreenNorm;
@@ -22,15 +33,17 @@ void ehNovaMain() {
     } else {
         tri = (ip + vec2(0.67, 0.67)) / scale;
     }
-    ehNovaOutput = ehNovaSample(inputImg.texture, tri);
+    fragColor = ehNovaSample(inputImg.texture, tri);
 }
-
+    
 void main() {
-    ehNovaOutput = vec4(0.0);
+    
+    fragColor = vec4(0.0);
+    
     ehNovaMain();
-    vec4 c = clamp(ehNovaOutput, 0.0, 1.0);
+    vec4 c = fragColor;
     gl_FragColor = vec4(c.rgb * c.a, c.a);
 }
 
-]]></shader>
+  ]]></shader>
 </effect>

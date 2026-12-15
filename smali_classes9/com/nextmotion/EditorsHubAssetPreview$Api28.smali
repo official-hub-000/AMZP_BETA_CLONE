@@ -32,38 +32,19 @@
     const/4 v0, 0x0
 
     .line 84
-    const-string v1, "effects/thumb/amzp_"
-
-    invoke-virtual {p1, v1}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
+    invoke-static {p1}, Lcom/nextmotion/EditorsHubAssetPreview;->access$10(Ljava/lang/String;)Z
 
     move-result v1
 
-    if-eqz v1, :cond_19
-
-    const-string v1, ".webp"
-
-    invoke-virtual {p1, v1}, Ljava/lang/String;->endsWith(Ljava/lang/String;)Z
-
-    move-result v1
-
-    if-eqz v1, :cond_19
-
-    const-string v1, ".."
-
-    invoke-virtual {p1, v1}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
-
-    move-result v1
-
-    if-eqz v1, :cond_1a
+    if-nez v1, :cond_8
 
     .line 86
-    :cond_19
-    :goto_19
+    :goto_7
     return-object v0
 
     .line 85
-    :cond_1a
-    :try_start_1a
+    :cond_8
+    :try_start_8
     invoke-virtual {p0}, Landroid/content/Context;->getAssets()Landroid/content/res/AssetManager;
 
     move-result-object v1
@@ -77,24 +58,24 @@
     invoke-direct {v2}, Lcom/nextmotion/EditorsHubAssetPreview$Api28$1;-><init>()V
 
     invoke-static {v1, v2}, Landroid/graphics/ImageDecoder;->decodeDrawable(Landroid/graphics/ImageDecoder$Source;Landroid/graphics/ImageDecoder$OnHeaderDecodedListener;)Landroid/graphics/drawable/Drawable;
-    :try_end_2a
-    .catch Ljava/io/IOException; {:try_start_1a .. :try_end_2a} :catch_2e
-    .catch Ljava/lang/IllegalArgumentException; {:try_start_1a .. :try_end_2a} :catch_2c
+    :try_end_18
+    .catch Ljava/io/IOException; {:try_start_8 .. :try_end_18} :catch_1c
+    .catch Ljava/lang/IllegalArgumentException; {:try_start_8 .. :try_end_18} :catch_1a
 
     move-result-object v0
 
-    goto :goto_19
+    goto :goto_7
 
     .line 86
-    :catch_2c
+    :catch_1a
     move-exception v1
 
-    goto :goto_19
+    goto :goto_7
 
-    :catch_2e
+    :catch_1c
     move-exception v1
 
-    goto :goto_19
+    goto :goto_7
 .end method
 
 .method static start(Landroid/graphics/drawable/Drawable;)V

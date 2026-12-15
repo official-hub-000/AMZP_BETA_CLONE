@@ -102,7 +102,7 @@ class AdapterTests(unittest.TestCase):
     def test_packaged_index_hashes_and_counts(self):
         directory=ROOT/'assets/editorshub_nova'
         index=json.loads((directory/'index.json').read_text())
-        ids=set();assets=set();base=presets=0
+        ids=set();assets=set();thumbs=set();base=presets=0
         for row in index['effects']:
             self.assertNotIn(row['id'],ids);ids.add(row['id']);assets.add(row['asset'])
             path=ROOT/'assets'/row['asset'];content=path.read_bytes()
@@ -111,11 +111,34 @@ class AdapterTests(unittest.TestCase):
             self.assertEqual(root.get('id'),row['id'])
             self.assertEqual(row['asset'],'editorshub_nova/'+row['id'][16:]+'.xml')
             for texture in root.findall('params/texture'):
-                self.assertEqual(texture.get('srcType'),'content');self.assertIsNone(texture.get('src'))
-            self.assertIn('ehNovaMain();',root.find('shader').text)
+                st=texture.get('srcType')
+                self.assertIn(st,('content','comp','buffer','image'))
+                if st=='image':
+                    src=texture.get('src','')
+                    self.assertTrue(src.startswith('editorshub_nova/tex/'))
+                    self.assertTrue((ROOT/'assets'/src).is_file(),src)
+                else:
+                    self.assertIsNone(texture.get('src'))
+            has_shader=root.find('shader') is not None and bool((root.find('shader').text or '').strip())
+            has_script=any(bool(s.get('external') or (s.text or '').strip()) for s in root.findall('script'))
+            self.assertTrue(has_shader or has_script,row['id'])
+            if 'thumb' in row:
+                tb=row['thumb']
+                self.assertTrue(tb.startswith('editorshub_nova/thumb/') and tb.endswith('.webp'))
+                raw_tb=(ROOT/'assets'/tb).read_bytes()
+                self.assertTrue(raw_tb[:4]==b'RIFF' and raw_tb[8:12]==b'WEBP')
+                thumbs.add(tb)
             presets+=row['preset'];base+=not row['preset']
-        self.assertEqual((base,presets),(102,8))
+        self.assertEqual((base,presets),(1997,174))
+        self.assertEqual(len(thumbs),1226)
         self.assertEqual(assets,{'editorshub_nova/'+p.name for p in directory.glob('*.xml')})
+
+    def test_multi_texture_and_encoded_path_hooks(self):
+        code=(ROOT/'smali_classes2/fV/OuM.smali').read_text()
+        self.assertNotIn('Too many textures',code)
+        self.assertIn('EditorsHubNovaEffects;->activeTexEnum(I)I',code)
+        self.assertIn('EditorsHubNovaEffects;->activeTexUnit(I)I',code)
+        self.assertIn('Uri$Builder;->appendEncodedPath(Ljava/lang/String;)Landroid/net/Uri$Builder;',code)
 
     def test_saved_project_lookup_hook(self):
         code=(ROOT/'smali_classes7/com/alightcreative/app/motion/scene/visualeffect/VisualEffectKt.smali').read_text()

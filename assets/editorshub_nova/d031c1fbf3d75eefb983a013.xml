@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<effect id="editorshub.nova.d031c1fbf3d75eefb983a013" name="Frosted Glass (Blurrr)" desc="Jittered sampling plus blur — steamed-up window." category="blur" tags="blurrr,frosted,glass,vidro,fosco,noise,desfoque,blur,blur,editorshub,nova-port" thumb="editorshub_nova/thumb/prontas_nova.effect.blurrr.frostedglass.webp">
+  <params>
+    <texture id="inputImg" srcType="content"/>
+    <texture id="hblur" srcType="buffer"/>
+    <slider id="blur" label="Blur" default="4.0" min="0.0" max="30.0" step="0.01"/>
+    <slider id="jitter" label="Grain" default="0.006" min="0.0" max="0.03" step="0.01"/>
+    <slider id="seed" label="Seed" default="1.0" min="0.0" max="20.0" step="0.01"/>
+  </params>
+  <passes>
+    <pass target="hblur"/>
+    <pass/>
+  </passes>
+  <shader type="fragment" precision="high"><![CDATA[
+#define NV_LEVE 1
+
+vec4 ehNovaSample(sampler2D s, highp vec2 st) {
+    vec4 c = texture2DCv(s, st);
+    return c.a > 0.00001 ? vec4(c.rgb / c.a, c.a) : vec4(0.0);
+}
+vec4 ehNovaSample(sampler2D s, highp vec3 uvw) {
+    vec3 c = clamp(uvw, 0.0, 1.0) * 15.0;
+    float b0 = floor(c.b);
+    float b1 = min(b0 + 1.0, 15.0);
+    vec2 uv0 = vec2((b0 * 16.0 + c.r + 0.5) / 256.0, (c.g + 0.5) / 16.0);
+    vec2 uv1 = vec2((b1 * 16.0 + c.r + 0.5) / 256.0, (c.g + 0.5) / 16.0);
+    return mix(ehNovaSample(s, uv0), ehNovaSample(s, uv1), c.b - b0);
+}
+
+#define acResolution max(acPreviewSize, vec2(1.0))
+
+#define acTexelSize (1.0 / max(acPreviewSize, vec2(1.0)))
+
+#define acEscalaDePixel (acPreviewSize.x / max(acScreenSize.x, 1.0))
+
+vec4 fragColor;
+
+float hash21(vec2 p) {
+    p = fract(p * vec2(123.34, 456.21));
+    p += dot(p, p + 45.32);
+    return fract(p.x * p.y);
+}
+
+const int N = 9;
+float _nv_arr_OFF_1(int _idx) { int _i = _idx < 0 ? 0 : (_idx >= 9 ? 8 : _idx); return (_i <= 4 ? ((_i <= 2 ? ((_i <= 1 ? ((_i <= 0 ? (-4.0) : (-3.0))) : (-2.0))) : ((_i <= 3 ? (-1.0) : (0.0))))) : ((_i <= 6 ? ((_i <= 5 ? (1.0) : (2.0))) : ((_i <= 7 ? (3.0) : (4.0)))))); }
+
+float _nv_arr_WT_2(int _idx) { int _i = _idx < 0 ? 0 : (_idx >= 9 ? 8 : _idx); return (_i <= 4 ? ((_i <= 2 ? ((_i <= 1 ? ((_i <= 0 ? (0.028) : (0.070))) : (0.133))) : ((_i <= 3 ? (0.196) : (0.228))))) : ((_i <= 6 ? ((_i <= 5 ? (0.196) : (0.133))) : ((_i <= 7 ? (0.070) : (0.028)))))); }
+
+
+void ehNovaMain() {
+    vec2 d = (acPass == 0) ? vec2(1.0, 0.0) : vec2(0.0, 1.0);
+    float r = blur * acEscalaDePixel;
+    vec2 passo = d * acTexelSize * r;
+
+    vec2 j = vec2(
+        hash21(acScreenNorm * acResolution + vec2(seed, 0.0)) - 0.5,
+        hash21(acScreenNorm * acResolution + vec2(0.0, seed + 7.0)) - 0.5
+    ) * jitter;
+
+    vec4 soma = vec4(0.0);
+    float pesoTot = 0.0;
+    for (int i = 0; i < N; i++) {
+        vec2 u = acScreenNorm + passo * _nv_arr_OFF_1(int(i)) + j;
+        vec4 c = (acPass == 0) ? ehNovaSample(inputImg.texture, u) : ehNovaSample(hblur.texture, u);
+        soma += c * _nv_arr_WT_2(int(i));
+        pesoTot += _nv_arr_WT_2(int(i));
+    }
+    fragColor = soma / pesoTot;
+}
+    
+void main() {
+    
+    fragColor = vec4(0.0);
+    
+    ehNovaMain();
+    vec4 c = fragColor;
+    gl_FragColor = vec4(c.rgb * c.a, c.a);
+}
+
+  ]]></shader>
+</effect>

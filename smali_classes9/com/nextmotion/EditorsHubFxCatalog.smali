@@ -33,7 +33,7 @@
     .end annotation
 
     .prologue
-    .line 25
+    .line 32
     new-instance v2, Ljava/util/ArrayList;
 
     invoke-direct {v2}, Ljava/util/ArrayList;-><init>()V
@@ -42,7 +42,7 @@
 
     const-string v0, ""
 
-    .line 26
+    .line 33
     :goto_9
     const/4 v1, 0x0
 
@@ -51,10 +51,10 @@
 
     if-lt v1, v3, :cond_19
 
-    .line 27
+    .line 34
     return-object v2
 
-    .line 25
+    .line 32
     :cond_e
     invoke-virtual {p2}, Ljava/lang/String;->trim()Ljava/lang/String;
 
@@ -68,7 +68,7 @@
 
     goto :goto_9
 
-    .line 26
+    .line 33
     :cond_19
     if-eqz p3, :cond_23
 
@@ -157,7 +157,7 @@
     .end annotation
 
     .prologue
-    .line 17
+    .line 24
     array-length v0, p0
 
     array-length v1, p1
@@ -191,7 +191,7 @@
 
     throw v0
 
-    .line 18
+    .line 25
     :cond_18
     new-instance v2, Ljava/util/ArrayList;
 
@@ -201,7 +201,7 @@
 
     const-string v0, ""
 
-    .line 19
+    .line 26
     :goto_21
     const/4 v1, 0x0
 
@@ -210,10 +210,10 @@
 
     if-lt v1, v3, :cond_31
 
-    .line 22
+    .line 29
     return-object v2
 
-    .line 18
+    .line 25
     :cond_26
     invoke-virtual {p6}, Ljava/lang/String;->trim()Ljava/lang/String;
 
@@ -227,7 +227,7 @@
 
     goto :goto_21
 
-    .line 19
+    .line 26
     :cond_31
     if-eqz p7, :cond_3b
 
@@ -239,7 +239,7 @@
 
     if-eqz v3, :cond_a3
 
-    .line 20
+    .line 27
     :cond_3b
     if-eqz p8, :cond_69
 
@@ -288,7 +288,7 @@
 
     if-eqz v3, :cond_a3
 
-    .line 21
+    .line 28
     :cond_69
     new-instance v3, Ljava/lang/StringBuilder;
 
@@ -346,7 +346,7 @@
 
     invoke-virtual {v2, v3}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
 
-    .line 19
+    .line 26
     :cond_a3
     add-int/lit8 v1, v1, 0x1
 
@@ -480,4 +480,75 @@
     add-int/lit8 v0, v0, 0x1
 
     goto :goto_2a
+.end method
+
+.method public static previewPath(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    .registers 4
+
+    .prologue
+    .line 17
+    if-eqz p1, :cond_35
+
+    const-string v0, "editorshub_nova/thumb/"
+
+    invoke-virtual {p1, v0}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
+
+    move-result v0
+
+    if-eqz v0, :cond_35
+
+    const-string v0, ".webp"
+
+    invoke-virtual {p1, v0}, Ljava/lang/String;->endsWith(Ljava/lang/String;)Z
+
+    move-result v0
+
+    if-eqz v0, :cond_35
+
+    const-string v0, ".."
+
+    invoke-virtual {p1, v0}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
+
+    move-result v0
+
+    if-nez v0, :cond_35
+
+    .line 18
+    const/16 v0, 0x16
+
+    invoke-virtual {p1}, Ljava/lang/String;->length()I
+
+    move-result v1
+
+    add-int/lit8 v1, v1, -0x5
+
+    invoke-virtual {p1, v0, v1}, Ljava/lang/String;->substring(II)Ljava/lang/String;
+
+    move-result-object v0
+
+    .line 19
+    invoke-virtual {v0}, Ljava/lang/String;->length()I
+
+    move-result v1
+
+    if-lez v1, :cond_35
+
+    const/16 v1, 0x2f
+
+    invoke-virtual {v0, v1}, Ljava/lang/String;->indexOf(I)I
+
+    move-result v0
+
+    if-gez v0, :cond_35
+
+    .line 21
+    :goto_34
+    return-object p1
+
+    :cond_35
+    invoke-static {p0}, Lcom/nextmotion/EditorsHubFxCatalog;->previewPath(Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object p1
+
+    goto :goto_34
 .end method

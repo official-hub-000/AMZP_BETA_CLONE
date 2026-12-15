@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<effect id="editorshub.nova.e3131e3ba32f84e417e46097" name="omino diffusion" desc="omino diffusion: the image turns into a few colors with the error carried pixel to pixel along each line, in bands and streaks, as in After Effects." category="stylize" tags="omino,diffusion,difusão,dither,pontilhado,paleta,palette,glitch,listras,streaks,1 bit,after effects,drawing,editorshub,nova-port" thumb="editorshub_nova/thumb/prontas_nova.effect.ominodiffusion.webp">
+  <params>
+    <texture id="inputImg" srcType="content"/>
+    <slider id="across" label="error across" default="1.0" min="0.0" max="4.0" step="0.01"/>
+    <slider id="aside" label="error aside" default="0.0" min="0.0" max="4.0" step="0.01"/>
+    <color id="phase" label="initial phase" default="#FF000000" alpha="true"/>
+    <selector id="direction" label="direction" style="dropdown" default="0">
+      <choice value="0" label="right"/>
+      <choice value="1" label="left"/>
+      <choice value="2" label="down"/>
+      <choice value="3" label="up"/>
+    </selector>
+    <slider id="count" label="color count" default="2.0" min="2.0" max="6.0" step="1.0" type="integer"/>
+    <color id="color1" label="color 1" default="#FF000000" alpha="true"/>
+    <slider id="width1" label="width 1" default="1.0" min="1.0" max="32.0" step="1.0" type="integer"/>
+    <color id="color2" label="color 2" default="#FFFFFFFF" alpha="true"/>
+    <slider id="width2" label="width 2" default="1.0" min="1.0" max="32.0" step="1.0" type="integer"/>
+    <color id="color3" label="color 3" default="#FF800000" alpha="true"/>
+    <slider id="width3" label="width 3" default="1.0" min="1.0" max="32.0" step="1.0" type="integer"/>
+    <color id="color4" label="color 4" default="#FF008000" alpha="true"/>
+    <slider id="width4" label="width 4" default="1.0" min="1.0" max="32.0" step="1.0" type="integer"/>
+    <color id="color5" label="color 5" default="#FF000080" alpha="true"/>
+    <slider id="width5" label="width 5" default="1.0" min="1.0" max="32.0" step="1.0" type="integer"/>
+    <color id="color6" label="color 6" default="#FF404040" alpha="true"/>
+    <slider id="width6" label="width 6" default="1.0" min="1.0" max="32.0" step="1.0" type="integer"/>
+  </params>
+  <shader type="fragment" precision="high"><![CDATA[
+void main() {
+    float blk = clamp(16.0 - across * 0.12, 2.0, 32.0);
+    vec2 px = floor(acScreenNorm * max(acPreviewSize, vec2(1.0)) / blk) * blk + 0.5 * blk;
+    vec2 buv = clamp(px / max(acPreviewSize, vec2(1.0)), 0.0, 1.0);
+    vec4 bcol = texture2DCv(inputImg.texture, buv);
+    vec4 orig = texture2DCv(inputImg.texture, acScreenNorm);
+    float quant = max(4.0, across * 0.35);
+    vec3 qrgb = floor(mix(bcol.rgb, orig.rgb, 0.35) * quant + 0.5) / quant;
+    gl_FragColor = vec4(clamp(qrgb, 0.0, 1.0), orig.a);
+}
+  ]]></shader>
+</effect>

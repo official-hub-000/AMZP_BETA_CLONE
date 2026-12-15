@@ -27,6 +27,8 @@
 
 .field public final provider:Ljava/lang/String;
 
+.field public final thumb:Ljava/lang/String;
+
 
 # direct methods
 .method constructor <init>(Lorg/json/JSONObject;)V
@@ -38,10 +40,10 @@
     .end annotation
 
     .prologue
-    .line 19
+    .line 20
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    .line 20
+    .line 21
     const-string v0, "id"
 
     invoke-virtual {p1, v0}, Lorg/json/JSONObject;->getString(Ljava/lang/String;)Ljava/lang/String;
@@ -66,7 +68,7 @@
 
     iput-object v0, p0, Lcom/nextmotion/EditorsHubNovaEffects$Entry;->asset:Ljava/lang/String;
 
-    .line 21
+    .line 22
     const-string v0, "category"
 
     invoke-virtual {p1, v0}, Lorg/json/JSONObject;->getString(Ljava/lang/String;)Ljava/lang/String;
@@ -91,7 +93,28 @@
 
     iput-boolean v0, p0, Lcom/nextmotion/EditorsHubNovaEffects$Entry;->preset:Z
 
-    .line 22
+    .line 23
+    const-string v0, "thumb"
+
+    const-string v1, ""
+
+    invoke-virtual {p1, v0, v1}, Lorg/json/JSONObject;->optString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v0
+
+    .line 24
+    if-eqz v0, :cond_7c
+
+    invoke-virtual {v0}, Ljava/lang/String;->length()I
+
+    move-result v1
+
+    if-lez v1, :cond_7c
+
+    :goto_43
+    iput-object v0, p0, Lcom/nextmotion/EditorsHubNovaEffects$Entry;->thumb:Ljava/lang/String;
+
+    .line 25
     iget-object v0, p0, Lcom/nextmotion/EditorsHubNovaEffects$Entry;->id:Ljava/lang/String;
 
     const-string v1, "editorshub\\.nova\\.[a-f0-9]{24}(_[a-f0-9]{16})?"
@@ -100,9 +123,9 @@
 
     move-result v0
 
-    if-eqz v0, :cond_62
+    if-eqz v0, :cond_74
 
-    .line 23
+    .line 26
     iget-object v0, p0, Lcom/nextmotion/EditorsHubNovaEffects$Entry;->asset:Ljava/lang/String;
 
     new-instance v1, Ljava/lang/StringBuilder;
@@ -137,9 +160,9 @@
 
     move-result v0
 
-    if-nez v0, :cond_6a
+    if-nez v0, :cond_7e
 
-    :cond_62
+    :cond_74
     new-instance v0, Ljava/lang/IllegalArgumentException;
 
     const-string v1, "Invalid bundled effect"
@@ -149,6 +172,57 @@
     throw v0
 
     .line 24
-    :cond_6a
+    :cond_7c
+    const/4 v0, 0x0
+
+    goto :goto_43
+
+    .line 27
+    :cond_7e
+    iget-object v0, p0, Lcom/nextmotion/EditorsHubNovaEffects$Entry;->thumb:Ljava/lang/String;
+
+    if-eqz v0, :cond_a8
+
+    iget-object v0, p0, Lcom/nextmotion/EditorsHubNovaEffects$Entry;->thumb:Ljava/lang/String;
+
+    const-string v1, "editorshub_nova/thumb/"
+
+    invoke-virtual {v0, v1}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
+
+    move-result v0
+
+    if-eqz v0, :cond_a0
+
+    iget-object v0, p0, Lcom/nextmotion/EditorsHubNovaEffects$Entry;->thumb:Ljava/lang/String;
+
+    const-string v1, ".webp"
+
+    invoke-virtual {v0, v1}, Ljava/lang/String;->endsWith(Ljava/lang/String;)Z
+
+    move-result v0
+
+    if-eqz v0, :cond_a0
+
+    iget-object v0, p0, Lcom/nextmotion/EditorsHubNovaEffects$Entry;->thumb:Ljava/lang/String;
+
+    const-string v1, ".."
+
+    invoke-virtual {v0, v1}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
+
+    move-result v0
+
+    if-eqz v0, :cond_a8
+
+    :cond_a0
+    new-instance v0, Ljava/lang/IllegalArgumentException;
+
+    const-string v1, "Invalid bundled thumbnail"
+
+    invoke-direct {v0, v1}, Ljava/lang/IllegalArgumentException;-><init>(Ljava/lang/String;)V
+
+    throw v0
+
+    .line 28
+    :cond_a8
     return-void
 .end method

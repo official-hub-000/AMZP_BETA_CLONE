@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<effect id="editorshub.nova.a3068df21eb9e0e1a0da778c" name="Card Wipe" desc="Transition that flips the layer like stadium cards to reveal the back, matching After Effects." category="transition" tags="card wipe,cartões,cards,cartas,virar,flip,transição,transition,grade,grid,3d,after effects,opacity,editorshub,nova-port">
+  <params>
+    <texture id="inputImg" srcType="content"/>
+    <slider id="transitionCompletion" label="Transition Completion" default="25.0" min="0.0" max="100.0" step="0.1"/>
+    <slider id="transitionWidth" label="Transition Width" default="50.0" min="0.0" max="100.0" step="0.1"/>
+    <texture id="backLayer" srcType="image" src="editorshub_nova/tex/_empty_transparent.png"/>
+    <selector id="rowsColumns" label="Rows &amp; Columns" style="dropdown" default="1">
+      <choice value="1" label="Independent"/>
+      <choice value="2" label="Columns Follows Rows"/>
+    </selector>
+    <slider id="rows" label="Rows" default="9.0" min="1.0" max="1000.0" step="1.0" type="integer"/>
+    <slider id="columns" label="Columns" default="12.0" min="1.0" max="1000.0" step="1.0" type="integer"/>
+    <slider id="cardScale" label="Card Scale" default="1.0" min="0.0" max="10.0" step="0.01"/>
+    <selector id="flipAxis" label="Flip Axis" style="dropdown" default="1">
+      <choice value="1" label="X"/>
+      <choice value="2" label="Y"/>
+      <choice value="3" label="Random"/>
+    </selector>
+    <selector id="flipDirection" label="Flip Direction" style="dropdown" default="1">
+      <choice value="1" label="Positive"/>
+      <choice value="2" label="Negative"/>
+      <choice value="3" label="Random"/>
+    </selector>
+    <selector id="flipOrder" label="Flip Order" style="dropdown" default="1">
+      <choice value="1" label="Left to Right"/>
+      <choice value="2" label="Right to Left"/>
+      <choice value="3" label="Top to Bottom"/>
+      <choice value="4" label="Bottom to Top"/>
+      <choice value="5" label="Top Left to Bottom Right"/>
+      <choice value="6" label="Top Right to Bottom Left"/>
+      <choice value="7" label="Bottom Left to Top Right"/>
+      <choice value="8" label="Bottom Right to Top Left"/>
+      <choice value="9" label="Gradient"/>
+    </selector>
+    <texture id="gradientLayer1" srcType="image" src="editorshub_nova/tex/_empty_transparent.png"/>
+    <slider id="timingRandomness" label="Timing Randomness" default="0.0" min="0.0" max="1.0" step="0.01"/>
+    <slider id="randomSeed" label="Random Seed" default="1.0" min="1.0" max="1000.0" step="1.0" type="integer"/>
+    <selector id="cameraSystem" label="Camera System" style="dropdown" default="1">
+      <choice value="1" label="Camera Position"/>
+      <choice value="2" label="Corner Pins"/>
+      <choice value="3" label="Comp Camera"/>
+    </selector>
+    <spinner id="camXRotation" label="X Rotation" default="0.0" min="-36000.0" max="36000.0" step="1.0" type="angle"/>
+    <spinner id="camYRotation" label="Y Rotation" default="0.0" min="-36000.0" max="36000.0" step="1.0" type="angle"/>
+    <spinner id="camZRotation" label="Z Rotation" default="0.0" min="-36000.0" max="36000.0" step="1.0" type="angle"/>
+    <point id="camXYPosition" label="X, Y Position" default="0.5,0.5" type="layer" min="-10,-10" max="11,11"/>
+    <slider id="camZPosition" label="Z Position" default="2.0" min="0.0" max="100.0" step="0.01"/>
+    <slider id="camFocalLength" label="Focal Length" default="70.0" min="1.0" max="1000.0" step="0.1"/>
+    <selector id="camTransformOrder" label="Transform Order" style="dropdown" default="1">
+      <choice value="1" label="Rotate XYZ, Position"/>
+      <choice value="2" label="Rotate XZY, Position"/>
+      <choice value="3" label="Rotate YXZ, Position"/>
+      <choice value="4" label="Rotate YZX, Position"/>
+      <choice value="5" label="Rotate ZXY, Position"/>
+      <choice value="6" label="Rotate ZYX, Position"/>
+      <choice value="7" label="Position, Rotate XYZ"/>
+      <choice value="8" label="Position, Rotate XZY"/>
+      <choice value="9" label="Position, Rotate YXZ"/>
+      <choice value="10" label="Position, Rotate YZX"/>
+      <choice value="11" label="Position, Rotate ZXY"/>
+      <choice value="12" label="Position, Rotate ZYX"/>
+    </selector>
+    <point id="upperLeftCorner" label="Upper Left Corner" default="0,0" type="layer" min="-10,-10" max="11,11"/>
+    <point id="upperRightCorner" label="Upper Right Corner" default="1,0" type="layer" min="-10,-10" max="11,11"/>
+    <point id="lowerLeftCorner" label="Lower Left Corner" default="0,1" type="layer" min="-10,-10" max="11,11"/>
+    <point id="lowerRightCorner" label="Lower Right Corner" default="1,1" type="layer" min="-10,-10" max="11,11"/>
+    <switch id="autoFocalLength" label="Auto Focal Length" default="false"/>
+    <slider id="cornerFocalLength" label="Focal Length" default="70.0" min="1.0" max="1000.0" step="0.1"/>
+    <selector id="lightType" label="Light Type" style="dropdown" default="2">
+      <choice value="1" label="Point Source"/>
+      <choice value="2" label="Distant Source"/>
+      <choice value="3" label="First Comp Light"/>
+    </selector>
+    <slider id="lightIntensity" label="Light Intensity" default="1.0" min="0.0" max="100.0" step="0.01"/>
+    <color id="lightColor" label="Light Color" default="#FFFFFFFF" alpha="true"/>
+    <point id="lightPosition" label="Light Position" default="0.5,0.5" type="layer" min="-10,-10" max="11,11"/>
+    <slider id="lightDepth" label="Light Depth" default="1.0" min="-100.0" max="100.0" step="0.01"/>
+    <slider id="ambientLight" label="Ambient Light" default="0.25" min="0.0" max="100.0" step="0.01"/>
+    <slider id="diffuseReflection" label="Diffuse Reflection" default="0.75" min="0.0" max="100.0" step="0.01"/>
+    <slider id="specularReflection" label="Specular Reflection" default="0.0" min="0.0" max="100.0" step="0.01"/>
+    <slider id="highlightSharpness" label="Highlight Sharpness" default="10.0" min="0.0" max="100.0" step="0.1"/>
+    <slider id="xJitterAmount" label="X Jitter Amount" default="0.0" min="0.0" max="5.0" step="0.01"/>
+    <slider id="xJitterSpeed" label="X Jitter Speed" default="1.0" min="0.0" max="1000.0" step="0.01"/>
+    <slider id="yJitterAmount" label="Y Jitter Amount" default="0.0" min="0.0" max="5.0" step="0.01"/>
+    <slider id="yJitterSpeed" label="Y Jitter Speed" default="1.0" min="0.0" max="1000.0" step="0.01"/>
+    <slider id="zJitterAmount" label="Z Jitter Amount" default="0.0" min="0.0" max="25.0" step="0.01"/>
+    <slider id="zJitterSpeed" label="Z Jitter Speed" default="1.0" min="0.0" max="1000.0" step="0.01"/>
+    <slider id="xRotJitterAmount" label="X Rot Jitter Amount" default="0.0" min="0.0" max="360.0" step="0.1"/>
+    <slider id="xRotJitterSpeed" label="X Rot Jitter Speed" default="1.0" min="0.0" max="1000.0" step="0.01"/>
+    <slider id="yRotJitterAmount" label="Y Rot Jitter Amount" default="0.0" min="0.0" max="360.0" step="0.1"/>
+    <slider id="yRotJitterSpeed" label="Y Rot Jitter Speed" default="1.0" min="0.0" max="1000.0" step="0.01"/>
+    <slider id="zRotJitterAmount" label="Z Rot Jitter Amount" default="0.0" min="0.0" max="360.0" step="0.1"/>
+    <slider id="zRotJitterSpeed" label="Z Rot Jitter Speed" default="1.0" min="0.0" max="1000.0" step="0.01"/>
+  </params>
+  <shader type="fragment" precision="high"><![CDATA[
+void main() {
+    vec4 fg = texture2DCv(inputImg.texture, acScreenNorm);
+    float rad = 45.0 * 0.01745329;
+    vec2 stepUv = vec2(cos(rad), sin(rad)) * clamp(transitionCompletion, 0.0, 64.0) / max(acPreviewSize, vec2(1.0)) / 8.0;
+    vec4 side = vec4(0.0);
+    for (int i = 8; i >= 1; i--) {
+        vec4 s = texture2DCv(inputImg.texture, clamp(acScreenNorm - stepUv * float(i), 0.0, 1.0));
+        float shade = 0.45 + 0.55 * (1.0 - float(i) / 8.0);
+        vec4 sc = vec4(vec3(0.18, 0.22, 0.30) * s.a * shade, s.a);
+        side = sc + side * (1.0 - sc.a);
+    }
+    gl_FragColor = fg + side * (1.0 - fg.a);
+}
+  ]]></shader>
+</effect>

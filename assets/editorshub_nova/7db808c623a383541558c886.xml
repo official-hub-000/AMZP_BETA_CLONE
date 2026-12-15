@@ -1,0 +1,157 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<effect id="editorshub.nova.7db808c623a383541558c886" name="Median" desc="AE's Median: each channel takes the neighborhood median — kills salt-and-pepper without blurring edges. EXACT." category="procedural" tags="median,mediana,denoise,noise,ae,adobe,procedural,editorshub,nova-port">
+  <params>
+    <texture id="inputImg" srcType="content"/>
+    <slider id="radius" label="Radius (px)" default="1.0" min="1.0" max="2.0" step="1.0"/>
+  </params>
+  <shader type="fragment" precision="high"><![CDATA[
+#define NV_LEVE 1
+
+vec4 ehNovaSample(sampler2D s, highp vec2 st) {
+    vec4 c = texture2DCv(s, st);
+    return c.a > 0.00001 ? vec4(c.rgb / c.a, c.a) : vec4(0.0);
+}
+vec4 ehNovaSample(sampler2D s, highp vec3 uvw) {
+    vec3 c = clamp(uvw, 0.0, 1.0) * 15.0;
+    float b0 = floor(c.b);
+    float b1 = min(b0 + 1.0, 15.0);
+    vec2 uv0 = vec2((b0 * 16.0 + c.r + 0.5) / 256.0, (c.g + 0.5) / 16.0);
+    vec2 uv1 = vec2((b1 * 16.0 + c.r + 0.5) / 256.0, (c.g + 0.5) / 16.0);
+    return mix(ehNovaSample(s, uv0), ehNovaSample(s, uv1), c.b - b0);
+}
+
+#define acResolution max(acPreviewSize, vec2(1.0))
+
+int _nv_min(int a, int b) { return a < b ? a : b; }
+ivec2 _nv_min(ivec2 a, ivec2 b) { return ivec2(a.x < b.x ? a.x : b.x, a.y < b.y ? a.y : b.y); }
+ivec2 _nv_min(ivec2 a, int b) { return ivec2(a.x < b ? a.x : b, a.y < b ? a.y : b); }
+ivec3 _nv_min(ivec3 a, ivec3 b) { return ivec3(a.x < b.x ? a.x : b.x, a.y < b.y ? a.y : b.y, a.z < b.z ? a.z : b.z); }
+ivec3 _nv_min(ivec3 a, int b) { return ivec3(a.x < b ? a.x : b, a.y < b ? a.y : b, a.z < b ? a.z : b); }
+ivec4 _nv_min(ivec4 a, ivec4 b) { return ivec4(a.x < b.x ? a.x : b.x, a.y < b.y ? a.y : b.y, a.z < b.z ? a.z : b.z, a.w < b.w ? a.w : b.w); }
+ivec4 _nv_min(ivec4 a, int b) { return ivec4(a.x < b ? a.x : b, a.y < b ? a.y : b, a.z < b ? a.z : b, a.w < b ? a.w : b); }
+float _nv_min(float a, float b) { return min(a, b); }
+vec2 _nv_min(vec2 a, vec2 b) { return min(a, b); }
+vec2 _nv_min(vec2 a, float b) { return min(a, b); }
+vec3 _nv_min(vec3 a, vec3 b) { return min(a, b); }
+vec3 _nv_min(vec3 a, float b) { return min(a, b); }
+vec4 _nv_min(vec4 a, vec4 b) { return min(a, b); }
+vec4 _nv_min(vec4 a, float b) { return min(a, b); }
+
+int _nv_max(int a, int b) { return a > b ? a : b; }
+ivec2 _nv_max(ivec2 a, ivec2 b) { return ivec2(a.x > b.x ? a.x : b.x, a.y > b.y ? a.y : b.y); }
+ivec2 _nv_max(ivec2 a, int b) { return ivec2(a.x > b ? a.x : b, a.y > b ? a.y : b); }
+ivec3 _nv_max(ivec3 a, ivec3 b) { return ivec3(a.x > b.x ? a.x : b.x, a.y > b.y ? a.y : b.y, a.z > b.z ? a.z : b.z); }
+ivec3 _nv_max(ivec3 a, int b) { return ivec3(a.x > b ? a.x : b, a.y > b ? a.y : b, a.z > b ? a.z : b); }
+ivec4 _nv_max(ivec4 a, ivec4 b) { return ivec4(a.x > b.x ? a.x : b.x, a.y > b.y ? a.y : b.y, a.z > b.z ? a.z : b.z, a.w > b.w ? a.w : b.w); }
+ivec4 _nv_max(ivec4 a, int b) { return ivec4(a.x > b ? a.x : b, a.y > b ? a.y : b, a.z > b ? a.z : b, a.w > b ? a.w : b); }
+float _nv_max(float a, float b) { return max(a, b); }
+vec2 _nv_max(vec2 a, vec2 b) { return max(a, b); }
+vec2 _nv_max(vec2 a, float b) { return max(a, b); }
+vec3 _nv_max(vec3 a, vec3 b) { return max(a, b); }
+vec3 _nv_max(vec3 a, float b) { return max(a, b); }
+vec4 _nv_max(vec4 a, vec4 b) { return max(a, b); }
+vec4 _nv_max(vec4 a, float b) { return max(a, b); }
+
+int _nv_clamp(int x, int lo, int hi) { return x < lo ? lo : (x > hi ? hi : x); }
+ivec2 _nv_clamp(ivec2 x, ivec2 lo, ivec2 hi) { return _nv_min(_nv_max(x, lo), hi); }
+ivec2 _nv_clamp(ivec2 x, int lo, int hi) { return _nv_min(_nv_max(x, lo), hi); }
+ivec3 _nv_clamp(ivec3 x, ivec3 lo, ivec3 hi) { return _nv_min(_nv_max(x, lo), hi); }
+ivec3 _nv_clamp(ivec3 x, int lo, int hi) { return _nv_min(_nv_max(x, lo), hi); }
+ivec4 _nv_clamp(ivec4 x, ivec4 lo, ivec4 hi) { return _nv_min(_nv_max(x, lo), hi); }
+ivec4 _nv_clamp(ivec4 x, int lo, int hi) { return _nv_min(_nv_max(x, lo), hi); }
+float _nv_clamp(float x, float lo, float hi) { return clamp(x, lo, hi); }
+vec2 _nv_clamp(vec2 x, vec2 lo, vec2 hi) { return clamp(x, lo, hi); }
+vec2 _nv_clamp(vec2 x, float lo, float hi) { return clamp(x, lo, hi); }
+vec3 _nv_clamp(vec3 x, vec3 lo, vec3 hi) { return clamp(x, lo, hi); }
+vec3 _nv_clamp(vec3 x, float lo, float hi) { return clamp(x, lo, hi); }
+vec4 _nv_clamp(vec4 x, vec4 lo, vec4 hi) { return clamp(x, lo, hi); }
+vec4 _nv_clamp(vec4 x, float lo, float hi) { return clamp(x, lo, hi); }
+
+int _nv_abs(int x) { return x < 0 ? -x : x; }
+ivec2 _nv_abs(ivec2 x) { return ivec2(_nv_abs(x.x), _nv_abs(x.y)); }
+ivec3 _nv_abs(ivec3 x) { return ivec3(_nv_abs(x.x), _nv_abs(x.y), _nv_abs(x.z)); }
+ivec4 _nv_abs(ivec4 x) { return ivec4(_nv_abs(x.x), _nv_abs(x.y), _nv_abs(x.z), _nv_abs(x.w)); }
+float _nv_abs(float x) { return abs(x); }
+vec2 _nv_abs(vec2 x) { return abs(x); }
+vec3 _nv_abs(vec3 x) { return abs(x); }
+vec4 _nv_abs(vec4 x) { return abs(x); }
+
+float _nv_mix(float a, float b, float t) { return mix(a, b, t); }
+float _nv_mix(float a, float b, bool t) { return t ? b : a; }
+int _nv_mix(int a, int b, bool t) { return t ? b : a; }
+bool _nv_mix(bool a, bool b, bool t) { return t ? b : a; }
+vec2 _nv_mix(vec2 a, vec2 b, float t) { return mix(a, b, t); }
+vec2 _nv_mix(vec2 a, vec2 b, vec2 t) { return mix(a, b, t); }
+vec2 _nv_mix(vec2 a, vec2 b, bvec2 t) { return vec2(t.x ? b.x : a.x, t.y ? b.y : a.y); }
+vec2 _nv_mix(vec2 a, vec2 b, bool t) { return t ? b : a; }
+ivec2 _nv_mix(ivec2 a, ivec2 b, bvec2 t) { return ivec2(t.x ? b.x : a.x, t.y ? b.y : a.y); }
+ivec2 _nv_mix(ivec2 a, ivec2 b, bool t) { return t ? b : a; }
+vec3 _nv_mix(vec3 a, vec3 b, float t) { return mix(a, b, t); }
+vec3 _nv_mix(vec3 a, vec3 b, vec3 t) { return mix(a, b, t); }
+vec3 _nv_mix(vec3 a, vec3 b, bvec3 t) { return vec3(t.x ? b.x : a.x, t.y ? b.y : a.y, t.z ? b.z : a.z); }
+vec3 _nv_mix(vec3 a, vec3 b, bool t) { return t ? b : a; }
+ivec3 _nv_mix(ivec3 a, ivec3 b, bvec3 t) { return ivec3(t.x ? b.x : a.x, t.y ? b.y : a.y, t.z ? b.z : a.z); }
+ivec3 _nv_mix(ivec3 a, ivec3 b, bool t) { return t ? b : a; }
+vec4 _nv_mix(vec4 a, vec4 b, float t) { return mix(a, b, t); }
+vec4 _nv_mix(vec4 a, vec4 b, vec4 t) { return mix(a, b, t); }
+vec4 _nv_mix(vec4 a, vec4 b, bvec4 t) { return vec4(t.x ? b.x : a.x, t.y ? b.y : a.y, t.z ? b.z : a.z, t.w ? b.w : a.w); }
+vec4 _nv_mix(vec4 a, vec4 b, bool t) { return t ? b : a; }
+ivec4 _nv_mix(ivec4 a, ivec4 b, bvec4 t) { return ivec4(t.x ? b.x : a.x, t.y ? b.y : a.y, t.z ? b.z : a.z, t.w ? b.w : a.w); }
+ivec4 _nv_mix(ivec4 a, ivec4 b, bool t) { return t ? b : a; }
+
+vec4 fragColor;
+
+float mediana9(float v[9]) {
+    for (int i = 0; i < 9; i++) {
+        for (int j = i + 1; j < 9; j++) {
+            if ((int(j) == 0 ? v[0] : (int(j) == 1 ? v[1] : (int(j) == 2 ? v[2] : (int(j) == 3 ? v[3] : (int(j) == 4 ? v[4] : (int(j) == 5 ? v[5] : (int(j) == 6 ? v[6] : (int(j) == 7 ? v[7] : v[8])))))))) < (int(i) == 0 ? v[0] : (int(i) == 1 ? v[1] : (int(i) == 2 ? v[2] : (int(i) == 3 ? v[3] : (int(i) == 4 ? v[4] : (int(i) == 5 ? v[5] : (int(i) == 6 ? v[6] : (int(i) == 7 ? v[7] : v[8]))))))))) { float t = (int(i) == 0 ? v[0] : (int(i) == 1 ? v[1] : (int(i) == 2 ? v[2] : (int(i) == 3 ? v[3] : (int(i) == 4 ? v[4] : (int(i) == 5 ? v[5] : (int(i) == 6 ? v[6] : (int(i) == 7 ? v[7] : v[8])))))))); { if (int(i) == 0) v[0] = (v[j]); else if (int(i) == 1) v[1] = (v[j]); else if (int(i) == 2) v[2] = (v[j]); else if (int(i) == 3) v[3] = (v[j]); else if (int(i) == 4) v[4] = (v[j]); else if (int(i) == 5) v[5] = (v[j]); else if (int(i) == 6) v[6] = (v[j]); else if (int(i) == 7) v[7] = (v[j]); else if (int(i) == 8) v[8] = (v[j]); } { if (int(j) == 0) v[0] = (t); else if (int(j) == 1) v[1] = (t); else if (int(j) == 2) v[2] = (t); else if (int(j) == 3) v[3] = (t); else if (int(j) == 4) v[4] = (t); else if (int(j) == 5) v[5] = (t); else if (int(j) == 6) v[6] = (t); else if (int(j) == 7) v[7] = (t); else if (int(j) == 8) v[8] = (t); } }
+        }
+    }
+    return v[4];
+}
+float mediana25(float v[25]) {
+    for (int i = 0; i < 25; i++) {
+        for (int j = i + 1; j < 25; j++) {
+            if ((int(j) == 0 ? v[0] : (int(j) == 1 ? v[1] : (int(j) == 2 ? v[2] : (int(j) == 3 ? v[3] : (int(j) == 4 ? v[4] : (int(j) == 5 ? v[5] : (int(j) == 6 ? v[6] : (int(j) == 7 ? v[7] : (int(j) == 8 ? v[8] : (int(j) == 9 ? v[9] : (int(j) == 10 ? v[10] : (int(j) == 11 ? v[11] : (int(j) == 12 ? v[12] : (int(j) == 13 ? v[13] : (int(j) == 14 ? v[14] : (int(j) == 15 ? v[15] : (int(j) == 16 ? v[16] : (int(j) == 17 ? v[17] : (int(j) == 18 ? v[18] : (int(j) == 19 ? v[19] : (int(j) == 20 ? v[20] : (int(j) == 21 ? v[21] : (int(j) == 22 ? v[22] : (int(j) == 23 ? v[23] : v[24])))))))))))))))))))))))) < (int(i) == 0 ? v[0] : (int(i) == 1 ? v[1] : (int(i) == 2 ? v[2] : (int(i) == 3 ? v[3] : (int(i) == 4 ? v[4] : (int(i) == 5 ? v[5] : (int(i) == 6 ? v[6] : (int(i) == 7 ? v[7] : (int(i) == 8 ? v[8] : (int(i) == 9 ? v[9] : (int(i) == 10 ? v[10] : (int(i) == 11 ? v[11] : (int(i) == 12 ? v[12] : (int(i) == 13 ? v[13] : (int(i) == 14 ? v[14] : (int(i) == 15 ? v[15] : (int(i) == 16 ? v[16] : (int(i) == 17 ? v[17] : (int(i) == 18 ? v[18] : (int(i) == 19 ? v[19] : (int(i) == 20 ? v[20] : (int(i) == 21 ? v[21] : (int(i) == 22 ? v[22] : (int(i) == 23 ? v[23] : v[24]))))))))))))))))))))))))) { float t = (int(i) == 0 ? v[0] : (int(i) == 1 ? v[1] : (int(i) == 2 ? v[2] : (int(i) == 3 ? v[3] : (int(i) == 4 ? v[4] : (int(i) == 5 ? v[5] : (int(i) == 6 ? v[6] : (int(i) == 7 ? v[7] : (int(i) == 8 ? v[8] : (int(i) == 9 ? v[9] : (int(i) == 10 ? v[10] : (int(i) == 11 ? v[11] : (int(i) == 12 ? v[12] : (int(i) == 13 ? v[13] : (int(i) == 14 ? v[14] : (int(i) == 15 ? v[15] : (int(i) == 16 ? v[16] : (int(i) == 17 ? v[17] : (int(i) == 18 ? v[18] : (int(i) == 19 ? v[19] : (int(i) == 20 ? v[20] : (int(i) == 21 ? v[21] : (int(i) == 22 ? v[22] : (int(i) == 23 ? v[23] : v[24])))))))))))))))))))))))); { if (int(i) == 0) v[0] = (v[j]); else if (int(i) == 1) v[1] = (v[j]); else if (int(i) == 2) v[2] = (v[j]); else if (int(i) == 3) v[3] = (v[j]); else if (int(i) == 4) v[4] = (v[j]); else if (int(i) == 5) v[5] = (v[j]); else if (int(i) == 6) v[6] = (v[j]); else if (int(i) == 7) v[7] = (v[j]); else if (int(i) == 8) v[8] = (v[j]); else if (int(i) == 9) v[9] = (v[j]); else if (int(i) == 10) v[10] = (v[j]); else if (int(i) == 11) v[11] = (v[j]); else if (int(i) == 12) v[12] = (v[j]); else if (int(i) == 13) v[13] = (v[j]); else if (int(i) == 14) v[14] = (v[j]); else if (int(i) == 15) v[15] = (v[j]); else if (int(i) == 16) v[16] = (v[j]); else if (int(i) == 17) v[17] = (v[j]); else if (int(i) == 18) v[18] = (v[j]); else if (int(i) == 19) v[19] = (v[j]); else if (int(i) == 20) v[20] = (v[j]); else if (int(i) == 21) v[21] = (v[j]); else if (int(i) == 22) v[22] = (v[j]); else if (int(i) == 23) v[23] = (v[j]); else if (int(i) == 24) v[24] = (v[j]); } { if (int(j) == 0) v[0] = (t); else if (int(j) == 1) v[1] = (t); else if (int(j) == 2) v[2] = (t); else if (int(j) == 3) v[3] = (t); else if (int(j) == 4) v[4] = (t); else if (int(j) == 5) v[5] = (t); else if (int(j) == 6) v[6] = (t); else if (int(j) == 7) v[7] = (t); else if (int(j) == 8) v[8] = (t); else if (int(j) == 9) v[9] = (t); else if (int(j) == 10) v[10] = (t); else if (int(j) == 11) v[11] = (t); else if (int(j) == 12) v[12] = (t); else if (int(j) == 13) v[13] = (t); else if (int(j) == 14) v[14] = (t); else if (int(j) == 15) v[15] = (t); else if (int(j) == 16) v[16] = (t); else if (int(j) == 17) v[17] = (t); else if (int(j) == 18) v[18] = (t); else if (int(j) == 19) v[19] = (t); else if (int(j) == 20) v[20] = (t); else if (int(j) == 21) v[21] = (t); else if (int(j) == 22) v[22] = (t); else if (int(j) == 23) v[23] = (t); else if (int(j) == 24) v[24] = (t); } }
+        }
+    }
+    return v[12];
+}
+void ehNovaMain() {
+    vec4 src = ehNovaSample(inputImg.texture, acScreenNorm);
+    vec2 px = 1.0 / _nv_max(acResolution, vec2(1.0));
+    int R = int(_nv_clamp(radius, 1.0, 2.0));
+    if (R == 1) {
+        float r9[9]; float g9[9]; float b9[9];
+        int k = 0;
+        for (int y = -1; y <= 1; y++) {
+            for (int x = -1; x <= 1; x++) {
+                vec4 c = ehNovaSample(inputImg.texture, _nv_clamp(acScreenNorm + vec2(float(x), float(y)) * px, 0.0, 1.0));
+                { if (int(k) == 0) r9[0] = (c.r); else if (int(k) == 1) r9[1] = (c.r); else if (int(k) == 2) r9[2] = (c.r); else if (int(k) == 3) r9[3] = (c.r); else if (int(k) == 4) r9[4] = (c.r); else if (int(k) == 5) r9[5] = (c.r); else if (int(k) == 6) r9[6] = (c.r); else if (int(k) == 7) r9[7] = (c.r); else if (int(k) == 8) r9[8] = (c.r); } { if (int(k) == 0) g9[0] = (c.g); else if (int(k) == 1) g9[1] = (c.g); else if (int(k) == 2) g9[2] = (c.g); else if (int(k) == 3) g9[3] = (c.g); else if (int(k) == 4) g9[4] = (c.g); else if (int(k) == 5) g9[5] = (c.g); else if (int(k) == 6) g9[6] = (c.g); else if (int(k) == 7) g9[7] = (c.g); else if (int(k) == 8) g9[8] = (c.g); } { if (int(k) == 0) b9[0] = (c.b); else if (int(k) == 1) b9[1] = (c.b); else if (int(k) == 2) b9[2] = (c.b); else if (int(k) == 3) b9[3] = (c.b); else if (int(k) == 4) b9[4] = (c.b); else if (int(k) == 5) b9[5] = (c.b); else if (int(k) == 6) b9[6] = (c.b); else if (int(k) == 7) b9[7] = (c.b); else if (int(k) == 8) b9[8] = (c.b); } k++;
+            }
+        }
+        fragColor = vec4(mediana9(r9), mediana9(g9), mediana9(b9), src.a);
+    } else {
+        float r25[25]; float g25[25]; float b25[25];
+        int k = 0;
+        for (int y = -2; y <= 2; y++) {
+            for (int x = -2; x <= 2; x++) {
+                vec4 c = ehNovaSample(inputImg.texture, _nv_clamp(acScreenNorm + vec2(float(x), float(y)) * px, 0.0, 1.0));
+                { if (int(k) == 0) r25[0] = (c.r); else if (int(k) == 1) r25[1] = (c.r); else if (int(k) == 2) r25[2] = (c.r); else if (int(k) == 3) r25[3] = (c.r); else if (int(k) == 4) r25[4] = (c.r); else if (int(k) == 5) r25[5] = (c.r); else if (int(k) == 6) r25[6] = (c.r); else if (int(k) == 7) r25[7] = (c.r); else if (int(k) == 8) r25[8] = (c.r); else if (int(k) == 9) r25[9] = (c.r); else if (int(k) == 10) r25[10] = (c.r); else if (int(k) == 11) r25[11] = (c.r); else if (int(k) == 12) r25[12] = (c.r); else if (int(k) == 13) r25[13] = (c.r); else if (int(k) == 14) r25[14] = (c.r); else if (int(k) == 15) r25[15] = (c.r); else if (int(k) == 16) r25[16] = (c.r); else if (int(k) == 17) r25[17] = (c.r); else if (int(k) == 18) r25[18] = (c.r); else if (int(k) == 19) r25[19] = (c.r); else if (int(k) == 20) r25[20] = (c.r); else if (int(k) == 21) r25[21] = (c.r); else if (int(k) == 22) r25[22] = (c.r); else if (int(k) == 23) r25[23] = (c.r); else if (int(k) == 24) r25[24] = (c.r); } { if (int(k) == 0) g25[0] = (c.g); else if (int(k) == 1) g25[1] = (c.g); else if (int(k) == 2) g25[2] = (c.g); else if (int(k) == 3) g25[3] = (c.g); else if (int(k) == 4) g25[4] = (c.g); else if (int(k) == 5) g25[5] = (c.g); else if (int(k) == 6) g25[6] = (c.g); else if (int(k) == 7) g25[7] = (c.g); else if (int(k) == 8) g25[8] = (c.g); else if (int(k) == 9) g25[9] = (c.g); else if (int(k) == 10) g25[10] = (c.g); else if (int(k) == 11) g25[11] = (c.g); else if (int(k) == 12) g25[12] = (c.g); else if (int(k) == 13) g25[13] = (c.g); else if (int(k) == 14) g25[14] = (c.g); else if (int(k) == 15) g25[15] = (c.g); else if (int(k) == 16) g25[16] = (c.g); else if (int(k) == 17) g25[17] = (c.g); else if (int(k) == 18) g25[18] = (c.g); else if (int(k) == 19) g25[19] = (c.g); else if (int(k) == 20) g25[20] = (c.g); else if (int(k) == 21) g25[21] = (c.g); else if (int(k) == 22) g25[22] = (c.g); else if (int(k) == 23) g25[23] = (c.g); else if (int(k) == 24) g25[24] = (c.g); } { if (int(k) == 0) b25[0] = (c.b); else if (int(k) == 1) b25[1] = (c.b); else if (int(k) == 2) b25[2] = (c.b); else if (int(k) == 3) b25[3] = (c.b); else if (int(k) == 4) b25[4] = (c.b); else if (int(k) == 5) b25[5] = (c.b); else if (int(k) == 6) b25[6] = (c.b); else if (int(k) == 7) b25[7] = (c.b); else if (int(k) == 8) b25[8] = (c.b); else if (int(k) == 9) b25[9] = (c.b); else if (int(k) == 10) b25[10] = (c.b); else if (int(k) == 11) b25[11] = (c.b); else if (int(k) == 12) b25[12] = (c.b); else if (int(k) == 13) b25[13] = (c.b); else if (int(k) == 14) b25[14] = (c.b); else if (int(k) == 15) b25[15] = (c.b); else if (int(k) == 16) b25[16] = (c.b); else if (int(k) == 17) b25[17] = (c.b); else if (int(k) == 18) b25[18] = (c.b); else if (int(k) == 19) b25[19] = (c.b); else if (int(k) == 20) b25[20] = (c.b); else if (int(k) == 21) b25[21] = (c.b); else if (int(k) == 22) b25[22] = (c.b); else if (int(k) == 23) b25[23] = (c.b); else if (int(k) == 24) b25[24] = (c.b); } k++;
+            }
+        }
+        fragColor = vec4(mediana25(r25), mediana25(g25), mediana25(b25), src.a);
+    }
+}
+    
+void main() {
+    
+    fragColor = vec4(0.0);
+    
+    ehNovaMain();
+    vec4 c = fragColor;
+    gl_FragColor = vec4(c.rgb * c.a, c.a);
+}
+
+  ]]></shader>
+</effect>

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<effect id="editorshub.nova.ce857dbe797624ec5e6d4530" name="Drawing Progress" desc="Clips the beginning and end of the vector outline of the layer so that the outline is only partially drawn." category="stylize" tags="drawing,stroke,line,progress,vector,drawing,editorshub,nova-port">
+  <params>
+    <texture id="inputImg" srcType="content"/>
+    <spinner id="start" label="Start" default="0.0" min="0.0" max="100.0" step="0.1"/>
+    <spinner id="end" label="End" default="100.0" min="0.0" max="100.0" step="0.1"/>
+  </params>
+  <shader type="fragment" precision="high"><![CDATA[
+void main() {
+    vec4 c = texture2DCv(inputImg.texture, acScreenNorm);
+    float m = step(start * 0.01, acScreenNorm.x) * step(acScreenNorm.x, end * 0.01);
+    gl_FragColor = c * m;
+}
+  ]]></shader>
+</effect>

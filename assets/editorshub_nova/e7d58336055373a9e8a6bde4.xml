@@ -1,0 +1,170 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<effect id="editorshub.nova.e7d58336055373a9e8a6bde4" name="Organic Particles Up" desc="Procedural upward organic particles (Shadertoy Buffer A port)" category="procedural" tags="particles,procedural,organic,sperm,shader,procedural,editorshub,nova-port" thumb="editorshub_nova/thumb/thumb_organic.webp">
+  <params>
+    <texture id="inputImg" srcType="content"/>
+    <section text="Particles"/>
+    <slider id="particleCount" label="Particle Count" default="80.0" min="1.0" max="200.0" step="1.0" type="integer"/>
+    <spinner id="speedScale" label="Speed Scale" default="1.0" min="0.1" max="3.0" step="0.01"/>
+    <spinner id="sizeScale" label="Size Scale" default="1.0" min="0.5" max="3.0" step="0.01"/>
+    <spinner id="tailFreqScale" label="Tail Freq Scale" default="1.0" min="0.2" max="2.0" step="0.01"/>
+    <spinner id="seedOffset" label="Random Seed Offset" default="0.0" min="0.0" max="1000.0" step="1.0"/>
+    <section text="Look"/>
+    <color id="tint" label="Tint" default="#FFFF3300" alpha="false"/>
+    <spinner id="intensity" label="Intensity" default="1.0" min="0.0" max="3.0" step="0.01"/>
+    <section text="Composite"/>
+    <spinner id="blend" label="Additive Blend with Source" default="1.0" min="0.0" max="1.0" step="0.01"/>
+    <spinner id="alpha" label="Alpha" default="1.0" min="0.0" max="1.0" step="0.01" type="percent"/>
+  </params>
+  <shader type="fragment" precision="high"><![CDATA[
+#define NV_LEVE 1
+
+int _nv_min(int a, int b) { return a < b ? a : b; }
+ivec2 _nv_min(ivec2 a, ivec2 b) { return ivec2(a.x < b.x ? a.x : b.x, a.y < b.y ? a.y : b.y); }
+ivec2 _nv_min(ivec2 a, int b) { return ivec2(a.x < b ? a.x : b, a.y < b ? a.y : b); }
+ivec3 _nv_min(ivec3 a, ivec3 b) { return ivec3(a.x < b.x ? a.x : b.x, a.y < b.y ? a.y : b.y, a.z < b.z ? a.z : b.z); }
+ivec3 _nv_min(ivec3 a, int b) { return ivec3(a.x < b ? a.x : b, a.y < b ? a.y : b, a.z < b ? a.z : b); }
+ivec4 _nv_min(ivec4 a, ivec4 b) { return ivec4(a.x < b.x ? a.x : b.x, a.y < b.y ? a.y : b.y, a.z < b.z ? a.z : b.z, a.w < b.w ? a.w : b.w); }
+ivec4 _nv_min(ivec4 a, int b) { return ivec4(a.x < b ? a.x : b, a.y < b ? a.y : b, a.z < b ? a.z : b, a.w < b ? a.w : b); }
+float _nv_min(float a, float b) { return min(a, b); }
+vec2 _nv_min(vec2 a, vec2 b) { return min(a, b); }
+vec2 _nv_min(vec2 a, float b) { return min(a, b); }
+vec3 _nv_min(vec3 a, vec3 b) { return min(a, b); }
+vec3 _nv_min(vec3 a, float b) { return min(a, b); }
+vec4 _nv_min(vec4 a, vec4 b) { return min(a, b); }
+vec4 _nv_min(vec4 a, float b) { return min(a, b); }
+
+int _nv_max(int a, int b) { return a > b ? a : b; }
+ivec2 _nv_max(ivec2 a, ivec2 b) { return ivec2(a.x > b.x ? a.x : b.x, a.y > b.y ? a.y : b.y); }
+ivec2 _nv_max(ivec2 a, int b) { return ivec2(a.x > b ? a.x : b, a.y > b ? a.y : b); }
+ivec3 _nv_max(ivec3 a, ivec3 b) { return ivec3(a.x > b.x ? a.x : b.x, a.y > b.y ? a.y : b.y, a.z > b.z ? a.z : b.z); }
+ivec3 _nv_max(ivec3 a, int b) { return ivec3(a.x > b ? a.x : b, a.y > b ? a.y : b, a.z > b ? a.z : b); }
+ivec4 _nv_max(ivec4 a, ivec4 b) { return ivec4(a.x > b.x ? a.x : b.x, a.y > b.y ? a.y : b.y, a.z > b.z ? a.z : b.z, a.w > b.w ? a.w : b.w); }
+ivec4 _nv_max(ivec4 a, int b) { return ivec4(a.x > b ? a.x : b, a.y > b ? a.y : b, a.z > b ? a.z : b, a.w > b ? a.w : b); }
+float _nv_max(float a, float b) { return max(a, b); }
+vec2 _nv_max(vec2 a, vec2 b) { return max(a, b); }
+vec2 _nv_max(vec2 a, float b) { return max(a, b); }
+vec3 _nv_max(vec3 a, vec3 b) { return max(a, b); }
+vec3 _nv_max(vec3 a, float b) { return max(a, b); }
+vec4 _nv_max(vec4 a, vec4 b) { return max(a, b); }
+vec4 _nv_max(vec4 a, float b) { return max(a, b); }
+
+int _nv_clamp(int x, int lo, int hi) { return x < lo ? lo : (x > hi ? hi : x); }
+ivec2 _nv_clamp(ivec2 x, ivec2 lo, ivec2 hi) { return _nv_min(_nv_max(x, lo), hi); }
+ivec2 _nv_clamp(ivec2 x, int lo, int hi) { return _nv_min(_nv_max(x, lo), hi); }
+ivec3 _nv_clamp(ivec3 x, ivec3 lo, ivec3 hi) { return _nv_min(_nv_max(x, lo), hi); }
+ivec3 _nv_clamp(ivec3 x, int lo, int hi) { return _nv_min(_nv_max(x, lo), hi); }
+ivec4 _nv_clamp(ivec4 x, ivec4 lo, ivec4 hi) { return _nv_min(_nv_max(x, lo), hi); }
+ivec4 _nv_clamp(ivec4 x, int lo, int hi) { return _nv_min(_nv_max(x, lo), hi); }
+float _nv_clamp(float x, float lo, float hi) { return clamp(x, lo, hi); }
+vec2 _nv_clamp(vec2 x, vec2 lo, vec2 hi) { return clamp(x, lo, hi); }
+vec2 _nv_clamp(vec2 x, float lo, float hi) { return clamp(x, lo, hi); }
+vec3 _nv_clamp(vec3 x, vec3 lo, vec3 hi) { return clamp(x, lo, hi); }
+vec3 _nv_clamp(vec3 x, float lo, float hi) { return clamp(x, lo, hi); }
+vec4 _nv_clamp(vec4 x, vec4 lo, vec4 hi) { return clamp(x, lo, hi); }
+vec4 _nv_clamp(vec4 x, float lo, float hi) { return clamp(x, lo, hi); }
+
+int _nv_abs(int x) { return x < 0 ? -x : x; }
+ivec2 _nv_abs(ivec2 x) { return ivec2(_nv_abs(x.x), _nv_abs(x.y)); }
+ivec3 _nv_abs(ivec3 x) { return ivec3(_nv_abs(x.x), _nv_abs(x.y), _nv_abs(x.z)); }
+ivec4 _nv_abs(ivec4 x) { return ivec4(_nv_abs(x.x), _nv_abs(x.y), _nv_abs(x.z), _nv_abs(x.w)); }
+float _nv_abs(float x) { return abs(x); }
+vec2 _nv_abs(vec2 x) { return abs(x); }
+vec3 _nv_abs(vec3 x) { return abs(x); }
+vec4 _nv_abs(vec4 x) { return abs(x); }
+
+float _nv_mix(float a, float b, float t) { return mix(a, b, t); }
+float _nv_mix(float a, float b, bool t) { return t ? b : a; }
+int _nv_mix(int a, int b, bool t) { return t ? b : a; }
+bool _nv_mix(bool a, bool b, bool t) { return t ? b : a; }
+vec2 _nv_mix(vec2 a, vec2 b, float t) { return mix(a, b, t); }
+vec2 _nv_mix(vec2 a, vec2 b, vec2 t) { return mix(a, b, t); }
+vec2 _nv_mix(vec2 a, vec2 b, bvec2 t) { return vec2(t.x ? b.x : a.x, t.y ? b.y : a.y); }
+vec2 _nv_mix(vec2 a, vec2 b, bool t) { return t ? b : a; }
+ivec2 _nv_mix(ivec2 a, ivec2 b, bvec2 t) { return ivec2(t.x ? b.x : a.x, t.y ? b.y : a.y); }
+ivec2 _nv_mix(ivec2 a, ivec2 b, bool t) { return t ? b : a; }
+vec3 _nv_mix(vec3 a, vec3 b, float t) { return mix(a, b, t); }
+vec3 _nv_mix(vec3 a, vec3 b, vec3 t) { return mix(a, b, t); }
+vec3 _nv_mix(vec3 a, vec3 b, bvec3 t) { return vec3(t.x ? b.x : a.x, t.y ? b.y : a.y, t.z ? b.z : a.z); }
+vec3 _nv_mix(vec3 a, vec3 b, bool t) { return t ? b : a; }
+ivec3 _nv_mix(ivec3 a, ivec3 b, bvec3 t) { return ivec3(t.x ? b.x : a.x, t.y ? b.y : a.y, t.z ? b.z : a.z); }
+ivec3 _nv_mix(ivec3 a, ivec3 b, bool t) { return t ? b : a; }
+vec4 _nv_mix(vec4 a, vec4 b, float t) { return mix(a, b, t); }
+vec4 _nv_mix(vec4 a, vec4 b, vec4 t) { return mix(a, b, t); }
+vec4 _nv_mix(vec4 a, vec4 b, bvec4 t) { return vec4(t.x ? b.x : a.x, t.y ? b.y : a.y, t.z ? b.z : a.z, t.w ? b.w : a.w); }
+vec4 _nv_mix(vec4 a, vec4 b, bool t) { return t ? b : a; }
+ivec4 _nv_mix(ivec4 a, ivec4 b, bvec4 t) { return ivec4(t.x ? b.x : a.x, t.y ? b.y : a.y, t.z ? b.z : a.z, t.w ? b.w : a.w); }
+ivec4 _nv_mix(ivec4 a, ivec4 b, bool t) { return t ? b : a; }
+
+float rand(vec2 co){
+      return fract(sin(dot(co.xy ,vec2(12.9898,78.233))) * 43758.5453);
+    }
+
+    float organicWave(float y, float id) {
+      float freq1 = rand(vec2(id + seedOffset, 5.0)) * 3.0 + 2.0;
+      float amp1  = rand(vec2(id + seedOffset, 6.0)) * 0.04;
+      float freq2 = rand(vec2(id + seedOffset, 7.0)) * 10.0 + 8.0;
+      float amp2  = rand(vec2(id + seedOffset, 8.0)) * 0.02;
+      float drift = sin(acTime * (rand(vec2(id + seedOffset, 1.1)) * 0.3 + 0.1));
+      return sin(y * freq1 + id) * amp1 + sin(y * freq2 + id) * amp2 + drift * 0.02;
+    }
+
+    vec3 createParticle(vec2 uv, float id, float aspect) {
+      float initial_x      = rand(vec2(id + seedOffset, 1.0));
+      float speed          = _nv_mix(0.04, 0.12, rand(vec2(id + seedOffset, 2.0))) * speedScale;
+      float phase          = rand(vec2(id + seedOffset, 3.0)) * 200.0;
+      float size           = _nv_mix(0.6, 1.3, rand(vec2(id + seedOffset, 4.0))) * sizeScale;
+      float tail_dot_freq  = (_nv_mix(150.0, 200.0, rand(vec2(id + seedOffset, 9.0))) * tailFreqScale);
+
+      float y_pos = fract((acTime + phase) * speed);
+      float x_pos = initial_x + organicWave(y_pos, id);
+      vec2 pos = vec2(x_pos, y_pos);
+
+      vec2 uv_aspect = uv; uv_aspect.x *= aspect; pos.x *= aspect;
+
+       
+      vec2 p_head = uv_aspect - pos;
+      float head_dist = length(p_head) - p_head.y * 0.4;
+      float head_size = 0.009 * size;
+      float head = smoothstep(head_size, head_size * 0.3, head_dist);
+
+       
+      float tail = 0.0;
+      if (uv.y < pos.y) {
+        float y_dist_from_head = (pos.y - uv.y);
+        float tail_x_center = (initial_x + organicWave(uv.y, id)) * aspect;
+        float x_dist_from_center = uv_aspect.x - tail_x_center;
+        float dots = smoothstep(0.7, 0.8, sin(y_dist_from_head * -tail_dot_freq));
+        float falloff = exp(-y_dist_from_head * 18.0);
+        float dot_size = 0.005 * falloff * size;
+        tail = smoothstep(dot_size, 0.0, _nv_abs(x_dist_from_center)) * falloff * dots;
+      }
+
+      float intensityLocal = head + tail * 1.5;
+      if (intensityLocal < 0.01) return vec3(0.0);
+
+      vec3 base = pow(intensityLocal, 2.0) * tint.rgb;
+      vec3 glow = pow(intensityLocal, 4.0) * _nv_mix(vec3(1.0, 0.2, 0.1), tint.rgb, 0.5);
+      return (base + glow) * intensity;
+    }
+
+    void main(){
+      vec2 uv = acScreenNorm;
+      float aspect = acScreenSize.x / acScreenSize.y;
+
+       
+      vec3 final_color = vec3(0.0);
+      int count = int(_nv_clamp(float(particleCount), 1.0, 200.0));
+      for(int i=0;i<200;i++){
+        if(i>=count) break;
+        final_color += createParticle(uv, float(i), aspect);
+      }
+
+       
+      vec4 src = texture2DCv(inputImg.texture, uv);
+      vec3 outRGB = _nv_mix(src.rgb, src.rgb + final_color, _nv_clamp(blend, 0.0, 1.0));
+      float a = src.a * alpha;
+      gl_FragColor = vec4(outRGB, 1.0) * a;
+    }
+
+  ]]></shader>
+</effect>

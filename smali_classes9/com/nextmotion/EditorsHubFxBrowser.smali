@@ -79,6 +79,8 @@
 
 .field private scrolling:Z
 
+.field private final thumbs:[Ljava/lang/String;
+
 
 # direct methods
 .method private constructor <init>(Landroid/app/Activity;I[Ljava/lang/String;[Ljava/lang/String;[I)V
@@ -135,7 +137,7 @@
 
     and-int/lit8 v0, v0, 0x1
 
-    if-eqz v0, :cond_3fd
+    if-eqz v0, :cond_401
 
     iget-object v0, p0, Lcom/nextmotion/EditorsHubFxBrowser;->owner:Landroid/app/Activity;
 
@@ -170,6 +172,10 @@
     new-array v2, v1, [Ljava/lang/String;
 
     iput-object v2, p0, Lcom/nextmotion/EditorsHubFxBrowser;->providers:[Ljava/lang/String;
+
+    new-array v2, v1, [Ljava/lang/String;
+
+    iput-object v2, p0, Lcom/nextmotion/EditorsHubFxBrowser;->thumbs:[Ljava/lang/String;
 
     new-array v1, v1, [Z
 
@@ -240,18 +246,18 @@
 
     move v3, v1
 
-    :goto_87
+    :goto_8b
     array-length v1, p3
 
-    if-lt v3, v1, :cond_402
+    if-lt v3, v1, :cond_406
 
     .line 39
     const/4 v1, 0x0
 
-    :goto_8b
+    :goto_8f
     array-length v2, v0
 
-    if-lt v1, v2, :cond_419
+    if-lt v1, v2, :cond_427
 
     .line 40
     new-instance v1, Landroid/app/Dialog;
@@ -262,11 +268,11 @@
 
     iget-boolean v0, v0, Lcom/nextmotion/EditorsHubPalette;->light:Z
 
-    if-eqz v0, :cond_447
+    if-eqz v0, :cond_461
 
     const v0, 0x1030241
 
-    :goto_9b
+    :goto_9f
     invoke-direct {v1, v2, v0}, Landroid/app/Dialog;-><init>(Landroid/content/Context;I)V
 
     iput-object v1, p0, Lcom/nextmotion/EditorsHubFxBrowser;->dialog:Landroid/app/Dialog;
@@ -346,11 +352,11 @@
 
     and-int/lit8 v0, v0, 0x1
 
-    if-nez v0, :cond_44c
+    if-nez v0, :cond_466
 
     const-string v0, "Filters"
 
-    :goto_f1
+    :goto_f5
     const/16 v3, 0x16
 
     const/16 v4, 0x2bc
@@ -455,11 +461,11 @@
 
     and-int/lit8 v0, v0, 0x2
 
-    if-nez v0, :cond_450
+    if-nez v0, :cond_46a
 
     const-string v0, "Choose a look for the selected layer"
 
-    :goto_164
+    :goto_168
     const/16 v2, 0xd
 
     const/16 v3, 0x190
@@ -702,7 +708,7 @@
     invoke-virtual {v1, v2, v3}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
     .line 49
-    const-string v2, "Long press a card to save/remove a favorite. New ports have no demo thumbnail."
+    const-string v2, "Long press a card to save/remove a favorite. Browse 2,400+ effects and presets by category or provider."
 
     const/16 v3, 0xb
 
@@ -768,7 +774,7 @@
 
     const/16 v4, 0x1c
 
-    if-ge v3, v4, :cond_454
+    if-ge v3, v4, :cond_46e
 
     const/4 v3, 0x0
 
@@ -783,8 +789,8 @@
     invoke-virtual {v2, v3}, Landroid/widget/TextView;->setEnabled(Z)V
 
     .line 53
-    :cond_2ac
-    :goto_2ac
+    :cond_2b0
+    :goto_2b0
     new-instance v3, Lcom/nextmotion/EditorsHubFxBrowser$2;
 
     invoke-direct {v3, p0}, Lcom/nextmotion/EditorsHubFxBrowser$2;-><init>(Lcom/nextmotion/EditorsHubFxBrowser;)V
@@ -1110,7 +1116,7 @@
     return-void
 
     .line 34
-    :cond_3fd
+    :cond_401
     const/4 v0, 0x0
 
     new-array v0, v0, [Lcom/nextmotion/EditorsHubNovaEffects$Entry;
@@ -1118,16 +1124,16 @@
     goto/16 :goto_35
 
     .line 38
-    :cond_402
+    :cond_406
     iget v1, p0, Lcom/nextmotion/EditorsHubFxBrowser;->mode:I
 
     invoke-static {v3, v1}, Lcom/nextmotion/FxPack;->sectionTitle(II)Ljava/lang/String;
 
     move-result-object v1
 
-    if-eqz v1, :cond_464
+    if-eqz v1, :cond_47e
 
-    :goto_40a
+    :goto_40e
     iget-object v2, p0, Lcom/nextmotion/EditorsHubFxBrowser;->groups:[Ljava/lang/String;
 
     aput-object v1, v2, v3
@@ -1138,14 +1144,24 @@
 
     aput-object v4, v2, v3
 
+    iget-object v2, p0, Lcom/nextmotion/EditorsHubFxBrowser;->thumbs:[Ljava/lang/String;
+
+    aget-object v4, p4, v3
+
+    invoke-static {v4}, Lcom/nextmotion/EditorsHubFxCatalog;->previewPath(Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v4
+
+    aput-object v4, v2, v3
+
     add-int/lit8 v3, v3, 0x1
 
     move-object v2, v1
 
-    goto/16 :goto_87
+    goto/16 :goto_8b
 
     .line 39
-    :cond_419
+    :cond_427
     array-length v2, p3
 
     add-int/2addr v2, v1
@@ -1178,9 +1194,21 @@
 
     iget-object v4, p0, Lcom/nextmotion/EditorsHubFxBrowser;->presets:[Z
 
-    iget-boolean v3, v3, Lcom/nextmotion/EditorsHubNovaEffects$Entry;->preset:Z
+    iget-boolean v5, v3, Lcom/nextmotion/EditorsHubNovaEffects$Entry;->preset:Z
 
-    aput-boolean v3, v4, v2
+    aput-boolean v5, v4, v2
+
+    iget-object v4, p0, Lcom/nextmotion/EditorsHubFxBrowser;->thumbs:[Ljava/lang/String;
+
+    iget-object v5, v3, Lcom/nextmotion/EditorsHubNovaEffects$Entry;->asset:Ljava/lang/String;
+
+    iget-object v3, v3, Lcom/nextmotion/EditorsHubNovaEffects$Entry;->thumb:Ljava/lang/String;
+
+    invoke-static {v5, v3}, Lcom/nextmotion/EditorsHubFxCatalog;->previewPath(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v3
+
+    aput-object v3, v4, v2
 
     iget-object v3, p0, Lcom/nextmotion/EditorsHubFxBrowser;->colors:[I
 
@@ -1192,33 +1220,33 @@
 
     add-int/lit8 v1, v1, 0x1
 
-    goto/16 :goto_8b
+    goto/16 :goto_8f
 
     .line 40
-    :cond_447
+    :cond_461
     const v0, 0x103022e
 
-    goto/16 :goto_9b
+    goto/16 :goto_9f
 
     .line 43
-    :cond_44c
+    :cond_466
     const-string v0, "Video Effects"
 
-    goto/16 :goto_f1
+    goto/16 :goto_f5
 
     .line 45
-    :cond_450
+    :cond_46a
     const-string v0, "Apply to all layers using an adjustment layer"
 
-    goto/16 :goto_164
+    goto/16 :goto_168
 
     .line 52
-    :cond_454
+    :cond_46e
     invoke-static {v2}, Lcom/nextmotion/EditorsHubMotion;->enabled(Landroid/view/View;)Z
 
     move-result v3
 
-    if-nez v3, :cond_2ac
+    if-nez v3, :cond_2b0
 
     const/4 v3, 0x0
 
@@ -1228,12 +1256,12 @@
 
     invoke-virtual {v2, v3}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    goto/16 :goto_2ac
+    goto/16 :goto_2b0
 
-    :cond_464
+    :cond_47e
     move-object v1, v2
 
-    goto :goto_40a
+    goto :goto_40e
 .end method
 
 .method static synthetic access$0(Lcom/nextmotion/EditorsHubFxBrowser;)Ljava/util/ArrayList;
@@ -1256,7 +1284,17 @@
     return-object v0
 .end method
 
-.method static synthetic access$10(Lcom/nextmotion/EditorsHubFxBrowser;II)Landroid/graphics/drawable/GradientDrawable;
+.method static synthetic access$10(Lcom/nextmotion/EditorsHubFxBrowser;)Lcom/nextmotion/EditorsHubPalette;
+    .registers 2
+
+    .prologue
+    .line 28
+    iget-object v0, p0, Lcom/nextmotion/EditorsHubFxBrowser;->p:Lcom/nextmotion/EditorsHubPalette;
+
+    return-object v0
+.end method
+
+.method static synthetic access$11(Lcom/nextmotion/EditorsHubFxBrowser;II)Landroid/graphics/drawable/GradientDrawable;
     .registers 4
 
     .prologue
@@ -1268,7 +1306,7 @@
     return-object v0
 .end method
 
-.method static synthetic access$11(Lcom/nextmotion/EditorsHubFxBrowser;Ljava/lang/String;III)Landroid/widget/TextView;
+.method static synthetic access$12(Lcom/nextmotion/EditorsHubFxBrowser;Ljava/lang/String;III)Landroid/widget/TextView;
     .registers 6
 
     .prologue
@@ -1280,7 +1318,7 @@
     return-object v0
 .end method
 
-.method static synthetic access$12(Lcom/nextmotion/EditorsHubFxBrowser;)Landroid/app/Dialog;
+.method static synthetic access$13(Lcom/nextmotion/EditorsHubFxBrowser;)Landroid/app/Dialog;
     .registers 2
 
     .prologue
@@ -1290,7 +1328,7 @@
     return-object v0
 .end method
 
-.method static synthetic access$13(Lcom/nextmotion/EditorsHubFxBrowser;)Z
+.method static synthetic access$14(Lcom/nextmotion/EditorsHubFxBrowser;)Z
     .registers 2
 
     .prologue
@@ -1300,7 +1338,7 @@
     return v0
 .end method
 
-.method static synthetic access$14(Lcom/nextmotion/EditorsHubFxBrowser;Z)V
+.method static synthetic access$15(Lcom/nextmotion/EditorsHubFxBrowser;Z)V
     .registers 2
 
     .prologue
@@ -1310,7 +1348,7 @@
     return-void
 .end method
 
-.method static synthetic access$15(Lcom/nextmotion/EditorsHubFxBrowser;)V
+.method static synthetic access$16(Lcom/nextmotion/EditorsHubFxBrowser;)V
     .registers 1
 
     .prologue
@@ -1320,7 +1358,7 @@
     return-void
 .end method
 
-.method static synthetic access$16(Lcom/nextmotion/EditorsHubFxBrowser;Z)V
+.method static synthetic access$17(Lcom/nextmotion/EditorsHubFxBrowser;Z)V
     .registers 2
 
     .prologue
@@ -1330,7 +1368,7 @@
     return-void
 .end method
 
-.method static synthetic access$17(Lcom/nextmotion/EditorsHubFxBrowser;)I
+.method static synthetic access$18(Lcom/nextmotion/EditorsHubFxBrowser;)I
     .registers 2
 
     .prologue
@@ -1340,22 +1378,12 @@
     return v0
 .end method
 
-.method static synthetic access$18(Lcom/nextmotion/EditorsHubFxBrowser;)V
+.method static synthetic access$19(Lcom/nextmotion/EditorsHubFxBrowser;)V
     .registers 1
 
     .prologue
     .line 105
     invoke-direct {p0}, Lcom/nextmotion/EditorsHubFxBrowser;->filter()V
-
-    return-void
-.end method
-
-.method static synthetic access$19(Lcom/nextmotion/EditorsHubFxBrowser;Ljava/lang/String;)V
-    .registers 2
-
-    .prologue
-    .line 30
-    iput-object p1, p0, Lcom/nextmotion/EditorsHubFxBrowser;->query:Ljava/lang/String;
 
     return-void
 .end method
@@ -1370,7 +1398,17 @@
     return-object v0
 .end method
 
-.method static synthetic access$20(Lcom/nextmotion/EditorsHubFxBrowser;)V
+.method static synthetic access$20(Lcom/nextmotion/EditorsHubFxBrowser;Ljava/lang/String;)V
+    .registers 2
+
+    .prologue
+    .line 30
+    iput-object p1, p0, Lcom/nextmotion/EditorsHubFxBrowser;->query:Ljava/lang/String;
+
+    return-void
+.end method
+
+.method static synthetic access$21(Lcom/nextmotion/EditorsHubFxBrowser;)V
     .registers 1
 
     .prologue
@@ -1380,7 +1418,7 @@
     return-void
 .end method
 
-.method static synthetic access$21(Lcom/nextmotion/EditorsHubFxBrowser;)Landroid/widget/GridView;
+.method static synthetic access$22(Lcom/nextmotion/EditorsHubFxBrowser;)Landroid/widget/GridView;
     .registers 2
 
     .prologue
@@ -1390,7 +1428,7 @@
     return-object v0
 .end method
 
-.method static synthetic access$22(Lcom/nextmotion/EditorsHubFxBrowser;Ljava/lang/String;)V
+.method static synthetic access$23(Lcom/nextmotion/EditorsHubFxBrowser;Ljava/lang/String;)V
     .registers 2
 
     .prologue
@@ -1400,7 +1438,7 @@
     return-void
 .end method
 
-.method static synthetic access$23(Lcom/nextmotion/EditorsHubFxBrowser;)V
+.method static synthetic access$24(Lcom/nextmotion/EditorsHubFxBrowser;)V
     .registers 1
 
     .prologue
@@ -1410,7 +1448,7 @@
     return-void
 .end method
 
-.method static synthetic access$24(Lcom/nextmotion/EditorsHubFxBrowser;Ljava/lang/String;)V
+.method static synthetic access$25(Lcom/nextmotion/EditorsHubFxBrowser;Ljava/lang/String;)V
     .registers 2
 
     .prologue
@@ -1420,7 +1458,7 @@
     return-void
 .end method
 
-.method static synthetic access$25(Lcom/nextmotion/EditorsHubFxBrowser;)V
+.method static synthetic access$26(Lcom/nextmotion/EditorsHubFxBrowser;)V
     .registers 1
 
     .prologue
@@ -1460,7 +1498,17 @@
     return-object v0
 .end method
 
-.method static synthetic access$6(Lcom/nextmotion/EditorsHubFxBrowser;)[I
+.method static synthetic access$6(Lcom/nextmotion/EditorsHubFxBrowser;)[Ljava/lang/String;
+    .registers 2
+
+    .prologue
+    .line 27
+    iget-object v0, p0, Lcom/nextmotion/EditorsHubFxBrowser;->thumbs:[Ljava/lang/String;
+
+    return-object v0
+.end method
+
+.method static synthetic access$7(Lcom/nextmotion/EditorsHubFxBrowser;)[I
     .registers 2
 
     .prologue
@@ -1470,7 +1518,7 @@
     return-object v0
 .end method
 
-.method static synthetic access$7(Lcom/nextmotion/EditorsHubFxBrowser;)Landroid/app/Activity;
+.method static synthetic access$8(Lcom/nextmotion/EditorsHubFxBrowser;)Landroid/app/Activity;
     .registers 2
 
     .prologue
@@ -1480,7 +1528,7 @@
     return-object v0
 .end method
 
-.method static synthetic access$8(Lcom/nextmotion/EditorsHubFxBrowser;F)I
+.method static synthetic access$9(Lcom/nextmotion/EditorsHubFxBrowser;F)I
     .registers 3
 
     .prologue
@@ -1490,16 +1538,6 @@
     move-result v0
 
     return v0
-.end method
-
-.method static synthetic access$9(Lcom/nextmotion/EditorsHubFxBrowser;)Lcom/nextmotion/EditorsHubPalette;
-    .registers 2
-
-    .prologue
-    .line 28
-    iget-object v0, p0, Lcom/nextmotion/EditorsHubFxBrowser;->p:Lcom/nextmotion/EditorsHubPalette;
-
-    return-object v0
 .end method
 
 .method private categories()V

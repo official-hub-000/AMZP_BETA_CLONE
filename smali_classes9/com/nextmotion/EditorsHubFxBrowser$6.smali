@@ -124,7 +124,7 @@
     :cond_3e
     iget-object v0, p0, Lcom/nextmotion/EditorsHubFxBrowser$6;->this$0:Lcom/nextmotion/EditorsHubFxBrowser;
 
-    invoke-static {v0}, Lcom/nextmotion/EditorsHubFxBrowser;->access$7(Lcom/nextmotion/EditorsHubFxBrowser;)Landroid/app/Activity;
+    invoke-static {v0}, Lcom/nextmotion/EditorsHubFxBrowser;->access$8(Lcom/nextmotion/EditorsHubFxBrowser;)Landroid/app/Activity;
 
     move-result-object v0
 
@@ -159,7 +159,7 @@
     .line 69
     iget-object v0, p0, Lcom/nextmotion/EditorsHubFxBrowser$6;->this$0:Lcom/nextmotion/EditorsHubFxBrowser;
 
-    invoke-static {v0}, Lcom/nextmotion/EditorsHubFxBrowser;->access$7(Lcom/nextmotion/EditorsHubFxBrowser;)Landroid/app/Activity;
+    invoke-static {v0}, Lcom/nextmotion/EditorsHubFxBrowser;->access$8(Lcom/nextmotion/EditorsHubFxBrowser;)Landroid/app/Activity;
 
     move-result-object v3
 
@@ -176,7 +176,7 @@
 
     iget-object v0, p0, Lcom/nextmotion/EditorsHubFxBrowser$6;->this$0:Lcom/nextmotion/EditorsHubFxBrowser;
 
-    invoke-static {v0}, Lcom/nextmotion/EditorsHubFxBrowser;->access$18(Lcom/nextmotion/EditorsHubFxBrowser;)V
+    invoke-static {v0}, Lcom/nextmotion/EditorsHubFxBrowser;->access$19(Lcom/nextmotion/EditorsHubFxBrowser;)V
 
     const/4 v0, 0x1
 

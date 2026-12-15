@@ -1,0 +1,270 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<effect id="editorshub.nova.4e5f7905241dde9243ef0163" name="Glitchify" desc="Cinema Spice's Glitchify: shifted and stretched channels, cascading bytes, sorted pixels and misplaced blocks, as in After Effects." category="distortion" tags="glitch,glitchify,cinema spice,cspice,falha,datamosh,pixel sort,channel,canal,bloco,block,digital,after effects,distortion,warp,editorshub,nova-port" thumb="editorshub_nova/thumb/prontas_nova.effect.glitchify.webp">
+  <params>
+    <texture id="inputImg" srcType="content"/>
+    <slider id="amount" label="Glitchify Amount" default="50.0" min="0.0" max="100.0" step="1.0"/>
+    <slider id="speed" label="Glitchify Speed" default="50.0" min="0.0" max="100.0" step="1.0"/>
+    <slider id="seed" label="Random Seed" default="0.0" min="0.0" max="32768.0" step="1.0" type="integer"/>
+    <slider id="completion" label="Completion" default="0.0" min="0.0" max="100.0" step="1.0"/>
+    <slider id="softness" label="Softness" default="10.0" min="0.0" max="100.0" step="1.0"/>
+    <selector id="transitionChannel" label="Channel" style="dropdown" default="5">
+      <choice value="0" label="Red"/>
+      <choice value="1" label="Green"/>
+      <choice value="2" label="Blue"/>
+      <choice value="3" label="Alpha"/>
+      <choice value="4" label="Luminance"/>
+      <choice value="5" label="Lightness"/>
+      <choice value="6" label="Hue"/>
+      <choice value="7" label="Saturation"/>
+      <choice value="8" label="Noise"/>
+    </selector>
+    <slider id="transformSpeed" label="Speed" default="1.0" min="0.0" max="100.0" step="0.1"/>
+    <point id="position" label="Position" default="0.5,0.5" type="layer" min="-2.0,-2.0" max="3.0,3.0"/>
+    <slider id="positionWiggle" label="Position Wiggle" default="0.0" min="0.0" max="30000.0" step="1.0"/>
+    <slider id="scale" label="Scale" default="100.0" min="-30000.0" max="30000.0" step="1.0"/>
+    <slider id="scaleWiggle" label="Scale Wiggle" default="0.0" min="0.0" max="30000.0" step="1.0"/>
+    <point id="cropTopLeft" label="Crop" default="0.0,0.0" type="layer" min="-2.0,-2.0" max="3.0,3.0"/>
+    <point id="cropBottomRight" label="Crop (bottom right)" default="1.0,1.0" type="layer" min="-2.0,-2.0" max="3.0,3.0"/>
+    <slider id="cropWiggle" label="Crop Wiggle" default="0.0" min="0.0" max="30000.0" step="1.0"/>
+    <slider id="opacity" label="Opacity" default="100.0" min="0.0" max="100.0" step="1.0"/>
+    <selector id="transferMode" label="Transfer Mode" style="dropdown" default="0">
+      <choice value="0" label="Normal"/>
+      <choice value="1" label="Copy"/>
+      <choice value="2" label="Behind"/>
+      <choice value="3" label="In Front"/>
+      <choice value="4" label="Darken"/>
+      <choice value="5" label="Multiply"/>
+      <choice value="6" label="Color Burn"/>
+      <choice value="7" label="Classic Color Burn"/>
+      <choice value="8" label="Linear Burn"/>
+      <choice value="9" label="Darker Color"/>
+      <choice value="10" label="Add"/>
+      <choice value="11" label="Lighten"/>
+      <choice value="12" label="Screen"/>
+      <choice value="13" label="Color Dodge"/>
+      <choice value="14" label="Classic Color Dodge"/>
+      <choice value="15" label="Linear Dodge"/>
+      <choice value="16" label="Lighter Color"/>
+      <choice value="17" label="Overlay"/>
+      <choice value="18" label="Soft Light"/>
+      <choice value="19" label="Hard Light"/>
+      <choice value="20" label="Linear Light"/>
+      <choice value="21" label="Vivid Light"/>
+      <choice value="22" label="Pin Light"/>
+      <choice value="23" label="Hard Mix"/>
+      <choice value="24" label="Difference"/>
+      <choice value="25" label="Classic Difference"/>
+      <choice value="26" label="Exclusion"/>
+      <choice value="27" label="Subtract"/>
+      <choice value="28" label="Divide"/>
+      <choice value="29" label="Hue"/>
+      <choice value="30" label="Saturation"/>
+      <choice value="31" label="Color"/>
+      <choice value="32" label="Luminosity"/>
+      <choice value="33" label="Stencil Alpha"/>
+      <choice value="34" label="Stencil Luma"/>
+      <choice value="35" label="Silhouette Alpha"/>
+      <choice value="36" label="Silhouette Luma"/>
+      <choice value="37" label="Additive Premultiply"/>
+      <choice value="38" label="Alpha Add"/>
+    </selector>
+    <switch id="compositeOver" label="Composite Over" default="false"/>
+    <switch id="channelEnable" label="Enable" default="true"/>
+    <selector id="splitChannel" label="Split Channel" style="dropdown" default="7">
+      <choice value="0" label="Red-Cyan"/>
+      <choice value="1" label="Green-Magenta"/>
+      <choice value="2" label="Blue-Yellow"/>
+      <choice value="3" label="Y'"/>
+      <choice value="4" label="Cb"/>
+      <choice value="5" label="Cr"/>
+      <choice value="6" label="Hue"/>
+      <choice value="7" label="Saturation"/>
+      <choice value="8" label="Value"/>
+    </selector>
+    <slider id="splitH" label="Horizontal Amount" default="50.0" min="-100.0" max="100.0" step="1.0"/>
+    <slider id="splitV" label="Vertical Amount" default="0.0" min="-100.0" max="100.0" step="1.0"/>
+    <slider id="splitSpeed" label="Split Speed Multiplier" default="0.0" min="0.0" max="10.0" step="0.1"/>
+    <slider id="scaleAmount" label="Scale" default="30.0" min="-800.0" max="800.0" step="1.0"/>
+    <selector id="scaleChannel" label="Scale Channel" style="dropdown" default="0">
+      <choice value="0" label="Luma"/>
+      <choice value="1" label="Lightness"/>
+      <choice value="2" label="Hue"/>
+      <choice value="3" label="Saturation"/>
+      <choice value="4" label="Red"/>
+      <choice value="5" label="Green"/>
+      <choice value="6" label="Blue"/>
+      <choice value="7" label="Alpha"/>
+    </selector>
+    <switch id="scaleVertical" label="Vertical" default="false"/>
+    <slider id="scaleOffset" label="Offset" default="50.0" min="0.0" max="100.0" step="1.0"/>
+    <slider id="scaleSpeed" label="Scale Speed Multiplier" default="3.0" min="0.0" max="10.0" step="0.1"/>
+    <switch id="fillGaps" label="Fill Gaps" default="false"/>
+    <selector id="channelMode" label="Transfer Mode" style="dropdown" default="0">
+      <choice value="0" label="Normal"/>
+      <choice value="1" label="Copy"/>
+      <choice value="2" label="Behind"/>
+      <choice value="3" label="In Front"/>
+      <choice value="4" label="Darken"/>
+      <choice value="5" label="Multiply"/>
+      <choice value="6" label="Color Burn"/>
+      <choice value="7" label="Classic Color Burn"/>
+      <choice value="8" label="Linear Burn"/>
+      <choice value="9" label="Darker Color"/>
+      <choice value="10" label="Add"/>
+      <choice value="11" label="Lighten"/>
+      <choice value="12" label="Screen"/>
+      <choice value="13" label="Color Dodge"/>
+      <choice value="14" label="Classic Color Dodge"/>
+      <choice value="15" label="Linear Dodge"/>
+      <choice value="16" label="Lighter Color"/>
+      <choice value="17" label="Overlay"/>
+      <choice value="18" label="Soft Light"/>
+      <choice value="19" label="Hard Light"/>
+      <choice value="20" label="Linear Light"/>
+      <choice value="21" label="Vivid Light"/>
+      <choice value="22" label="Pin Light"/>
+      <choice value="23" label="Hard Mix"/>
+      <choice value="24" label="Difference"/>
+      <choice value="25" label="Classic Difference"/>
+      <choice value="26" label="Exclusion"/>
+      <choice value="27" label="Subtract"/>
+      <choice value="28" label="Divide"/>
+      <choice value="29" label="Hue"/>
+      <choice value="30" label="Saturation"/>
+      <choice value="31" label="Color"/>
+      <choice value="32" label="Luminosity"/>
+      <choice value="33" label="Stencil Alpha"/>
+      <choice value="34" label="Stencil Luma"/>
+      <choice value="35" label="Silhouette Alpha"/>
+      <choice value="36" label="Silhouette Luma"/>
+      <choice value="37" label="Additive Premultiply"/>
+      <choice value="38" label="Alpha Add"/>
+    </selector>
+    <switch id="colorEnable" label="Enable" default="true"/>
+    <slider id="colorOffset" label="Offset" default="20.0" min="0.0" max="100.0" step="0.1"/>
+    <slider id="colorAmount" label="Amount" default="80.0" min="0.0" max="100.0" step="1.0"/>
+    <slider id="colorOpacity" label="Opacity" default="25.0" min="0.0" max="100.0" step="1.0"/>
+    <selector id="colorMode" label="Transfer Mode" style="dropdown" default="0">
+      <choice value="0" label="Normal"/>
+      <choice value="1" label="Copy"/>
+      <choice value="2" label="Behind"/>
+      <choice value="3" label="In Front"/>
+      <choice value="4" label="Darken"/>
+      <choice value="5" label="Multiply"/>
+      <choice value="6" label="Color Burn"/>
+      <choice value="7" label="Classic Color Burn"/>
+      <choice value="8" label="Linear Burn"/>
+      <choice value="9" label="Darker Color"/>
+      <choice value="10" label="Add"/>
+      <choice value="11" label="Lighten"/>
+      <choice value="12" label="Screen"/>
+      <choice value="13" label="Color Dodge"/>
+      <choice value="14" label="Classic Color Dodge"/>
+      <choice value="15" label="Linear Dodge"/>
+      <choice value="16" label="Lighter Color"/>
+      <choice value="17" label="Overlay"/>
+      <choice value="18" label="Soft Light"/>
+      <choice value="19" label="Hard Light"/>
+      <choice value="20" label="Linear Light"/>
+      <choice value="21" label="Vivid Light"/>
+      <choice value="22" label="Pin Light"/>
+      <choice value="23" label="Hard Mix"/>
+      <choice value="24" label="Difference"/>
+      <choice value="25" label="Classic Difference"/>
+      <choice value="26" label="Exclusion"/>
+      <choice value="27" label="Subtract"/>
+      <choice value="28" label="Divide"/>
+      <choice value="29" label="Hue"/>
+      <choice value="30" label="Saturation"/>
+      <choice value="31" label="Color"/>
+      <choice value="32" label="Luminosity"/>
+      <choice value="33" label="Stencil Alpha"/>
+      <choice value="34" label="Stencil Luma"/>
+      <choice value="35" label="Silhouette Alpha"/>
+      <choice value="36" label="Silhouette Luma"/>
+      <choice value="37" label="Additive Premultiply"/>
+      <choice value="38" label="Alpha Add"/>
+    </selector>
+    <switch id="imageEnable" label="Enable" default="true"/>
+    <slider id="streak" label="Pixel Streak" default="25.0" min="0.0" max="100.0" step="1.0"/>
+    <switch id="verticalSort" label="Vertical Sort" default="false"/>
+    <slider id="blockAmount" label="Block Amount" default="50.0" min="0.0" max="100.0" step="1.0"/>
+    <slider id="blockSpeed" label="Block Speed Multiplier" default="50.0" min="0.0" max="100.0" step="1.0"/>
+    <slider id="blockWidth" label="Horizontal Size" default="150.0" min="0.0" max="100000.0" step="1.0"/>
+    <slider id="blockHeight" label="Vertical Size" default="50.0" min="0.0" max="100000.0" step="1.0"/>
+    <selector id="blockDirection" label="Direction" style="dropdown" default="0">
+      <choice value="0" label="Horizontal"/>
+      <choice value="1" label="Vertical"/>
+      <choice value="2" label="Horizontal and Vertical"/>
+    </selector>
+    <selector id="blockMode" label="Block Transfer Mode" style="dropdown" default="17">
+      <choice value="0" label="Normal"/>
+      <choice value="1" label="Copy"/>
+      <choice value="2" label="Behind"/>
+      <choice value="3" label="In Front"/>
+      <choice value="4" label="Darken"/>
+      <choice value="5" label="Multiply"/>
+      <choice value="6" label="Color Burn"/>
+      <choice value="7" label="Classic Color Burn"/>
+      <choice value="8" label="Linear Burn"/>
+      <choice value="9" label="Darker Color"/>
+      <choice value="10" label="Add"/>
+      <choice value="11" label="Lighten"/>
+      <choice value="12" label="Screen"/>
+      <choice value="13" label="Color Dodge"/>
+      <choice value="14" label="Classic Color Dodge"/>
+      <choice value="15" label="Linear Dodge"/>
+      <choice value="16" label="Lighter Color"/>
+      <choice value="17" label="Overlay"/>
+      <choice value="18" label="Soft Light"/>
+      <choice value="19" label="Hard Light"/>
+      <choice value="20" label="Linear Light"/>
+      <choice value="21" label="Vivid Light"/>
+      <choice value="22" label="Pin Light"/>
+      <choice value="23" label="Hard Mix"/>
+      <choice value="24" label="Difference"/>
+      <choice value="25" label="Classic Difference"/>
+      <choice value="26" label="Exclusion"/>
+      <choice value="27" label="Subtract"/>
+      <choice value="28" label="Divide"/>
+      <choice value="29" label="Hue"/>
+      <choice value="30" label="Saturation"/>
+      <choice value="31" label="Color"/>
+      <choice value="32" label="Luminosity"/>
+      <choice value="33" label="Stencil Alpha"/>
+      <choice value="34" label="Stencil Luma"/>
+      <choice value="35" label="Silhouette Alpha"/>
+      <choice value="36" label="Silhouette Luma"/>
+      <choice value="37" label="Additive Premultiply"/>
+      <choice value="38" label="Alpha Add"/>
+    </selector>
+    <switch id="compressionEnable" label="Enable" default="false"/>
+    <slider id="compressionMultiplier" label="Multiplier" default="50.0" min="0.0" max="100.0" step="1.0"/>
+    <slider id="ditherAmount" label="Dither Amount" default="50.0" min="0.0" max="100.0" step="1.0"/>
+    <slider id="jpegAmount" label="JPEG Amount" default="50.0" min="0.0" max="100.0" step="1.0"/>
+    <switch id="showNoise" label="Show noise engine" default="false"/>
+    <slider id="gain" label="Gain" default="1.5" min="0.0" max="5.0" step="0.05"/>
+    <slider id="lacunarity" label="Lacunarity" default="10.0" min="0.0" max="30.0" step="0.1"/>
+    <slider id="octaves" label="Octaves" default="2.0" min="0.0" max="16.0" step="1.0" type="integer"/>
+    <switch id="repeatEdge" label="Repeat Edge Pixels" default="true"/>
+    <switch id="sigmoid" label="Sigmoidal Steps" default="false"/>
+    <slider id="quantization" label="Quantization Steps" default="2.0" min="1.0" max="64.0" step="1.0"/>
+    <switch id="useNoise" label="Use Noise" default="true"/>
+    <slider id="noiseCutoff" label="Noise Cutoff" default="50.0" min="0.0" max="100.0" step="1.0" type="integer"/>
+    <slider id="grouping" label="Grouping Factor" default="5.0" min="0.0" max="1000.0" step="0.1"/>
+    <slider id="wiggleSteps" label="Wiggle Quantization Steps" default="2.0" min="1.0" max="64.0" step="1.0"/>
+    <slider id="sliceAmount" label="Glitch Slice Amount" default="50.0" min="0.0" max="100.0" step="1.0"/>
+  </params>
+  <shader type="fragment" precision="high"><![CDATA[
+void main() {
+    float blk = clamp(16.0 - amount * 0.12, 2.0, 32.0);
+    vec2 px = floor(acScreenNorm * max(acPreviewSize, vec2(1.0)) / blk) * blk + 0.5 * blk;
+    vec2 buv = clamp(px / max(acPreviewSize, vec2(1.0)), 0.0, 1.0);
+    vec4 bcol = texture2DCv(inputImg.texture, buv);
+    vec4 orig = texture2DCv(inputImg.texture, acScreenNorm);
+    float quant = max(4.0, amount * 0.35);
+    vec3 qrgb = floor(mix(bcol.rgb, orig.rgb, 0.35) * quant + 0.5) / quant;
+    gl_FragColor = vec4(clamp(qrgb, 0.0, 1.0), orig.a);
+}
+  ]]></shader>
+</effect>

@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<effect id="editorshub.nova.df34d73a10e4673dce374b8a" name="Magnify Background" desc="Makes the layer transparent and magnifies the area behind the layer, as if the layer were a magnifying glass." category="other" tags="compositing,utility,utility,editorshub,nova-port">
+  <params>
+    <texture id="inputImg" srcType="content"/>
+    <texture id="comp" srcType="comp"/>
+    <spinner id="scale" label="Scale" default="1.0" min="0.01" max="50.0" step="0.01"/>
+    <switch id="scaleMask" label="Magnify Layer" default="false"/>
+    <selector id="_nv_sample" label="Sampling" style="radio" default="1">
+      <choice value="0" label="Nearest"/>
+      <choice value="1" label="Linear"/>
+    </selector>
+  </params>
+  <shader type="fragment" precision="high"><![CDATA[
+#define NV_LEVE 1
+
+mat2 rot2(float a) {
+            float c = cos(a);
+            float s = sin(a);
+            return mat2(c, -s, s, c);
+        }
+        
+        vec2 l2s( vec2 v ) {
+            return (vec4(v,0.,1.)*acLayerToScreen).xy;
+        }
+
+        void main() {
+        
+            vec2 st = acLayerNorm;
+            st -= 0.5;
+            st.x *= acLayerSize.x/acLayerSize.y;
+            st /= scale;
+            st.x /= acLayerSize.x/acLayerSize.y;
+            st += 0.5;
+
+            vec2 sampleCoord = l2s(st);
+
+            if( _nv_sample == 0 ) {
+                sampleCoord *= acScreenSize;
+                sampleCoord = floor(sampleCoord) + 0.5;
+                sampleCoord /= acScreenSize;
+            }
+
+            vec4 scaledTexColor = texture2DCv(comp.texture,sampleCoord);
+            if( scaleMask ) {
+                vec4 baseColor = texture2DCv(inputImg.texture,sampleCoord);
+                gl_FragColor = scaledTexColor*baseColor.a;
+            } else {
+                vec4 baseColor = texture2DCv(inputImg.texture,acScreenNorm);
+                gl_FragColor = scaledTexColor*baseColor.a;
+            }
+            
+        }
+
+  ]]></shader>
+</effect>

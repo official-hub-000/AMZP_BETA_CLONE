@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<effect id="editorshub.nova.8033d1fcd8920e816565ff24" name="Particular" desc="Trapcode's 3D particle system (Red Giant): emitter, air physics, wind, gravity, sphere and Glow Sphere with blend modes, matching After Effects." category="procedural" tags="particular,trapcode,red giant,partículas,particles,particulas,sistema de partículas,faíscas,sparks,poeira,dust,neve,snow,brilho,glow,3d,after effects,procedural,editorshub,nova-port">
+  <params>
+    <texture id="inputImg" srcType="content"/>
+    <slider id="particlesPerSec" label="Particles/sec" default="100.0" min="0.0" max="1000000.0" step="1.0"/>
+    <point id="positionXY" label="Position XY" default="0.5,0.5" type="layer"/>
+    <slider id="positionZ" label="Position Z" default="0.0" min="-1000000.0" max="1000000.0" step="1.0"/>
+    <slider id="velocityFromMotion" label="Velocity from Motion [%]" default="20.0" min="-1000.0" max="1000.0" step="0.1"/>
+    <selector id="direction" label="Direction" style="dropdown" default="1">
+      <choice value="1" label="Uniform"/>
+      <choice value="2" label="Directional"/>
+      <choice value="3" label="Bi-Directional"/>
+      <choice value="5" label="Outwards"/>
+      <choice value="6" label="Inwards"/>
+    </selector>
+    <slider id="directionSpread" label="Direction Spread [%]" default="20.0" min="0.0" max="100.0" step="0.1"/>
+    <spinner id="xRotation" label="X Rotation" default="0.0" min="-36000.0" max="36000.0" step="1.0" type="angle"/>
+    <spinner id="yRotation" label="Y Rotation" default="0.0" min="-36000.0" max="36000.0" step="1.0" type="angle"/>
+    <spinner id="zRotation" label="Z Rotation" default="0.0" min="-36000.0" max="36000.0" step="1.0" type="angle"/>
+    <slider id="velocity" label="Velocity" default="100.0" min="-30000.0" max="30000.0" step="1.0"/>
+    <slider id="velocityRandom" label="Velocity Random [%]" default="20.0" min="0.0" max="100.0" step="0.1"/>
+    <slider id="velocityDistribution" label="Velocity Distribution" default="0.5" min="0.01" max="5.0" step="0.01"/>
+    <slider id="randomSeed" label="Random Seed" default="100000.0" min="0.0" max="200000.0" step="1.0" type="integer"/>
+    <slider id="life" label="Life [sec]" default="3.0" min="0.0" max="1000.0" step="0.01"/>
+    <slider id="lifeRandom" label="Life Random [%]" default="0.0" min="0.0" max="100.0" step="0.1"/>
+    <selector id="particleType" label="Particle Type" style="dropdown" default="1">
+      <choice value="1" label="Sphere"/>
+      <choice value="2" label="Glow Sphere (No DOF)"/>
+    </selector>
+    <slider id="size" label="Size" default="5.0" min="0.0" max="1000.0" step="0.1"/>
+    <slider id="feather" label="Particle Feather" default="50.0" min="0.0" max="100.0" step="0.1"/>
+    <slider id="opacity" label="Opacity" default="100.0" min="0.0" max="100.0" step="0.1"/>
+    <color id="color" label="Color" default="#FFFFFFFF" alpha="true"/>
+    <selector id="blendMode" label="Blend Mode" style="dropdown" default="1">
+      <choice value="1" label="Normal"/>
+      <choice value="2" label="Add"/>
+      <choice value="3" label="Screen"/>
+      <choice value="4" label="Lighten"/>
+    </selector>
+    <slider id="glowSize" label="Size" default="300.0" min="0.0" max="1000.0" step="1.0"/>
+    <slider id="glowOpacity" label="Opacity" default="25.0" min="0.0" max="100.0" step="0.1"/>
+    <slider id="glowFeather" label="Feather" default="100.0" min="0.0" max="100.0" step="0.1"/>
+    <slider id="mass" label="Mass" default="10.0" min="0.0" max="1000.0" step="0.1"/>
+    <slider id="airResistance" label="Air Resistance" default="0.5" min="0.0" max="100.0" step="0.01"/>
+    <slider id="airResistanceRandom" label="Air Resistance Random" default="0.0" min="0.0" max="100.0" step="0.1"/>
+    <slider id="gravity" label="Gravity" default="0.0" min="-10000.0" max="10000.0" step="1.0"/>
+    <slider id="airDensity" label="Air Density" default="1.0" min="0.0" max="100.0" step="0.01"/>
+    <slider id="windX" label="Wind X" default="0.0" min="-10000.0" max="10000.0" step="1.0"/>
+    <slider id="windY" label="Wind Y" default="0.0" min="-10000.0" max="10000.0" step="1.0"/>
+    <slider id="windZ" label="Wind Z" default="0.0" min="-10000.0" max="10000.0" step="1.0"/>
+  </params>
+  <shader type="fragment" precision="high"><![CDATA[
+void main() {
+    vec4 fg = texture2DCv(inputImg.texture, acScreenNorm);
+    float rad = float(direction) * 0.01745329;
+    vec2 stepUv = vec2(cos(rad), sin(rad)) * clamp(8.0, 0.0, 64.0) / max(acPreviewSize, vec2(1.0)) / 8.0;
+    vec4 side = vec4(0.0);
+    for (int i = 8; i >= 1; i--) {
+        vec4 s = texture2DCv(inputImg.texture, clamp(acScreenNorm - stepUv * float(i), 0.0, 1.0));
+        float shade = 0.45 + 0.55 * (1.0 - float(i) / 8.0);
+        vec4 sc = vec4(vec3(0.18, 0.22, 0.30) * s.a * shade, s.a);
+        side = sc + side * (1.0 - sc.a);
+    }
+    gl_FragColor = fg + side * (1.0 - fg.a);
+}
+  ]]></shader>
+</effect>

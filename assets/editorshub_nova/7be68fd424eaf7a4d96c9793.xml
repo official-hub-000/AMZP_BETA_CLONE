@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<effect id="editorshub.nova.7be68fd424eaf7a4d96c9793" name="Oil Painting (Ultra Motion)" desc="Simplified Kuwahara — square brush strokes like oil paint." category="stylize" tags="ultramotion,oil,painting,kuwahara,stylize,drawing,editorshub,nova-port" thumb="editorshub_nova/thumb/prontas_nova.effect.ultramotion.oil_painting.webp">
+  <params>
+    <texture id="inputImg" srcType="content"/>
+    <slider id="radius" label="Radius" default="4.0" min="1.0" max="8.0" step="1.0"/>
+  </params>
+  <shader type="fragment" precision="high"><![CDATA[
+#define NV_LEVE 1
+
+vec4 ehNovaSample(sampler2D s, highp vec2 st) {
+    vec4 c = texture2DCv(s, st);
+    return c.a > 0.00001 ? vec4(c.rgb / c.a, c.a) : vec4(0.0);
+}
+vec4 ehNovaSample(sampler2D s, highp vec3 uvw) {
+    vec3 c = clamp(uvw, 0.0, 1.0) * 15.0;
+    float b0 = floor(c.b);
+    float b1 = min(b0 + 1.0, 15.0);
+    vec2 uv0 = vec2((b0 * 16.0 + c.r + 0.5) / 256.0, (c.g + 0.5) / 16.0);
+    vec2 uv1 = vec2((b1 * 16.0 + c.r + 0.5) / 256.0, (c.g + 0.5) / 16.0);
+    return mix(ehNovaSample(s, uv0), ehNovaSample(s, uv1), c.b - b0);
+}
+
+#define acResolution max(acPreviewSize, vec2(1.0))
+
+#define acTexelSize (1.0 / max(acPreviewSize, vec2(1.0)))
+
+vec4 fragColor;
+
+void ehNovaMain() {
+    vec2 uv = acScreenNorm;
+    vec2 texel = acTexelSize;
+    int r = int(radius);
+    vec3 bestCol = vec3(0.0);
+    float bestVar = 1e9;
+    for (int qx = -1; qx <= 1; qx += 2) {
+        for (int qy = -1; qy <= 1; qy += 2) {
+            vec3 sum = vec3(0.0);
+            vec3 sumSq = vec3(0.0);
+            float count = 0.0;
+            for (int x = 0; x <= 8; x++) {
+                if (x > r) break;
+                for (int y = 0; y <= 8; y++) {
+                    if (y > r) break;
+                    vec2 off = vec2(float(x * qx), float(y * qy)) * texel;
+                    vec3 c = ehNovaSample(inputImg.texture, uv + off).rgb;
+                    sum += c; sumSq += c * c; count += 1.0;
+                }
+            }
+            vec3 mean = sum / count;
+            vec3 var = sumSq / count - mean * mean;
+            float v = var.r + var.g + var.b;
+            if (v < bestVar) { bestVar = v; bestCol = mean; }
+        }
+    }
+    fragColor = vec4(bestCol, ehNovaSample(inputImg.texture, uv).a);
+}
+    
+void main() {
+    
+    fragColor = vec4(0.0);
+    
+    ehNovaMain();
+    vec4 c = fragColor;
+    gl_FragColor = vec4(c.rgb * c.a, c.a);
+}
+
+  ]]></shader>
+</effect>
