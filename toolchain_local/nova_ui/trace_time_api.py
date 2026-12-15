@@ -21,7 +21,7 @@ def collect(apk):
                 if cls.get_name()!='Ljz3;':continue
                 for m in cls.get_methods():
                     desc=m.get_descriptor().replace(' ','')
-                    if not (m.get_access_flags()&1) or desc not in ('()J','(J)V','(J)Z','()V','(Ljava/lang/String;)V'):continue
+                    if not (m.get_access_flags()&1) or (desc not in ('()J','(J)V','(J)Z','()V','(Ljava/lang/String;)V') and m.get_name() not in ('Vi','id','Fb','Eb','dj')):continue
                     code=m.get_code()
                     if not code:continue
                     ins=[i.get_name()+' '+i.get_output() for i in code.get_bc().get_instructions()]
