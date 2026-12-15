@@ -58,3 +58,8 @@ if __name__ == '__main__':
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(json.dumps(result, indent=2) + '\n')
     print('Candidate public DEX methods:', result['count'])
+    # Annotations keep a bounded sample accessible even when artifact storage is
+    # unreachable; they are candidate symbols, never verified operations.
+    focus = re.compile(r'timeline|playback|playhead|seek', re.I)
+    for row in [r for r in result['symbols'] if focus.search(r['class'].rsplit('/', 1)[-1] + ' ' + r['method'])][:30]:
+        print('::notice title=Candidate Nova symbol::' + row['class'] + ' ' + row['method'] + row['descriptor'])
