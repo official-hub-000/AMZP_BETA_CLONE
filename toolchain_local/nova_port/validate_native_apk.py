@@ -174,7 +174,11 @@ def validate(apk, baseline, profile='v176'):
             assert 'Too many textures' not in dex2_oum
             nova_ins=instructions('NovaEffects')
             assert 'glGetIntegerv' in nova_ins
-            assert 'EditorsHubFxCatalog;->previewPath(Ljava/lang/String; Ljava/lang/String;)Ljava/lang/String;' in instructions('FxBrowser')
+            if profile=='v181':
+                assert 'EditorsHubFxCatalog;->previewPath(Ljava/lang/String;)Ljava/lang/String;' in instructions('FxBrowser')
+                assert 'EditorsHubNovaEffects;->entries' not in instructions('FxBrowser')
+            else:
+                assert 'EditorsHubFxCatalog;->previewPath(Ljava/lang/String; Ljava/lang/String;)Ljava/lang/String;' in instructions('FxBrowser')
         if profile in ('v179','v180','v181'):
             assert 'EditorsHubNativeCatalog;->categories' in category_hook
             assert 'EditorsHubNativeCatalog;->install' in init_hook

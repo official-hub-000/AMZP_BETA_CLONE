@@ -1,4 +1,5 @@
 name: Build and publish v181 AE project import beta and Tools cleanup
+# Validator preserves the original-only Tools preview contract.
 
 on:
   push:
