@@ -37,17 +37,21 @@
 
 # virtual methods
 .method public run()V
-    .registers 4
+    .registers 5
 
     .prologue
     .line 19
     iget-object v0, p0, Lcom/nextmotion/EditorsHubImports$2;->val$owner:Lcom/alightcreative/app/motion/activities/main/MainActivity;
 
-    const-string v1, "xml"
+    new-instance v1, Landroid/content/Intent;
 
-    const/4 v2, 0x0
+    iget-object v2, p0, Lcom/nextmotion/EditorsHubImports$2;->val$owner:Lcom/alightcreative/app/motion/activities/main/MainActivity;
 
-    invoke-static {v0, v1, v2}, Lcom/nextmotion/EditorsHubFilePicker;->open(Landroid/app/Activity;Ljava/lang/String;Z)V
+    const-class v3, Lcom/nextmotion/EditorsHubAeImport;
+
+    invoke-direct {v1, v2, v3}, Landroid/content/Intent;-><init>(Landroid/content/Context;Ljava/lang/Class;)V
+
+    invoke-virtual {v0, v1}, Lcom/alightcreative/app/motion/activities/main/MainActivity;->startActivity(Landroid/content/Intent;)V
 
     return-void
 .end method

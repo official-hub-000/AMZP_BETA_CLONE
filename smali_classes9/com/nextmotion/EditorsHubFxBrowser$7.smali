@@ -26,7 +26,7 @@
     .registers 2
 
     .prologue
-    .line 71
+    .line 70
     iput-object p1, p0, Lcom/nextmotion/EditorsHubFxBrowser$7;->this$0:Lcom/nextmotion/EditorsHubFxBrowser;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -40,7 +40,7 @@
     .registers 2
 
     .prologue
-    .line 71
+    .line 70
     return-void
 .end method
 
@@ -48,7 +48,7 @@
     .registers 5
 
     .prologue
-    .line 71
+    .line 70
     return-void
 .end method
 
@@ -56,7 +56,7 @@
     .registers 7
 
     .prologue
-    .line 71
+    .line 70
     iget-object v0, p0, Lcom/nextmotion/EditorsHubFxBrowser$7;->this$0:Lcom/nextmotion/EditorsHubFxBrowser;
 
     invoke-interface {p1}, Ljava/lang/CharSequence;->toString()Ljava/lang/String;

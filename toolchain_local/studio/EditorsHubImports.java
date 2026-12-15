@@ -16,6 +16,7 @@ public final class EditorsHubImports {
     public static void show(final MainActivity owner,final Actions actions){
         final EditorsHubSheet sheet=new EditorsHubSheet(owner,"Import",false);
         entry(owner,sheet,"Photo, audio or video",new Runnable(){public void run(){actions.media();EditorsHubFilePicker.open(owner,"media",false);}});
+        entry(owner,sheet,"After Effects project (.aep / .zip / .rar) · beta",new Runnable(){public void run(){owner.startActivity(new android.content.Intent(owner,EditorsHubAeImport.class));}});
         entry(owner,sheet,"Project XML",new Runnable(){public void run(){EditorsHubFilePicker.open(owner,"xml",false);}});
         entry(owner,sheet,"Multiple projects / ZIP / RAR",new Runnable(){public void run(){EditorsHubFilePicker.open(owner,"archive",false);}});
         entry(owner,sheet,"Project package",new Runnable(){public void run(){EditorsHubFilePicker.open(owner,"project",false);}});

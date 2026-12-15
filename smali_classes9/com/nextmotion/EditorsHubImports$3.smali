@@ -43,7 +43,7 @@
     .line 20
     iget-object v0, p0, Lcom/nextmotion/EditorsHubImports$3;->val$owner:Lcom/alightcreative/app/motion/activities/main/MainActivity;
 
-    const-string v1, "archive"
+    const-string v1, "xml"
 
     const/4 v2, 0x0
 

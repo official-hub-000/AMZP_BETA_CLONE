@@ -26,7 +26,7 @@
     .registers 2
 
     .prologue
-    .line 59
+    .line 58
     iput-object p1, p0, Lcom/nextmotion/EditorsHubFxBrowser$5;->this$0:Lcom/nextmotion/EditorsHubFxBrowser;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -49,7 +49,7 @@
     .end annotation
 
     .prologue
-    .line 60
+    .line 59
     if-ltz p3, :cond_e
 
     iget-object v0, p0, Lcom/nextmotion/EditorsHubFxBrowser$5;->this$0:Lcom/nextmotion/EditorsHubFxBrowser;
@@ -64,12 +64,12 @@
 
     if-lt p3, v0, :cond_f
 
-    .line 64
+    .line 63
     :cond_e
     :goto_e
     return-void
 
-    .line 60
+    .line 59
     :cond_f
     iget-object v0, p0, Lcom/nextmotion/EditorsHubFxBrowser$5;->this$0:Lcom/nextmotion/EditorsHubFxBrowser;
 
@@ -87,7 +87,7 @@
 
     move-result v0
 
-    .line 62
+    .line 61
     iget-object v1, p0, Lcom/nextmotion/EditorsHubFxBrowser$5;->this$0:Lcom/nextmotion/EditorsHubFxBrowser;
 
     invoke-static {v1}, Lcom/nextmotion/EditorsHubFxBrowser;->access$13(Lcom/nextmotion/EditorsHubFxBrowser;)Landroid/app/Dialog;
@@ -96,7 +96,7 @@
 
     invoke-virtual {v1}, Landroid/app/Dialog;->dismiss()V
 
-    .line 63
+    .line 62
     iget-object v1, p0, Lcom/nextmotion/EditorsHubFxBrowser$5;->this$0:Lcom/nextmotion/EditorsHubFxBrowser;
 
     invoke-static {v1}, Lcom/nextmotion/EditorsHubFxBrowser;->access$18(Lcom/nextmotion/EditorsHubFxBrowser;)I

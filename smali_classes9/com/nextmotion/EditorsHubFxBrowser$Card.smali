@@ -39,7 +39,7 @@
 
     const/4 v4, -0x1
 
-    .line 115
+    .line 114
     iput-object p1, p0, Lcom/nextmotion/EditorsHubFxBrowser$Card;->this$0:Lcom/nextmotion/EditorsHubFxBrowser;
 
     invoke-static {p1}, Lcom/nextmotion/EditorsHubFxBrowser;->access$8(Lcom/nextmotion/EditorsHubFxBrowser;)Landroid/app/Activity;
@@ -96,7 +96,7 @@
 
     invoke-virtual {p0, v0}, Lcom/nextmotion/EditorsHubFxBrowser$Card;->setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 116
+    .line 115
     new-instance v0, Lcom/nextmotion/EditorsHubAssetPreview;
 
     invoke-static {p1}, Lcom/nextmotion/EditorsHubFxBrowser;->access$8(Lcom/nextmotion/EditorsHubFxBrowser;)Landroid/app/Activity;
@@ -141,7 +141,7 @@
 
     invoke-virtual {p0, v0, v1}, Lcom/nextmotion/EditorsHubFxBrowser$Card;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 117
+    .line 116
     const-string v0, ""
 
     const/16 v1, 0xd
@@ -206,7 +206,7 @@
 
     invoke-virtual {p0, v0, v1}, Lcom/nextmotion/EditorsHubFxBrowser$Card;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 118
+    .line 117
     const-string v0, ""
 
     const/16 v1, 0xa
@@ -251,6 +251,6 @@
 
     invoke-virtual {p0, v0, v1}, Lcom/nextmotion/EditorsHubFxBrowser$Card;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 119
+    .line 118
     return-void
 .end method

@@ -1,0 +1,46 @@
+# AEP project import tooling and beta app integration
+
+The app now has a **partial beta** import path in `EditorsHubAeImport.java`,
+`EditorsHubAeProjectReader.java` and `EditorsHubAeScene.java` under
+`toolchain_local/studio/`. See `docs/editorshub-v181-build.md` for exact scope,
+limits and unsupported constructs. These workstation tools remain useful for
+source-format comparison; they do not themselves save projects into the app.
+
+## Components
+
+- `audit_project.py`: optional Python source inventory; `.aep` / `.zip` only.
+- `../studio/EditorsHubAeProjectReader.java`: dependency-free Java 7
+  decoder for binary RIFX/Egg! composition/item/layer **descriptors**. Uses no
+  Python, Aurea engine, Android SDK runtime API, or network calls. Preserves
+  source IDs, dimensions, rate, duration, raw timing, stretch and basic flags.
+- `test_reader.sh`: compiles/tests that Java decoder using the repo's existing
+  local ECJ and Android boot classes. Requires the development `jdk4py` package.
+- `compare_readers.py`: optional comparison against `py-aep` for local private
+  `.aep` / `.zip` inputs. Requires `jdk4py` and `requirements-audit.txt`.
+
+```sh
+PATH="$PWD/.venv/bin:$PATH" sh toolchain_local/ae_import/test_reader.sh
+.venv/bin/python -m unittest discover -s toolchain_local/ae_import -p 'test_*.py'
+.venv/bin/python toolchain_local/ae_import/compare_readers.py \
+  'google_drive/Light Camera Action Pjfs.zip'
+```
+
+The Java model distinguishes `rawSourceInSeconds` / `rawSourceOutSeconds` from
+composition timing. In particular, AE time-remapped precomps in the real sample
+store trim values that differ substantially from the visible layer span.
+Using those raw values as AM timeline bounds would produce a wrong timeline.
+No normalization is guessed here. Empty explicit layer names must eventually
+be resolved through their source item, not replaced by arbitrary placeholders.
+
+The decoder bounds the complete input to 32 MiB, depth to 64 and chunk count
+to 100,000, checks unsigned sizes against parent bounds, handles opaque
+`LIST:btdk`, follows nested `LIST:Sfdr` folders and ignores trailing XMP rather
+than interpreting it as chunk data or XML. It does not extract archive paths,
+open media URLs, execute expressions, or load native code. Unknown leaf chunks
+are skipped within their declared lengths. Unknown item types are rejected.
+It is a limited parser, not a promise to read every AE release or malformed
+file safely enough for an exposed parsing service.
+
+**Still unsupported:** exact interpolation, time-remap conversion, effect/mask/matte mapping, text/shape contents, expressions, 3D and audio mixing. Native handoff/runtime behavior remains untested on a device. The private sample and generated reports stay outside source
+control. The optional upstream dependency is MIT licensed; see
+`THIRD_PARTY_NOTICES.md`.

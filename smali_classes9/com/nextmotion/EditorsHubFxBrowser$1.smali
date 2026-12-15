@@ -26,7 +26,7 @@
     .registers 2
 
     .prologue
-    .line 44
+    .line 43
     iput-object p1, p0, Lcom/nextmotion/EditorsHubFxBrowser$1;->this$0:Lcom/nextmotion/EditorsHubFxBrowser;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -40,7 +40,7 @@
     .registers 3
 
     .prologue
-    .line 44
+    .line 43
     iget-object v0, p0, Lcom/nextmotion/EditorsHubFxBrowser$1;->this$0:Lcom/nextmotion/EditorsHubFxBrowser;
 
     invoke-static {v0}, Lcom/nextmotion/EditorsHubFxBrowser;->access$13(Lcom/nextmotion/EditorsHubFxBrowser;)Landroid/app/Dialog;
