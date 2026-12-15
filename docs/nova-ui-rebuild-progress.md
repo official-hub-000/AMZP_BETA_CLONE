@@ -93,3 +93,43 @@ bound to these operations yet.
 The test APK still displays the rejected native Nova editor and generic project
 setup form. It is only for baseline/screenshots, **not** a test of the requested
 editor replacement. The build changes neither Nova engine bytecode nor AMZP.
+
+## Experimental timeline test 2
+
+[CI 49589335407](https://github.com/official-hub-000/AMZP_BETA_CLONE/actions/runs/49589335407)
+compiled and validated the separate test-only `EditorActivity`, then uploaded
+[EditorsHub-Nova-EDITOR-TEST2-APK](https://github.com/official-hub-000/AMZP_BETA_CLONE/actions/runs/49589335407/artifacts/16903661990).
+The artifact is a ZIP containing the APK, SHA-256 checksum and validation JSON.
+It is not a published release. The test APK uses the standalone Nova package,
+label `EditorsHub Nova TEST`, version `0.1128.0-eh-editor-test2` / code 1154,
+and the existing standalone signer. Back up projects before updating. A later
+return to an older version is blocked by Android's downgrade protection and an
+uninstall would delete private data. AMZP is separate; do not uninstall it.
+
+From Home → recent projects → **Open experimental timeline** opens the Nova
+project and, after the project object changes and its name matches, shows a
+separate experimental activity. Back / **Nova editor** returns to the original
+editor. If handoff times out or the process was killed, the original editor is
+retained; it does not use a full-screen overlay on Nova.
+
+The screen reads Nova's project name, layer names, IDs, start/end times and
+current playhead. The slider calls `fd(long)` (static call-site evidence: clamp,
+frame snap and `Qh`); selecting a layer calls `Fj(String)` (same state read by
+`Fb()` and `Eb()` resolves this to a project layer); undo/redo call `Zk`/`bh`
+and use `O8`/`N8` for availability. These exact signatures and key call-site
+anchors are checked against the real pinned DEX by CI. They are **wired but not
+verified on Android**. Please use a disposable test project and check that the
+screen opens, selections/time survive the return to Nova, and undo/redo behave
+as expected. The project-name/object readiness guard may time out rather than
+opening the experimental screen; report that as a bug.
+
+Preview rendering, playback, timeline clip geometry/gestures and project
+settings, add-media and export controls are not implemented on this screen;
+use the explicitly labelled original editor for those operations. The rejected
+new-project dialog, full Tools catalogue and Settings remain unfinished. The
+static analysis found that `Vi(boolean)` affects an unrelated state field and
+is **not** assumed to be playback; playback still needs mapping. This is not a
+complete EditorsHub UI replacement. CI passed unit/source guards, Java compile,
+DEX call-site checks, signing and original Nova engine/resource preservation;
+no on-device startup, interactions, save/reopen, preview, rendering or export
+was tested.
