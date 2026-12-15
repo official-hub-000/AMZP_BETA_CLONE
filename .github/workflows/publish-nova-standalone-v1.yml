@@ -21,7 +21,7 @@ jobs:
     env:
       LANG: C.UTF-8
       LC_ALL: C.UTF-8
-      TOOLS: ${{ runner.temp }}/nova-tools
+      TOOLS: .local/nova-standalone/tools
       DONOR: .local/nova-standalone/source
     steps:
       - name: Check out current build branch
