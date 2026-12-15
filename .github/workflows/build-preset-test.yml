@@ -1,4 +1,4 @@
-name: Build v180 import menu update
+name: Build v180 import compatibility WIP
 on:
   push:
     branches: [arena/6f1dc3c0-amzp-beta-clone]
@@ -11,7 +11,11 @@ on:
       - 'smali_classes9/com/nextmotion/EditorsHubNodeJson*.smali'
       - 'toolchain_local/studio/EditorsHubNode*.java'
       - 'toolchain_local/studio/EditorsHubAeJsonTint.java'
-      - 'smali_classes9/com/nextmotion/EditorsHubAeJsonTint.smali'
+      - 'smali_classes9/com/nextmotion/EditorsHubAe*.smali'
+      - 'smali_classes9/com/nextmotion/EditorsHubProviderMethods.smali'
+      - 'toolchain_local/studio/EditorsHubAe*.java'
+      - 'AndroidManifest.xml'
+      - 'res/xml/file_paths.xml'
       - 'toolchain_local/studio/EditorsHubPreset*.java'
   workflow_dispatch:
 permissions:
@@ -45,7 +49,7 @@ jobs:
           gh release download editorshub-v180-restore-amzp-tools --pattern AMZP_3dlabs_v180.apk --dir .local/ci-baseline
           echo '18f595ef0fec7bceb2474d587f7e412604b64592a6d52b5f405b507e27778dc5  .local/ci-baseline/AMZP_3dlabs_v180.apk' | sha256sum -c
       - name: Build and sign
-        run: sh toolchain_local/build_signed.sh v180-ae-linear-tint
+        run: sh toolchain_local/build_signed.sh v180-import-wip
       - name: Verify package and compiled menu
         run: |
           python - <<'PY'
@@ -55,7 +59,7 @@ jobs:
           import jdk4py, subprocess, pathlib, xml.etree.ElementTree as ET
           from androguard.core.axml import AXMLPrinter
           logger.remove()
-          apk='deliverables/AMZP_3dlabs_v180-ae-linear-tint.apk'
+          apk='deliverables/AMZP_3dlabs_v180-import-wip.apk'
           baseline='.local/ci-baseline/AMZP_3dlabs_v180.apk'
           java=str(pathlib.Path(jdk4py.JAVA_HOME)/'bin/java')
           cert=subprocess.check_output([java,'-jar','toolchain_local/apksigner.jar','verify','--verbose','--print-certs',apk],text=True)
@@ -98,10 +102,10 @@ jobs:
               assert dex.get_class('Lcom/nextmotion/EditorsHubAeScene;')
           print('v180 payload, manifest, signer and compiled import menu verified')
           PY
-          (cd deliverables && sha256sum AMZP_3dlabs_v180-ae-linear-tint.apk > SHA256SUMS.txt)
+          (cd deliverables && sha256sum AMZP_3dlabs_v180-import-wip.apk > SHA256SUMS.txt)
       - uses: actions/upload-artifact@v4
         with:
-          name: EditorsHub-v180-ae-linear-tint
+          name: EditorsHub-v180-import-wip
           path: deliverables/
           if-no-files-found: error
           retention-days: 30
