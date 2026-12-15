@@ -27,7 +27,7 @@
     .registers 1
 
     .prologue
-    .line 90
+    .line 94
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
     return-void

@@ -106,38 +106,38 @@
     .registers 22
 
     .prologue
-    .line 81
+    .line 85
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    .line 73
+    .line 77
     new-instance v2, Ljava/util/LinkedHashMap;
 
     invoke-direct {v2}, Ljava/util/LinkedHashMap;-><init>()V
 
     iput-object v2, p0, Lcom/nextmotion/EditorsHubAeProjectReader$Layer;->transforms:Ljava/util/Map;
 
-    .line 74
+    .line 78
     new-instance v2, Ljava/util/ArrayList;
 
     invoke-direct {v2}, Ljava/util/ArrayList;-><init>()V
 
     iput-object v2, p0, Lcom/nextmotion/EditorsHubAeProjectReader$Layer;->warnings:Ljava/util/List;
 
-    .line 78
+    .line 82
     new-instance v2, Ljava/util/ArrayList;
 
     invoke-direct {v2}, Ljava/util/ArrayList;-><init>()V
 
     iput-object v2, p0, Lcom/nextmotion/EditorsHubAeProjectReader$Layer;->properties:Ljava/util/List;
 
-    .line 79
+    .line 83
     new-instance v2, Ljava/util/ArrayList;
 
     invoke-direct {v2}, Ljava/util/ArrayList;-><init>()V
 
     iput-object v2, p0, Lcom/nextmotion/EditorsHubAeProjectReader$Layer;->effects:Ljava/util/List;
 
-    .line 84
+    .line 88
     iput-wide p1, p0, Lcom/nextmotion/EditorsHubAeProjectReader$Layer;->id:J
 
     iput-wide p3, p0, Lcom/nextmotion/EditorsHubAeProjectReader$Layer;->sourceId:J
@@ -148,7 +148,7 @@
 
     iput p8, p0, Lcom/nextmotion/EditorsHubAeProjectReader$Layer;->type:I
 
-    .line 85
+    .line 89
     iput-wide p9, p0, Lcom/nextmotion/EditorsHubAeProjectReader$Layer;->startSeconds:D
 
     iput-wide p11, p0, Lcom/nextmotion/EditorsHubAeProjectReader$Layer;->rawSourceInSeconds:D
@@ -157,7 +157,7 @@
 
     iput-wide v0, p0, Lcom/nextmotion/EditorsHubAeProjectReader$Layer;->rawSourceOutSeconds:D
 
-    .line 86
+    .line 90
     move-wide/from16 v0, p15
 
     iput-wide v0, p0, Lcom/nextmotion/EditorsHubAeProjectReader$Layer;->stretchPercent:D
@@ -180,7 +180,7 @@
     :goto_41
     iput-boolean v2, p0, Lcom/nextmotion/EditorsHubAeProjectReader$Layer;->audioEnabled:Z
 
-    .line 87
+    .line 91
     and-int/lit8 v2, p17, 0x4
 
     if-eqz v2, :cond_56
@@ -199,10 +199,10 @@
     :goto_4f
     iput-boolean v2, p0, Lcom/nextmotion/EditorsHubAeProjectReader$Layer;->adjustment:Z
 
-    .line 88
+    .line 92
     return-void
 
-    .line 86
+    .line 90
     :cond_52
     const/4 v2, 0x0
 
@@ -213,7 +213,7 @@
 
     goto :goto_41
 
-    .line 87
+    .line 91
     :cond_56
     const/4 v2, 0x0
 
@@ -226,10 +226,10 @@
 .end method
 
 .method synthetic constructor <init>(JJJLjava/lang/String;IDDDDIILcom/nextmotion/EditorsHubAeProjectReader$Layer;)V
-    .registers 21
+    .registers 20
 
     .prologue
-    .line 81
+    .line 85
     invoke-direct/range {p0 .. p18}, Lcom/nextmotion/EditorsHubAeProjectReader$Layer;-><init>(JJJLjava/lang/String;IDDDDII)V
 
     return-void

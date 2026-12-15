@@ -60,7 +60,7 @@
 
     .prologue
     .line 219
-    new-instance v1, Ljava/io/FileInputStream;
+    iget-object v1, p0, Lcom/nextmotion/EditorsHubAeImport$10;->this$0:Lcom/nextmotion/EditorsHubAeImport;
 
     iget-object v0, p0, Lcom/nextmotion/EditorsHubAeImport$10;->this$0:Lcom/nextmotion/EditorsHubAeImport;
 
@@ -76,20 +76,11 @@
 
     check-cast v0, Ljava/io/File;
 
-    invoke-direct {v1, v0}, Ljava/io/FileInputStream;-><init>(Ljava/io/File;)V
+    invoke-static {v0}, Lcom/nextmotion/EditorsHubAeProjectReader;->read(Ljava/io/File;)Lcom/nextmotion/EditorsHubAeProjectReader$Project;
 
-    :try_start_13
-    iget-object v0, p0, Lcom/nextmotion/EditorsHubAeImport$10;->this$0:Lcom/nextmotion/EditorsHubAeImport;
+    move-result-object v0
 
-    invoke-static {v1}, Lcom/nextmotion/EditorsHubAeProjectReader;->read(Ljava/io/InputStream;)Lcom/nextmotion/EditorsHubAeProjectReader$Project;
-
-    move-result-object v2
-
-    invoke-static {v0, v2}, Lcom/nextmotion/EditorsHubAeImport;->access$17(Lcom/nextmotion/EditorsHubAeImport;Lcom/nextmotion/EditorsHubAeProjectReader$Project;)V
-    :try_end_1c
-    .catchall {:try_start_13 .. :try_end_1c} :catchall_2a
-
-    invoke-virtual {v1}, Ljava/io/InputStream;->close()V
+    invoke-static {v1, v0}, Lcom/nextmotion/EditorsHubAeImport;->access$17(Lcom/nextmotion/EditorsHubAeImport;Lcom/nextmotion/EditorsHubAeProjectReader$Project;)V
 
     .line 220
     iget-object v0, p0, Lcom/nextmotion/EditorsHubAeImport$10;->this$0:Lcom/nextmotion/EditorsHubAeImport;
@@ -102,12 +93,4 @@
 
     .line 221
     return-void
-
-    .line 219
-    :catchall_2a
-    move-exception v0
-
-    invoke-virtual {v1}, Ljava/io/InputStream;->close()V
-
-    throw v0
 .end method

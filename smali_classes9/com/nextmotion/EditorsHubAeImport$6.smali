@@ -55,7 +55,7 @@
 
 # virtual methods
 .method public execute()V
-    .registers 9
+    .registers 8
     .annotation system Ldalvik/annotation/Throws;
         value = {
             Ljava/lang/Exception;
@@ -212,9 +212,9 @@
 
     iget-object v4, p0, Lcom/nextmotion/EditorsHubAeImport$6;->this$0:Lcom/nextmotion/EditorsHubAeImport;
 
-    const-wide/32 v6, 0x8000000
+    const-wide/32 v5, 0x8000000
 
-    invoke-static {v4, v0, v3, v6, v7}, Lcom/nextmotion/EditorsHubAeImport;->access$5(Lcom/nextmotion/EditorsHubAeImport;Landroid/net/Uri;Ljava/io/File;J)V
+    invoke-static {v4, v0, v3, v5, v6}, Lcom/nextmotion/EditorsHubAeImport;->access$5(Lcom/nextmotion/EditorsHubAeImport;Landroid/net/Uri;Ljava/io/File;J)V
 
     iget-object v0, p0, Lcom/nextmotion/EditorsHubAeImport$6;->this$0:Lcom/nextmotion/EditorsHubAeImport;
 

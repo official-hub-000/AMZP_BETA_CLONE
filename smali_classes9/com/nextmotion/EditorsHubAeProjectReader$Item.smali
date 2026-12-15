@@ -41,20 +41,20 @@
     .registers 6
 
     .prologue
-    .line 55
+    .line 59
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    .line 50
+    .line 54
     const-string v0, ""
 
     iput-object v0, p0, Lcom/nextmotion/EditorsHubAeProjectReader$Item;->fileName:Ljava/lang/String;
 
-    .line 54
+    .line 58
     const/high16 v0, -0x1000000
 
     iput v0, p0, Lcom/nextmotion/EditorsHubAeProjectReader$Item;->color:I
 
-    .line 55
+    .line 59
     iput-wide p1, p0, Lcom/nextmotion/EditorsHubAeProjectReader$Item;->id:J
 
     iput p3, p0, Lcom/nextmotion/EditorsHubAeProjectReader$Item;->type:I
@@ -65,20 +65,20 @@
 .end method
 
 .method synthetic constructor <init>(JILjava/lang/String;Lcom/nextmotion/EditorsHubAeProjectReader$Item;)V
-    .registers 7
+    .registers 6
 
     .prologue
-    .line 55
+    .line 59
     invoke-direct {p0, p1, p2, p3, p4}, Lcom/nextmotion/EditorsHubAeProjectReader$Item;-><init>(JILjava/lang/String;)V
 
     return-void
 .end method
 
 .method synthetic constructor <init>(JILjava/lang/String;Lcom/nextmotion/EditorsHubAeProjectReader$Item;Lcom/nextmotion/EditorsHubAeProjectReader$Item;)V
-    .registers 8
+    .registers 7
 
     .prologue
-    .line 55
+    .line 59
     invoke-direct {p0, p1, p2, p3, p4}, Lcom/nextmotion/EditorsHubAeProjectReader$Item;-><init>(JILjava/lang/String;)V
 
     return-void

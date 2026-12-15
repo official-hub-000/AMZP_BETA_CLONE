@@ -38,22 +38,22 @@
     .registers 2
 
     .prologue
-    .line 97
+    .line 101
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    .line 99
+    .line 103
     const/4 v0, 0x1
 
     iput-boolean v0, p0, Lcom/nextmotion/EditorsHubAeProjectReader$Node;->enabled:Z
 
-    .line 101
+    .line 105
     new-instance v0, Ljava/util/ArrayList;
 
     invoke-direct {v0}, Ljava/util/ArrayList;-><init>()V
 
     iput-object v0, p0, Lcom/nextmotion/EditorsHubAeProjectReader$Node;->children:Ljava/util/List;
 
-    .line 97
+    .line 101
     return-void
 .end method
 
@@ -63,7 +63,7 @@
     .registers 5
 
     .prologue
-    .line 103
+    .line 107
     iget-object v0, p0, Lcom/nextmotion/EditorsHubAeProjectReader$Node;->children:Ljava/util/List;
 
     invoke-interface {v0}, Ljava/util/List;->iterator()Ljava/util/Iterator;
@@ -77,13 +77,13 @@
 
     if-nez v0, :cond_e
 
-    .line 104
+    .line 108
     const/4 v0, 0x0
 
     :goto_d
     return-object v0
 
-    .line 103
+    .line 107
     :cond_e
     invoke-interface {v1}, Ljava/util/Iterator;->next()Ljava/lang/Object;
 

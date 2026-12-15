@@ -421,7 +421,7 @@
 .end method
 
 .method static synthetic access$5(Lcom/nextmotion/EditorsHubAeImport;Landroid/net/Uri;Ljava/io/File;J)V
-    .registers 6
+    .registers 5
     .annotation system Ldalvik/annotation/Throws;
         value = {
             Ljava/lang/Exception;
@@ -807,7 +807,7 @@
 .end method
 
 .method private copy(Ljava/io/InputStream;Ljava/io/File;J)V
-    .registers 16
+    .registers 14
     .annotation system Ldalvik/annotation/Throws;
         value = {
             Ljava/lang/Exception;
@@ -854,28 +854,28 @@
     if-eqz v4, :cond_c
 
     .line 139
-    int-to-long v6, v4
+    int-to-long v5, v4
 
-    add-long/2addr v0, v6
+    add-long/2addr v0, v5
 
     :try_start_20
-    iget-wide v6, p0, Lcom/nextmotion/EditorsHubAeImport;->extracted:J
+    iget-wide v5, p0, Lcom/nextmotion/EditorsHubAeImport;->extracted:J
 
-    int-to-long v8, v4
+    int-to-long v7, v4
 
-    add-long/2addr v6, v8
+    add-long/2addr v5, v7
 
-    iput-wide v6, p0, Lcom/nextmotion/EditorsHubAeImport;->extracted:J
+    iput-wide v5, p0, Lcom/nextmotion/EditorsHubAeImport;->extracted:J
 
     cmp-long v5, v0, p3
 
     if-gtz v5, :cond_33
 
-    iget-wide v6, p0, Lcom/nextmotion/EditorsHubAeImport;->extracted:J
+    iget-wide v5, p0, Lcom/nextmotion/EditorsHubAeImport;->extracted:J
 
-    const-wide/32 v8, 0x20000000
+    const-wide/32 v7, 0x20000000
 
-    cmp-long v5, v6, v8
+    cmp-long v5, v5, v7
 
     if-lez v5, :cond_43
 
@@ -913,7 +913,7 @@
 .end method
 
 .method private copyUri(Landroid/net/Uri;Ljava/io/File;J)V
-    .registers 8
+    .registers 7
     .annotation system Ldalvik/annotation/Throws;
         value = {
             Ljava/lang/Exception;
@@ -970,7 +970,7 @@
     .end annotation
 
     .prologue
-    const-wide/32 v0, 0x8000000
+    const-wide/32 v3, 0x8000000
 
     .line 174
     invoke-static {p1}, Lcom/nextmotion/EditorsHubAeImport;->safeEntry(Ljava/lang/String;)V
@@ -984,32 +984,32 @@
 
     .line 175
     :cond_9
-    sget-object v2, Ljava/util/Locale;->US:Ljava/util/Locale;
+    sget-object v0, Ljava/util/Locale;->US:Ljava/util/Locale;
 
-    invoke-virtual {p1, v2}, Ljava/lang/String;->toLowerCase(Ljava/util/Locale;)Ljava/lang/String;
+    invoke-virtual {p1, v0}, Ljava/lang/String;->toLowerCase(Ljava/util/Locale;)Ljava/lang/String;
 
-    move-result-object v2
+    move-result-object v0
 
-    const-string v3, ".aep"
+    const-string v1, ".aep"
 
-    invoke-virtual {v2, v3}, Ljava/lang/String;->endsWith(Ljava/lang/String;)Z
+    invoke-virtual {v0, v1}, Ljava/lang/String;->endsWith(Ljava/lang/String;)Z
 
-    move-result v2
+    move-result v0
 
     .line 176
-    if-nez v2, :cond_1d
+    if-nez v0, :cond_1d
 
     invoke-static {p1}, Lcom/nextmotion/EditorsHubAeImport;->mediaName(Ljava/lang/String;)Z
 
-    move-result v3
+    move-result v1
 
-    if-eqz v3, :cond_8
+    if-eqz v1, :cond_8
 
     .line 177
     :cond_1d
-    cmp-long v3, p3, v0
+    cmp-long v1, p3, v3
 
-    if-lez v3, :cond_29
+    if-lez v1, :cond_29
 
     new-instance v0, Ljava/io/IOException;
 
@@ -1021,17 +1021,17 @@
 
     .line 178
     :cond_29
-    if-eqz v2, :cond_3d
+    if-eqz v0, :cond_3d
 
-    iget-object v3, p0, Lcom/nextmotion/EditorsHubAeImport;->projects:Ljava/util/ArrayList;
+    iget-object v1, p0, Lcom/nextmotion/EditorsHubAeImport;->projects:Ljava/util/ArrayList;
 
-    invoke-virtual {v3}, Ljava/util/ArrayList;->size()I
+    invoke-virtual {v1}, Ljava/util/ArrayList;->size()I
 
-    move-result v3
+    move-result v1
 
-    const/16 v4, 0x10
+    const/16 v2, 0x10
 
-    if-lt v3, v4, :cond_3d
+    if-lt v1, v2, :cond_3d
 
     new-instance v0, Ljava/io/IOException;
 
@@ -1045,21 +1045,19 @@
     :cond_3d
     invoke-direct {p0, p1}, Lcom/nextmotion/EditorsHubAeImport;->newFile(Ljava/lang/String;)Ljava/io/File;
 
-    move-result-object v3
+    move-result-object v1
 
-    if-eqz v2, :cond_46
+    if-eqz v0, :cond_43
 
-    const-wide/32 v0, 0x2000000
-
-    :cond_46
-    invoke-direct {p0, p5, v3, v0, v1}, Lcom/nextmotion/EditorsHubAeImport;->copy(Ljava/io/InputStream;Ljava/io/File;J)V
+    :cond_43
+    invoke-direct {p0, p5, v1, v3, v4}, Lcom/nextmotion/EditorsHubAeImport;->copy(Ljava/io/InputStream;Ljava/io/File;J)V
 
     .line 180
-    if-eqz v2, :cond_5a
+    if-eqz v0, :cond_57
 
     iget-object v0, p0, Lcom/nextmotion/EditorsHubAeImport;->projects:Ljava/util/ArrayList;
 
-    invoke-virtual {v0, v3}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
+    invoke-virtual {v0, v1}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
 
     iget-object v0, p0, Lcom/nextmotion/EditorsHubAeImport;->projectNames:Ljava/util/ArrayList;
 
@@ -1071,10 +1069,10 @@
 
     goto :goto_8
 
-    :cond_5a
+    :cond_57
     const/4 v0, 0x0
 
-    invoke-direct {p0, p1, v3, v0}, Lcom/nextmotion/EditorsHubAeImport;->remember(Ljava/lang/String;Ljava/io/File;Z)V
+    invoke-direct {p0, p1, v1, v0}, Lcom/nextmotion/EditorsHubAeImport;->remember(Ljava/lang/String;Ljava/io/File;Z)V
 
     goto :goto_8
 .end method
@@ -1170,7 +1168,7 @@
 
     if-eqz v0, :cond_2f
 
-    const-wide/32 v0, 0x2000000
+    const-wide/32 v0, 0x8000000
 
     :goto_19
     invoke-direct {p0, p1, v4, v0, v1}, Lcom/nextmotion/EditorsHubAeImport;->copyUri(Landroid/net/Uri;Ljava/io/File;J)V
@@ -2185,7 +2183,7 @@
 
     invoke-static {v0}, Ljava/lang/Class;->forName(Ljava/lang/String;)Ljava/lang/Class;
 
-    move-result-object v7
+    move-result-object v6
 
     new-array v0, v2, [Ljava/lang/Class;
 
@@ -2193,7 +2191,7 @@
 
     aput-object v1, v0, v11
 
-    invoke-virtual {v7, v0}, Ljava/lang/Class;->getConstructor([Ljava/lang/Class;)Ljava/lang/reflect/Constructor;
+    invoke-virtual {v6, v0}, Ljava/lang/Class;->getConstructor([Ljava/lang/Class;)Ljava/lang/reflect/Constructor;
 
     move-result-object v0
 
@@ -2203,7 +2201,7 @@
 
     invoke-virtual {v0, v1}, Ljava/lang/reflect/Constructor;->newInstance([Ljava/lang/Object;)Ljava/lang/Object;
 
-    move-result-object v8
+    move-result-object v7
 
     .line 198
     :try_start_1a
@@ -2215,7 +2213,7 @@
 
     new-array v2, v2, [Ljava/lang/Class;
 
-    invoke-virtual {v7, v1, v2}, Ljava/lang/Class;->getMethod(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
+    invoke-virtual {v6, v1, v2}, Ljava/lang/Class;->getMethod(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
 
     move-result-object v1
 
@@ -2223,7 +2221,7 @@
 
     new-array v2, v2, [Ljava/lang/Object;
 
-    invoke-virtual {v1, v8, v2}, Ljava/lang/reflect/Method;->invoke(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;
+    invoke-virtual {v1, v7, v2}, Ljava/lang/reflect/Method;->invoke(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;
 
     move-result-object v1
 
@@ -2251,13 +2249,13 @@
 
     new-array v2, v11, [Ljava/lang/Class;
 
-    invoke-virtual {v7, v1, v2}, Ljava/lang/Class;->getMethod(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
+    invoke-virtual {v6, v1, v2}, Ljava/lang/Class;->getMethod(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
 
     move-result-object v1
 
     new-array v2, v11, [Ljava/lang/Object;
 
-    invoke-virtual {v1, v8, v2}, Ljava/lang/reflect/Method;->invoke(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;
+    invoke-virtual {v1, v7, v2}, Ljava/lang/reflect/Method;->invoke(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;
 
     throw v0
 
@@ -2270,7 +2268,7 @@
 
     new-array v1, v1, [Ljava/lang/Class;
 
-    invoke-virtual {v7, v0, v1}, Ljava/lang/Class;->getMethod(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
+    invoke-virtual {v6, v0, v1}, Ljava/lang/Class;->getMethod(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
 
     move-result-object v0
 
@@ -2278,7 +2276,7 @@
 
     new-array v1, v1, [Ljava/lang/Object;
 
-    invoke-virtual {v0, v8, v1}, Ljava/lang/reflect/Method;->invoke(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;
+    invoke-virtual {v0, v7, v1}, Ljava/lang/reflect/Method;->invoke(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;
 
     move-result-object v0
 
@@ -2305,11 +2303,11 @@
     :cond_6b
     invoke-interface {v0}, Ljava/util/List;->iterator()Ljava/util/Iterator;
 
-    move-result-object v9
+    move-result-object v8
 
     :cond_6f
     :goto_6f
-    invoke-interface {v9}, Ljava/util/Iterator;->hasNext()Z
+    invoke-interface {v8}, Ljava/util/Iterator;->hasNext()Z
     :try_end_72
     .catchall {:try_start_49 .. :try_end_72} :catchall_3a
 
@@ -2322,13 +2320,13 @@
 
     new-array v1, v11, [Ljava/lang/Class;
 
-    invoke-virtual {v7, v0, v1}, Ljava/lang/Class;->getMethod(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
+    invoke-virtual {v6, v0, v1}, Ljava/lang/Class;->getMethod(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
 
     move-result-object v0
 
     new-array v1, v11, [Ljava/lang/Object;
 
-    invoke-virtual {v0, v8, v1}, Ljava/lang/reflect/Method;->invoke(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;
+    invoke-virtual {v0, v7, v1}, Ljava/lang/reflect/Method;->invoke(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;
 
     .line 211
     return-void
@@ -2336,61 +2334,61 @@
     .line 201
     :cond_83
     :try_start_83
-    invoke-interface {v9}, Ljava/util/Iterator;->next()Ljava/lang/Object;
+    invoke-interface {v8}, Ljava/util/Iterator;->next()Ljava/lang/Object;
 
-    move-result-object v1
+    move-result-object v2
 
     .line 202
     invoke-direct {p0}, Lcom/nextmotion/EditorsHubAeImport;->check()V
 
-    invoke-virtual {v1}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+    invoke-virtual {v2}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
 
-    move-result-object v3
+    move-result-object v5
 
     const-string v0, "getFileName"
 
-    const/4 v2, 0x0
+    const/4 v1, 0x0
 
-    new-array v2, v2, [Ljava/lang/Class;
+    new-array v1, v1, [Ljava/lang/Class;
 
-    invoke-virtual {v3, v0, v2}, Ljava/lang/Class;->getMethod(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
+    invoke-virtual {v5, v0, v1}, Ljava/lang/Class;->getMethod(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
 
     move-result-object v0
 
-    const/4 v2, 0x0
+    const/4 v1, 0x0
 
-    new-array v2, v2, [Ljava/lang/Object;
+    new-array v1, v1, [Ljava/lang/Object;
 
-    invoke-virtual {v0, v1, v2}, Ljava/lang/reflect/Method;->invoke(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;
+    invoke-virtual {v0, v2, v1}, Ljava/lang/reflect/Method;->invoke(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;
 
-    move-result-object v2
+    move-result-object v1
 
-    check-cast v2, Ljava/lang/String;
+    check-cast v1, Ljava/lang/String;
 
-    invoke-static {v2}, Lcom/nextmotion/EditorsHubAeImport;->safeEntry(Ljava/lang/String;)V
+    invoke-static {v1}, Lcom/nextmotion/EditorsHubAeImport;->safeEntry(Ljava/lang/String;)V
 
     .line 203
     sget-object v0, Ljava/lang/Boolean;->TRUE:Ljava/lang/Boolean;
 
-    const-string v4, "isDirectory"
+    const-string v3, "isDirectory"
 
-    const/4 v5, 0x0
+    const/4 v4, 0x0
 
-    new-array v5, v5, [Ljava/lang/Class;
+    new-array v4, v4, [Ljava/lang/Class;
 
-    invoke-virtual {v3, v4, v5}, Ljava/lang/Class;->getMethod(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
+    invoke-virtual {v5, v3, v4}, Ljava/lang/Class;->getMethod(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
 
-    move-result-object v4
+    move-result-object v3
 
-    const/4 v5, 0x0
+    const/4 v4, 0x0
 
-    new-array v5, v5, [Ljava/lang/Object;
+    new-array v4, v4, [Ljava/lang/Object;
 
-    invoke-virtual {v4, v1, v5}, Ljava/lang/reflect/Method;->invoke(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;
+    invoke-virtual {v3, v2, v4}, Ljava/lang/reflect/Method;->invoke(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;
 
-    move-result-object v4
+    move-result-object v3
 
-    invoke-virtual {v0, v4}, Ljava/lang/Boolean;->equals(Ljava/lang/Object;)Z
+    invoke-virtual {v0, v3}, Ljava/lang/Boolean;->equals(Ljava/lang/Object;)Z
 
     move-result v0
 
@@ -2399,19 +2397,19 @@
     .line 204
     sget-object v0, Ljava/util/Locale;->US:Ljava/util/Locale;
 
-    invoke-virtual {v2, v0}, Ljava/lang/String;->toLowerCase(Ljava/util/Locale;)Ljava/lang/String;
+    invoke-virtual {v1, v0}, Ljava/lang/String;->toLowerCase(Ljava/util/Locale;)Ljava/lang/String;
 
     move-result-object v0
 
-    const-string v4, ".aep"
+    const-string v3, ".aep"
 
-    invoke-virtual {v0, v4}, Ljava/lang/String;->endsWith(Ljava/lang/String;)Z
+    invoke-virtual {v0, v3}, Ljava/lang/String;->endsWith(Ljava/lang/String;)Z
 
     move-result v0
 
     if-nez v0, :cond_cf
 
-    invoke-static {v2}, Lcom/nextmotion/EditorsHubAeImport;->mediaName(Ljava/lang/String;)Z
+    invoke-static {v1}, Lcom/nextmotion/EditorsHubAeImport;->mediaName(Ljava/lang/String;)Z
 
     move-result v0
 
@@ -2421,25 +2419,25 @@
     :cond_cf
     sget-object v0, Ljava/lang/Boolean;->TRUE:Ljava/lang/Boolean;
 
-    const-string v4, "isEncrypted"
+    const-string v3, "isEncrypted"
 
-    const/4 v5, 0x0
+    const/4 v4, 0x0
 
-    new-array v5, v5, [Ljava/lang/Class;
+    new-array v4, v4, [Ljava/lang/Class;
 
-    invoke-virtual {v3, v4, v5}, Ljava/lang/Class;->getMethod(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
+    invoke-virtual {v5, v3, v4}, Ljava/lang/Class;->getMethod(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
 
-    move-result-object v4
+    move-result-object v3
 
-    const/4 v5, 0x0
+    const/4 v4, 0x0
 
-    new-array v5, v5, [Ljava/lang/Object;
+    new-array v4, v4, [Ljava/lang/Object;
 
-    invoke-virtual {v4, v1, v5}, Ljava/lang/reflect/Method;->invoke(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;
+    invoke-virtual {v3, v2, v4}, Ljava/lang/reflect/Method;->invoke(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;
 
-    move-result-object v4
+    move-result-object v3
 
-    invoke-virtual {v0, v4}, Ljava/lang/Boolean;->equals(Ljava/lang/Object;)Z
+    invoke-virtual {v0, v3}, Ljava/lang/Boolean;->equals(Ljava/lang/Object;)Z
 
     move-result v0
 
@@ -2457,19 +2455,19 @@
     :cond_ef
     const-string v0, "getFullUnpackSize"
 
-    const/4 v4, 0x0
+    const/4 v3, 0x0
 
-    new-array v4, v4, [Ljava/lang/Class;
+    new-array v3, v3, [Ljava/lang/Class;
 
-    invoke-virtual {v3, v0, v4}, Ljava/lang/Class;->getMethod(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
+    invoke-virtual {v5, v0, v3}, Ljava/lang/Class;->getMethod(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
 
     move-result-object v0
 
-    const/4 v4, 0x0
+    const/4 v3, 0x0
 
-    new-array v4, v4, [Ljava/lang/Object;
+    new-array v3, v3, [Ljava/lang/Object;
 
-    invoke-virtual {v0, v1, v4}, Ljava/lang/reflect/Method;->invoke(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;
+    invoke-virtual {v0, v2, v3}, Ljava/lang/reflect/Method;->invoke(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;
 
     move-result-object v0
 
@@ -2477,58 +2475,58 @@
 
     invoke-virtual {v0}, Ljava/lang/Number;->longValue()J
 
-    move-result-wide v4
+    move-result-wide v3
 
     .line 207
     const-string v0, "getInputStream"
 
-    const/4 v6, 0x1
+    const/4 v9, 0x1
 
-    new-array v6, v6, [Ljava/lang/Class;
+    new-array v9, v9, [Ljava/lang/Class;
 
     const/4 v10, 0x0
 
-    aput-object v3, v6, v10
+    aput-object v5, v9, v10
 
-    invoke-virtual {v7, v0, v6}, Ljava/lang/Class;->getMethod(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
+    invoke-virtual {v6, v0, v9}, Ljava/lang/Class;->getMethod(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
 
     move-result-object v0
 
-    const/4 v3, 0x1
+    const/4 v5, 0x1
 
-    new-array v3, v3, [Ljava/lang/Object;
+    new-array v5, v5, [Ljava/lang/Object;
 
-    const/4 v6, 0x0
+    const/4 v9, 0x0
 
-    aput-object v1, v3, v6
+    aput-object v2, v5, v9
 
-    invoke-virtual {v0, v8, v3}, Ljava/lang/reflect/Method;->invoke(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;
+    invoke-virtual {v0, v7, v5}, Ljava/lang/reflect/Method;->invoke(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;
 
-    move-result-object v6
+    move-result-object v5
 
-    check-cast v6, Ljava/io/InputStream;
+    check-cast v5, Ljava/io/InputStream;
     :try_end_11d
     .catchall {:try_start_83 .. :try_end_11d} :catchall_3a
 
     .line 208
-    const/4 v3, 0x0
+    const/4 v2, 0x0
 
-    move-object v1, p0
+    move-object v0, p0
 
     :try_start_11f
-    invoke-direct/range {v1 .. v6}, Lcom/nextmotion/EditorsHubAeImport;->entry(Ljava/lang/String;ZJLjava/io/InputStream;)V
+    invoke-direct/range {v0 .. v5}, Lcom/nextmotion/EditorsHubAeImport;->entry(Ljava/lang/String;ZJLjava/io/InputStream;)V
     :try_end_122
     .catchall {:try_start_11f .. :try_end_122} :catchall_127
 
     :try_start_122
-    invoke-virtual {v6}, Ljava/io/InputStream;->close()V
+    invoke-virtual {v5}, Ljava/io/InputStream;->close()V
 
     goto/16 :goto_6f
 
     :catchall_127
     move-exception v0
 
-    invoke-virtual {v6}, Ljava/io/InputStream;->close()V
+    invoke-virtual {v5}, Ljava/io/InputStream;->close()V
 
     throw v0
     :try_end_12c
@@ -2536,7 +2534,7 @@
 .end method
 
 .method private unzip(Ljava/io/File;)V
-    .registers 11
+    .registers 10
     .annotation system Ldalvik/annotation/Throws;
         value = {
             Ljava/lang/Exception;
@@ -2545,13 +2543,13 @@
 
     .prologue
     .line 183
-    new-instance v7, Ljava/util/zip/ZipFile;
+    new-instance v6, Ljava/util/zip/ZipFile;
 
-    invoke-direct {v7, p1}, Ljava/util/zip/ZipFile;-><init>(Ljava/io/File;)V
+    invoke-direct {v6, p1}, Ljava/util/zip/ZipFile;-><init>(Ljava/io/File;)V
 
     .line 185
     :try_start_5
-    invoke-virtual {v7}, Ljava/util/zip/ZipFile;->size()I
+    invoke-virtual {v6}, Ljava/util/zip/ZipFile;->size()I
 
     move-result v0
 
@@ -2573,21 +2571,21 @@
     :catchall_15
     move-exception v0
 
-    invoke-virtual {v7}, Ljava/util/zip/ZipFile;->close()V
+    invoke-virtual {v6}, Ljava/util/zip/ZipFile;->close()V
 
     throw v0
 
     .line 186
     :cond_1a
     :try_start_1a
-    invoke-virtual {v7}, Ljava/util/zip/ZipFile;->entries()Ljava/util/Enumeration;
+    invoke-virtual {v6}, Ljava/util/zip/ZipFile;->entries()Ljava/util/Enumeration;
 
-    move-result-object v8
+    move-result-object v7
 
     .line 187
     :cond_1e
     :goto_1e
-    invoke-interface {v8}, Ljava/util/Enumeration;->hasMoreElements()Z
+    invoke-interface {v7}, Ljava/util/Enumeration;->hasMoreElements()Z
     :try_end_21
     .catchall {:try_start_1a .. :try_end_21} :catchall_15
 
@@ -2596,7 +2594,7 @@
     if-nez v0, :cond_28
 
     .line 192
-    invoke-virtual {v7}, Ljava/util/zip/ZipFile;->close()V
+    invoke-virtual {v6}, Ljava/util/zip/ZipFile;->close()V
 
     .line 193
     return-void
@@ -2606,7 +2604,7 @@
     :try_start_28
     invoke-direct {p0}, Lcom/nextmotion/EditorsHubAeImport;->check()V
 
-    invoke-interface {v8}, Ljava/util/Enumeration;->nextElement()Ljava/lang/Object;
+    invoke-interface {v7}, Ljava/util/Enumeration;->nextElement()Ljava/lang/Object;
 
     move-result-object v0
 
@@ -2655,38 +2653,38 @@
 
     .line 190
     :cond_5a
-    invoke-virtual {v7, v0}, Ljava/util/zip/ZipFile;->getInputStream(Ljava/util/zip/ZipEntry;)Ljava/io/InputStream;
+    invoke-virtual {v6, v0}, Ljava/util/zip/ZipFile;->getInputStream(Ljava/util/zip/ZipEntry;)Ljava/io/InputStream;
     :try_end_5d
     .catchall {:try_start_28 .. :try_end_5d} :catchall_15
 
-    move-result-object v6
+    move-result-object v5
 
     :try_start_5e
     invoke-virtual {v0}, Ljava/util/zip/ZipEntry;->getName()Ljava/lang/String;
 
-    move-result-object v2
+    move-result-object v1
 
-    const/4 v3, 0x0
+    const/4 v2, 0x0
 
     invoke-virtual {v0}, Ljava/util/zip/ZipEntry;->getSize()J
 
-    move-result-wide v4
+    move-result-wide v3
 
-    move-object v1, p0
+    move-object v0, p0
 
-    invoke-direct/range {v1 .. v6}, Lcom/nextmotion/EditorsHubAeImport;->entry(Ljava/lang/String;ZJLjava/io/InputStream;)V
+    invoke-direct/range {v0 .. v5}, Lcom/nextmotion/EditorsHubAeImport;->entry(Ljava/lang/String;ZJLjava/io/InputStream;)V
     :try_end_6b
     .catchall {:try_start_5e .. :try_end_6b} :catchall_6f
 
     :try_start_6b
-    invoke-virtual {v6}, Ljava/io/InputStream;->close()V
+    invoke-virtual {v5}, Ljava/io/InputStream;->close()V
 
     goto :goto_1e
 
     :catchall_6f
     move-exception v0
 
-    invoke-virtual {v6}, Ljava/io/InputStream;->close()V
+    invoke-virtual {v5}, Ljava/io/InputStream;->close()V
 
     throw v0
     :try_end_74
