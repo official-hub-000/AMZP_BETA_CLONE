@@ -43,5 +43,5 @@ for name in ['EditorsHubNovaPresets','EditorsHubPresetGallery','EditorsHubPreset
         check(token not in text,'no code/network execution in '+name+': '+token)
     check((R/'smali_classes9/com/nextmotion'/(name+'.smali')).is_file(),'generated implementation: '+name)
 smali=(R/'smali_classes9/com/nextmotion/EditorsHubPresetTransfer$4.smali').read_text()
-check('EditorsHubNovaPresets;->tryDecode' in smali,'packaged transfer calls bridge')
+check('EditorsHubNovaPresets;->decodeTransfer' in smali,'packaged transfer calls bridge')
 print(f'PASS: {checks} Nova gallery/transfer/preservation wiring contracts (source/package only)')

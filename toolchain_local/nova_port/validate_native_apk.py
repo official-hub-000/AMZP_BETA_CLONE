@@ -22,7 +22,8 @@ NS='{http://schemas.android.com/apk/res/android}'
 SIGNER='c13de7f41ee931447e1469cff7740505aa8fe74ef306eecb5a1ff1c3cc6b47c1'
 
 
-def validate(apk, baseline, profile='v176'):
+def validate(apk, baseline, profile='v176', zip_followup=False):
+    assert not zip_followup or profile == 'v182'
     assert profile in ('v176','v177','v178','v179','v180','v181','v182')
     version={
         'v176':'10.0.1.1-v176-native-presets-phone-test',
@@ -33,6 +34,7 @@ def validate(apk, baseline, profile='v176'):
         'v181':'10.0.1.1-v181-ae-project-import-beta',
         'v182':'10.0.1.1-v182-nova-presets-beta',
     }[profile]
+    if zip_followup: version='10.0.1.1-v182-preset-zip-test1'
     expected_activities={'com.nextmotion.EditorsHubPresetTransfer'} if profile=='v176' else {'com.nextmotion.EditorsHubAeImport'} if profile=='v181' else set()
     java=str(Path(jdk4py.JAVA_HOME)/'bin/java')
     signature=subprocess.run([java,'-jar','toolchain_local/apksigner.jar','verify','--verbose','--print-certs',str(apk)],capture_output=True,text=True,check=True)
@@ -226,7 +228,9 @@ def validate(apk, baseline, profile='v176'):
             for family in ['NovaPresets','PresetGallery','PresetGalleryModel','AeFeatures','ProviderMethods']:
                 assert instructions(family),family
             transfer=family_instructions('PresetTransfer')
-            assert 'EditorsHubNovaPresets;->tryDecode' in transfer
+            assert ('EditorsHubNovaPresets;->decodeTransfer' if zip_followup else 'EditorsHubNovaPresets;->tryDecode') in transfer
+            if zip_followup:
+                assert 'EditorsHubNovaPresets;->tryDecode' in instructions('NovaPresets')
             assert 'EditorsHubPresetEngine;->validate' in transfer
             assert 'EditorsHubPresetGallery;->content' in instructions('Studio')
             gallery=family_instructions('PresetGallery')
@@ -254,7 +258,7 @@ def validate(apk, baseline, profile='v176'):
             'onDemandNativeStillPreviewHooksVerified':profile in ('v177','v178','v179','v180','v181','v182'),'staticAeTintJsonReaderPackaged':profile in ('v177','v178','v179','v180','v181','v182'),
             'staticNodeTintJsonReaderPackaged':profile in ('v177','v178','v179','v180','v181','v182'),'binaryAeImportSupported':profile in ('v181','v182'),'binaryAeImportLevel':'partial-beta' if profile in ('v181','v182') else 'none',
             'vegasImportSupported':False,'fullNodeProjectImportSupported':False,
-            'AndroidRuntimeTested':False,'fullNovaEffectCatalogPortComplete':profile in ('v178','v179','v180','v181','v182'),
+            'AndroidRuntimeTested':False,'fullNovaEffectCatalogPortComplete':False,
             'nativeBrowserCatalogEntriesVerified':len(native_browser_index['effects']) if native_browser_index else 0,
             'nativeBrowserCategories':native_browser_index['categories'] if native_browser_index else {},
             'nativeBrowserCompiledHooksVerified':profile in ('v179','v180','v181','v182'),
@@ -268,5 +272,6 @@ if __name__=='__main__':
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--apk',type=Path,required=True);parser.add_argument('--baseline',type=Path,required=True)
     parser.add_argument('--report',type=Path,required=True);parser.add_argument('--profile',choices=('v176','v177','v178','v179','v180','v181','v182'),default='v176');args=parser.parse_args()
-    report=validate(args.apk,args.baseline,args.profile);args.report.parent.mkdir(parents=True,exist_ok=True)
+    parser.add_argument('--zip-followup',action='store_true',help='Validate the labelled mixed-preset ZIP follow-up, not the original v182 release')
+    report=validate(args.apk,args.baseline,args.profile,args.zip_followup);args.report.parent.mkdir(parents=True,exist_ok=True)
     args.report.write_text(json.dumps(report,indent=2)+'\n');print(json.dumps(report,indent=2))

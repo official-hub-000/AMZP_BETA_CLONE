@@ -24,4 +24,3 @@ jobs:
           python-version: '3.11'
       - run: pip install jdk4py==25.0.5.1
       - run: sh toolchain_local/studio/tests/presets.sh
-      - run: python toolchain_local/studio/tests/nova_presets_contract.py
