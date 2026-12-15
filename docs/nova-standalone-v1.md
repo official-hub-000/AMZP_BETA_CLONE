@@ -1,4 +1,13 @@
-# EditorsHub Nova v1 — standalone Nova-engine beta
+# EditorsHub Nova v1 — WITHDRAWN AS A CLEAN NOVA BASE
+
+**Source correction:** this rebuild used the repository's
+`Nova_Editor_0.1118.0_ModderSU.apk` donor. It is a modded base, not the newer
+`NovaEditor-0.1128.0.apk` supplied in Drive. Do not treat this APK as an original
+Nova build or the intended replacement. The old build path is now blocked by a
+modded-payload check. Assets below are retained only for historical traceability.
+See [verified source differences](nova-drive-provenance-recheck.md).
+
+## Historical build record
 
 This is a rebuild of the **complete Nova Editor application** from the user's
 `official-hub-000/EditorsHub` repository, pinned at

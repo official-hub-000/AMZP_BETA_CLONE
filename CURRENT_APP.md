@@ -1,4 +1,16 @@
-# Latest requested app: EditorsHub Nova (standalone Nova engine)
+# Nova source correction — previous standalone v1 rejected
+
+**Do not use the previously published Nova standalone v1 as a clean Nova build.**
+The repository donor was based on `Nova_Editor_0.1118.0_ModderSU.apk`, not the newer
+Drive input. The user identified this error; a Drive recheck confirmed a distinct
+`NovaEditor-0.1128.0.apk` / build 1150 with a different signing certificate and
+without the three named patcher libraries in the old donor. The old standalone
+build path now rejects those modded-source markers. No replacement APK has been
+published from the corrected Drive input yet.
+
+See [Drive provenance recheck](docs/nova-drive-provenance-recheck.md).
+
+## Previous standalone v1 record (rejected source; historical only)
 
 The latest request switches the **new APK** from AMZP to the complete Nova Editor
 engine. The signed **EditorsHub Nova v1** standalone beta is now published:

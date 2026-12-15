@@ -73,8 +73,16 @@ def inventory(source):
             'package':PACKAGE,'versionName':VERSION,'versionCode':VERSION_CODE,
             'classes':sorted(classes),'payload':payload}
 
+def reject_modded_payload(source):
+    # Revoked after Drive/source provenance recheck. Do not reissue the old donor.
+    blocked={'libHookApplication.so','libPhantomPatcher.so','libSignatureKiller.so'}
+    found=sorted(p.relative_to(source).as_posix() for p in (source/'lib').rglob('*.so') if p.name in blocked)
+    if found:raise ValueError('Rejected modded Nova donor: '+', '.join(found)+'. Use the checksum/signature-verified Drive input, not this repository snapshot.')
+
+
 def prepare(source,output,audit_only=False):
     source=source.resolve()
+    if not audit_only:reject_modded_payload(source)
     assert subprocess.check_output(['git','-C',str(source),'rev-parse','HEAD'],text=True).strip()==DONOR_SHA,'Donor revision mismatch'
     assert not subprocess.check_output(['git','-C',str(source),'status','--porcelain','--untracked-files=no'],text=True).strip(),'Donor must be clean before preparation'
     edits={'AndroidManifest.xml':manifest((source/'AndroidManifest.xml').read_text()),

@@ -2,10 +2,11 @@ import hashlib
 from pathlib import Path
 import struct
 import unittest
+import tempfile
 import xml.etree.ElementTree as ET
 import zlib
 
-from prepare import manifest,config,label,PACKAGE,OLD_PACKAGE,VERSION,VERSION_CODE,REQUIRED
+from prepare import manifest,config,label,PACKAGE,OLD_PACKAGE,VERSION,VERSION_CODE,REQUIRED,reject_modded_payload
 from validate import dex_classes
 
 
@@ -54,6 +55,16 @@ class StandaloneTests(unittest.TestCase):
         for name in ['NovaApp','MainActivity','model/Project','model/Layer','model/Animated','export/ServicoDeExportacao']:
             self.assertIn('Lcom/novaeditor/'+name+';',REQUIRED)
         self.assertTrue(all('alightcreative' not in name for name in REQUIRED))
+
+    def test_rejected_modded_source_cannot_be_rebuilt(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root=Path(folder)
+            reject_modded_payload(root)
+            native=root/'lib/arm64-v8a';native.mkdir(parents=True)
+            for name in ['libHookApplication.so','libPhantomPatcher.so','libSignatureKiller.so']:
+                path=native/name;path.write_bytes(b'known mod marker')
+                with self.assertRaisesRegex(ValueError,'Rejected modded Nova donor'):reject_modded_payload(root)
+                path.unlink()
 
     def test_pipeline_does_not_build_amzp(self):
         workflow=(Path(__file__).resolve().parents[2]/'.github/workflows/publish-nova-standalone-v1.yml').read_text()
