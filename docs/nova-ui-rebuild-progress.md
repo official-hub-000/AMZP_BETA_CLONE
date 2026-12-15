@@ -70,7 +70,7 @@ behavior using disposable projects on an Android device before replacing any
 native interactive editor or timeline surface.
 
 
-## Editor operation mapping (static, not device verified)
+## Editor operation mapping before test 2 (static, historical)
 
 Inspection against the pinned v2 DEX shows public `jz3.Zk()V` and `bh()V`
 calling `UndoHistory.undo` and `redo` respectively, obtaining the current
@@ -90,9 +90,9 @@ bound to these operations yet.
 | Project settings and export | Not mapped to safe Nova editor flows. |
 | Tools and Settings | Remain incomplete; AMZP-only tools/preferences cannot be assumed to exist in Nova. |
 
-The test APK still displays the rejected native Nova editor and generic project
-setup form. It is only for baseline/screenshots, **not** a test of the requested
-editor replacement. The build changes neither Nova engine bytecode nor AMZP.
+The earlier test 1 APK displayed the rejected native Nova editor and generic
+project setup form. Test 2 below adds an experimental timeline; neither build
+changes Nova engine bytecode or AMZP.
 
 ## Experimental timeline test 2
 
