@@ -49,6 +49,8 @@ public final class EditorsHubAeJsonTintTest {
         bad(animated.replace("\"t\":6","\"t\":2"));
         bad(animated.replace("\"inPoint\":2,\"outPoint\":6,",""));
         bad(animated.replace("\"v\":[80]","\"v\":[101]"));
+        bad(animated.replace("\"inPoint\":2","\"timeRemap\":true,\"inPoint\":2"));
+        bad(animated.replace("\"inPoint\":2","\"stretch\":50,\"inPoint\":2"));
         bad(json().replace("ADBE Tint\"","ThirdParty Blur\""));bad(json().replace("After Effects","Node Video"));bad(json().replace("\"version\":1","\"version\":2"));
         bad(json().replace("\"keys\":[]","\"keys\":[{\"t\":0,\"v\":[1]}]"));bad(json().replace("\"expressao\":\"\"","\"expressao\":\"wiggle(5,5)\""));
         bad(json().replace("\"curvaAnimada\":false","\"curvaAnimada\":true"));bad(json().replace("\"curvaAnimada\":false","\"curvaAnimada\":\"false\""));

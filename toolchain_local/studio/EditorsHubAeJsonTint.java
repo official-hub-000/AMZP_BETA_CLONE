@@ -74,6 +74,9 @@ public final class EditorsHubAeJsonTint {
             else {
                 if(!(layer.get("inPoint") instanceof Number)||!(layer.get("outPoint") instanceof Number))
                     throw new IllegalArgumentException("Animated AE Tint needs explicit layer inPoint and outPoint");
+                Object remap=layer.get("timeRemap"),stretch=layer.get("stretch");
+                if(remap!=null&&!Boolean.FALSE.equals(remap))throw new IllegalArgumentException("Animated Tint with time remapping is unsupported");
+                if(stretch!=null&&(!(stretch instanceof Number)||number(stretch)!=100))throw new IllegalArgumentException("Animated Tint with layer time stretch is unsupported");
                 double start=number(layer.get("inPoint")),end=number(layer.get("outPoint"));
                 if(!(end>start))throw new IllegalArgumentException("Invalid AE layer duration");
                 double previous=Double.NEGATIVE_INFINITY;
