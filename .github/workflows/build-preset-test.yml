@@ -56,38 +56,12 @@ jobs:
           keep=('EditorsHubNovaPresets','EditorsHubPresetTransfer','EditorsHubAeProjectReader','EditorsHubAeImport')
           discard=[f for f in files if not f.split('/')[-1].startswith(keep)]
           if discard: subprocess.run(['git','restore','--']+discard,check=True)
+          remaining=subprocess.check_output(['git','diff','--name-only','--','smali_classes9/com/nextmotion/'],text=True).splitlines()
+          if remaining:
+              print('::error::Generated smali differs: '+str(remaining))
+              raise SystemExit(1)
           PY
           python toolchain_local/studio/tests/nova_presets_contract.py
-      - name: Record generated EditorsHubAeProjectReader smali
-        run: |
-          python - <<'PY'
-          import subprocess,tarfile,io,base64,gzip
-          files=subprocess.check_output(['git','diff','--name-only','--','smali_classes9/com/nextmotion/'],text=True).splitlines()
-          files=[f for f in files if f.split('/')[-1].startswith('EditorsHubAeProjectReader')]
-          assert files
-          stream=io.BytesIO()
-          with tarfile.open(fileobj=stream,mode='w') as tar:
-              for f in files: tar.add(f)
-          data=base64.b64encode(gzip.compress(stream.getvalue())).decode()
-          chunks=[data[i:i+3500] for i in range(0,len(data),3500)]
-          assert len(chunks)<=10, 'Too much output for one annotation step'
-          for i,chunk in enumerate(chunks): print(f'::notice title=EditorsHubAeProjectReader-{i+1}-OF-{len(chunks)}::{chunk}')
-          PY
-      - name: Record generated EditorsHubAeImport smali
-        run: |
-          python - <<'PY'
-          import subprocess,tarfile,io,base64,gzip
-          files=subprocess.check_output(['git','diff','--name-only','--','smali_classes9/com/nextmotion/'],text=True).splitlines()
-          files=[f for f in files if f.split('/')[-1].startswith('EditorsHubAeImport')]
-          assert files
-          stream=io.BytesIO()
-          with tarfile.open(fileobj=stream,mode='w') as tar:
-              for f in files: tar.add(f)
-          data=base64.b64encode(gzip.compress(stream.getvalue())).decode()
-          chunks=[data[i:i+3500] for i in range(0,len(data),3500)]
-          assert len(chunks)<=10, 'Too much output for one annotation step'
-          for i,chunk in enumerate(chunks): print(f'::notice title=EditorsHubAeImport-{i+1}-OF-{len(chunks)}::{chunk}')
-          PY
       - name: Download pinned v181 baseline
         env:
           GH_TOKEN: ${{ github.token }}

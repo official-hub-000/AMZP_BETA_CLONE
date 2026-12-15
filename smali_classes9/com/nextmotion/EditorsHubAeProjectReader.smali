@@ -19,7 +19,7 @@
 
 
 # static fields
-.field public static final MAX_BYTES:I = 0x8000000
+.field public static final MAX_BYTES:I = 0x7fffffff
 
 .field private static final MAX_CHUNKS:I = 0x186a0
 
@@ -3107,14 +3107,14 @@
 
     .line 154
     :cond_28
-    const-wide/32 v1, 0x8000000
+    const-wide/32 v1, 0x7fffffff
 
     cmp-long v1, v4, v1
 
     if-lez v1, :cond_36
 
     :try_start_2f
-    const-string v0, "128 MiB file limit"
+    const-string v0, "AEP exceeds the current reader address range (2 GiB)"
 
     invoke-static {v0}, Lcom/nextmotion/EditorsHubAeProjectReader;->bad(Ljava/lang/String;)Ljava/io/IOException;
 

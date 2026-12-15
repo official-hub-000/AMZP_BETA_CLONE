@@ -77,3 +77,19 @@ Host tests, smali synchronization, signing and package validation passed;
 no device/render/actual-project acceptance was performed. The APK is version
 `10.0.1.1-v182-aep-large-test2`, code `9999999`, package
 `com.alightcreative.motioo` and retains the v182 release signer.
+
+## Adaptive storage-budget follow-up
+
+The fixed 128 MiB AEP and 256/512 MiB archive/staging quotas have been
+replaced with a storage-dependent staging budget: reserve at least 64 MiB and
+one quarter of the free space at import start, rechecking free space during
+copy. This budget includes compressed archives and extracted media; cancellation,
+entry-count and path checks remain. The file-mapped AEP reader still uses
+32-bit offsets and therefore cannot accept a single AEP of 2 GiB or more, and
+available address space and Android storage also limit files. Stream-only reads
+still have a 32 MiB safety cap; the project import path stages files instead.
+This is not literally unlimited and does not improve AE feature coverage.
+
+The source and smali are exercised by a non-publishing test build. No device,
+large real project or rendered parity test has been performed. Unsupported AE
+features remain partial and reports must be reviewed before project import.

@@ -28,7 +28,7 @@
     .registers 3
 
     .prologue
-    .line 118
+    .line 122
     iput-object p1, p0, Lcom/nextmotion/EditorsHubAeImport$7;->this$0:Lcom/nextmotion/EditorsHubAeImport;
 
     iput-object p2, p0, Lcom/nextmotion/EditorsHubAeImport$7;->val$task:Lcom/nextmotion/EditorsHubAeImport$Work;
@@ -42,7 +42,7 @@
     .registers 2
 
     .prologue
-    .line 118
+    .line 122
     iget-object v0, p0, Lcom/nextmotion/EditorsHubAeImport$7;->this$0:Lcom/nextmotion/EditorsHubAeImport;
 
     return-object v0
@@ -54,7 +54,7 @@
     .registers 4
 
     .prologue
-    .line 118
+    .line 122
     :try_start_0
     iget-object v0, p0, Lcom/nextmotion/EditorsHubAeImport$7;->val$task:Lcom/nextmotion/EditorsHubAeImport$Work;
 
@@ -64,7 +64,7 @@
     .catch Ljava/lang/LinkageError; {:try_start_0 .. :try_end_5} :catch_4c
     .catchall {:try_start_0 .. :try_end_5} :catchall_75
 
-    .line 122
+    .line 126
     iget-object v0, p0, Lcom/nextmotion/EditorsHubAeImport$7;->this$0:Lcom/nextmotion/EditorsHubAeImport;
 
     invoke-static {v0}, Lcom/nextmotion/EditorsHubAeImport;->access$10(Lcom/nextmotion/EditorsHubAeImport;)Ljava/util/concurrent/atomic/AtomicBoolean;
@@ -93,12 +93,12 @@
 
     invoke-static {v0}, Lcom/nextmotion/EditorsHubAeImport;->access$13(Ljava/io/File;)V
 
-    .line 123
+    .line 127
     :cond_22
     :goto_22
     return-void
 
-    .line 119
+    .line 123
     :catch_23
     move-exception v0
 
@@ -113,7 +113,7 @@
     :try_end_2e
     .catchall {:try_start_24 .. :try_end_2e} :catchall_75
 
-    .line 122
+    .line 126
     iget-object v0, p0, Lcom/nextmotion/EditorsHubAeImport$7;->this$0:Lcom/nextmotion/EditorsHubAeImport;
 
     invoke-static {v0}, Lcom/nextmotion/EditorsHubAeImport;->access$10(Lcom/nextmotion/EditorsHubAeImport;)Ljava/util/concurrent/atomic/AtomicBoolean;
@@ -144,7 +144,7 @@
 
     goto :goto_22
 
-    .line 121
+    .line 125
     :catch_4c
     move-exception v0
 
@@ -159,7 +159,7 @@
     :try_end_57
     .catchall {:try_start_4d .. :try_end_57} :catchall_75
 
-    .line 122
+    .line 126
     iget-object v0, p0, Lcom/nextmotion/EditorsHubAeImport$7;->this$0:Lcom/nextmotion/EditorsHubAeImport;
 
     invoke-static {v0}, Lcom/nextmotion/EditorsHubAeImport;->access$10(Lcom/nextmotion/EditorsHubAeImport;)Ljava/util/concurrent/atomic/AtomicBoolean;
