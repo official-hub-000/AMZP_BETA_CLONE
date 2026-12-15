@@ -100,7 +100,10 @@ jobs:
           files+=subprocess.check_output(['git','ls-files','--others','--exclude-standard','--','smali_classes9/com/nextmotion/'],text=True).splitlines()
           files=sorted(set(f for f in files if f.split('/')[-1].startswith('EditorsHubPresetTransfer')))
           files=[f for i,f in enumerate(files) if i%4==0]
-          print('::notice title=transfer diagnostic::group files: '+repr(files))
+          import os
+          missing=[f for f in files if not os.path.isfile(f)]
+          if missing: print('::notice title=TransferDeleted::'+','.join(missing))
+          files=[f for f in files if os.path.isfile(f)]
           stream=io.BytesIO()
           with tarfile.open(fileobj=stream,mode='w') as tar:
               for f in files: tar.add(f)
@@ -117,7 +120,10 @@ jobs:
           files+=subprocess.check_output(['git','ls-files','--others','--exclude-standard','--','smali_classes9/com/nextmotion/'],text=True).splitlines()
           files=sorted(set(f for f in files if f.split('/')[-1].startswith('EditorsHubPresetTransfer')))
           files=[f for i,f in enumerate(files) if i%4==0]
-          print('::notice title=transfer diagnostic::group files: '+repr(files))
+          import os
+          missing=[f for f in files if not os.path.isfile(f)]
+          if missing: print('::notice title=TransferDeleted::'+','.join(missing))
+          files=[f for f in files if os.path.isfile(f)]
           stream=io.BytesIO()
           with tarfile.open(fileobj=stream,mode='w') as tar:
               for f in files: tar.add(f)
@@ -134,7 +140,10 @@ jobs:
           files+=subprocess.check_output(['git','ls-files','--others','--exclude-standard','--','smali_classes9/com/nextmotion/'],text=True).splitlines()
           files=sorted(set(f for f in files if f.split('/')[-1].startswith('EditorsHubPresetTransfer')))
           files=[f for i,f in enumerate(files) if i%4==0]
-          print('::notice title=transfer diagnostic::group files: '+repr(files))
+          import os
+          missing=[f for f in files if not os.path.isfile(f)]
+          if missing: print('::notice title=TransferDeleted::'+','.join(missing))
+          files=[f for f in files if os.path.isfile(f)]
           stream=io.BytesIO()
           with tarfile.open(fileobj=stream,mode='w') as tar:
               for f in files: tar.add(f)
@@ -151,7 +160,10 @@ jobs:
           files+=subprocess.check_output(['git','ls-files','--others','--exclude-standard','--','smali_classes9/com/nextmotion/'],text=True).splitlines()
           files=sorted(set(f for f in files if f.split('/')[-1].startswith('EditorsHubPresetTransfer')))
           files=[f for i,f in enumerate(files) if i%4==0]
-          print('::notice title=transfer diagnostic::group files: '+repr(files))
+          import os
+          missing=[f for f in files if not os.path.isfile(f)]
+          if missing: print('::notice title=TransferDeleted::'+','.join(missing))
+          files=[f for f in files if os.path.isfile(f)]
           stream=io.BytesIO()
           with tarfile.open(fileobj=stream,mode='w') as tar:
               for f in files: tar.add(f)
@@ -168,7 +180,10 @@ jobs:
           files+=subprocess.check_output(['git','ls-files','--others','--exclude-standard','--','smali_classes9/com/nextmotion/'],text=True).splitlines()
           files=sorted(set(f for f in files if f.split('/')[-1].startswith('EditorsHubPresetTransfer')))
           files=[f for i,f in enumerate(files) if i%4==1]
-          print('::notice title=transfer diagnostic::group files: '+repr(files))
+          import os
+          missing=[f for f in files if not os.path.isfile(f)]
+          if missing: print('::notice title=TransferDeleted::'+','.join(missing))
+          files=[f for f in files if os.path.isfile(f)]
           stream=io.BytesIO()
           with tarfile.open(fileobj=stream,mode='w') as tar:
               for f in files: tar.add(f)
@@ -185,7 +200,10 @@ jobs:
           files+=subprocess.check_output(['git','ls-files','--others','--exclude-standard','--','smali_classes9/com/nextmotion/'],text=True).splitlines()
           files=sorted(set(f for f in files if f.split('/')[-1].startswith('EditorsHubPresetTransfer')))
           files=[f for i,f in enumerate(files) if i%4==1]
-          print('::notice title=transfer diagnostic::group files: '+repr(files))
+          import os
+          missing=[f for f in files if not os.path.isfile(f)]
+          if missing: print('::notice title=TransferDeleted::'+','.join(missing))
+          files=[f for f in files if os.path.isfile(f)]
           stream=io.BytesIO()
           with tarfile.open(fileobj=stream,mode='w') as tar:
               for f in files: tar.add(f)
@@ -202,7 +220,10 @@ jobs:
           files+=subprocess.check_output(['git','ls-files','--others','--exclude-standard','--','smali_classes9/com/nextmotion/'],text=True).splitlines()
           files=sorted(set(f for f in files if f.split('/')[-1].startswith('EditorsHubPresetTransfer')))
           files=[f for i,f in enumerate(files) if i%4==1]
-          print('::notice title=transfer diagnostic::group files: '+repr(files))
+          import os
+          missing=[f for f in files if not os.path.isfile(f)]
+          if missing: print('::notice title=TransferDeleted::'+','.join(missing))
+          files=[f for f in files if os.path.isfile(f)]
           stream=io.BytesIO()
           with tarfile.open(fileobj=stream,mode='w') as tar:
               for f in files: tar.add(f)
@@ -219,7 +240,10 @@ jobs:
           files+=subprocess.check_output(['git','ls-files','--others','--exclude-standard','--','smali_classes9/com/nextmotion/'],text=True).splitlines()
           files=sorted(set(f for f in files if f.split('/')[-1].startswith('EditorsHubPresetTransfer')))
           files=[f for i,f in enumerate(files) if i%4==1]
-          print('::notice title=transfer diagnostic::group files: '+repr(files))
+          import os
+          missing=[f for f in files if not os.path.isfile(f)]
+          if missing: print('::notice title=TransferDeleted::'+','.join(missing))
+          files=[f for f in files if os.path.isfile(f)]
           stream=io.BytesIO()
           with tarfile.open(fileobj=stream,mode='w') as tar:
               for f in files: tar.add(f)
@@ -236,7 +260,10 @@ jobs:
           files+=subprocess.check_output(['git','ls-files','--others','--exclude-standard','--','smali_classes9/com/nextmotion/'],text=True).splitlines()
           files=sorted(set(f for f in files if f.split('/')[-1].startswith('EditorsHubPresetTransfer')))
           files=[f for i,f in enumerate(files) if i%4==2]
-          print('::notice title=transfer diagnostic::group files: '+repr(files))
+          import os
+          missing=[f for f in files if not os.path.isfile(f)]
+          if missing: print('::notice title=TransferDeleted::'+','.join(missing))
+          files=[f for f in files if os.path.isfile(f)]
           stream=io.BytesIO()
           with tarfile.open(fileobj=stream,mode='w') as tar:
               for f in files: tar.add(f)
@@ -253,7 +280,10 @@ jobs:
           files+=subprocess.check_output(['git','ls-files','--others','--exclude-standard','--','smali_classes9/com/nextmotion/'],text=True).splitlines()
           files=sorted(set(f for f in files if f.split('/')[-1].startswith('EditorsHubPresetTransfer')))
           files=[f for i,f in enumerate(files) if i%4==2]
-          print('::notice title=transfer diagnostic::group files: '+repr(files))
+          import os
+          missing=[f for f in files if not os.path.isfile(f)]
+          if missing: print('::notice title=TransferDeleted::'+','.join(missing))
+          files=[f for f in files if os.path.isfile(f)]
           stream=io.BytesIO()
           with tarfile.open(fileobj=stream,mode='w') as tar:
               for f in files: tar.add(f)
@@ -270,7 +300,10 @@ jobs:
           files+=subprocess.check_output(['git','ls-files','--others','--exclude-standard','--','smali_classes9/com/nextmotion/'],text=True).splitlines()
           files=sorted(set(f for f in files if f.split('/')[-1].startswith('EditorsHubPresetTransfer')))
           files=[f for i,f in enumerate(files) if i%4==2]
-          print('::notice title=transfer diagnostic::group files: '+repr(files))
+          import os
+          missing=[f for f in files if not os.path.isfile(f)]
+          if missing: print('::notice title=TransferDeleted::'+','.join(missing))
+          files=[f for f in files if os.path.isfile(f)]
           stream=io.BytesIO()
           with tarfile.open(fileobj=stream,mode='w') as tar:
               for f in files: tar.add(f)
@@ -287,7 +320,10 @@ jobs:
           files+=subprocess.check_output(['git','ls-files','--others','--exclude-standard','--','smali_classes9/com/nextmotion/'],text=True).splitlines()
           files=sorted(set(f for f in files if f.split('/')[-1].startswith('EditorsHubPresetTransfer')))
           files=[f for i,f in enumerate(files) if i%4==2]
-          print('::notice title=transfer diagnostic::group files: '+repr(files))
+          import os
+          missing=[f for f in files if not os.path.isfile(f)]
+          if missing: print('::notice title=TransferDeleted::'+','.join(missing))
+          files=[f for f in files if os.path.isfile(f)]
           stream=io.BytesIO()
           with tarfile.open(fileobj=stream,mode='w') as tar:
               for f in files: tar.add(f)
@@ -304,7 +340,10 @@ jobs:
           files+=subprocess.check_output(['git','ls-files','--others','--exclude-standard','--','smali_classes9/com/nextmotion/'],text=True).splitlines()
           files=sorted(set(f for f in files if f.split('/')[-1].startswith('EditorsHubPresetTransfer')))
           files=[f for i,f in enumerate(files) if i%4==3]
-          print('::notice title=transfer diagnostic::group files: '+repr(files))
+          import os
+          missing=[f for f in files if not os.path.isfile(f)]
+          if missing: print('::notice title=TransferDeleted::'+','.join(missing))
+          files=[f for f in files if os.path.isfile(f)]
           stream=io.BytesIO()
           with tarfile.open(fileobj=stream,mode='w') as tar:
               for f in files: tar.add(f)
@@ -321,7 +360,10 @@ jobs:
           files+=subprocess.check_output(['git','ls-files','--others','--exclude-standard','--','smali_classes9/com/nextmotion/'],text=True).splitlines()
           files=sorted(set(f for f in files if f.split('/')[-1].startswith('EditorsHubPresetTransfer')))
           files=[f for i,f in enumerate(files) if i%4==3]
-          print('::notice title=transfer diagnostic::group files: '+repr(files))
+          import os
+          missing=[f for f in files if not os.path.isfile(f)]
+          if missing: print('::notice title=TransferDeleted::'+','.join(missing))
+          files=[f for f in files if os.path.isfile(f)]
           stream=io.BytesIO()
           with tarfile.open(fileobj=stream,mode='w') as tar:
               for f in files: tar.add(f)
@@ -338,7 +380,10 @@ jobs:
           files+=subprocess.check_output(['git','ls-files','--others','--exclude-standard','--','smali_classes9/com/nextmotion/'],text=True).splitlines()
           files=sorted(set(f for f in files if f.split('/')[-1].startswith('EditorsHubPresetTransfer')))
           files=[f for i,f in enumerate(files) if i%4==3]
-          print('::notice title=transfer diagnostic::group files: '+repr(files))
+          import os
+          missing=[f for f in files if not os.path.isfile(f)]
+          if missing: print('::notice title=TransferDeleted::'+','.join(missing))
+          files=[f for f in files if os.path.isfile(f)]
           stream=io.BytesIO()
           with tarfile.open(fileobj=stream,mode='w') as tar:
               for f in files: tar.add(f)
@@ -355,7 +400,10 @@ jobs:
           files+=subprocess.check_output(['git','ls-files','--others','--exclude-standard','--','smali_classes9/com/nextmotion/'],text=True).splitlines()
           files=sorted(set(f for f in files if f.split('/')[-1].startswith('EditorsHubPresetTransfer')))
           files=[f for i,f in enumerate(files) if i%4==3]
-          print('::notice title=transfer diagnostic::group files: '+repr(files))
+          import os
+          missing=[f for f in files if not os.path.isfile(f)]
+          if missing: print('::notice title=TransferDeleted::'+','.join(missing))
+          files=[f for f in files if os.path.isfile(f)]
           stream=io.BytesIO()
           with tarfile.open(fileobj=stream,mode='w') as tar:
               for f in files: tar.add(f)
