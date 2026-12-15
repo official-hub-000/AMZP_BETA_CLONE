@@ -90,7 +90,7 @@ jobs:
           assert len(chunks)<=10, 'Too much output for one annotation step'
           for i,chunk in enumerate(chunks): print(f'::notice title=EditorsHubAeImport-{i+1}-OF-{len(chunks)}::{chunk}')
           PY
-      - name: Record generated EditorsHubPresetTransfer smali
+      - name: Record generated EditorsHubPresetTransfer smali part 1
         run: |
           python - <<'PY'
           import subprocess,tarfile,io,base64,gzip
@@ -101,10 +101,26 @@ jobs:
           stream=io.BytesIO()
           with tarfile.open(fileobj=stream,mode='w') as tar:
               for f in files: tar.add(f)
-          data=base64.b64encode(gzip.compress(stream.getvalue())).decode()
+          data=base64.b64encode(gzip.compress(stream.getvalue(),mtime=0)).decode()
           chunks=[data[i:i+3500] for i in range(0,len(data),3500)]
-          assert len(chunks)<=10, 'Too much output for one annotation step'
-          for i,chunk in enumerate(chunks): print(f'::notice title=EditorsHubPresetTransfer-{i+1}-OF-{len(chunks)}::{chunk}')
+          assert len(chunks)<=20, 'Too much output for annotation steps'
+          for i,chunk in enumerate(chunks[:10]): print(f'::notice title=EditorsHubPresetTransfer-{i+1}-OF-{len(chunks)}::{chunk}')
+          PY
+      - name: Record generated EditorsHubPresetTransfer smali part 2
+        run: |
+          python - <<'PY'
+          import subprocess,tarfile,io,base64,gzip
+          files=subprocess.check_output(['git','diff','--name-only','--','smali_classes9/com/nextmotion/'],text=True).splitlines()
+          files+=subprocess.check_output(['git','ls-files','--others','--exclude-standard','--','smali_classes9/com/nextmotion/'],text=True).splitlines()
+          files=[f for f in files if f.split('/')[-1].startswith('EditorsHubPresetTransfer')]
+          assert files
+          stream=io.BytesIO()
+          with tarfile.open(fileobj=stream,mode='w') as tar:
+              for f in files: tar.add(f)
+          data=base64.b64encode(gzip.compress(stream.getvalue(),mtime=0)).decode()
+          chunks=[data[i:i+3500] for i in range(0,len(data),3500)]
+          assert len(chunks)<=20, 'Too much output for annotation steps'
+          for i,chunk in enumerate(chunks[10:],10): print(f'::notice title=EditorsHubPresetTransfer-{i+1}-OF-{len(chunks)}::{chunk}')
           PY
       - name: Download pinned v181 baseline
         env:
