@@ -1,0 +1,26 @@
+name: Check FFX structure reader
+on:
+  push:
+    branches: [arena/6f1dc3c0-amzp-beta-clone]
+    paths:
+      - '.github/workflows/check-ffx-structure.yml'
+      - 'toolchain_local/nova_port/*ffx_structure.py'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch pinned public reference fixture
+        run: |
+          mkdir -p .local/ffx-reference
+          git -C .local/ffx-reference init
+          git -C .local/ffx-reference remote add origin https://github.com/Dszae/After_effects_downgrade.git
+          git -C .local/ffx-reference fetch --depth=1 origin b987f42f3b4fa3c1e4de1a96e6868ceb6dfd0860
+          git -C .local/ffx-reference checkout --detach FETCH_HEAD
+      - name: Test synthetic and real FFX structure
+        env:
+          FFX_REFERENCE_FILE: .local/ffx-reference/samples/pixel_source_2026.ffx
+        run: python3 -m unittest discover -s toolchain_local/nova_port -p test_ffx_structure.py -v

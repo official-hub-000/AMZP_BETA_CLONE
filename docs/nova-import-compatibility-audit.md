@@ -41,3 +41,18 @@ v180 engine. Nova and v180 have different rendering and project models. The
 screenshot is a product claim, not a compatibility test for arbitrary projects.
 Real cross-format fixtures, expected output frames and a suitable Android device
 or emulator are needed to validate end-to-end behavior without risking user data.
+
+## Public FFX structural reference
+
+A public MIT-licensed reference repository, `Dszae/After_effects_downgrade`,
+commit `b987f42f3b4fa3c1e4de1a96e6868ceb6dfd0860`, includes
+`samples/pixel_source_2026.ffx` (SHA-256
+`fdcb1b42c9560f257f7620b92e3273627a4cae050f06b8290baa517f1932f7e0`).
+The fixture is fetched at test time, not copied into this repository. The
+reference file is a `RIFX/FaFX` container followed by 3,789 bytes of XMP. Its
+nested chunks contain four effect containers and match names including
+`S_WipePixelate` and `ADBE Fill`. `toolchain_local/nova_port/ffx_structure.py`
+validates and inspects chunk structure, including container bounds and padding.
+This host tool does **not** decode parameters/keyframes, map effects, import a
+preset into the app, or establish visual equivalence. The sample contains
+third-party effects, so support cannot be inferred from format detection alone.
