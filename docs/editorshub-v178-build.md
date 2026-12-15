@@ -1,6 +1,6 @@
 # EditorsHub v178 — full Nova catalog (device-test prerelease)
 
-## Artifact
+## Locally verified artifact
 
 - Package: `com.alightcreative.motioo`; version code: `9999999`.
 - Version name: `10.0.1.1-v178-nova-full-catalog`.
@@ -50,3 +50,11 @@ LC_ALL=C.UTF-8 LANG=C.UTF-8 PATH="$PWD/.venv/bin:$PATH" sh toolchain_local/build
 ```
 
 The checked-in generated assets allow APK builds without downloading the donor. Donor regeneration additionally needs the pinned reference APK and offline glslang validator; these local inputs are not committed. APK binaries are published as GitHub release assets, not committed to Git.
+
+## Published CI build
+
+[Download the published v178 APK](https://github.com/official-hub-000/AMZP_BETA_CLONE/releases/download/editorshub-v178-nova-full-catalog/AMZP_3dlabs_v178.apk).
+
+Published size: **125,245,982 bytes**. SHA-256: `f7d2bc0574491b4dd03bf53fa08bd65707fe0a873bb4e83d4b3da711c056e127`.
+
+[CI run 49510222963](https://github.com/official-hub-000/AMZP_BETA_CLONE/actions/runs/49510222963) passed all active tests and package validation, then published the APK, checksum and exact-binary validation JSON. Build source: `a4af5f897` on the active branch. CI ZIP metadata differs from the local APK above; the release attachments are authoritative for the published binary.
