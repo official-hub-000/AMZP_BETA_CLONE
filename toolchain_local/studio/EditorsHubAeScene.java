@@ -192,7 +192,11 @@ public final class EditorsHubAeScene {
         if(p!=null&&!p.keysComplete)result.notes.add("Some animation keys could not be decoded: "+match+" on "+layer.explicitName);
         if(p!=null&&p.separated)result.notes.add("Separated position dimensions are not translated; combined/default position retained.");
         double[] value=p!=null&&p.value!=null?p.value:fallback;
-        out.append('<').append(tag).append(" value=\"").append(vector(value,dims,scale,ox,oy,match,layer,fallback)).append("\">");
+        // Native KeyableSerializer rejects a value attribute together with keyframes.
+        boolean animated=p!=null&&!p.keys.isEmpty();
+        out.append('<').append(tag);
+        if(!animated)out.append(" value=\"").append(vector(value,dims,scale,ox,oy,match,layer,fallback)).append('"');
+        out.append('>');
         if(p!=null)for(EditorsHubAeProjectReader.Key key:p.keys) {
             out.append("<kf t=\"").append(num((key.time-start)/(end-start))).append("\" v=\"")
                .append(vector(key.value,dims,scale,ox,oy,match,layer,fallback)).append("\"/>");result.keys++;

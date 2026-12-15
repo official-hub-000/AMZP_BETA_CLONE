@@ -120,6 +120,8 @@ public final class EditorsHubAeProjectReaderTest {
         check(r.effectsConverted==1&&r.expressionsConverted==0&&r.expressionsSkipped==0&&r.xml.contains("value=\"25.0\""),"disabled expression uses underlying value");passed++;
         r=extensionScene(0,group("ADBE Transform Group",prop("ADBE Opacity",new double[]{100},"25;",false)));
         check(r.expressionsConverted==1&&r.expressionsSkipped==0&&r.xml.contains("<opacity value=\"0.25\""),"literal transform expression");passed++;
+        r=extensionScene(0,group("ADBE Transform Group",prop("ADBE Opacity",new double[]{100},null,false,key(0,25,1),key(2000,50,1))));
+        check(r.xml.contains("<opacity><kf ")&&!r.xml.contains("<opacity value=\"1.0\"><kf"),"animated property omits static value attribute");passed++;
         String[] unsafe={"time*10", "wiggle(2,10)","[1,2]", "1;2", "NaN", "1e999", "$.evalFile('x')", "1+2"};
         for(String expr:unsafe) {
             r=extensionScene(0,group("ADBE Transform Group",prop("ADBE Opacity",new double[]{100},expr,false)));
