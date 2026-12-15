@@ -14,7 +14,7 @@ The pinned Nova Editor 0.1128.0 donor (revision `8a8a538a3a797dffe05939481132de2
 
 - 1,962 generated effect shaders passed offline ESSL 100 compilation with the host shader wrapper; the other 35 base effects use native script definitions.
 - 37 PNG lookup textures are bundled.
-- 1,226 distinct WebP thumbnails serve 1,325 catalog entries. Entries without a bundled donor thumbnail retain the browser's fallback preview; this is not a claim that every entry has a thumbnail.
+- 1,226 distinct WebP thumbnails serve 1,469 catalog entries. Entries without a bundled donor thumbnail retain the browser's fallback preview; this is not a claim that every entry has a thumbnail.
 - Studio FX Browser indexes the expanded catalog alongside existing `amzp_fx` content, binds bundled thumbnail paths, and retains native one-tap apply routing.
 - The native `VisualEffectShader.render` binding supports texture indices beyond the previous eight-slot switch, maps units to the device limit, and resolves nested lookup paths using `appendEncodedPath`.
 - Existing project package identity, signing key, libraries, user-preset storage and limited static Tint import functionality are retained. Nova Lab is not included.
