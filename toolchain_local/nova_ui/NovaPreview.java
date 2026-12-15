@@ -42,7 +42,11 @@ final class NovaPreview {
     void pause(){if(resumed){resumed=false;view.onPause();}}
     void update(final long position)throws Exception{
         long version=((Number)holder.getClass().getMethod("getVersao").invoke(holder)).longValue();
-        if(!resumed||(position==lastTime&&version==lastVersion))return;
+        if(!resumed)return;
+        // Native assets can finish loading asynchronously; a bounded refresh on
+        // the editor's 300ms foreground tick allows a late frame to appear even
+        // when the playhead and project version have not changed.
+        if(position==lastTime&&version==lastVersion){view.requestRender();return;}
         lastTime=position;lastVersion=version;
         // Time is written on the renderer's GL thread before its next frame.
         view.queueEvent(new Runnable(){public void run(){try{time.setLong(renderer,position);}catch(IllegalAccessException e){android.util.Log.e("EditorsHubPreview","Cannot update render time",e);}}});
