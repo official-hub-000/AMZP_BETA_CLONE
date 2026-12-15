@@ -52,3 +52,28 @@ The independent fixture verifier needs the optional `py-aep==0.21.0` development
 Text/COS decoding and native text mapping; arbitrary Bezier/animated/grouped shape contents; mask geometry/modes/feathering; general expression semantics; AE 3D transforms/camera/light coordinate and rendering behavior; piecewise, eased, frozen and reversed remapping; additional explicit effect/plugin mappings, especially the sample's Luma Key, Keylight, BCC Lens Blur and PEDG/Deep Glow. Native catalogue name matches alone do not establish plugin equivalence.
 
 No changes to AMZP Tools catalogues, native Effect Browser additions, media archives, native libraries or existing projects were made in this checkpoint. This remains an independent converter, not a recovered Aurea engine port.
+
+## Large AEP test build
+
+The beta AE **project** importer now copies a single `.aep` of up to 128 MiB
+into its bounded private staging area and decodes the staged file using a
+read-only file mapping rather than loading the whole AEP into the Java heap.
+The stream-based reader remains capped at 32 MiB. The archive/import total
+budgets and project conversion limitations remain; 128 MiB is a hard cap,
+not a claim that all files of that size will work on every device. If mapping
+cannot be allocated, the reader reports an error instead of intentionally
+allocating a whole-file heap array.
+
+A synthetic valid AEP padded to 75 MiB and an oversized-file rejection were
+exercised by the host suite. The actual 72 MB project was not provided or
+parsed and Android low-memory behavior was not tested. The unchanged partial
+converter can reject or report unsupported AE layers/effects/features; output
+is not claimed to match Nova. Use **Home → Import → After Effects project**,
+not the Presets importer. Back up projects; do not uninstall or clear data.
+
+[Signed test 2 APK artifact](https://github.com/official-hub-000/AMZP_BETA_CLONE/actions/runs/49619787299/artifacts/16918810597)
+([non-publishing CI](https://github.com/official-hub-000/AMZP_BETA_CLONE/actions/runs/49619787299)).
+Host tests, smali synchronization, signing and package validation passed;
+no device/render/actual-project acceptance was performed. The APK is version
+`10.0.1.1-v182-aep-large-test2`, code `9999999`, package
+`com.alightcreative.motioo` and retains the v182 release signer.
