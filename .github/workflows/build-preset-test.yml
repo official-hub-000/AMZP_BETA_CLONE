@@ -65,7 +65,7 @@ jobs:
           with tarfile.open(fileobj=stream,mode='w') as tar:
               for f in files: tar.add(f)
           data=base64.b64encode(gzip.compress(stream.getvalue())).decode()
-          chunks=[data[i:i+30000] for i in range(0,len(data),30000)]
+          chunks=[data[i:i+3500] for i in range(0,len(data),3500)]
           assert len(chunks)<=10
           for i,chunk in enumerate(chunks): print(f'::notice title=SMALI-{i+1}-OF-{len(chunks)}::{chunk}')
           PY
@@ -82,7 +82,10 @@ jobs:
           sh toolchain_local/build_signed.sh v182-preset-zip-test1
       - name: Validate signed package
         run: |
-          python toolchain_local/nova_port/validate_native_apk.py --profile v182 --zip-followup --apk deliverables/AMZP_3dlabs_v182-preset-zip-test1.apk --baseline .local/ci-baseline/AMZP_3dlabs_v181.apk --report deliverables/validation.json
+          if ! python toolchain_local/nova_port/validate_native_apk.py --profile v182 --zip-followup --apk deliverables/AMZP_3dlabs_v182-preset-zip-test1.apk --baseline .local/ci-baseline/AMZP_3dlabs_v181.apk --report deliverables/validation.json > .local/validation.log 2>&1; then
+            python -c "from pathlib import Path; t=Path('.local/validation.log').read_text()[-6000:].replace('%','%25').replace(chr(10),'%0A').replace(chr(13),'%0D'); print('::error::'+t)"
+            exit 1
+          fi
           (cd deliverables && sha256sum AMZP_3dlabs_v182-preset-zip-test1.apk > SHA256SUMS.txt)
       - uses: actions/upload-artifact@v4
         with:
