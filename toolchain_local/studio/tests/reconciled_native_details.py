@@ -42,6 +42,9 @@ allowed['smali_classes10/com/goldmotion/labs/GmLabsPage.smali'].add('public stat
 allowed['smali_classes7/com/alightcreative/app/motion/scene/visualeffect/VisualEffectKt.smali']={'public static final visualEffectById(Ljava/lang/String;)Lcom/alightcreative/app/motion/scene/visualeffect/VisualEffect;'}
 # v178: VisualEffectShader.render (fV/OuM) adds >8 texture-unit binding and nested asset path lookup for Nova effects.
 allowed['smali_classes2/fV/OuM.smali']={'public final render(LfV/vh;LfV/s;LFKt/Sq;LfV/eEN;Lcom/alightcreative/app/motion/scene/Rectangle;Lcom/alightcreative/app/motion/scene/Transform;Lcom/alightcreative/app/motion/scene/Transform;Lcom/alightcreative/app/motion/scene/Vector2D;Lcom/alightcreative/app/motion/scene/Vector2D;Lcom/alightcreative/app/motion/scene/Vector2D;ILjava/util/Map;Ljava/util/Map;LfV/s;ZLandroid/graphics/Matrix;)V'}
+# v179: two additive native-browser hooks, exact deltas pinned by test_native_catalog.py.
+allowed['smali_classes2/xT/S.smali']={'static constructor <clinit>()V'}
+allowed['smali_classes7/com/alightcreative/app/motion/scene/visualeffect/VisualEffectKt.smali'].add('private static final initVisualEffects$lambda$37(Landroid/content/Context;Ljava/lang/String;LVbv/c;Landroid/content/Context;)Lkotlin/Unit;')
 changed=subprocess.check_output(['git','diff','--name-only',BASE],cwd=ROOT,text=True).splitlines()
 for name in changed:
  if not name.endswith('.smali') or '/EditorsHub' in name:continue
@@ -53,7 +56,7 @@ for name in changed:
 # Scope: SDK/advertising and renderer/mesh/model data paths must not change.
 for name in changed:
  if not name.endswith('.smali') or '/EditorsHub' in name:continue
- check(name=='smali_classes2/fV/OuM.smali' or any('/'+part+'/' in name for part in ['com/alightcreative','com/nextmotion','com/amzp','com/goldmotion']), 'non-first-party change: '+name)
+ check(name in ('smali_classes2/fV/OuM.smali','smali_classes2/xT/S.smali') or any('/'+part+'/' in name for part in ['com/alightcreative','com/nextmotion','com/amzp','com/goldmotion']), 'non-first-party change: '+name)
  check(not re.search(r'/Gm(?:LabsView|Object|Mesh|Material|TimelineView|GraphView)\b',name),'renderer/model class changed: '+name)
 A='{http://schemas.android.com/apk/res/android}';P='{http://schemas.android.com/apk/res-auto}'
 for name in changed:

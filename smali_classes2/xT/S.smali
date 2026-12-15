@@ -298,6 +298,10 @@
 
     move-result-object v0
 
+    invoke-static {v0}, Lcom/nextmotion/EditorsHubNativeCatalog;->categories(Ljava/util/List;)Ljava/util/List;
+
+    move-result-object v0
+
     sput-object v0, LxT/S;->hUw:Ljava/util/List;
 
     new-instance v0, LxT/eHL;

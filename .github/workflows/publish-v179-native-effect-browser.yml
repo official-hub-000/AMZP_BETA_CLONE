@@ -1,0 +1,100 @@
+name: Build and publish v179 native Effect Browser
+
+on:
+  push:
+    branches: [arena/785fb032-amzp-beta-clone]
+    paths: [.github/workflows/publish-v179-native-effect-browser.yml]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: editorshub-v179-native-effect-browser
+  cancel-in-progress: false
+
+jobs:
+  build:
+    if: github.ref == 'refs/heads/arena/785fb032-amzp-beta-clone'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      LANG: C.UTF-8
+      LC_ALL: C.UTF-8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Install validation runtimes
+        run: python -m pip install --disable-pip-version-check jdk4py==25.0.5.1 androguard==4.1.3 Pillow
+      - name: Provision Java 7 test compiler and Android boot classes
+        run: |
+          trap 'echo "::error::Java test tool provisioning failed at line $LINENO"' ERR
+          mkdir -p .local/java_tools
+          curl --fail --location --retry 3 https://repo.maven.apache.org/maven2/org/eclipse/jdt/ecj/3.16.0/ecj-3.16.0.jar --output .local/java_tools/ecj.jar
+          curl --fail --location --retry 3 https://repo.maven.apache.org/maven2/org/eclipse/jdt/ecj/3.16.0/ecj-3.16.0.jar.sha1 --output .local/java_tools/ecj.jar.sha1
+          echo "$(cat .local/java_tools/ecj.jar.sha1)  .local/java_tools/ecj.jar" | sha1sum --check --strict
+          curl --fail --location --retry 3 https://raw.githubusercontent.com/Sable/android-platforms/3ed570f09966d3c6a26e83eb847f3a0b75c99a3e/android-28/android.jar --output .local/java_tools/android.jar
+          echo 'd20853d289a5161d9cf1c1268d7923076487d4fa68c970b0733e2d5a0ccfc3c5  .local/java_tools/android.jar' | sha256sum --check --strict
+      - name: Test catalog and Studio contracts
+        run: |
+          python - <<'PY'
+          import subprocess
+          from pathlib import Path
+          commands=[['python','-m','unittest','discover','-s','toolchain_local/nova_port','-p','test_*.py','-v']]
+          commands += [['sh',str(p)] for p in sorted(Path('toolchain_local/studio/tests').glob('*.sh'))]
+          commands += [['python',str(p)] for p in sorted(Path('toolchain_local/studio/tests').glob('*.py')) if p.name != 'validate_package_v174.py']
+          for cmd in commands:
+              print('RUN',*cmd,flush=True)
+              result=subprocess.run(cmd,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,text=True)
+              print(result.stdout,flush=True)
+              if result.returncode:
+                  message=(' '.join(cmd)+' failed: '+result.stdout[-2500:]).replace('%','%25').replace('\r','%0D').replace('\n','%0A')
+                  print('::error::'+message,flush=True)
+                  raise SystemExit(result.returncode)
+          PY
+      - name: Obtain pinned published v178 comparison baseline
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          mkdir -p .local/ci-baseline
+          gh release download editorshub-v178-nova-full-catalog --pattern AMZP_3dlabs_v178.apk --dir .local/ci-baseline
+          echo 'f7d2bc0574491b4dd03bf53fa08bd65707fe0a873bb4e83d4b3da711c056e127  .local/ci-baseline/AMZP_3dlabs_v178.apk' | sha256sum --check --strict
+      - name: Build and sign native APK
+        run: |
+          mkdir -p deliverables
+          sh toolchain_local/build_signed.sh v179
+      - name: Verify package delta, full catalog, DEX, alignment and signer
+        run: |
+          python toolchain_local/nova_port/validate_native_apk.py --profile v179 --apk deliverables/AMZP_3dlabs_v179.apk --baseline .local/ci-baseline/AMZP_3dlabs_v178.apk --report deliverables/AMZP_3dlabs_v179.validation.json
+          (cd deliverables && sha256sum AMZP_3dlabs_v179.apk > AMZP_3dlabs_v179.apk.sha256)
+          python - <<'PY'
+          import json, os
+          from pathlib import Path
+          report=json.loads(Path('deliverables/AMZP_3dlabs_v179.validation.json').read_text())
+          local=json.loads(Path('docs/editorshub-v179-validation-report.json').read_text())
+          notes=Path('docs/editorshub-v179-build.md').read_text()
+          notes=notes.replace(local['sha256'], report['sha256']).replace(format(local['bytes'], ','), format(report['bytes'], ','))
+          notes+='\n## Published CI artifact\n\nSource commit: `'+os.environ['GITHUB_SHA']+'`.\n\n'
+          notes+='This release was rebuilt and independently package-validated in GitHub Actions against the pinned published v178 APK. The attached checksum and validation report describe this exact published binary. Android runtime and visual parity remain untested.\n'
+          Path('release-notes.md').write_text(notes)
+          PY
+      - name: Publish verified device-test prerelease
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          if ! gh release view editorshub-v179-native-effect-browser >/dev/null 2>&1; then
+            gh release create editorshub-v179-native-effect-browser --target "$GITHUB_SHA" --prerelease --title 'EditorsHub v179 — native Effect Browser integration (device-test build)' --notes-file release-notes.md
+          fi
+          gh release upload editorshub-v179-native-effect-browser deliverables/AMZP_3dlabs_v179.apk deliverables/AMZP_3dlabs_v179.apk.sha256 deliverables/AMZP_3dlabs_v179.validation.json --clobber
+          gh release edit editorshub-v179-native-effect-browser --prerelease --notes-file release-notes.md
+          gh release view editorshub-v179-native-effect-browser --json url,assets

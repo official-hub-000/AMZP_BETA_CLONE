@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="eh_fxcat_stylize_glitch">Stylize &amp; Glitch</string>
+    <string name="eh_fxcat_transitions">Transitions</string>
+    <string name="eh_fxcat_motion_time">Motion &amp; Time</string>
+</resources>
