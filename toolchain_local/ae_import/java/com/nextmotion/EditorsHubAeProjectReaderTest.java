@@ -230,6 +230,9 @@ public final class EditorsHubAeProjectReaderTest {
             try{large.setLength((long)EditorsHubAeProjectReader.MAX_BYTES+1);}finally{large.close();}
             try{EditorsHubAeProjectReader.read(temp);throw new AssertionError("file size limit");}catch(IOException expected){passed++;}
         }finally{temp.delete();}
+        check(EditorsHubAeProjectReader.isProjectHeader(new ByteArrayInputStream(valid)),"binary AEP signature detection");passed++;
+        check(!EditorsHubAeProjectReader.isProjectHeader(new ByteArrayInputStream(ascii("RIFX"))),"truncated header is not AEP");passed++;
+        check(!EditorsHubAeProjectReader.isProjectHeader(new ByteArrayInputStream(ascii("not a project file"))),"non-AEP header");passed++;
         extensionChecks();
         System.out.println("AEP reader checks passed: "+passed);
     }

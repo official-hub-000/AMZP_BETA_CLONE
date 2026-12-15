@@ -69,6 +69,20 @@ public final class EditorsHubPresetTransfer extends Activity {
         }
         processing=true;stage="processing";progress("Reading and validating the complete batch…");
         startWorker(new Runnable(){public void run(){try{
+            for(final Uri uri:uris){
+                InputStream header=getContentResolver().openInputStream(uri);boolean aep;
+                try{aep=EditorsHubAeProjectReader.isProjectHeader(header);}finally{if(header!=null)header.close();}
+                if(aep){
+                    if(uris.size()!=1)throw new IllegalArgumentException("An After Effects project must be imported on its own. Select it separately from presets.");
+                    runOnUiThread(new Runnable(){public void run(){
+                        if(cancelled.get()||isFinishing()||isDestroyed())return;
+                        try{
+                            Intent project=new Intent(EditorsHubPresetTransfer.this,EditorsHubAeImport.class).setData(uri).addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
+                            startActivity(project);finish();
+                        }catch(RuntimeException error){message("Project import unavailable","Open Home → Import → After Effects project and select the file again. No preset was imported.");}
+                    }});return;
+                }
+            }
             final ArrayList<EditorsHubPresetCodec.Stack> stacks=new ArrayList<EditorsHubPresetCodec.Stack>();int total=0;
             EditorsHubNovaPresets nova=new EditorsHubNovaPresets(new EditorsHubNovaPresets.Assets(){public String read(String path)throws Exception{return FxPack.readAsset(EditorsHubPresetTransfer.this,path);}});
             for(Uri uri:uris){if(cancelled.get())return;InputStream in=getContentResolver().openInputStream(uri);byte[] bytes;

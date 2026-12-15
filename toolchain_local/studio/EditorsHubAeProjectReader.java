@@ -130,6 +130,20 @@ public final class EditorsHubAeProjectReader {
     }
     private static IOException bad(String reason) {return new IOException("Invalid/unsupported AEP: "+reason);}
 
+    /** Identify a binary AEP without loading the project; the caller owns the stream. */
+    public static boolean isProjectHeader(InputStream stream) throws IOException {
+        if(stream==null)throw bad("missing input");
+        byte[] header=new byte[12];int length=0;
+        while(length<header.length){
+            if(Thread.currentThread().isInterrupted())throw bad("cancelled");
+            int n=stream.read(header,length,header.length-length);
+            if(n<0)return false;
+            if(n==0){int one=stream.read();if(one<0)return false;header[length++]=(byte)one;}
+            else length+=n;
+        }
+        return header[0]=='R'&&header[1]=='I'&&header[2]=='F'&&header[3]=='X'
+            &&header[8]=='E'&&header[9]=='g'&&header[10]=='g'&&header[11]=='!';
+    }
     /** Caller owns/closes the stream. The reader never retains it. */
     public static Project read(InputStream stream) throws IOException {
         if (stream==null) throw bad("missing input");
