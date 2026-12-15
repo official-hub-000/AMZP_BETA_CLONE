@@ -46,3 +46,21 @@ existing release. The generated build uses v3's package/version identity for
 validation only; **do not install it as a release**. Startup, accessibility,
 layout, interaction, importer execution, save/reopen, render and export require
 on-device testing with disposable projects. Full requested UI is not complete.
+
+## Follow-up CI and initial symbol discovery
+
+[Follow-up validation run 49578933526](https://github.com/official-hub-000/AMZP_BETA_CLONE/actions/runs/49578933526)
+passed compilation, real-DEX bridge descriptor checks, signing and automated
+engine/resource preservation against the pinned v2 baseline. This is not device
+testing. The check publishes no APK or release; the output report and candidate
+symbol list are CI artifacts.
+
+The first keyword scan identified `com.novaeditor.model.ReguaDaTimeline$Passos`
+and `com.novaeditor.layout.EstiloDaTimeline$Companion`, as well as
+`com.novaeditor.model.OperacoesDeCamada.contaDaTimeline(Layer)` and
+`moverOQueContaDaTimeline(Layer, long)`. These are **candidate symbols only**:
+public signatures do not establish ownership, time units, threading, undo,
+selection, rendering, or even the correct entry point. No new editor action is
+bound to them. Next, trace call sites and Nova's state/event flow, then verify
+behavior using disposable projects on an Android device before replacing any
+native interactive editor or timeline surface.
