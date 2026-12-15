@@ -9,7 +9,7 @@ on:
       - 'smali_classes9/com/nextmotion/EditorsHubImports.smali'
   workflow_dispatch:
 permissions:
-  contents: read
+  contents: write
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -78,3 +78,8 @@ jobs:
           path: deliverables/
           if-no-files-found: error
           retention-days: 30
+      - name: Publish direct APK download
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create editorshub-v180-import-menu --target "$GITHUB_SHA" --prerelease --title 'EditorsHub v180 — simplified import menu' --notes 'Based on v180; removes the three marked Import menu entries. Automated package checks passed; Android runtime not tested.' deliverables/AMZP_3dlabs_v180-import-menu.apk deliverables/SHA256SUMS.txt
