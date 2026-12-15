@@ -24,6 +24,12 @@ public final class ImportActivity extends Activity {
             // Native onNewIntent handles media shares only. Do not send a project there.
             // The resumed Home bridge consumes this once its original ViewModel is ready.
             getSharedPreferences("editorshub_studio",0).edit().putString("pending_project_uri",uri.toString()).commit();
+            // Also transfer the temporary grant to the owner before this Activity finishes.
+            // Some document providers do not offer a persistable grant.
+            Intent owner=new Intent(Intent.ACTION_MAIN).setClassName(this,"com.novaeditor.MainActivity");
+            owner.setClipData(android.content.ClipData.newRawUri("Selected project",uri));
+            owner.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP|Intent.FLAG_ACTIVITY_SINGLE_TOP|Intent.FLAG_GRANT_READ_URI_PERMISSION);
+            startActivity(owner);
         }
         finish();
     }

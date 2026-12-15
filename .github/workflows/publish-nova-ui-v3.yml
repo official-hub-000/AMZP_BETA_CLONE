@@ -19,6 +19,19 @@ jobs:
     timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /.github/workflows/publish-nova-ui-v3.yml
+            /assets/editorshub_ui/
+            /toolchain_local/nova_ui/
+            /toolchain_local/nova_standalone/
+            /toolchain_local/studio/EditorsHubPalette.java
+            /toolchain_local/apktool.jar
+            /toolchain_local/apksigner.jar
+            /toolchain_local/amzp.keystore
+            /toolchain_local/align_apk.py
+            /docs/nova-ui-v3.md
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
@@ -28,13 +41,14 @@ jobs:
           java-version: '17'
       - name: Provision pinned compiler, Android API and resource framework
         run: |
+          trap 'echo "::error::Provisioning failed at line $LINENO: $BASH_COMMAND"' ERR
           python -m pip install --disable-pip-version-check androguard==4.1.3
           mkdir -p .local/java_tools .local/nova-ui-v3/framework deliverables
           curl --fail --location --retry 3 https://repo.maven.apache.org/maven2/org/eclipse/jdt/ecj/3.16.0/ecj-3.16.0.jar --output .local/java_tools/ecj.jar
           echo '7c71886a76964a825eb734d22dedbd3a1efa2c19bec3af26d07b7bbe8167d943  .local/java_tools/ecj.jar' | sha256sum --check --strict
           curl --fail --location --retry 3 https://raw.githubusercontent.com/Sable/android-platforms/3ed570f09966d3c6a26e83eb847f3a0b75c99a3e/android-28/android.jar --output .local/java_tools/android.jar
           echo 'd20853d289a5161d9cf1c1268d7923076487d4fa68c970b0733e2d5a0ccfc3c5  .local/java_tools/android.jar' | sha256sum --check --strict
-          curl --fail --location --retry 3 -H 'Accept: application/vnd.github.raw+json' https://api.github.com/repos/Sable/android-platforms/git/blobs/e560471790469782b41614eac5f290f5388d0d79 --output .local/nova-ui-v3/android-36.jar
+          curl --fail --location --retry 3 -H 'Accept: application/vnd.github.raw' https://api.github.com/repos/Sable/android-platforms/git/blobs/e560471790469782b41614eac5f290f5388d0d79 --output .local/nova-ui-v3/android-36.jar
           echo 'd9eb9da824d9e247a352f570f01e1169e725b2954bca9e283a71786c59b59f9a  .local/nova-ui-v3/android-36.jar' | sha256sum --check --strict
           java -jar toolchain_local/apktool.jar if .local/nova-ui-v3/android-36.jar -p .local/nova-ui-v3/framework
       - name: Retrieve published verified Drive-based v2, not private source parts
