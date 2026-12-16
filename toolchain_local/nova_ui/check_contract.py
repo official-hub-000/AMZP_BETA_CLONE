@@ -5,11 +5,16 @@ from pathlib import Path
 from zipfile import ZipFile
 
 METHODS={
- 'Ljz3;':{'Kb':'()Loa0;','ti':'(Loa0;)V','Cb':'()Ljava/util/List;','Mc':'(Ljava/lang/String;)V','af':'(Lwq9;)V','K5':'(Ljava/lang/String;IILcom/novaeditor/model/FrameRate;JLcom/novaeditor/model/RgbaColor;)V'},
+ 'Ljz3;':{'Kb':'()Loa0;','ti':'(Loa0;)V','Cb':'()Ljava/util/List;','Mc':'(Ljava/lang/String;)V','Wa':'()J','id':'()Z','Qh':'(J)V','af':'(Lwq9;)V','K5':'(Ljava/lang/String;IILcom/novaeditor/model/FrameRate;JLcom/novaeditor/model/RgbaColor;)V'},
+ 'La5c;':{'v':'(Ljz3;Lc9;)V'},
+ 'Lc9;':{'valueOf':'(Ljava/lang/String;)Lc9;'},
+ 'Lcom/novaeditor/model/ProjectHolder;':{'getProject':'()Lcom/novaeditor/model/Project;'},
+ 'Lcom/novaeditor/model/Project;':{'getName':'()Ljava/lang/String;','getDurationUs':'()J'},
  'Lcom/novaeditor/model/FrameRate;':{'<init>':'(II)V'},
  'Lcom/novaeditor/model/RgbaColor;':{'<init>':'(FFFF)V'},
 }
 FIELDS={
+ 'Ljz3;':{'k':'Lcom/novaeditor/model/ProjectHolder;'},
  'Lcom/novaeditor/MainActivity;':{'A':'Ljz3;'},
  'Lwq9;':{'a':'Ljava/io/File;','b':'Ljava/lang/String;','c':'J','e':'Ljava/io/File;','f':'Lv87;'},
  'Lv87;':{'f':'I','g':'I','h':'Ljava/lang/String;'},
@@ -22,7 +27,7 @@ def check(apk):
     from androguard.core.dex import DEX
     found=set()
     trace={}
-    trace_methods={('Ljz3;','Mc'),('Liq3;','invokeSuspend'),('Lhq3;','invokeSuspend')}
+    trace_methods={('Ljz3;','Mc'),('Liq3;','invokeSuspend'),('Lhq3;','invokeSuspend'),('Lc9;','<clinit>'),('La5c;','v'),('La5c;','w')}
     with ZipFile(apk) as z:
         for name in ('classes.dex','classes2.dex'):
             dex=DEX(z.read(name))
@@ -52,6 +57,15 @@ def check(apk):
     for key, needles in expected.items():
         assert key in trace, key
         for needle in needles: assert needle in trace[key], (key, needle)
+    import re
+    dock=(Path(__file__).parent/'EditorDock.java').read_text()
+    commands=set(re.findall(r'"([A-Z][A-Z_]+)"', dock)) - {'EDITOR'}
+    assert commands
+    for command in commands: assert '"'+command+'"' in trace[('Lc9;','<clinit>')], command
+    assert 'La5c;->w' in trace[('La5c;','v')]
+    assert 'Ljz3;->Kb' in trace[('La5c;','v')]
+    assert 'ProjectHolder;->getProject' in trace[('La5c;','w')]
+    print('PASS: all editor control commands exist in the native editor dispatcher (not a runtime test)')
     print('PASS: native asynchronous project dispatch, store refresh, editor open and failure paths are present (not a runtime import test)')
     print('PASS: every Nova bridge method, constructor, route and project field exists and is public in the real DEX')
 

@@ -26,7 +26,31 @@ final class NovaBridge {
         vm=candidate;
         return true;
     }
-    boolean home() throws Exception { return "HOME".equals(((Enum<?>)screen.invoke(vm)).name()); }
+    String screenName() throws Exception { return ((Enum<?>)screen.invoke(vm)).name(); }
+    boolean home() throws Exception { return "HOME".equals(screenName()); }
+    // Native keyboard-action dispatcher: the same commands used by the shipped editor.
+    void editorCommand(String name) throws Exception {
+        if(!"EDITOR".equals(screenName()))throw new IllegalStateException("Open a project first");
+        Class<?> commands=Class.forName("c9");
+        Object command=commands.getMethod("valueOf",String.class).invoke(null,name);
+        Class.forName("a5c").getMethod("v",Class.forName("jz3"),commands).invoke(null,vm,command);
+    }
+    long editorTimeUs() throws Exception { return ((Number)vm.getClass().getMethod("Wa").invoke(vm)).longValue(); }
+    boolean editorPlaying() throws Exception { return ((Boolean)vm.getClass().getMethod("id").invoke(vm)).booleanValue(); }
+    void seekEditor(long timeUs) throws Exception {
+        if(!"EDITOR".equals(screenName()))throw new IllegalStateException("Open a project first");
+        vm.getClass().getMethod("Qh",long.class).invoke(vm,Long.valueOf(timeUs));
+    }
+    Object editorProject() throws Exception {
+        Object holder=vm.getClass().getField("k").get(vm);
+        return holder.getClass().getMethod("getProject").invoke(holder);
+    }
+    long editorDurationUs() throws Exception {
+        Object project=editorProject();return ((Number)project.getClass().getMethod("getDurationUs").invoke(project)).longValue();
+    }
+    String editorProjectName() throws Exception {
+        Object project=editorProject();return (String)project.getClass().getMethod("getName").invoke(project);
+    }
     void route(String field) throws Exception { navigate.invoke(vm,screens.getField(field).get(null)); }
     void create(String name,int width,int height,int fps,long duration,boolean transparent) throws Exception {
         Object rate=frameRate.getConstructor(int.class,int.class).newInstance(fps,1);

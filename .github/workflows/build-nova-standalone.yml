@@ -93,16 +93,16 @@ jobs:
           python toolchain_local/nova_ui/package_ui.py --base .local/nova-ui-v3/EditorsHub_Nova_v2.apk --source .local/nova-ui-v3/source --dex .local/nova-ui-v3/compiled/classes3.dex --next
           java -Xmx1g -jar toolchain_local/apktool.jar b .local/nova-ui-v3/source -p .local/nova-ui-v3/framework -o .local/nova-ui-v3/unsigned.apk
           python toolchain_local/align_apk.py .local/nova-ui-v3/unsigned.apk .local/nova-ui-v3/aligned.apk
-          java -jar toolchain_local/apksigner.jar sign --ks toolchain_local/amzp.keystore --ks-pass pass:amzpmod2026 --out deliverables/EditorsHub_Nova_v4.apk .local/nova-ui-v3/aligned.apk
+          java -jar toolchain_local/apksigner.jar sign --ks toolchain_local/amzp.keystore --ks-pass pass:amzpmod2026 --out deliverables/EditorsHub_Nova_v5.apk .local/nova-ui-v3/aligned.apk
       - name: Validate exact engine preservation, additive UI, resources, identity and signer
         run: |
           trap 'echo "::error::APK validation failed; see report and validator output"' ERR
-          python toolchain_local/nova_ui/validate_ui.py --base .local/nova-ui-v3/EditorsHub_Nova_v2.apk --apk deliverables/EditorsHub_Nova_v4.apk --report deliverables/EditorsHub_Nova_v4.validation.json --next
-          (cd deliverables && sha256sum EditorsHub_Nova_v4.apk > EditorsHub_Nova_v4.apk.sha256)
+          python toolchain_local/nova_ui/validate_ui.py --base .local/nova-ui-v3/EditorsHub_Nova_v2.apk --apk deliverables/EditorsHub_Nova_v5.apk --report deliverables/EditorsHub_Nova_v5.validation.json --next
+          (cd deliverables && sha256sum EditorsHub_Nova_v5.apk > EditorsHub_Nova_v5.apk.sha256)
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: nova-v4-validation
+          name: nova-v5-validation
           path: |
             deliverables/*.json
             deliverables/*.sha256
@@ -111,14 +111,14 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
         run: |
-          if gh release view editorshub-nova-v4-phone-test >/dev/null 2>&1; then
+          if gh release view editorshub-nova-v5-editor-controls >/dev/null 2>&1; then
             echo '::error::Release already exists; refusing to overwrite it'
             exit 1
           fi
-          gh release create editorshub-nova-v4-phone-test \
+          gh release create editorshub-nova-v5-editor-controls \
             --target "$GITHUB_SHA" --prerelease \
-            --title 'EditorsHub Nova v4 - phone test' \
-            --notes 'Phone-test update, not the completed EditorsHub app. Includes the original Nova project import dispatcher and EditorsHub Home; actual project imports, media relinking, rendering and other format compatibility have not been verified on an Android device. Original Nova editor interface remains in place. Back up projects and media before updating; do not uninstall to resolve a signing mismatch.' \
-            deliverables/EditorsHub_Nova_v4.apk deliverables/EditorsHub_Nova_v4.apk.sha256 deliverables/EditorsHub_Nova_v4.validation.json
+            --title 'EditorsHub Nova v5 - editor controls phone test' \
+            --notes 'Phone-test update, not the completed EditorsHub app. Adds an EditorsHub editor control panel linked to Nova native playback, frame seeking, project-time scrub, undo/redo, save, export, media, selected-layer editing, transform and keyframe commands. Native Nova preview and timeline remain visible underneath and are not redesigned. All editor controls, project imports, media relinking, rendering and format compatibility remain unverified on Android. Back up projects and media before updating; do not uninstall to resolve a signing mismatch.' \
+            deliverables/EditorsHub_Nova_v5.apk deliverables/EditorsHub_Nova_v5.apk.sha256 deliverables/EditorsHub_Nova_v5.validation.json
 
 # Native project imports are dispatched through the verified ViewModel bridge.

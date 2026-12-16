@@ -50,6 +50,17 @@ class UiGuards(unittest.TestCase):
         self.assertIn("restoreHome();",picker)
         self.assertIn('putBoolean("picker_cancelled",true)',picker)
         self.assertIn('if(pending==null)state.show()',studio)
+    def test_editor_controls_are_native_actions_not_simulated(self):
+        dock=(ROOT/'EditorDock.java').read_text()
+        bridge=(ROOT/'NovaBridge.java').read_text()
+        self.assertIn('bridge.editorCommand(command)',dock)
+        self.assertIn('bridge.seekEditor(',dock)
+        self.assertIn('bridge.editorTimeUs()',dock)
+        self.assertIn('bridge.editorDurationUs()',dock)
+        self.assertIn('getMethod("v",Class.forName("jz3"),commands)',bridge)
+        for cmd in ('TOCAR_PAUSAR','DESFAZER','REFAZER','ADICIONAR_MIDIA','DIVIDIR','CHAVE_DE_POSICAO','SALVAR','EXPORTAR'):
+            self.assertIn('"'+cmd+'"',dock)
+        self.assertIn('editorDock.update("EDITOR".equals(screen))',(ROOT/'Studio.java').read_text())
     def test_no_engine_source_or_stubs_compiled(self):
         script=(ROOT/'compile.sh').read_text()
         self.assertIn('toolchain_local/nova_ui/*.java',script);self.assertNotIn('smali',script)
