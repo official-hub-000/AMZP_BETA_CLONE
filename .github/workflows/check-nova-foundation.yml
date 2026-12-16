@@ -27,7 +27,9 @@ jobs:
         run: |
           python -m unittest discover -s toolchain_local/nova_standalone -p 'test_*.py' -v
           python -m unittest discover -s toolchain_local/nova_ui -p 'test_*.py' -v
-          sh toolchain_local/nova_ui/test-state.sh
+          mkdir -p .local/nova-verify/classes
+          javac -source 7 -target 7 -d .local/nova-verify/classes toolchain_local/nova_ui/StudioState.java toolchain_local/nova_ui/tests/StudioStateTest.java
+          java -cp .local/nova-verify/classes com.editorshub.nova.ui.StudioStateTest
       - name: Retrieve and identify published v2 and v3
         env:
           GH_TOKEN: ${{ github.token }}
