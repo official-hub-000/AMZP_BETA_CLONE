@@ -105,6 +105,10 @@ jobs:
               codec=dex.get_class('Lcom/nextmotion/EditorsHubPresetCodec;'); assert codec
               codec_text='\n'.join(i.get_output() for m in codec.get_methods() for i in m.get_instructions())
               assert 'EditorsHubAeFfx;->decode' in codec_text
+              nova=dex.get_class('Lcom/nextmotion/EditorsHubNovaPresets;'); assert nova
+              transfer=dex.get_class('Lcom/nextmotion/EditorsHubPresetTransfer;'); assert transfer
+              all_transfer='\n'.join(i.get_output() for c in dex.get_classes() if c.get_name().startswith('Lcom/nextmotion/EditorsHubPresetTransfer') for m in c.get_methods() for i in m.get_instructions())
+              assert 'EditorsHubNovaPresets;->decodeTransfer' in all_transfer and 'EditorsHubAeProjectReader;->isProjectHeader' in all_transfer
           print('v180 payload, manifest, signer and compiled import menu verified')
           PY
           (cd deliverables && sha256sum AMZP_3dlabs_v180-import-wip.apk > SHA256SUMS.txt)

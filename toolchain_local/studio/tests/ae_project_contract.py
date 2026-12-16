@@ -16,6 +16,12 @@ a = next(a for a in manifest.find('application').findall('activity')
 assert a.get(ns + 'exported') == 'false'
 assert not list(a.findall('intent-filter'))
 assert 'notice(selected)' in activity and 'loadSelectedProject(selected)' in activity
+transfer=(src / 'EditorsHubPresetTransfer.java').read_text()
+assert 'EditorsHubAeProjectReader.isProjectHeader(header)' in transfer
+assert 'EditorsHubAeImport.class' in transfer and 'ClipData.newRawUri("Selected AE project",uri)' in transfer
+assert 'nova.decodeTransfer(bytes,"Imported preset")' in transfer
+assert 'if(uris.size()!=1)' in transfer
+
 assert 'sourceKind(stream)' in activity and 'unzip(source)' in activity and 'unrar(source)' in activity
 assert 'After Effects project (.aep / .zip / .rar)' in (src / 'EditorsHubImports.java').read_text()
 for required in ['ACTION_OPEN_DOCUMENT', 'Review partial import', 'Continue to import',
