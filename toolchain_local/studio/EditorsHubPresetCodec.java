@@ -29,8 +29,8 @@ import org.xml.sax.InputSource;
 import org.xml.sax.SAXException;
 import org.xml.sax.helpers.DefaultHandler;
 
-/** Bounded effect-stack transport, including static AE/Node JSON Tint subsets.
- * Never executes scripts or extracts archive paths; not an AE/VEGAS/Node project converter. AM scene import extracts each
+/** Bounded effect-stack transport, including bounded FFX and AE/Node JSON Tint subsets.
+ * Never executes scripts or extracts archive paths; not a full AE/VEGAS/Node project converter. AM scene import extracts each
  * layer's effect stack separately, not a flattened or fabricated full project.
  */
 public final class EditorsHubPresetCodec {

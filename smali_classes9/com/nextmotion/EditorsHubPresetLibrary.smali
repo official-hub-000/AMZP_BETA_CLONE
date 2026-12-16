@@ -143,7 +143,7 @@
 
     const-string v1, "Import presets / AM effect stacks"
 
-    const-string v2, "Native/AM XML; AE JSON Tint (static or linear keys); Node .nv static Tint; or ZIP. Layer effects only."
+    const-string v2, "Native/AM XML; FFX static Tint; AE JSON Tint (static or linear keys); Node .nv static Tint; or ZIP. Layer effects only."
 
     new-instance v3, Lcom/nextmotion/EditorsHubPresetLibrary$2;
 

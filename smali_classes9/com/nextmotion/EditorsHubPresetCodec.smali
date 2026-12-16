@@ -237,7 +237,7 @@
 .end method
 
 .method public static decode([BLjava/lang/String;)Ljava/util/ArrayList;
-    .registers 15
+    .registers 16
     .annotation system Ldalvik/annotation/Signature;
         value = {
             "([B",
@@ -257,16 +257,22 @@
     .end annotation
 
     .prologue
-    const/high16 v12, 0x1000000
+    const/4 v13, 0x4
 
-    const/high16 v3, 0x200000
+    const/4 v4, 0x1
+
+    const/4 v3, 0x2
+
+    const/4 v12, 0x3
 
     const/4 v2, 0x0
 
     .line 162
     array-length v0, p0
 
-    if-le v0, v12, :cond_10
+    const/high16 v1, 0x1000000
+
+    if-le v0, v1, :cond_12
 
     new-instance v0, Ljava/lang/IllegalArgumentException;
 
@@ -277,26 +283,22 @@
     throw v0
 
     .line 163
-    :cond_10
+    :cond_12
     array-length v0, p0
 
-    const/4 v1, 0x4
-
-    if-lt v0, v1, :cond_115
+    if-lt v0, v13, :cond_159
 
     aget-byte v0, p0, v2
 
     const/16 v1, 0x50
 
-    if-ne v0, v1, :cond_115
+    if-ne v0, v1, :cond_159
 
-    const/4 v0, 0x1
-
-    aget-byte v0, p0, v0
+    aget-byte v0, p0, v4
 
     const/16 v1, 0x4b
 
-    if-ne v0, v1, :cond_115
+    if-ne v0, v1, :cond_159
 
     .line 164
     new-instance v0, Ljava/util/ArrayList;
@@ -313,10 +315,9 @@
 
     move v3, v2
 
-    move v4, v2
+    move v1, v2
 
     .line 165
-    :cond_32
     :goto_32
     :try_start_32
     invoke-virtual {v5}, Ljava/util/zip/ZipInputStream;->getNextEntry()Ljava/util/zip/ZipEntry;
@@ -327,15 +328,15 @@
 
     if-nez v6, :cond_49
 
-    .line 175
+    .line 177
     invoke-virtual {v5}, Ljava/util/zip/ZipInputStream;->close()V
 
-    .line 176
+    .line 178
     invoke-virtual {v0}, Ljava/util/ArrayList;->isEmpty()Z
 
     move-result v1
 
-    if-eqz v1, :cond_128
+    if-eqz v1, :cond_1a7
 
     new-instance v0, Ljava/lang/IllegalArgumentException;
 
@@ -347,7 +348,7 @@
 
     .line 166
     :cond_49
-    add-int/lit8 v4, v4, 0x1
+    add-int/lit8 v4, v1, 0x1
 
     const/16 v1, 0x100
 
@@ -364,7 +365,7 @@
     :try_end_57
     .catchall {:try_start_4f .. :try_end_57} :catchall_57
 
-    .line 175
+    .line 177
     :catchall_57
     move-exception v0
 
@@ -425,16 +426,46 @@
     move v1, v2
 
     :goto_88
-    if-lt v1, v9, :cond_a2
+    if-lt v1, v9, :cond_92
 
     .line 169
     invoke-virtual {v6}, Ljava/util/zip/ZipEntry;->isDirectory()Z
 
     move-result v1
 
-    if-nez v1, :cond_32
+    if-eqz v1, :cond_a7
+
+    move v1, v4
+
+    goto :goto_32
+
+    .line 168
+    :cond_92
+    aget-object v10, v8, v1
+
+    const-string v11, ".."
+
+    invoke-virtual {v11, v10}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v10
+
+    if-eqz v10, :cond_a4
+
+    new-instance v0, Ljava/lang/IllegalArgumentException;
+
+    const-string v1, "Unsafe ZIP path"
+
+    invoke-direct {v0, v1}, Ljava/lang/IllegalArgumentException;-><init>(Ljava/lang/String;)V
+
+    throw v0
+
+    :cond_a4
+    add-int/lit8 v1, v1, 0x1
+
+    goto :goto_88
 
     .line 170
+    :cond_a7
     const/high16 v1, 0x200000
 
     invoke-static {v5, v1}, Lcom/nextmotion/EditorsHubPresetCodec;->read(Ljava/io/InputStream;I)[B
@@ -445,7 +476,9 @@
 
     add-int/2addr v1, v3
 
-    if-le v1, v12, :cond_b7
+    const/high16 v3, 0x1000000
+
+    if-le v1, v3, :cond_bb
 
     new-instance v0, Ljava/lang/IllegalArgumentException;
 
@@ -455,33 +488,8 @@
 
     throw v0
 
-    .line 168
-    :cond_a2
-    aget-object v10, v8, v1
-
-    const-string v11, ".."
-
-    invoke-virtual {v11, v10}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
-
-    move-result v10
-
-    if-eqz v10, :cond_b4
-
-    new-instance v0, Ljava/lang/IllegalArgumentException;
-
-    const-string v1, "Unsafe ZIP path"
-
-    invoke-direct {v0, v1}, Ljava/lang/IllegalArgumentException;-><init>(Ljava/lang/String;)V
-
-    throw v0
-
-    :cond_b4
-    add-int/lit8 v1, v1, 0x1
-
-    goto :goto_88
-
     .line 171
-    :cond_b7
+    :cond_bb
     sget-object v3, Ljava/util/Locale;->ROOT:Ljava/util/Locale;
 
     invoke-virtual {v7, v3}, Ljava/lang/String;->toLowerCase(Ljava/util/Locale;)Ljava/lang/String;
@@ -495,7 +503,7 @@
 
     move-result v8
 
-    if-nez v8, :cond_fa
+    if-nez v8, :cond_106
 
     const-string v8, ".ehpreset"
 
@@ -503,7 +511,7 @@
 
     move-result v8
 
-    if-nez v8, :cond_fa
+    if-nez v8, :cond_106
 
     const-string v8, ".json"
 
@@ -511,15 +519,23 @@
 
     move-result v8
 
-    if-nez v8, :cond_fa
+    if-nez v8, :cond_106
 
     const-string v8, ".nv"
 
     invoke-virtual {v3, v8}, Ljava/lang/String;->endsWith(Ljava/lang/String;)Z
 
+    move-result v8
+
+    if-nez v8, :cond_106
+
+    const-string v8, ".ffx"
+
+    invoke-virtual {v3, v8}, Ljava/lang/String;->endsWith(Ljava/lang/String;)Z
+
     move-result v3
 
-    if-nez v3, :cond_fa
+    if-nez v3, :cond_106
 
     new-instance v0, Ljava/lang/IllegalArgumentException;
 
@@ -550,12 +566,86 @@
     throw v0
 
     .line 174
-    :cond_fa
-    invoke-static {v6}, Lcom/nextmotion/EditorsHubPresetCodec;->utf8([B)Ljava/lang/String;
+    :cond_106
+    array-length v3, v6
 
-    move-result-object v3
+    if-lt v3, v13, :cond_142
 
-    invoke-static {v3, v7}, Lcom/nextmotion/EditorsHubPresetCodec;->decode(Ljava/lang/String;Ljava/lang/String;)Ljava/util/ArrayList;
+    const/4 v3, 0x0
+
+    aget-byte v3, v6, v3
+
+    const/16 v8, 0x50
+
+    if-ne v3, v8, :cond_142
+
+    const/4 v3, 0x1
+
+    aget-byte v3, v6, v3
+
+    const/16 v8, 0x4b
+
+    if-ne v3, v8, :cond_142
+
+    const/4 v3, 0x2
+
+    aget-byte v3, v6, v3
+
+    if-ne v3, v12, :cond_121
+
+    const/4 v3, 0x3
+
+    aget-byte v3, v6, v3
+
+    if-eq v3, v13, :cond_13a
+
+    :cond_121
+    const/4 v3, 0x2
+
+    aget-byte v3, v6, v3
+
+    const/4 v8, 0x5
+
+    if-ne v3, v8, :cond_12d
+
+    const/4 v3, 0x3
+
+    aget-byte v3, v6, v3
+
+    const/4 v8, 0x6
+
+    if-eq v3, v8, :cond_13a
+
+    :cond_12d
+    const/4 v3, 0x2
+
+    aget-byte v3, v6, v3
+
+    const/4 v8, 0x7
+
+    if-ne v3, v8, :cond_142
+
+    const/4 v3, 0x3
+
+    aget-byte v3, v6, v3
+
+    const/16 v8, 0x8
+
+    if-ne v3, v8, :cond_142
+
+    .line 175
+    :cond_13a
+    new-instance v0, Ljava/lang/IllegalArgumentException;
+
+    const-string v1, "Nested ZIP archives are not supported"
+
+    invoke-direct {v0, v1}, Ljava/lang/IllegalArgumentException;-><init>(Ljava/lang/String;)V
+
+    throw v0
+
+    .line 176
+    :cond_142
+    invoke-static {v6, v7}, Lcom/nextmotion/EditorsHubPresetCodec;->decode([BLjava/lang/String;)Ljava/util/ArrayList;
 
     move-result-object v3
 
@@ -567,7 +657,7 @@
 
     const/16 v6, 0x40
 
-    if-le v3, v6, :cond_129
+    if-le v3, v6, :cond_1b1
 
     new-instance v0, Ljava/lang/IllegalArgumentException;
 
@@ -576,14 +666,16 @@
     invoke-direct {v0, v1}, Ljava/lang/IllegalArgumentException;-><init>(Ljava/lang/String;)V
 
     throw v0
-    :try_end_115
-    .catchall {:try_start_5c .. :try_end_115} :catchall_57
+    :try_end_159
+    .catchall {:try_start_5c .. :try_end_159} :catchall_57
 
-    .line 178
-    :cond_115
+    .line 180
+    :cond_159
     array-length v0, p0
 
-    if-le v0, v3, :cond_120
+    const/high16 v1, 0x200000
+
+    if-le v0, v1, :cond_166
 
     new-instance v0, Ljava/lang/IllegalArgumentException;
 
@@ -593,7 +685,80 @@
 
     throw v0
 
-    :cond_120
+    .line 181
+    :cond_166
+    array-length v0, p0
+
+    const/16 v1, 0xc
+
+    if-lt v0, v1, :cond_1a8
+
+    aget-byte v0, p0, v2
+
+    const/16 v1, 0x52
+
+    if-ne v0, v1, :cond_1a8
+
+    aget-byte v0, p0, v4
+
+    const/16 v1, 0x49
+
+    if-ne v0, v1, :cond_1a8
+
+    aget-byte v0, p0, v3
+
+    const/16 v1, 0x46
+
+    if-ne v0, v1, :cond_1a8
+
+    aget-byte v0, p0, v12
+
+    const/16 v1, 0x58
+
+    if-ne v0, v1, :cond_1a8
+
+    const/16 v0, 0x8
+
+    aget-byte v0, p0, v0
+
+    const/16 v1, 0x46
+
+    if-ne v0, v1, :cond_1a8
+
+    const/16 v0, 0x9
+
+    aget-byte v0, p0, v0
+
+    const/16 v1, 0x61
+
+    if-ne v0, v1, :cond_1a8
+
+    const/16 v0, 0xa
+
+    aget-byte v0, p0, v0
+
+    const/16 v1, 0x46
+
+    if-ne v0, v1, :cond_1a8
+
+    const/16 v0, 0xb
+
+    aget-byte v0, p0, v0
+
+    const/16 v1, 0x58
+
+    if-ne v0, v1, :cond_1a8
+
+    invoke-static {p0, p1}, Lcom/nextmotion/EditorsHubAeFfx;->decode([BLjava/lang/String;)Ljava/util/ArrayList;
+
+    move-result-object v0
+
+    .line 182
+    :cond_1a7
+    :goto_1a7
+    return-object v0
+
+    :cond_1a8
     invoke-static {p0}, Lcom/nextmotion/EditorsHubPresetCodec;->utf8([B)Ljava/lang/String;
 
     move-result-object v0
@@ -602,11 +767,12 @@
 
     move-result-object v0
 
-    :cond_128
-    return-object v0
+    goto :goto_1a7
 
-    :cond_129
+    :cond_1b1
     move v3, v1
+
+    move v1, v4
 
     goto/16 :goto_32
 .end method
@@ -766,7 +932,7 @@
 .end method
 
 .method private static numericValue(Ljava/lang/String;)V
-    .registers 9
+    .registers 8
 
     .prologue
     .line 88
@@ -816,27 +982,27 @@
 
     invoke-static {v3}, Ljava/lang/Double;->parseDouble(Ljava/lang/String;)D
 
-    move-result-wide v4
+    move-result-wide v3
 
-    invoke-static {v4, v5}, Ljava/lang/Double;->isNaN(D)Z
+    invoke-static {v3, v4}, Ljava/lang/Double;->isNaN(D)Z
 
-    move-result v3
+    move-result v5
 
-    if-nez v3, :cond_40
+    if-nez v5, :cond_40
 
-    invoke-static {v4, v5}, Ljava/lang/Double;->isInfinite(D)Z
+    invoke-static {v3, v4}, Ljava/lang/Double;->isInfinite(D)Z
 
-    move-result v3
+    move-result v5
 
-    if-nez v3, :cond_40
+    if-nez v5, :cond_40
 
-    invoke-static {v4, v5}, Ljava/lang/Math;->abs(D)D
+    invoke-static {v3, v4}, Ljava/lang/Math;->abs(D)D
 
-    move-result-wide v4
+    move-result-wide v3
 
-    const-wide v6, 0x47efffffe0000000L    # 3.4028234663852886E38
+    const-wide v5, 0x47efffffe0000000L    # 3.4028234663852886E38
 
-    cmpl-double v3, v4, v6
+    cmpl-double v3, v3, v5
 
     if-lez v3, :cond_48
 
@@ -1739,7 +1905,7 @@
 .end method
 
 .method private static validateEffect(Lorg/w3c/dom/Element;)V
-    .registers 13
+    .registers 12
     .annotation system Ldalvik/annotation/Throws;
         value = {
             Ljava/lang/Exception;
@@ -2246,29 +2412,29 @@
 
     invoke-static {v7}, Ljava/lang/Double;->parseDouble(Ljava/lang/String;)D
 
-    move-result-wide v8
+    move-result-wide v7
 
-    invoke-static {v8, v9}, Ljava/lang/Double;->isNaN(D)Z
+    invoke-static {v7, v8}, Ljava/lang/Double;->isNaN(D)Z
 
-    move-result v7
+    move-result v9
 
-    if-nez v7, :cond_1df
+    if-nez v9, :cond_1df
 
-    invoke-static {v8, v9}, Ljava/lang/Double;->isInfinite(D)Z
+    invoke-static {v7, v8}, Ljava/lang/Double;->isInfinite(D)Z
 
-    move-result v7
+    move-result v9
 
-    if-nez v7, :cond_1df
+    if-nez v9, :cond_1df
 
-    const-wide/16 v10, 0x0
+    const-wide/16 v9, 0x0
 
-    cmpg-double v7, v8, v10
+    cmpg-double v9, v7, v9
 
-    if-ltz v7, :cond_1df
+    if-ltz v9, :cond_1df
 
-    const-wide v10, 0x47efffffe0000000L    # 3.4028234663852886E38
+    const-wide v9, 0x47efffffe0000000L    # 3.4028234663852886E38
 
-    cmpl-double v7, v8, v10
+    cmpl-double v7, v7, v9
 
     if-lez v7, :cond_1e7
 

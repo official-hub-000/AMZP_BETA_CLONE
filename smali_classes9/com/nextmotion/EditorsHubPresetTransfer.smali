@@ -268,7 +268,7 @@
     invoke-direct {p0, v0}, Lcom/nextmotion/EditorsHubPresetTransfer;->replace(Ljava/lang/String;)V
 
     .line 84
-    const-string v0, "Effect IDs and parameter types passed native parser validation. Native XML keys and curves stay as stored. AE JSON Tint supports explicitly linear keys normalized to the source layer duration; Node supports static Tint. Media and cross-layer links are not copied. Other effects, curves, modulation, masks, expressions, HDR and plugins are not converted."
+    const-string v0, "Effect IDs and parameter types passed native parser validation. Native XML keys and curves stay as stored. FFX supports static Tint only; AE JSON Tint supports explicitly linear keys normalized to source layer duration; Node supports static Tint. Media and cross-layer links are not copied. Other effects, curves, modulation, masks, expressions, HDR and plugins are not converted."
 
     invoke-direct {p0, v0}, Lcom/nextmotion/EditorsHubPresetTransfer;->words(Ljava/lang/String;)V
 
@@ -1103,7 +1103,7 @@
     .line 40
     :cond_9f
     :try_start_9f
-    const-string v0, "Choose native/AM XML; AE JSON Tint; or Node .nv static Tint"
+    const-string v0, "Choose native/AM XML; static FFX Tint; AE JSON Tint; or Node .nv static Tint"
 
     invoke-direct {p0, v0}, Lcom/nextmotion/EditorsHubPresetTransfer;->progress(Ljava/lang/String;)V
 

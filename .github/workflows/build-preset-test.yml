@@ -13,6 +13,7 @@ on:
       - 'toolchain_local/studio/EditorsHubAeJsonTint.java'
       - 'smali_classes9/com/nextmotion/EditorsHubAe*.smali'
       - 'smali_classes9/com/nextmotion/EditorsHubProviderMethods.smali'
+      - 'smali_classes9/com/nextmotion/EditorsHubPresetCodec*.smali'
       - 'toolchain_local/studio/EditorsHubAe*.java'
       - 'AndroidManifest.xml'
       - 'res/xml/file_paths.xml'
@@ -100,6 +101,10 @@ jobs:
               assert dex.get_class('Lcom/nextmotion/EditorsHubAeImport;')
               assert dex.get_class('Lcom/nextmotion/EditorsHubAeProjectReader;')
               assert dex.get_class('Lcom/nextmotion/EditorsHubAeScene;')
+              assert dex.get_class('Lcom/nextmotion/EditorsHubAeFfx;')
+              codec=dex.get_class('Lcom/nextmotion/EditorsHubPresetCodec;'); assert codec
+              codec_text='\n'.join(i.get_output() for m in codec.get_methods() for i in m.get_instructions())
+              assert 'EditorsHubAeFfx;->decode' in codec_text
           print('v180 payload, manifest, signer and compiled import menu verified')
           PY
           (cd deliverables && sha256sum AMZP_3dlabs_v180-import-wip.apk > SHA256SUMS.txt)
