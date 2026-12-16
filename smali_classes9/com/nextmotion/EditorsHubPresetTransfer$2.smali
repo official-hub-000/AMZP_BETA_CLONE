@@ -28,7 +28,7 @@
     .registers 3
 
     .prologue
-    .line 54
+    .line 58
     iput-object p1, p0, Lcom/nextmotion/EditorsHubPresetTransfer$2;->this$0:Lcom/nextmotion/EditorsHubPresetTransfer;
 
     iput-object p2, p0, Lcom/nextmotion/EditorsHubPresetTransfer$2;->val$run:Ljava/lang/Runnable;
@@ -44,7 +44,7 @@
     .registers 3
 
     .prologue
-    .line 54
+    .line 58
     const/4 v0, 0x0
 
     invoke-virtual {p1, v0}, Landroid/view/View;->setEnabled(Z)V

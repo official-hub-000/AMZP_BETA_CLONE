@@ -32,22 +32,22 @@
     .registers 2
 
     .prologue
-    .line 22
+    .line 26
     invoke-direct {p0}, Landroid/app/Activity;-><init>()V
 
-    .line 24
+    .line 28
     const-string v0, "picking"
 
     iput-object v0, p0, Lcom/nextmotion/EditorsHubPresetTransfer;->stage:Ljava/lang/String;
 
-    .line 25
+    .line 29
     new-instance v0, Ljava/util/concurrent/atomic/AtomicBoolean;
 
     invoke-direct {v0}, Ljava/util/concurrent/atomic/AtomicBoolean;-><init>()V
 
     iput-object v0, p0, Lcom/nextmotion/EditorsHubPresetTransfer;->cancelled:Ljava/util/concurrent/atomic/AtomicBoolean;
 
-    .line 22
+    .line 26
     return-void
 .end method
 
@@ -55,7 +55,7 @@
     .registers 2
 
     .prologue
-    .line 25
+    .line 29
     iget-object v0, p0, Lcom/nextmotion/EditorsHubPresetTransfer;->cancelled:Ljava/util/concurrent/atomic/AtomicBoolean;
 
     return-object v0
@@ -65,27 +65,39 @@
     .registers 3
 
     .prologue
-    .line 56
+    .line 60
     invoke-direct {p0, p1, p2}, Lcom/nextmotion/EditorsHubPresetTransfer;->message(Ljava/lang/String;Ljava/lang/String;)V
 
     return-void
 .end method
 
-.method static synthetic access$2(Lcom/nextmotion/EditorsHubPresetTransfer;Ljava/util/ArrayList;)V
+.method static synthetic access$2(Lcom/nextmotion/EditorsHubPresetTransfer;Landroid/net/Uri;)Ljava/lang/String;
+    .registers 3
+
+    .prologue
+    .line 110
+    invoke-direct {p0, p1}, Lcom/nextmotion/EditorsHubPresetTransfer;->displayName(Landroid/net/Uri;)Ljava/lang/String;
+
+    move-result-object v0
+
+    return-object v0
+.end method
+
+.method static synthetic access$3(Lcom/nextmotion/EditorsHubPresetTransfer;Ljava/util/ArrayList;)V
     .registers 2
 
     .prologue
-    .line 97
+    .line 118
     invoke-direct {p0, p1}, Lcom/nextmotion/EditorsHubPresetTransfer;->confirm(Ljava/util/ArrayList;)V
 
     return-void
 .end method
 
-.method static synthetic access$3(Ljava/lang/Exception;)Ljava/lang/String;
+.method static synthetic access$4(Ljava/lang/Exception;)Ljava/lang/String;
     .registers 2
 
     .prologue
-    .line 57
+    .line 61
     invoke-static {p0}, Lcom/nextmotion/EditorsHubPresetTransfer;->reason(Ljava/lang/Exception;)Ljava/lang/String;
 
     move-result-object v0
@@ -93,22 +105,12 @@
     return-object v0
 .end method
 
-.method static synthetic access$4(Lcom/nextmotion/EditorsHubPresetTransfer;Z)V
+.method static synthetic access$5(Lcom/nextmotion/EditorsHubPresetTransfer;Z)V
     .registers 2
 
     .prologue
-    .line 24
+    .line 28
     iput-boolean p1, p0, Lcom/nextmotion/EditorsHubPresetTransfer;->processing:Z
-
-    return-void
-.end method
-
-.method static synthetic access$5(Lcom/nextmotion/EditorsHubPresetTransfer;Ljava/lang/String;)V
-    .registers 2
-
-    .prologue
-    .line 24
-    iput-object p1, p0, Lcom/nextmotion/EditorsHubPresetTransfer;->stage:Ljava/lang/String;
 
     return-void
 .end method
@@ -117,27 +119,37 @@
     .registers 2
 
     .prologue
-    .line 55
+    .line 28
+    iput-object p1, p0, Lcom/nextmotion/EditorsHubPresetTransfer;->stage:Ljava/lang/String;
+
+    return-void
+.end method
+
+.method static synthetic access$7(Lcom/nextmotion/EditorsHubPresetTransfer;Ljava/lang/String;)V
+    .registers 2
+
+    .prologue
+    .line 59
     invoke-direct {p0, p1}, Lcom/nextmotion/EditorsHubPresetTransfer;->progress(Ljava/lang/String;)V
 
     return-void
 .end method
 
-.method static synthetic access$7(Lcom/nextmotion/EditorsHubPresetTransfer;Ljava/lang/Runnable;Ljava/lang/String;)V
+.method static synthetic access$8(Lcom/nextmotion/EditorsHubPresetTransfer;Ljava/lang/Runnable;Ljava/lang/String;)V
     .registers 3
 
     .prologue
-    .line 117
+    .line 138
     invoke-direct {p0, p1, p2}, Lcom/nextmotion/EditorsHubPresetTransfer;->startWorker(Ljava/lang/Runnable;Ljava/lang/String;)V
 
     return-void
 .end method
 
-.method static synthetic access$8(Lcom/nextmotion/EditorsHubPresetTransfer;)Ljava/lang/String;
+.method static synthetic access$9(Lcom/nextmotion/EditorsHubPresetTransfer;)Ljava/lang/String;
     .registers 2
 
     .prologue
-    .line 24
+    .line 28
     iget-object v0, p0, Lcom/nextmotion/EditorsHubPresetTransfer;->exportId:Ljava/lang/String;
 
     return-object v0
@@ -147,7 +159,7 @@
     .registers 9
 
     .prologue
-    .line 54
+    .line 58
     const/high16 v2, 0x41800000    # 16.0f
 
     const/16 v3, 0x258
@@ -232,7 +244,7 @@
     .end annotation
 
     .prologue
-    .line 98
+    .line 119
     const/4 v0, 0x0
 
     iput-boolean v0, p0, Lcom/nextmotion/EditorsHubPresetTransfer;->processing:Z
@@ -267,12 +279,12 @@
 
     invoke-direct {p0, v0}, Lcom/nextmotion/EditorsHubPresetTransfer;->replace(Ljava/lang/String;)V
 
-    .line 99
+    .line 120
     const-string v0, "Effect IDs and parameter types passed native parser validation. Native XML keys and curves stay as stored. Nova effect stacks support selected installed effects and linear/Bezier keys; full projects and unsupported payloads are not converted. FFX supports static Tint only; AE JSON Tint supports explicitly linear keys normalized to source layer duration; Node supports static Tint. Media and cross-layer links are not copied. Other effects, curves, modulation, masks, expressions, HDR and plugins are not converted."
 
     invoke-direct {p0, v0}, Lcom/nextmotion/EditorsHubPresetTransfer;->words(Ljava/lang/String;)V
 
-    .line 100
+    .line 121
     invoke-virtual {p1}, Ljava/util/ArrayList;->iterator()Ljava/util/Iterator;
 
     move-result-object v1
@@ -284,7 +296,7 @@
 
     if-nez v0, :cond_42
 
-    .line 101
+    .line 122
     const-string v0, "Add all to my preset library"
 
     new-instance v1, Lcom/nextmotion/EditorsHubPresetTransfer$5;
@@ -293,15 +305,15 @@
 
     invoke-direct {p0, v0, v1}, Lcom/nextmotion/EditorsHubPresetTransfer;->button(Ljava/lang/String;Ljava/lang/Runnable;)V
 
-    .line 107
+    .line 128
     iget-object v0, p0, Lcom/nextmotion/EditorsHubPresetTransfer;->sheet:Lcom/nextmotion/EditorsHubSheet;
 
     invoke-virtual {v0}, Lcom/nextmotion/EditorsHubSheet;->show()V
 
-    .line 108
+    .line 129
     return-void
 
-    .line 100
+    .line 121
     :cond_42
     invoke-interface {v1}, Ljava/util/Iterator;->next()Ljava/lang/Object;
 
@@ -354,7 +366,7 @@
     .registers 3
 
     .prologue
-    .line 96
+    .line 117
     if-eqz p0, :cond_10
 
     const-string v0, "content"
@@ -380,11 +392,132 @@
     goto :goto_f
 .end method
 
+.method private displayName(Landroid/net/Uri;)Ljava/lang/String;
+    .registers 9
+
+    .prologue
+    const/4 v6, 0x0
+
+    .line 111
+    .line 112
+    :try_start_1
+    invoke-virtual {p0}, Lcom/nextmotion/EditorsHubPresetTransfer;->getContentResolver()Landroid/content/ContentResolver;
+
+    move-result-object v0
+
+    const/4 v1, 0x1
+
+    new-array v2, v1, [Ljava/lang/String;
+
+    const/4 v1, 0x0
+
+    const-string v3, "_display_name"
+
+    aput-object v3, v2, v1
+
+    const/4 v3, 0x0
+
+    const/4 v4, 0x0
+
+    const/4 v5, 0x0
+
+    move-object v1, p1
+
+    invoke-virtual/range {v0 .. v5}, Landroid/content/ContentResolver;->query(Landroid/net/Uri;[Ljava/lang/String;Ljava/lang/String;[Ljava/lang/String;Ljava/lang/String;)Landroid/database/Cursor;
+    :try_end_14
+    .catch Ljava/lang/RuntimeException; {:try_start_1 .. :try_end_14} :catch_2a
+    .catchall {:try_start_1 .. :try_end_14} :catchall_34
+
+    move-result-object v1
+
+    .line 113
+    if-eqz v1, :cond_3b
+
+    :try_start_17
+    invoke-interface {v1}, Landroid/database/Cursor;->moveToFirst()Z
+
+    move-result v0
+
+    if-eqz v0, :cond_3b
+
+    const/4 v0, 0x0
+
+    invoke-interface {v1, v0}, Landroid/database/Cursor;->getString(I)Ljava/lang/String;
+    :try_end_21
+    .catch Ljava/lang/RuntimeException; {:try_start_17 .. :try_end_21} :catch_44
+    .catchall {:try_start_17 .. :try_end_21} :catchall_41
+
+    move-result-object v0
+
+    if-eqz v0, :cond_3b
+
+    .line 114
+    if-eqz v1, :cond_29
+
+    invoke-interface {v1}, Landroid/database/Cursor;->close()V
+
+    .line 115
+    :cond_29
+    :goto_29
+    return-object v0
+
+    :catch_2a
+    move-exception v0
+
+    move-object v0, v6
+
+    .line 114
+    :goto_2c
+    if-eqz v0, :cond_31
+
+    invoke-interface {v0}, Landroid/database/Cursor;->close()V
+
+    .line 115
+    :cond_31
+    :goto_31
+    const-string v0, ""
+
+    goto :goto_29
+
+    .line 114
+    :catchall_34
+    move-exception v0
+
+    :goto_35
+    if-eqz v6, :cond_3a
+
+    invoke-interface {v6}, Landroid/database/Cursor;->close()V
+
+    :cond_3a
+    throw v0
+
+    :cond_3b
+    if-eqz v1, :cond_31
+
+    invoke-interface {v1}, Landroid/database/Cursor;->close()V
+
+    goto :goto_31
+
+    :catchall_41
+    move-exception v0
+
+    move-object v6, v1
+
+    goto :goto_35
+
+    :catch_44
+    move-exception v0
+
+    move-object v0, v1
+
+    goto :goto_2c
+.end method
+
 .method private export(Landroid/net/Uri;)V
     .registers 4
 
     .prologue
-    .line 110
+    .line 131
     const/4 v0, 0x1
 
     iput-boolean v0, p0, Lcom/nextmotion/EditorsHubPresetTransfer;->processing:Z
@@ -397,18 +530,18 @@
 
     invoke-direct {p0, v0}, Lcom/nextmotion/EditorsHubPresetTransfer;->progress(Ljava/lang/String;)V
 
-    .line 111
+    .line 132
     new-instance v0, Lcom/nextmotion/EditorsHubPresetTransfer$6;
 
     invoke-direct {v0, p0, p1}, Lcom/nextmotion/EditorsHubPresetTransfer$6;-><init>(Lcom/nextmotion/EditorsHubPresetTransfer;Landroid/net/Uri;)V
 
-    .line 115
+    .line 136
     const-string v1, "EditorsHub-preset-export"
 
-    .line 111
+    .line 132
     invoke-direct {p0, v0, v1}, Lcom/nextmotion/EditorsHubPresetTransfer;->startWorker(Ljava/lang/Runnable;Ljava/lang/String;)V
 
-    .line 116
+    .line 137
     return-void
 .end method
 
@@ -416,7 +549,7 @@
     .registers 5
 
     .prologue
-    .line 56
+    .line 60
     invoke-virtual {p0}, Lcom/nextmotion/EditorsHubPresetTransfer;->isFinishing()Z
 
     move-result v0
@@ -469,7 +602,7 @@
     .registers 3
 
     .prologue
-    .line 55
+    .line 59
     const-string v0, "Effect preset transfer"
 
     invoke-direct {p0, v0}, Lcom/nextmotion/EditorsHubPresetTransfer;->replace(Ljava/lang/String;)V
@@ -491,7 +624,7 @@
     .registers 4
 
     .prologue
-    .line 57
+    .line 61
     invoke-virtual {p0}, Ljava/lang/Exception;->getMessage()Ljava/lang/String;
 
     move-result-object v0
@@ -517,7 +650,7 @@
     .registers 4
 
     .prologue
-    .line 50
+    .line 54
     iget-object v0, p0, Lcom/nextmotion/EditorsHubPresetTransfer;->sheet:Lcom/nextmotion/EditorsHubSheet;
 
     if-eqz v0, :cond_13
@@ -536,7 +669,7 @@
 
     invoke-virtual {v0}, Landroid/app/Dialog;->dismiss()V
 
-    .line 51
+    .line 55
     :cond_13
     new-instance v0, Lcom/nextmotion/EditorsHubSheet;
 
@@ -556,7 +689,7 @@
 
     invoke-virtual {v0, v1}, Landroid/app/Dialog;->setOnDismissListener(Landroid/content/DialogInterface$OnDismissListener;)V
 
-    .line 52
+    .line 56
     return-void
 .end method
 
@@ -566,7 +699,7 @@
     .prologue
     const/16 v2, 0x46
 
-    .line 48
+    .line 52
     const-string v0, "[^A-Za-z0-9 _.-]"
 
     const-string v1, "_"
@@ -608,7 +741,7 @@
     .registers 4
 
     .prologue
-    .line 117
+    .line 138
     new-instance v0, Ljava/lang/Thread;
 
     invoke-direct {v0, p1, p2}, Ljava/lang/Thread;-><init>(Ljava/lang/Runnable;Ljava/lang/String;)V
@@ -628,7 +761,7 @@
     .prologue
     const/4 v6, 0x0
 
-    .line 53
+    .line 57
     const/high16 v2, 0x41600000    # 14.0f
 
     const/16 v3, 0x190
@@ -684,18 +817,18 @@
 
     const/4 v5, 0x1
 
-    .line 59
+    .line 63
     invoke-super {p0, p1, p2, p3}, Landroid/app/Activity;->onActivityResult(IILandroid/content/Intent;)V
 
     if-eq p1, v5, :cond_c
 
     if-eq p1, v1, :cond_c
 
-    .line 95
+    .line 109
     :goto_b
     return-void
 
-    .line 60
+    .line 64
     :cond_c
     const/4 v0, -0x1
 
@@ -708,7 +841,7 @@
 
     goto :goto_b
 
-    .line 61
+    .line 65
     :cond_15
     if-ne p1, v1, :cond_2d
 
@@ -735,7 +868,7 @@
 
     goto :goto_b
 
-    .line 62
+    .line 66
     :cond_2d
     new-instance v1, Ljava/util/ArrayList;
 
@@ -749,7 +882,7 @@
 
     move-result-object v3
 
-    .line 63
+    .line 67
     if-eqz v3, :cond_52
 
     invoke-virtual {v3}, Landroid/content/ClipData;->getItemCount()I
@@ -776,7 +909,7 @@
 
     if-lt v0, v4, :cond_73
 
-    .line 64
+    .line 68
     :cond_52
     invoke-virtual {p3}, Landroid/content/Intent;->getData()Landroid/net/Uri;
 
@@ -790,7 +923,7 @@
 
     invoke-virtual {v2, v0}, Ljava/util/LinkedHashSet;->add(Ljava/lang/Object;)Z
 
-    .line 65
+    .line 69
     :cond_5f
     invoke-virtual {v2}, Ljava/util/LinkedHashSet;->isEmpty()Z
 
@@ -813,7 +946,7 @@
 
     goto :goto_b
 
-    .line 63
+    .line 67
     :cond_73
     invoke-virtual {v3, v0}, Landroid/content/ClipData;->getItemAt(I)Landroid/content/ClipData$Item;
 
@@ -829,7 +962,7 @@
 
     goto :goto_4c
 
-    .line 66
+    .line 70
     :cond_81
     invoke-virtual {v2}, Ljava/util/LinkedHashSet;->iterator()Ljava/util/Iterator;
 
@@ -842,7 +975,7 @@
 
     if-nez v0, :cond_a2
 
-    .line 70
+    .line 74
     iput-boolean v5, p0, Lcom/nextmotion/EditorsHubPresetTransfer;->processing:Z
 
     const-string v0, "processing"
@@ -853,20 +986,20 @@
 
     invoke-direct {p0, v0}, Lcom/nextmotion/EditorsHubPresetTransfer;->progress(Ljava/lang/String;)V
 
-    .line 71
+    .line 75
     new-instance v0, Lcom/nextmotion/EditorsHubPresetTransfer$4;
 
     invoke-direct {v0, p0, v1}, Lcom/nextmotion/EditorsHubPresetTransfer$4;-><init>(Lcom/nextmotion/EditorsHubPresetTransfer;Ljava/util/ArrayList;)V
 
-    .line 94
+    .line 108
     const-string v1, "EditorsHub-preset-import"
 
-    .line 71
+    .line 75
     invoke-direct {p0, v0, v1}, Lcom/nextmotion/EditorsHubPresetTransfer;->startWorker(Ljava/lang/Runnable;Ljava/lang/String;)V
 
     goto/16 :goto_b
 
-    .line 66
+    .line 70
     :cond_a2
     invoke-interface {v2}, Ljava/util/Iterator;->next()Ljava/lang/Object;
 
@@ -888,7 +1021,7 @@
 
     goto/16 :goto_b
 
-    .line 67
+    .line 71
     :cond_b7
     invoke-virtual {p3}, Landroid/content/Intent;->getFlags()I
 
@@ -896,7 +1029,7 @@
 
     and-int/lit8 v3, v3, 0x1
 
-    .line 68
+    .line 72
     if-eqz v3, :cond_c6
 
     :try_start_bf
@@ -924,7 +1057,7 @@
     .registers 6
 
     .prologue
-    .line 27
+    .line 31
     invoke-super {p0, p1}, Landroid/app/Activity;->onCreate(Landroid/os/Bundle;)V
 
     invoke-static {p0}, Lcom/nextmotion/EditorsHubTheme;->window(Landroid/app/Activity;)V
@@ -941,17 +1074,17 @@
 
     iput-object v0, p0, Lcom/nextmotion/EditorsHubPresetTransfer;->exportId:Ljava/lang/String;
 
-    .line 28
+    .line 32
     if-eqz p1, :cond_48
 
-    .line 29
+    .line 33
     const-string v0, "stage"
 
     invoke-virtual {p1, v0}, Landroid/os/Bundle;->getString(Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v0
 
-    .line 30
+    .line 34
     const-string v1, "done"
 
     invoke-virtual {v1, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
@@ -974,11 +1107,11 @@
 
     invoke-direct {p0, v0, v1}, Lcom/nextmotion/EditorsHubPresetTransfer;->message(Ljava/lang/String;Ljava/lang/String;)V
 
-    .line 46
+    .line 50
     :goto_31
     return-void
 
-    .line 31
+    .line 35
     :cond_32
     const-string v1, "picking"
 
@@ -996,7 +1129,7 @@
 
     goto :goto_31
 
-    .line 32
+    .line 36
     :cond_42
     const-string v0, "Waiting for document picker"
 
@@ -1004,14 +1137,14 @@
 
     goto :goto_31
 
-    .line 35
+    .line 39
     :cond_48
     :try_start_48
     iget-object v0, p0, Lcom/nextmotion/EditorsHubPresetTransfer;->exportId:Ljava/lang/String;
 
     if-eqz v0, :cond_9f
 
-    .line 36
+    .line 40
     invoke-static {p0}, Lcom/nextmotion/EditorsHubPresetLibrary;->store(Landroid/content/Context;)Lcom/nextmotion/EditorsHubPresetStore;
 
     move-result-object v0
@@ -1022,7 +1155,7 @@
 
     move-result-object v0
 
-    .line 37
+    .line 41
     new-instance v1, Landroid/content/Intent;
 
     const-string v2, "android.intent.action.CREATE_DOCUMENT"
@@ -1073,7 +1206,7 @@
 
     move-result-object v0
 
-    .line 38
+    .line 42
     const-string v1, "Choose where to save the preset"
 
     invoke-direct {p0, v1}, Lcom/nextmotion/EditorsHubPresetTransfer;->progress(Ljava/lang/String;)V
@@ -1086,7 +1219,7 @@
 
     goto :goto_31
 
-    .line 45
+    .line 49
     :catch_94
     move-exception v0
 
@@ -1100,14 +1233,14 @@
 
     goto :goto_31
 
-    .line 40
+    .line 44
     :cond_9f
     :try_start_9f
     const-string v0, "Choose Nova effect stacks, native/AM XML, static FFX Tint, AE JSON Tint, or Node .nv static Tint"
 
     invoke-direct {p0, v0}, Lcom/nextmotion/EditorsHubPresetTransfer;->progress(Ljava/lang/String;)V
 
-    .line 41
+    .line 45
     new-instance v0, Landroid/content/Intent;
 
     const-string v1, "android.intent.action.OPEN_DOCUMENT"
@@ -1134,14 +1267,14 @@
 
     move-result-object v0
 
-    .line 42
+    .line 46
     const/16 v1, 0x41
 
     invoke-virtual {v0, v1}, Landroid/content/Intent;->addFlags(I)Landroid/content/Intent;
 
     move-result-object v0
 
-    .line 43
+    .line 47
     const/4 v1, 0x1
 
     invoke-virtual {p0, v0, v1}, Lcom/nextmotion/EditorsHubPresetTransfer;->startActivityForResult(Landroid/content/Intent;I)V
@@ -1155,7 +1288,7 @@
     .registers 3
 
     .prologue
-    .line 118
+    .line 139
     iget-object v0, p0, Lcom/nextmotion/EditorsHubPresetTransfer;->cancelled:Ljava/util/concurrent/atomic/AtomicBoolean;
 
     const/4 v1, 0x1
@@ -1199,7 +1332,7 @@
     .registers 4
 
     .prologue
-    .line 47
+    .line 51
     invoke-super {p0, p1}, Landroid/app/Activity;->onSaveInstanceState(Landroid/os/Bundle;)V
 
     const-string v0, "stage"

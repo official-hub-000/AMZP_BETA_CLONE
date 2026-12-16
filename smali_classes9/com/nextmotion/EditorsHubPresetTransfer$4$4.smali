@@ -28,7 +28,7 @@
     .registers 3
 
     .prologue
-    .line 94
+    .line 108
     iput-object p1, p0, Lcom/nextmotion/EditorsHubPresetTransfer$4$4;->this$1:Lcom/nextmotion/EditorsHubPresetTransfer$4;
 
     iput-object p2, p0, Lcom/nextmotion/EditorsHubPresetTransfer$4$4;->val$error:Ljava/lang/Exception;
@@ -44,7 +44,7 @@
     .registers 4
 
     .prologue
-    .line 94
+    .line 108
     iget-object v0, p0, Lcom/nextmotion/EditorsHubPresetTransfer$4$4;->this$1:Lcom/nextmotion/EditorsHubPresetTransfer$4;
 
     invoke-static {v0}, Lcom/nextmotion/EditorsHubPresetTransfer$4;->access$0(Lcom/nextmotion/EditorsHubPresetTransfer$4;)Lcom/nextmotion/EditorsHubPresetTransfer;
@@ -55,7 +55,7 @@
 
     iget-object v2, p0, Lcom/nextmotion/EditorsHubPresetTransfer$4$4;->val$error:Ljava/lang/Exception;
 
-    invoke-static {v2}, Lcom/nextmotion/EditorsHubPresetTransfer;->access$3(Ljava/lang/Exception;)Ljava/lang/String;
+    invoke-static {v2}, Lcom/nextmotion/EditorsHubPresetTransfer;->access$4(Ljava/lang/Exception;)Ljava/lang/String;
 
     move-result-object v2
 

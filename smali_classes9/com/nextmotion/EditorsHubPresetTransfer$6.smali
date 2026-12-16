@@ -28,7 +28,7 @@
     .registers 3
 
     .prologue
-    .line 111
+    .line 132
     iput-object p1, p0, Lcom/nextmotion/EditorsHubPresetTransfer$6;->this$0:Lcom/nextmotion/EditorsHubPresetTransfer;
 
     iput-object p2, p0, Lcom/nextmotion/EditorsHubPresetTransfer$6;->val$uri:Landroid/net/Uri;
@@ -42,7 +42,7 @@
     .registers 2
 
     .prologue
-    .line 111
+    .line 132
     iget-object v0, p0, Lcom/nextmotion/EditorsHubPresetTransfer$6;->this$0:Lcom/nextmotion/EditorsHubPresetTransfer;
 
     return-object v0
@@ -54,7 +54,7 @@
     .registers 5
 
     .prologue
-    .line 112
+    .line 133
     :try_start_0
     iget-object v0, p0, Lcom/nextmotion/EditorsHubPresetTransfer$6;->this$0:Lcom/nextmotion/EditorsHubPresetTransfer;
 
@@ -64,7 +64,7 @@
 
     iget-object v1, p0, Lcom/nextmotion/EditorsHubPresetTransfer$6;->this$0:Lcom/nextmotion/EditorsHubPresetTransfer;
 
-    invoke-static {v1}, Lcom/nextmotion/EditorsHubPresetTransfer;->access$8(Lcom/nextmotion/EditorsHubPresetTransfer;)Ljava/lang/String;
+    invoke-static {v1}, Lcom/nextmotion/EditorsHubPresetTransfer;->access$9(Lcom/nextmotion/EditorsHubPresetTransfer;)Ljava/lang/String;
 
     move-result-object v1
 
@@ -94,11 +94,11 @@
 
     if-eqz v1, :cond_27
 
-    .line 115
+    .line 136
     :goto_26
     return-void
 
-    .line 113
+    .line 134
     :cond_27
     iget-object v1, p0, Lcom/nextmotion/EditorsHubPresetTransfer$6;->this$0:Lcom/nextmotion/EditorsHubPresetTransfer;
 
@@ -126,7 +126,7 @@
     :try_end_3f
     .catch Ljava/lang/Exception; {:try_start_0 .. :try_end_3f} :catch_3f
 
-    .line 115
+    .line 136
     :catch_3f
     move-exception v0
 
@@ -140,7 +140,7 @@
 
     goto :goto_26
 
-    .line 113
+    .line 134
     :cond_4b
     :try_start_4b
     invoke-virtual {v1, v0}, Ljava/io/OutputStream;->write([B)V
@@ -152,7 +152,7 @@
     :try_start_51
     invoke-virtual {v1}, Ljava/io/OutputStream;->close()V
 
-    .line 114
+    .line 135
     iget-object v0, p0, Lcom/nextmotion/EditorsHubPresetTransfer$6;->this$0:Lcom/nextmotion/EditorsHubPresetTransfer;
 
     new-instance v1, Lcom/nextmotion/EditorsHubPresetTransfer$6$1;
@@ -163,7 +163,7 @@
 
     goto :goto_26
 
-    .line 113
+    .line 134
     :catchall_5f
     move-exception v0
 

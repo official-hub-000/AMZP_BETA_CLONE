@@ -28,7 +28,7 @@
     .registers 3
 
     .prologue
-    .line 78
+    .line 82
     iput-object p1, p0, Lcom/nextmotion/EditorsHubPresetTransfer$4$1;->this$1:Lcom/nextmotion/EditorsHubPresetTransfer$4;
 
     iput-object p2, p0, Lcom/nextmotion/EditorsHubPresetTransfer$4$1;->val$uri:Landroid/net/Uri;
@@ -44,7 +44,7 @@
     .registers 4
 
     .prologue
-    .line 79
+    .line 83
     iget-object v0, p0, Lcom/nextmotion/EditorsHubPresetTransfer$4$1;->this$1:Lcom/nextmotion/EditorsHubPresetTransfer$4;
 
     invoke-static {v0}, Lcom/nextmotion/EditorsHubPresetTransfer$4;->access$0(Lcom/nextmotion/EditorsHubPresetTransfer$4;)Lcom/nextmotion/EditorsHubPresetTransfer;
@@ -85,12 +85,12 @@
 
     if-eqz v0, :cond_29
 
-    .line 83
+    .line 87
     :cond_28
     :goto_28
     return-void
 
-    .line 80
+    .line 84
     :cond_29
     :try_start_29
     new-instance v0, Landroid/content/Intent;
@@ -117,7 +117,7 @@
 
     move-result-object v0
 
-    .line 81
+    .line 85
     const-string v1, "Selected AE project"
 
     iget-object v2, p0, Lcom/nextmotion/EditorsHubPresetTransfer$4$1;->val$uri:Landroid/net/Uri;
@@ -148,7 +148,7 @@
 
     goto :goto_28
 
-    .line 82
+    .line 86
     :catch_5f
     move-exception v0
 

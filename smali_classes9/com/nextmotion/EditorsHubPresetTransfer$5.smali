@@ -28,7 +28,7 @@
     .registers 3
 
     .prologue
-    .line 101
+    .line 122
     iput-object p1, p0, Lcom/nextmotion/EditorsHubPresetTransfer$5;->this$0:Lcom/nextmotion/EditorsHubPresetTransfer;
 
     iput-object p2, p0, Lcom/nextmotion/EditorsHubPresetTransfer$5;->val$stacks:Ljava/util/ArrayList;
@@ -42,7 +42,7 @@
     .registers 2
 
     .prologue
-    .line 101
+    .line 122
     iget-object v0, p0, Lcom/nextmotion/EditorsHubPresetTransfer$5;->this$0:Lcom/nextmotion/EditorsHubPresetTransfer;
 
     return-object v0
@@ -54,26 +54,26 @@
     .registers 4
 
     .prologue
-    .line 102
+    .line 123
     iget-object v0, p0, Lcom/nextmotion/EditorsHubPresetTransfer$5;->this$0:Lcom/nextmotion/EditorsHubPresetTransfer;
 
     const/4 v1, 0x1
 
-    invoke-static {v0, v1}, Lcom/nextmotion/EditorsHubPresetTransfer;->access$4(Lcom/nextmotion/EditorsHubPresetTransfer;Z)V
+    invoke-static {v0, v1}, Lcom/nextmotion/EditorsHubPresetTransfer;->access$5(Lcom/nextmotion/EditorsHubPresetTransfer;Z)V
 
     iget-object v0, p0, Lcom/nextmotion/EditorsHubPresetTransfer$5;->this$0:Lcom/nextmotion/EditorsHubPresetTransfer;
 
     const-string v1, "processing"
 
-    invoke-static {v0, v1}, Lcom/nextmotion/EditorsHubPresetTransfer;->access$5(Lcom/nextmotion/EditorsHubPresetTransfer;Ljava/lang/String;)V
+    invoke-static {v0, v1}, Lcom/nextmotion/EditorsHubPresetTransfer;->access$6(Lcom/nextmotion/EditorsHubPresetTransfer;Ljava/lang/String;)V
 
     iget-object v0, p0, Lcom/nextmotion/EditorsHubPresetTransfer$5;->this$0:Lcom/nextmotion/EditorsHubPresetTransfer;
 
     const-string v1, "Saving validated preset batch\u2026"
 
-    invoke-static {v0, v1}, Lcom/nextmotion/EditorsHubPresetTransfer;->access$6(Lcom/nextmotion/EditorsHubPresetTransfer;Ljava/lang/String;)V
+    invoke-static {v0, v1}, Lcom/nextmotion/EditorsHubPresetTransfer;->access$7(Lcom/nextmotion/EditorsHubPresetTransfer;Ljava/lang/String;)V
 
-    .line 103
+    .line 124
     iget-object v0, p0, Lcom/nextmotion/EditorsHubPresetTransfer$5;->this$0:Lcom/nextmotion/EditorsHubPresetTransfer;
 
     new-instance v1, Lcom/nextmotion/EditorsHubPresetTransfer$5$1;
@@ -82,12 +82,12 @@
 
     invoke-direct {v1, p0, v2}, Lcom/nextmotion/EditorsHubPresetTransfer$5$1;-><init>(Lcom/nextmotion/EditorsHubPresetTransfer$5;Ljava/util/ArrayList;)V
 
-    .line 106
+    .line 127
     const-string v2, "EditorsHub-preset-commit"
 
-    .line 103
-    invoke-static {v0, v1, v2}, Lcom/nextmotion/EditorsHubPresetTransfer;->access$7(Lcom/nextmotion/EditorsHubPresetTransfer;Ljava/lang/Runnable;Ljava/lang/String;)V
+    .line 124
+    invoke-static {v0, v1, v2}, Lcom/nextmotion/EditorsHubPresetTransfer;->access$8(Lcom/nextmotion/EditorsHubPresetTransfer;Ljava/lang/Runnable;Ljava/lang/String;)V
 
-    .line 107
+    .line 128
     return-void
 .end method
