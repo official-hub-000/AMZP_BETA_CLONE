@@ -101,6 +101,35 @@ public final class EditorsHubAeProjectReaderTest {
                 prop(prefix+"Size",new double[]{100,60},null,false),prop(prefix+"Position",new double[]{10,20},null,false)),
             group("ADBE Vector Graphic - Fill",prop("ADBE Vector Fill Color",new double[]{1,0,.5,1},null,false),scalar("ADBE Vector Fill Opacity",100)),concat(extra));
     }
+    private static byte[] ffx(String effect,byte[]... parameters) throws Exception {
+        byte[] first=new byte[4];put32(first,0,-1);byte[] index=new byte[4];put32(index,0,0);
+        byte[] path=list("tdsp",list("tdsi",chunk("tdix",first),chunk("tdmn",ascii("ADBE Effect Parade"))),
+            list("tdsi",chunk("tdix",index),chunk("tdmn",ascii(effect))));
+        byte[] tree=list("sspc",list("tdgp",chunk("tdsb",new byte[]{0,0,0,1}),concat(parameters)));
+        return chunk("RIFX",concat(ascii("FaFX"),list("besc",path,tree)));
+    }
+    private static void ffxChecks() throws Exception {
+        String publicReference=System.getenv("FFX_REFERENCE_FILE");
+        if(publicReference!=null){
+            FileInputStream input=new FileInputStream(publicReference);ByteArrayOutputStream file=new ByteArrayOutputStream();byte[] buffer=new byte[8192];int count;
+            try{while((count=input.read(buffer))!=-1)file.write(buffer,0,count);}finally{input.close();}
+            byte[] actual=file.toByteArray();java.util.List<EditorsHubAeProjectReader.Node> actualEffects=EditorsHubAeProjectReader.readFfx(actual);
+            check(actualEffects.size()==4&&"S_WipePixelate".equals(actualEffects.get(0).match)&&"ADBE Fill".equals(actualEffects.get(2).match),"real FFX effect descriptor order");passed++;
+            try{EditorsHubPresetCodec.decode(actual,"reference.ffx");throw new AssertionError("unsupported real FFX reported as imported");}catch(IOException expected){passed++;}
+        }
+        byte[] example=ffx("ADBE Tint",black(),white(),scalar("ADBE Tint-0003",75));
+        java.util.ArrayList<EditorsHubAeProjectReader.Node> nodes=new java.util.ArrayList<EditorsHubAeProjectReader.Node>(EditorsHubAeProjectReader.readFfx(example));
+        check(nodes.size()==1&&"ADBE Tint".equals(nodes.get(0).match),"FFX path identifies Tint effect");passed++;
+        java.util.ArrayList<EditorsHubPresetCodec.Stack> stacks=EditorsHubPresetCodec.decode(example,"Tint sample");
+        check(stacks.size()==1&&stacks.get(0).xml.contains(EditorsHubAeFeatures.TINT_ID)&&stacks.get(0).xml.contains("value=\"75.0\""),"FFX static Tint converted to native preset");passed++;
+        ByteArrayOutputStream output=new ByteArrayOutputStream();java.util.zip.ZipOutputStream zip=new java.util.zip.ZipOutputStream(output);
+        zip.putNextEntry(new java.util.zip.ZipEntry("Tint.ffx"));zip.write(example);zip.closeEntry();zip.close();
+        check(EditorsHubPresetCodec.decode(output.toByteArray(),"presets.zip").size()==1,"FFX ZIP dispatch");passed++;
+        try {EditorsHubPresetCodec.decode(ffx("Unknown plugin",black(),white(),scalar("ADBE Tint-0003",75)),"unknown.ffx");throw new AssertionError("unknown FFX effect accepted");}catch(IOException expected){passed++;}
+        try {EditorsHubPresetCodec.decode(ffx("ADBE Tint",black(),white(),prop("ADBE Tint-0003",new double[]{75},null,false,key(0,10,1),key(1000,75,1))),"animated.ffx");throw new AssertionError("animated FFX accepted");}catch(IOException expected){passed++;}
+        byte[] broken=example.clone();broken[4]=127;
+        try {EditorsHubPresetCodec.decode(broken,"broken.ffx");throw new AssertionError("broken FFX accepted");}catch(IOException expected){passed++;}
+    }
     private static void extensionChecks() throws Exception {
         EditorsHubAeScene.Result r=extensionScene(0,tint(true,black(),white(),scalar("ADBE Tint-0003",75)));
         check(r.effectsConverted==1&&r.effectsSkipped==0&&r.xml.contains(EditorsHubAeFeatures.TINT_ID)&&r.xml.contains("value=\"75.0\""),"explicit binary Tint mapping");passed++;
@@ -239,6 +268,7 @@ public final class EditorsHubAeProjectReaderTest {
         check("rar".equals(EditorsHubAeProjectReader.sourceKind(new ByteArrayInputStream(new byte[]{'R','a','r','!',26,7,1,0}))),"RAR signature");passed++;
         check("unknown".equals(EditorsHubAeProjectReader.sourceKind(new ByteArrayInputStream(ascii("not a project")))),"unknown file type");passed++;
         extensionChecks();
+        ffxChecks();
         System.out.println("AEP reader checks passed: "+passed);
     }
 }

@@ -174,6 +174,39 @@ public final class EditorsHubAeProjectReader {
             catch(OutOfMemoryError error){throw bad("not enough address space to open project; close other apps and retry");}
         } finally {input.close();}
     }
+    /** Decode FFX effect trees only; no scripts, layer transforms or project mutation. */
+    public static List<Node> readFfx(byte[] source) throws IOException {
+        if(source==null||source.length<12)throw bad("short FFX input");
+        EditorsHubAeProjectReader parser=new EditorsHubAeProjectReader(ByteBuffer.wrap(source));
+        if(!"RIFX".equals(parser.four(0))||!"FaFX".equals(parser.four(8)))throw bad("expected RIFX/FaFX preset");
+        long length=parser.u32(4);if(length<4||length>source.length-8)throw bad("FFX root length");
+        List<Chunk> roots=parser.chunks(12,(int)(length+8),0);Chunk container=null;
+        for(Chunk c:roots)if("besc".equals(c.subtype)){if(container!=null)throw bad("duplicate FFX effect container");container=c;}
+        if(container==null)throw bad("missing FFX effect container");
+        ArrayList<String> names=new ArrayList<String>();ArrayList<Chunk> effects=new ArrayList<Chunk>();boolean sentinel=false;
+        for(Chunk c:container.children){
+            if("sspc".equals(c.subtype))effects.add(c);
+            else if("tdsp".equals(c.subtype)){
+                ArrayList<Chunk> path=new ArrayList<Chunk>();for(Chunk q:c.children)if("tdsi".equals(q.subtype))path.add(q);
+                if(path.size()==1&&"ADBE End of path sentinel".equals(parser.terminated(parser.required(path.get(0),"tdmn",1)))){sentinel=true;continue;}
+                if(sentinel||path.size()!=2||!"ADBE Effect Parade".equals(parser.terminated(parser.required(path.get(0),"tdmn",1))))throw bad("unsupported FFX target path");
+                long index=parser.u32(parser.required(path.get(1),"tdix",4).offset);
+                if(index!=names.size())throw bad("FFX effect index order");
+                names.add(parser.terminated(parser.required(path.get(1),"tdmn",1)));
+            }
+        }
+        if(names.isEmpty()||names.size()!=effects.size()||names.size()>64)throw bad("FFX effect descriptor count");
+        ArrayList<Node> result=new ArrayList<Node>();
+        for(int i=0;i<names.size();i++){
+            Chunk tree=parser.list(effects.get(i),"tdgp");if(tree==null)throw bad("FFX effect has no parameter tree");
+            Node effect=new Node();effect.match=names.get(i);Chunk flags=parser.optional(tree,"tdsb");
+            effect.enabled=flags==null||flags.size<4||(parser.bytes.get(flags.offset+3)&1)!=0;
+            Layer layer=new Layer(1,0,0,"FFX",0,0,0,1,100,0,1);
+            parser.scanProperties(tree,effect.match,layer,effect.children,effect.enabled);
+            result.add(effect);
+        }
+        return immutable(result);
+    }
     private Project decode() throws IOException {
         if(bytes.limit()<12 || !"RIFX".equals(four(0)) || !"Egg!".equals(four(8)))
             throw bad("expected binary RIFX/Egg! project");
@@ -298,7 +331,7 @@ public final class EditorsHubAeProjectReader {
             if(!"LIST".equals(c.tag)||"ADBE Group End".equals(match))continue;
             Node node=new Node();node.match=match;
             if("tdbs".equals(c.subtype)) {
-                Chunk meta=optional(c,"tdb4");if(meta==null||meta.size<124)continue;
+                Chunk meta=optional(c,"tdb4");if(meta==null||meta.size<124){nodes.add(node);continue;}
                 Property value=property(c,meta,layer,match);node.property=value;nodes.add(node);
                 if("ADBE Transform Group".equals(group))layer.transforms.put(match,value);
                 if("ADBE Time Remapping".equals(match)) {

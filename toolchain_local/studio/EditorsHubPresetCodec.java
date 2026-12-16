@@ -170,11 +170,13 @@ public final class EditorsHubPresetCodec {
                 byte[] data=read(zip,MAX_BYTES);total+=data.length;if(total>MAX_TOTAL)throw new IllegalArgumentException("ZIP expands beyond the import limit");
                 String lower=path.toLowerCase(Locale.ROOT);
                 // Reject unsupported archive members instead of claiming a partially imported package.
-                if(!lower.endsWith(".xml")&&!lower.endsWith(".ehpreset")&&!lower.endsWith(".json")&&!lower.endsWith(".nv"))throw new IllegalArgumentException("ZIP contains unsupported file: "+text(path,"file",240));
-                out.addAll(decode(utf8(data),path));if(out.size()>MAX_STACKS)throw new IllegalArgumentException("Too many presets in ZIP");
+                if(!lower.endsWith(".xml")&&!lower.endsWith(".ehpreset")&&!lower.endsWith(".json")&&!lower.endsWith(".nv")&&!lower.endsWith(".ffx"))throw new IllegalArgumentException("ZIP contains unsupported file: "+text(path,"file",240));
+                out.addAll(decode(data,path));if(out.size()>MAX_STACKS)throw new IllegalArgumentException("Too many presets in ZIP");
             }}finally{zip.close();}
             if(out.isEmpty())throw new IllegalArgumentException("ZIP has no presets");return out;
         }
-        if(bytes.length>MAX_BYTES)throw new IllegalArgumentException("Preset exceeds size limit");return decode(utf8(bytes),name);
+        if(bytes.length>MAX_BYTES)throw new IllegalArgumentException("Preset exceeds size limit");
+        if(bytes.length>=12&&bytes[0]=='R'&&bytes[1]=='I'&&bytes[2]=='F'&&bytes[3]=='X'&&bytes[8]=='F'&&bytes[9]=='a'&&bytes[10]=='F'&&bytes[11]=='X')return EditorsHubAeFfx.decode(bytes,name);
+        return decode(utf8(bytes),name);
     }
 }
