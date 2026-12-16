@@ -4,6 +4,8 @@ import android.app.Activity;
 import android.content.ClipData;
 import android.content.DialogInterface;
 import android.content.Intent;
+import android.database.Cursor;
+import android.provider.OpenableColumns;
 import android.net.Uri;
 import android.os.Bundle;
 import android.view.Gravity;
@@ -11,9 +13,11 @@ import android.view.View;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 import java.io.InputStream;
+import java.io.BufferedInputStream;
 import java.io.OutputStream;
 import java.util.ArrayList;
 import java.util.LinkedHashSet;
+import java.util.Locale;
 import java.util.concurrent.atomic.AtomicBoolean;
 
 /** SAF preset transport. Batch validation precedes confirmation and additive commit.
@@ -85,13 +89,30 @@ public final class EditorsHubPresetTransfer extends Activity {
             }
             final ArrayList<EditorsHubPresetCodec.Stack> stacks=new ArrayList<EditorsHubPresetCodec.Stack>();int total=0;
             EditorsHubNovaPresets nova=new EditorsHubNovaPresets(new EditorsHubNovaPresets.Assets(){public String read(String path)throws Exception{return FxPack.readAsset(EditorsHubPresetTransfer.this,path);}});
-            for(Uri uri:uris){if(cancelled.get())return;InputStream in=getContentResolver().openInputStream(uri);byte[] bytes;
-                try{bytes=EditorsHubPresetCodec.read(in,EditorsHubPresetCodec.MAX_TOTAL-total);}finally{if(in!=null)in.close();}
-                total+=bytes.length;stacks.addAll(nova.decodeTransfer(bytes,"Imported preset"));if(stacks.size()>EditorsHubPresetCodec.MAX_STACKS)throw new IllegalArgumentException("A batch can contain at most 64 effect stacks");
+            for(Uri uri:uris){if(cancelled.get())return;InputStream raw=getContentResolver().openInputStream(uri);
+                if(raw==null)throw new IllegalArgumentException("Cannot read selected document");
+                BufferedInputStream in=new BufferedInputStream(raw);
+                try {
+                    in.mark(4);int a=in.read(),b=in.read();in.reset();
+                    if(displayName(uri).toLowerCase(Locale.ROOT).endsWith(".nova")&&a=='P'&&b=='K') {
+                        stacks.addAll(nova.decodeNovaPackage(in));
+                    } else {
+                        byte[] bytes=EditorsHubPresetCodec.read(in,EditorsHubPresetCodec.MAX_TOTAL-total);
+                        total+=bytes.length;stacks.addAll(nova.decodeTransfer(bytes,"Imported preset"));
+                    }
+                    if(stacks.size()>EditorsHubPresetCodec.MAX_STACKS)throw new IllegalArgumentException("A batch can contain at most 64 effect stacks");
+                }finally{in.close();}
             }
             for(EditorsHubPresetCodec.Stack stack:stacks){if(cancelled.get())return;EditorsHubPresetEngine.validate(stack);}
             runOnUiThread(new Runnable(){public void run(){if(cancelled.get()||isFinishing()||isDestroyed())return;confirm(stacks);}});
         }catch(final Exception error){runOnUiThread(new Runnable(){public void run(){message("No presets imported",reason(error));}});}}},"EditorsHub-preset-import");
+    }
+    private String displayName(Uri uri){
+        Cursor cursor=null;
+        try {cursor=getContentResolver().query(uri,new String[]{OpenableColumns.DISPLAY_NAME},null,null,null);
+            if(cursor!=null&&cursor.moveToFirst()){String name=cursor.getString(0);if(name!=null)return name;}
+        }catch(RuntimeException ignored){}finally{if(cursor!=null)cursor.close();}
+        return "";
     }
     private static boolean content(Uri uri){return uri!=null&&"content".equalsIgnoreCase(uri.getScheme());}
     private void confirm(final ArrayList<EditorsHubPresetCodec.Stack> stacks){

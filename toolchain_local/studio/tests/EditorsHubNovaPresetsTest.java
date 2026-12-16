@@ -86,6 +86,12 @@ public final class EditorsHubNovaPresetsTest {
         reject(new Work(){public void run()throws Exception{nova.decodeTransfer(nested,"batch");}},"nested ZIP");
         final byte[] dto=project(effect(animated)).getBytes("UTF-8");
         ok(nova.tryDecode(zip(new String[]{"manifesto.json","projeto.json","media/a.bin"},new byte[][]{"{}".getBytes("UTF-8"),dto,new byte[10]})).size()==1,"donor project ZIP with ignored media");
+        final byte[] largePackage=zip(new String[]{"projeto.json","midia/large.bin"},new byte[][]{dto,new byte[EditorsHubPresetCodec.MAX_TOTAL+1]});
+        ok(nova.decodeNovaPackage(new java.io.ByteArrayInputStream(largePackage)).size()==1,"stream large Nova package without buffering media");
+        reject(new Work(){public void run()throws Exception{nova.tryDecode(largePackage);}},"ordinary ZIP expansion budget remains unchanged");
+        reject(new Work(){public void run()throws Exception{nova.decodeNovaPackage(new java.io.ByteArrayInputStream("not a zip".getBytes("UTF-8")));}},"stream without Nova project");
+        final byte[] unsafeStream=zip(new String[]{"projeto.json","../x"},new byte[][]{dto,new byte[0]});
+        reject(new Work(){public void run()throws Exception{nova.decodeNovaPackage(new java.io.ByteArrayInputStream(unsafeStream));}},"streamed ZIP traversal");
         ok(nova.tryDecode(zip(new String[]{"projeto-reserva.json"},new byte[][]{dto})).size()==1,"backup-only package");
         ok(nova.tryDecode(zip(new String[]{"projeto.json","projeto-reserva.json"},new byte[][]{"bad".getBytes("UTF-8"),dto})).size()==1,"invalid main JSON falls back to reserve");
         final byte[] traversal=zip(new String[]{"projeto.json","../x"},new byte[][]{dto,new byte[0]});

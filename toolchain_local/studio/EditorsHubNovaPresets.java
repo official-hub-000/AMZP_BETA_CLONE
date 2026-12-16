@@ -1,6 +1,9 @@
 package com.nextmotion;
 
 import java.io.ByteArrayInputStream;
+import java.io.InputStream;
+import java.io.FilterInputStream;
+import java.io.IOException;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.HashSet;
@@ -48,30 +51,7 @@ public final class EditorsHubNovaPresets {
     public ArrayList<EditorsHubPresetCodec.Stack> tryDecode(byte[] data)throws Exception {
         cancelled();if(data.length>EditorsHubPresetCodec.MAX_TOTAL)throw bad("compressed input exceeds preset transfer budget");
         if(data.length>=4&&data[0]=='P'&&data[1]=='K') {
-            ZipInputStream zip=new ZipInputStream(new ByteArrayInputStream(data));ZipEntry e;int count=0,total=0;
-            byte[] project=null,reserve=null;HashSet<String> names=new HashSet<String>();
-            try {while((e=zip.getNextEntry())!=null) {
-                cancelled();if(++count>EditorsHubPresetCodec.MAX_ZIP_ENTRIES)throw bad("too many package entries");
-                String path=e.getName();
-                if(path.startsWith("/")||path.indexOf('\\')>=0||path.matches("^[A-Za-z]:.*"))throw bad("unsafe package path");
-                for(String part:path.split("/"))if(part.equals(".."))throw bad("unsafe package path");
-                if(!names.add(path))throw bad("duplicate package path");
-                if(e.isDirectory())continue;
-                // Count even media/unknown entries; never trust declared ZIP sizes or extract paths.
-                boolean main="projeto.json".equals(path),backup="projeto-reserva.json".equals(path);
-                if(main||backup) {
-                    byte[] dto=EditorsHubPresetCodec.read(zip,Math.min(EditorsHubPresetCodec.MAX_BYTES,EditorsHubPresetCodec.MAX_TOTAL-total));total+=dto.length;
-                    if(main)project=dto;else reserve=dto;
-                } else {
-                    byte[] buffer=new byte[8192];int n;
-                    while((n=zip.read(buffer))!=-1){cancelled();total+=n;if(total>EditorsHubPresetCodec.MAX_TOTAL)throw bad("package expansion exceeds preset transfer budget");}
-                }
-            }}finally{zip.close();}
-            if(project==null&&reserve==null)return null;
-            Map<?,?> root;
-            try{root=object(EditorsHubStrictJson.parse(EditorsHubPresetCodec.utf8(project==null?reserve:project)),"projeto.json");}
-            catch(IllegalArgumentException invalid){cancelled();if(reserve==null||project==null)throw invalid;root=object(EditorsHubStrictJson.parse(EditorsHubPresetCodec.utf8(reserve)),"projeto-reserva.json");}
-            return decode(root,true);
+            return readNovaPackage(new ByteArrayInputStream(data),EditorsHubPresetCodec.MAX_TOTAL);
         }
         if(data.length>EditorsHubPresetCodec.MAX_BYTES)return null;
         // The dispatcher also receives binary FFX/AEP; never decode them as text.
@@ -88,6 +68,46 @@ public final class EditorsHubNovaPresets {
         Object values=root.get("effects");
         if(values instanceof List&&!((List<?>)values).isEmpty()&&((List<?>)values).get(0) instanceof Map&&((Map<?,?>)((List<?>)values).get(0)).containsKey("manifestId"))return decode(root,false);
         return null;
+    }
+    /** Stream a Nova project package without buffering its media in memory. This extracts
+     * supported effect stacks only; it does not create a project or import media. */
+    public ArrayList<EditorsHubPresetCodec.Stack> decodeNovaPackage(InputStream input)throws Exception {
+        if(input==null)throw bad("cannot open package");
+        final long maxCompressed=128L*1024*1024;
+        InputStream bounded=new FilterInputStream(input) {
+            private long count;
+            private void countBytes(int n)throws IOException {if(n>0&&(count+=n)>maxCompressed)throw new IOException("Nova package exceeds compressed size limit");}
+            public int read()throws IOException {int b=in.read();if(b>=0)countBytes(1);return b;}
+            public int read(byte[] b,int off,int len)throws IOException {int n=in.read(b,off,len);countBytes(n);return n;}
+        };
+        ArrayList<EditorsHubPresetCodec.Stack> stacks=readNovaPackage(bounded,256*1024*1024);
+        if(stacks==null)throw bad("package has no Nova project JSON");
+        return stacks;
+    }
+    private ArrayList<EditorsHubPresetCodec.Stack> readNovaPackage(InputStream input,int limit)throws Exception {
+        ZipInputStream zip=new ZipInputStream(input);ZipEntry e;int count=0,total=0;
+        byte[] project=null,reserve=null;HashSet<String> names=new HashSet<String>();
+        try {while((e=zip.getNextEntry())!=null) {
+            cancelled();if(++count>EditorsHubPresetCodec.MAX_ZIP_ENTRIES)throw bad("too many package entries");
+            String path=e.getName();
+            if(path.startsWith("/")||path.indexOf('\\')>=0||path.matches("^[A-Za-z]:.*"))throw bad("unsafe package path");
+            for(String part:path.split("/"))if(part.equals(".."))throw bad("unsafe package path");
+            if(!names.add(path))throw bad("duplicate package path");
+            if(e.isDirectory())continue;
+            boolean main="projeto.json".equals(path),backup="projeto-reserva.json".equals(path);
+            if(main||backup) {
+                byte[] dto=EditorsHubPresetCodec.read(zip,Math.min(EditorsHubPresetCodec.MAX_BYTES,limit-total));total+=dto.length;
+                if(main)project=dto;else reserve=dto;
+            } else {
+                byte[] buffer=new byte[8192];int n;
+                while((n=zip.read(buffer))!=-1){cancelled();if(n>limit-total)throw bad("package expansion exceeds preset transfer budget");total+=n;}
+            }
+        }}finally{zip.close();}
+        if(project==null&&reserve==null)return null;
+        Map<?,?> root;
+        try{root=object(EditorsHubStrictJson.parse(EditorsHubPresetCodec.utf8(project==null?reserve:project)),"projeto.json");}
+        catch(IllegalArgumentException invalid){cancelled();if(reserve==null||project==null)throw invalid;root=object(EditorsHubStrictJson.parse(EditorsHubPresetCodec.utf8(reserve)),"projeto-reserva.json");}
+        return decode(root,true);
     }
     /** Decode one document or a bounded mixed ZIP of supported effect-stack documents. */
     public ArrayList<EditorsHubPresetCodec.Stack> decodeTransfer(byte[] data,String name)throws Exception {
