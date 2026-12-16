@@ -35,6 +35,9 @@ for forbidden in ['Runtime.getRuntime', 'ProcessBuilder', 'java.net', 'System.lo
 for required in ['chunk exceeds its parent', 'btdk', 'Sfdr', 'sourceKeys',
                  'zero time denominator', 'MAX_CHUNKS', 'MAX_DEPTH']:
     assert required in reader
+assert 'nativeEffectCount(parsed,0)!=converted.effectsConverted' in activity
+assert 'getVisualEffects' in activity and 'visualEffectById' in activity
+assert 'Required converted effect is unavailable' in activity
 assert 'non-rendering placeholders' in scene
 assert 'all interpolation is linear' in scene
 assert 'Effect not converted' in scene

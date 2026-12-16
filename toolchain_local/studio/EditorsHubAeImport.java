@@ -265,6 +265,8 @@ public final class EditorsHubAeImport extends Activity {
                 .invoke(null,converted.xml,false,false,false);
             if(parsed==null||nativeLayerCount(parsed,0)!=converted.layers)
                 throw new IOException("Native parser did not retain all converted layers; no project was created");
+            if(nativeEffectCount(parsed,0)!=converted.effectsConverted)
+                throw new IOException("Native parser did not retain all converted effects; no project was created");
             if(((Number)parsed.getClass().getMethod("getWidth").invoke(parsed)).intValue()!=composition.width
                 ||((Number)parsed.getClass().getMethod("getHeight").invoke(parsed)).intValue()!=composition.height)
                 throw new IOException("Native parser changed the composition dimensions; no project was created");
@@ -278,6 +280,26 @@ public final class EditorsHubAeImport extends Activity {
             if(++count>2000)throw new IOException("Native scene layer limit");
             Object nested=element.getClass().getMethod("getNestedScene").invoke(element);
             if(nested!=null)count+=nativeLayerCount(nested,depth+1);
+        }
+        return count;
+    }
+    /** A scene can parse successfully with effect references whose implementation is
+     * missing. Verify both retention and resolution instead of reporting success. */
+    private int nativeEffectCount(Object scene,int depth)throws Exception {
+        if(depth>12)throw new IOException("Native scene nesting exceeds import limit");
+        Class<?> registry=Class.forName("com.alightcreative.app.motion.scene.visualeffect.VisualEffectKt");
+        Method resolve=registry.getMethod("visualEffectById",String.class);
+        int count=0;List<?> elements=(List<?>)scene.getClass().getMethod("getElements").invoke(scene);
+        for(Object element:elements) {
+            Map<?,?> effects=(Map<?,?>)element.getClass().getMethod("getVisualEffects").invoke(element);
+            for(Object effect:effects.values()) {
+                String id=(String)effect.getClass().getMethod("getId").invoke(effect);
+                if(id==null||resolve.invoke(null,id)==null)throw new IOException("Required converted effect is unavailable: "+id);
+                if(++count>2000)throw new IOException("Native scene effect limit");
+            }
+            Object nested=element.getClass().getMethod("getNestedScene").invoke(element);
+            if(nested!=null)count+=nativeEffectCount(nested,depth+1);
+            if(count>2000)throw new IOException("Native scene effect limit");
         }
         return count;
     }

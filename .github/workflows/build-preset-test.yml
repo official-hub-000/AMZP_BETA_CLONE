@@ -102,6 +102,14 @@ jobs:
               assert dex.get_class('Lcom/nextmotion/EditorsHubAeProjectReader;')
               assert dex.get_class('Lcom/nextmotion/EditorsHubAeScene;')
               assert dex.get_class('Lcom/nextmotion/EditorsHubAeFfx;')
+              scene=dex.get_class('Lcom/nextmotion/EditorsHubAeScene;'); assert scene
+              scene_text='\n'.join(i.get_output() for m in scene.get_methods() for i in m.get_instructions())
+              assert 'EditorsHubAeFeatures;->luma' in scene_text
+              feature=dex.get_class('Lcom/nextmotion/EditorsHubAeFeatures;'); assert feature
+              feature_text='\n'.join(i.get_output() for m in feature.get_methods() for i in m.get_instructions())
+              assert 'editorshub.nova.da8be55e5bc44dbcbb947c1f' in feature_text
+              importer=dex.get_class('Lcom/nextmotion/EditorsHubAeImport;'); assert importer
+              assert any(m.get_name()=='nativeEffectCount' for m in importer.get_methods())
               codec=dex.get_class('Lcom/nextmotion/EditorsHubPresetCodec;'); assert codec
               codec_text='\n'.join(i.get_output() for m in codec.get_methods() for i in m.get_instructions())
               assert 'EditorsHubAeFfx;->decode' in codec_text
