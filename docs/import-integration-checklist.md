@@ -2,10 +2,13 @@
 
 - [x] User approved the verified Drive-based Nova engine as a separate standalone target. Preserve AMZP source and projects; do not replace the repository.
 - [x] Restored standalone preparation, UI and validation sources from commit `672a53a9f`; historic publisher workflows remain in git history and are not enabled on this branch.
-- [ ] Verify the retained release key against the actual published Nova v3 APK, verify v2/v3 engine byte identity and exact package/version; `.github/workflows/check-nova-foundation.yml` runs these checks on the assigned branch. Local release download was blocked by the sandbox asset host; CI can retrieve it.
-- [ ] Establish a repeatable standalone update build with code >1152 and certificate guard before signing. Do not publish a source-only or unverified build.
-- [ ] Inspect actual native import dispatcher and editor APIs, then test project import, media handling and save/reopen/export using the private Drive samples. Never equate a dispatch with successful import.
+- [x] Verified retained release key against the actual signed v3 APK and verified v2/v3 engine byte identity, bridge descriptors, package, version and public resources (CI 49791525245). Local release download was blocked by the sandbox asset host; CI retrieved the published artifacts.
+- [ ] Confirm the new standalone v4 CI build (`.github/workflows/build-nova-standalone.yml`, code 1153) succeeds with certificate guards and unchanged engine. This checkpoint does not establish project import and is not a deliverable claiming sample support.
+- [ ] Inspect actual native import dispatcher and editor APIs, then test project import, media handling and save/reopen/export using the private Drive samples. Nova bridge `jz3.Mc(String)` exists in the verified original DEX but its supported inputs and async outcome are not verified. Never equate a dispatch with successful import.
+- [x] Added explicit user-visible recovery when the native project-dispatch invocation throws; no claim that a successful invocation means an import completed. Android behavior remains unverified.
 - [ ] Complete the EditorsHub editor UI on the Nova engine; v3 Home is only a partial redesign.
+
+Private XML source inspection (not a native-engine import or rendering test): four files have `scene` roots. Respectively: 1080×1080/60 fps/2099 ms with 7 effect elements; 1440×1440/60 fps/4165 ms with 58 effects; 1080×1350/60 fps/20632 ms with 123 effects; and 1440×1440/60 fps/2000 ms with 7 effects. They contain external media references; none have been resolved or played on Nova. The native `.nova`, `.nv`, `.ffx`, `.aep` and XML import outcomes, editor, save/reopen and export remain unverified. Source samples/media stay private and uncommitted.
 
 The following historical checklist describes the separate AMZP target, not the approved Nova standalone engine. Its partial effect-stack path cannot stand in for full Nova project import.
 

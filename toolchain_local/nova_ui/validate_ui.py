@@ -17,7 +17,7 @@ from drive_v2 import INPUT_SHA,BLOCKED
 
 PREFIX='Lcom/editorshub/nova/ui/'
 
-def validate(base,apk,java='java'):
+def validate(base,apk,java='java',version=VERSION,code=CODE):
     from loguru import logger
     logger.remove()
     from androguard.core.axml import AXMLPrinter,ARSCParser
@@ -29,7 +29,7 @@ def validate(base,apk,java='java'):
         assert z.testzip() is None and len(z.namelist())==len(set(z.namelist()))
         assert not [n for n in z.namelist() if any(b in n.lower() for b in BLOCKED)]
         before=E.fromstring(AXMLPrinter(old.read('AndroidManifest.xml')).get_xml());after=E.fromstring(AXMLPrinter(z.read('AndroidManifest.xml')).get_xml())
-        assert after.get('package')==PACKAGE and after.get(NS+'versionName')==VERSION and after.get(NS+'versionCode')==CODE
+        assert after.get('package')==PACKAGE and after.get(NS+'versionName')==version and after.get(NS+'versionCode')==code
         for k in (NS+'versionName',NS+'versionCode'):before.set(k,after.get(k))
         app=after.find('application');original=before.find('application')
         added=[x for x in app if x.get(NS+'name','').startswith(UI)]
@@ -68,7 +68,7 @@ def validate(base,apk,java='java'):
                 if item.compress_type!=ZIP_STORED:continue
                 f.seek(item.header_offset+26);nl,el=struct.unpack('<HH',f.read(4));assert (item.header_offset+30+nl+el)%4==0,item.filename
         native=[n for n in retained if n.startswith('lib/')];assert len(native)==18
-    return {'schema':1,'artifact':apk.name,'package':PACKAGE,'versionName':VERSION,'versionCode':int(CODE),'sha256':sha(apk),'bytes':apk.stat().st_size,
+    return {'schema':1,'artifact':apk.name,'package':PACKAGE,'versionName':version,'versionCode':int(code),'sha256':sha(apk),'bytes':apk.stat().st_size,
             'baseApkSha256':BASE_SHA,'verifiedDriveInputSha256':INPUT_SHA,'outputSignerCertificateSha256':SIGNER,
             'engineDexByteForByteOriginal':True,'originalClassesRetained':17015,'dexClassCounts':counts,
             'originalAssetsNativeResourcesByteIdentical':len(retained),'nativeLibrariesVerified':len(native),
@@ -77,4 +77,4 @@ def validate(base,apk,java='java'):
             'scope':'v182 Home presentation and native-action wiring; original Nova editor workspaces are not reskinned. APK signature, engine/payload preservation and resource IDs verified, not device operation.'}
 
 if __name__=='__main__':
-    p=argparse.ArgumentParser();p.add_argument('--base',type=Path,required=True);p.add_argument('--apk',type=Path,required=True);p.add_argument('--java',default='java');p.add_argument('--report',type=Path,required=True);a=p.parse_args();result=validate(a.base,a.apk,a.java);a.report.parent.mkdir(parents=True,exist_ok=True);a.report.write_text(json.dumps(result,indent=2)+'\n');print(json.dumps(result,indent=2))
+    p=argparse.ArgumentParser();p.add_argument('--base',type=Path,required=True);p.add_argument('--apk',type=Path,required=True);p.add_argument('--java',default='java');p.add_argument('--report',type=Path,required=True);p.add_argument('--next',action='store_true');a=p.parse_args();result=validate(a.base,a.apk,a.java,'0.1128.0-eh-nova4' if a.next else VERSION,'1153' if a.next else CODE);a.report.parent.mkdir(parents=True,exist_ok=True);a.report.write_text(json.dumps(result,indent=2)+'\n');print(json.dumps(result,indent=2))

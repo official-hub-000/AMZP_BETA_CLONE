@@ -18,6 +18,7 @@ class UiGuards(unittest.TestCase):
     def test_version_guard(self):
         text='versionInfo:\n  versionCode: 1151\n  versionName: 0.1128.0-eh-nova2\n'
         self.assertIn('versionCode: 1152',package.config(text));self.assertIn(package.VERSION,package.config(text))
+        self.assertIn('versionCode: 1153',package.config(text,'0.1128.0-eh-nova4','1153'))
         for changed in (text.replace('1151','1150'),text.replace('nova2','nova1')):
             with self.assertRaises(AssertionError):package.config(changed)
     def test_original_v182_palette(self):
@@ -35,6 +36,13 @@ class UiGuards(unittest.TestCase):
         self.assertIn('bridge.importProject(pending)',(ROOT/'Studio.java').read_text())
         self.assertIn('getMethod("Mc",String.class)',(ROOT/'NovaBridge.java').read_text())
         self.assertNotIn('file://',source)
+    def test_failed_native_handoff_is_reported(self):
+        source=(ROOT/'Studio.java').read_text()
+        self.assertIn('catch(Exception importError)',source)
+        self.assertIn('Could not start project import',source)
+        self.assertIn('No import has been confirmed',source)
+        self.assertIn('Choose again',source)
+        self.assertLess(source.index('remove("pending_project_uri")'),source.index('bridge.importProject(pending)'))
     def test_no_engine_source_or_stubs_compiled(self):
         script=(ROOT/'compile.sh').read_text()
         self.assertIn('toolchain_local/nova_ui/*.java',script);self.assertNotIn('smali',script)

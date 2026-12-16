@@ -65,8 +65,14 @@ final class Studio {
             if(bridge.ready()){
                 String pending=preferences.getString("pending_project_uri",null);
                 if(pending!=null){
+                    // Consume once before invoking the native importer to avoid repeat
+                    // dispatches. An invocation failure is reported, not swallowed by
+                    // the generic Home fail-open path; the source document is untouched.
                     preferences.edit().remove("pending_project_uri").commit();
-                    state.handoff();hide();bridge.importProject(pending);
+                    try {
+                        state.handoff();hide();bridge.importProject(pending);
+                    } catch(Exception importError) { reportImportFailure(importError); }
+                    catch(LinkageError importError) { reportImportFailure(importError); }
                 }
                 boolean nativeHome=bridge.home();
                 boolean show=state.update(nativeHome);
@@ -91,6 +97,13 @@ final class Studio {
     void resume(){resumed=true;ui.removeCallbacks(tick);ui.post(tick);}
     void pause(){resumed=false;ui.removeCallbacks(tick);if(dialog!=null)dialog.hide();returnChip(false);}
     void destroy(){destroyed=true;pause();if(sheet!=null)sheet.dismiss();if(dialog!=null)dialog.dismiss();if(returnHome!=null&&returnHome.getParent() instanceof ViewGroup)((ViewGroup)returnHome.getParent()).removeView(returnHome);thumbnails.shutdownNow();cache.evictAll();}
+    private void reportImportFailure(Throwable error){
+        Log.e("EditorsHubStudio","Native project handoff failed",error);state.show();
+        new AlertDialog.Builder(owner).setTitle("Could not start project import")
+            .setMessage("The selected document was not handed to Nova. No import has been confirmed. Your source file is unchanged; select it again or use the original workspace.")
+            .setPositiveButton("Choose again",new android.content.DialogInterface.OnClickListener(){public void onClick(android.content.DialogInterface d,int w){importProject();}})
+            .setNegativeButton("Close",null).show();
+    }
     private void failOpen(Throwable error){
         Log.e("EditorsHubStudio","Presentation unavailable; original Nova UI retained",error);
         state.handoff();if(dialog!=null)dialog.hide();returnChip(true);
@@ -186,7 +199,7 @@ final class Studio {
             }else{
                 ImageView logo=new ImageView(owner);EditorsHubUi.logo(logo);LinearLayout.LayoutParams lp=new LinearLayout.LayoutParams(dp(76),dp(76));lp.gravity=Gravity.CENTER;lp.topMargin=dp(20);lp.bottomMargin=dp(24);body.addView(logo,lp);
                 inset(body,label("EditorsHub Nova",23,800,palette.text),0,10);
-                inset(body,label("v3 · Nova 0.1128.0\nEditorsHub v182-inspired Home and navigation.",14,400,palette.muted),0,20);
+                inset(body,label("v4 · Nova 0.1128.0\nEditorsHub v182-inspired Home and navigation.",14,400,palette.muted),0,20);
                 inset(body,label("The original Nova project, editor, importer, effects and native-library code is retained. This build changes the Home presentation; native editing workspaces keep their original interface.",14,400,palette.muted),0,20);
                 body.addView(listRow("Open original workspace","square_grid_2x2","Return with the EditorsHub Home button",new Action(){public void run(){nativeHome();}}));
             }

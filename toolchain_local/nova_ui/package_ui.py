@@ -33,23 +33,24 @@ def manifest(text):
     assert text.count('    </application>')==1
     return text.replace('    </application>',addition+'    </application>')
 
-def config(text):
+def config(text, version=VERSION, code=CODE):
     assert re.search(r'^  versionCode: 1151$',text,re.M),'Wrong version'
     assert re.search(r'^  versionName: 0\.1128\.0-eh-nova2$',text,re.M),'Wrong version'
-    return re.sub(r'^  versionName: 0\.1128\.0-eh-nova2$','  versionName: '+VERSION,re.sub(r'^  versionCode: 1151$','  versionCode: '+CODE,text,flags=re.M),flags=re.M)
+    return re.sub(r'^  versionName: 0\.1128\.0-eh-nova2$','  versionName: '+version,re.sub(r'^  versionCode: 1151$','  versionCode: '+code,text,flags=re.M),flags=re.M)
 
-def prepare(base,source,dex,assets):
+def prepare(base,source,dex,assets,version=VERSION,code=CODE):
     assert sha(base)==BASE_SHA,'Unverified base APK (rejected modded donor is not supported)'
     assert not list(source.glob('smali*')),'Original engine DEX must not be reassembled'
     with ZipFile(base) as z:
         for name in ('classes.dex','classes2.dex'):
             assert (source/name).read_bytes()==z.read(name),'Changed original DEX'
     assert dex.is_file()
-    m=manifest((source/'AndroidManifest.xml').read_text());c=config((source/'apktool.yml').read_text())
+    m=manifest((source/'AndroidManifest.xml').read_text());c=config((source/'apktool.yml').read_text(),version,code)
     (source/'AndroidManifest.xml').write_text(m);(source/'apktool.yml').write_text(c)
     shutil.copyfile(dex,source/'classes3.dex')
     shutil.copytree(assets,source/'assets/editorshub_ui')
     print('Prepared Nova v3 UI; both original DEX files remain byte-identical')
 
 if __name__=='__main__':
-    p=argparse.ArgumentParser();p.add_argument('--base',type=Path,required=True);p.add_argument('--source',type=Path,required=True);p.add_argument('--dex',type=Path,required=True);p.add_argument('--assets',type=Path,default=Path('assets/editorshub_ui'));a=p.parse_args();prepare(a.base,a.source,a.dex,a.assets)
+    p=argparse.ArgumentParser();p.add_argument('--base',type=Path,required=True);p.add_argument('--source',type=Path,required=True);p.add_argument('--dex',type=Path,required=True);p.add_argument('--assets',type=Path,default=Path('assets/editorshub_ui'));p.add_argument('--next',action='store_true',help='Build the standalone v4 integration checkpoint (code 1153)');a=p.parse_args()
+    prepare(a.base,a.source,a.dex,a.assets,'0.1128.0-eh-nova4' if a.next else VERSION,'1153' if a.next else CODE)
