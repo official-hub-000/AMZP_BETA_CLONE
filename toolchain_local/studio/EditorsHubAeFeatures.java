@@ -9,6 +9,7 @@ import java.util.Set;
 public final class EditorsHubAeFeatures {
     private EditorsHubAeFeatures() {}
     public static final String TINT_ID="editorshub.nova.a131c4934e953c9b31a5c5cd";
+    public static final String LUMA_ID="editorshub.nova.da8be55e5bc44dbcbb947c1f";
 
     /** Only a numeric literal or numeric vector literal, optionally ending in one semicolon.
      * Not an expression evaluator: identifiers, calls, operators and statements are rejected. */
@@ -69,6 +70,53 @@ public final class EditorsHubAeFeatures {
             +"<property name=\"mapBlackTo\" type=\"color\" value=\""+black+"\"/>"
             +"<property name=\"mapWhiteTo\" type=\"color\" value=\""+white+"\"/>"
             +"<property name=\"amountToTint\" type=\"float\" value=\""+amount+"\"/></effect>";
+    }
+    /** Restricted Luma Key approximation. AE edge morphology is not mapped; the
+     * native shader has a small nonzero threshold ramp and curved keys are linearized. */
+    public static String luma(EditorsHubAeProjectReader.Node effect,
+            Set<EditorsHubAeProjectReader.Property> literals,double start,double end) throws IOException {
+        if(!"ADBE Luma Key".equals(effect.match))throw new IOException("no Luma Key mapping");
+        if(end<=start)throw new IOException("invalid layer span");
+        EditorsHubAeProjectReader.Node[] params=new EditorsHubAeProjectReader.Node[6];
+        boolean builtIn=false;
+        for(EditorsHubAeProjectReader.Node child:effect.children) {
+            if("ADBE Effect Built In Params".equals(child.match)) {
+                if(builtIn)throw new IOException("duplicate compositing group");
+                builtIn=true;neutralCompositing(child,literals);continue;
+            }
+            int index=-1;for(int i=0;i<6;i++)if(String.format(Locale.US,"ADBE Luma Key-%04d",i).equals(child.match))index=i;
+            if(index<0||params[index]!=null)throw new IOException("unknown or duplicate Luma Key parameter");
+            params[index]=child;
+        }
+        if(params[0]!=null&&constant(params[0],1,literals)[0]!=0)throw new IOException("unsupported Luma Key input");
+        // Defaults cross-checked against AE effect definitions; absent AEP streams are defaults.
+        double mode=params[1]==null?2:constant(params[1],1,literals)[0];
+        if(mode!=Math.rint(mode)||mode<1||mode>4)throw new IOException("invalid Luma Key mode");
+        double tolerance=params[3]==null?0:constant(params[3],1,literals)[0];
+        if(tolerance<0||tolerance>255)throw new IOException("invalid Luma Key tolerance");
+        if((params[4]!=null&&constant(params[4],1,literals)[0]!=0)||(params[5]!=null&&constant(params[5],1,literals)[0]!=0))
+            throw new IOException("Luma Key edge thinness/feather are not mapped");
+        StringBuilder out=new StringBuilder("<effect id=\"").append(LUMA_ID).append("\" hidden=\"").append(!effect.enabled).append("\">");
+        out.append("<property name=\"mode\" type=\"float\" value=\"").append(mode-1).append("\"/>");
+        out.append("<property name=\"tolerance\" type=\"float\" value=\"").append(mode<=2?0:tolerance/255).append("\"/>");
+        out.append("<property name=\"softness\" type=\"float\" value=\"0.001\"/>");
+        out.append("<property name=\"pedestal\" type=\"float\" value=\"0\"/>");
+        out.append("<property name=\"threshold\" type=\"float\"");
+        EditorsHubAeProjectReader.Property p=params[2]==null?null:resolve(params[2].property,literals);
+        if(params[2]!=null&&(p==null||!p.keysComplete||p.value==null||p.value.length!=1))throw new IOException("invalid Luma Key threshold");
+        if(p==null||p.keys.isEmpty()) {
+            if(p!=null&&p.animated)throw new IOException("incomplete Luma Key threshold animation");
+            double v=p==null?0:p.value[0];if(v<0||v>255)throw new IOException("threshold outside 0-255");
+            out.append(" value=\"").append(v/255).append("\"/>");
+        } else {
+            out.append('>');double previous=-Double.MAX_VALUE;
+            for(EditorsHubAeProjectReader.Key k:p.keys) {
+                if(k.value==null||k.value.length!=1||k.value[0]<0||k.value[0]>255||k.time<=previous||k.time<start||k.time>end)throw new IOException("invalid or out-of-span Luma Key animation");
+                previous=k.time;out.append("<kf t=\"").append((k.time-start)/(end-start)).append("\" v=\"").append(k.value[0]/255).append("\"/>");
+            }
+            out.append("</property>");
+        }
+        return out.append("</effect>").toString();
     }
     private static void neutralCompositing(EditorsHubAeProjectReader.Node group,
             Set<EditorsHubAeProjectReader.Property> literals) throws IOException {

@@ -68,3 +68,14 @@ commit `40a9e70bf3cf69671cec237faa132309f650643c`,
 `crates/aep/src/import/build.rs` (Apache-2.0). Native IDs were checked against
 `BlendingMode.smali`. These are semantic mappings, not a pixel-parity or device
 verification; unsupported adjustment layers still remain placeholders.
+
+### AE Luma Key approximation
+
+The AEP converter supports a bounded subset of `ADBE Luma Key`, including
+scalar threshold animation. Defaults and parameter numbering were cross-checked
+against EffectCraft commit `40a9e70bf3cf69671cec237faa132309f650643c`,
+`crates/aep/src/export/fx_defs.rs` and `crates/aep/src/container/effect_map.rs`
+(Apache-2.0). It maps onto the bundled Luma Key effect, not the original AE
+renderer. The shader's narrow threshold ramp and linearized keyframe curves are
+approximations. Nonzero edge thinness/feather and unsupported compositing are
+reported as skipped. Device playback and visual parity are unverified.

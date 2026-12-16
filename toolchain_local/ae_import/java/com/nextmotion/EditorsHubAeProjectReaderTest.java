@@ -97,6 +97,10 @@ public final class EditorsHubAeProjectReaderTest {
         return group("ADBE Effect Parade",chunk("tdmn",ascii("ADBE Tint")),
             list("sspc",list("tdgp",chunk("tdsb",new byte[]{0,0,0,(byte)(enabled?1:0)}),concat(parameters))));
     }
+    private static byte[] luma(byte[]... parameters) throws Exception {
+        return group("ADBE Effect Parade",chunk("tdmn",ascii("ADBE Luma Key")),
+            list("sspc",list("tdgp",chunk("tdsb",new byte[]{0,0,0,1}),concat(parameters))));
+    }
     private static byte[] black() throws Exception {return prop("ADBE Tint-0001",new double[]{0,0,0,1},null,false);}
     private static byte[] white() throws Exception {return prop("ADBE Tint-0002",new double[]{1,1,1,1},null,false);}
     private static byte[] vector(boolean ellipse,byte[]... extra) throws Exception {
@@ -166,6 +170,14 @@ public final class EditorsHubAeProjectReaderTest {
             r=extensionScene(0,group("ADBE Transform Group",prop("ADBE Opacity",new double[]{100},expr,false)));
             check(r.expressionsConverted==0&&r.expressionsSkipped==1&&r.xml.contains("<opacity value=\"1.0\""),"reject expression: "+expr);passed++;
         }
+        r=extensionScene(0,luma(scalar("ADBE Luma Key-0000",0),prop("ADBE Luma Key-0002",new double[]{255},null,false,key(500,255,1),key(1000,0,2))));
+        check(r.effectsConverted==1&&r.effectsSkipped==0&&r.xml.contains(EditorsHubAeFeatures.LUMA_ID)&&r.xml.contains("name=\"threshold\" type=\"float\"><kf")&&r.report().contains("threshold curves are linearized"),"animated Luma Key mapped with approximation warning");passed++;
+        r=extensionScene(0,luma(scalar("ADBE Luma Key-0001",1),scalar("ADBE Luma Key-0002",127),scalar("ADBE Luma Key-0003",20)));
+        check(r.effectsConverted==1&&r.xml.contains("name=\"mode\" type=\"float\" value=\"0.0\"")&&r.xml.contains("name=\"tolerance\" type=\"float\" value=\"0.0\""),"brighter mode ignores tolerance");passed++;
+        r=extensionScene(0,luma(scalar("ADBE Luma Key-0004",1)));
+        check(r.effectsConverted==0&&r.effectsSkipped==1&&r.report().contains("edge thinness/feather"),"non-default morphology is not silently discarded");passed++;
+        r=extensionScene(0,luma(scalar("ADBE Luma Key-0002",256)));
+        check(r.effectsConverted==0&&r.effectsSkipped==1,"out of range luma threshold rejected");passed++;
         r=blendScene(2);
         check(r.vectorShapes==1&&!r.xml.contains("blending=")&&!r.report().contains("Unsupported AE blend"),"normal blend code omitted without false warning");passed++;
         for(int blend:new int[]{5,6,7}) {

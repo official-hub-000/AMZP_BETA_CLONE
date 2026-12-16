@@ -39,7 +39,7 @@ public final class EditorsHubAeScene {
         EditorsHubAeProjectReader.Item item=converter.items.get(Long.valueOf(comp));
         if(!(item instanceof EditorsHubAeProjectReader.Composition))throw new IOException("Select a composition");
         converter.result.notes.add("Beta conversion, not full After Effects parity. Review the timeline and rendering before use.");
-        converter.result.notes.add("Only explicitly decoded static Tint, single filled rectangle/ellipse shapes, numeric literal expressions and positive affine time remaps have extension mappings. Other effects/plugins, general expressions, text, complex shapes, masks, track mattes, layer styles, 3D cameras/lights and audio mixing are not translated.");
+        converter.result.notes.add("Only static Tint, restricted approximate Luma Key, single filled rectangle/ellipse shapes, numeric literal expressions and positive affine time remaps have extension mappings. Other effects/plugins, general expressions, text, complex shapes, masks, track mattes, layer styles, 3D cameras/lights and audio mixing are not translated.");
         converter.result.notes.add("Transform key values/times are retained where decoded; all interpolation is linear (AE Bezier, hold, roving and spatial handles are not preserved).");
         converter.result.xml="<?xml version=\"1.0\" encoding=\"utf-8\"?>"+converter.scene((EditorsHubAeProjectReader.Composition)item,new HashSet<Long>(),0);
         return converter.result;
@@ -137,8 +137,10 @@ public final class EditorsHubAeScene {
             if(visual)for(EditorsHubAeProjectReader.Node effect:layer.effects) {
                 Set<EditorsHubAeProjectReader.Property> used=new HashSet<EditorsHubAeProjectReader.Property>();
                 try {
-                    String mapped=EditorsHubAeFeatures.tint(effect,used);
+                    boolean luma="ADBE Luma Key".equals(effect.match);
+                    String mapped=luma?EditorsHubAeFeatures.luma(effect,used,start,end):EditorsHubAeFeatures.tint(effect,used);
                     out.append(mapped);result.effectsConverted++;result.effectsSkipped--;layerLiterals.addAll(used);
+                    if(luma)result.notes.add("Luma Key uses an approximate native shader; threshold curves are linearized and fine edge transitions may differ.");
                 } catch(IOException unsupported) {
                     result.notes.add("Effect not converted: "+effect.match+" ("+unsupported.getMessage()+")");
                 }
