@@ -101,6 +101,11 @@ public final class EditorsHubAeProjectReaderTest {
                 prop(prefix+"Size",new double[]{100,60},null,false),prop(prefix+"Position",new double[]{10,20},null,false)),
             group("ADBE Vector Graphic - Fill",prop("ADBE Vector Fill Color",new double[]{1,0,.5,1},null,false),scalar("ADBE Vector Fill Opacity",100)),concat(extra));
     }
+    private static byte[] translucentVector(double alpha,double opacity) throws Exception {
+        return group("ADBE Root Vectors Group",
+            group("ADBE Vector Shape - Rect",prop("ADBE Vector Rect Size",new double[]{100,60},null,false),prop("ADBE Vector Rect Position",new double[]{10,20},null,false)),
+            group("ADBE Vector Graphic - Fill",prop("ADBE Vector Fill Color",new double[]{1,0,.5,alpha},null,false),scalar("ADBE Vector Fill Opacity",opacity)));
+    }
     private static byte[] ffx(String effect,byte[]... parameters) throws Exception {
         byte[] first=new byte[4];put32(first,0,-1);byte[] index=new byte[4];put32(index,0,0);
         byte[] path=list("tdsp",list("tdsi",chunk("tdix",first),chunk("tdmn",ascii("ADBE Effect Parade"))),
@@ -158,6 +163,12 @@ public final class EditorsHubAeProjectReaderTest {
         }
         r=extensionScene(4,vector(false));
         check(r.vectorShapes==1&&r.placeholders==0&&r.xml.contains("M -40.0,-10.0 L 60.0,-10.0")&&r.xml.contains("#ffff0080")&&r.xml.contains("<pivot value=\"0.0,0.0\""),"filled rectangle shape");passed++;
+        r=extensionScene(4,translucentVector(1,50));
+        check(r.vectorShapes==1&&r.placeholders==0&&r.xml.contains("#80ff0080"),"static shape fill opacity is represented by fill alpha");passed++;
+        r=extensionScene(4,translucentVector(1,0));
+        check(r.vectorShapes==1&&r.xml.contains("#00ff0080"),"transparent static fill retains its geometry");passed++;
+        r=extensionScene(4,translucentVector(1,101));
+        check(r.vectorShapes==0&&r.placeholders==1,"out-of-range fill opacity rejected");passed++;
         r=extensionScene(4,vector(true));
         check(r.vectorShapes==1&&r.xml.contains(" C "),"ellipse path approximation");passed++;
         r=extensionScene(4,vector(false,group("ADBE Vector Filter - Trim")));

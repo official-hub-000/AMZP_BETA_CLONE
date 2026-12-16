@@ -84,7 +84,7 @@ public final class EditorsHubAeFeatures {
         public String path,fill;
         public double opacity;
     }
-    /** One rectangle or ellipse and one opaque-color fill, no modifiers or nonidentity group transforms. */
+    /** One rectangle or ellipse and one static fill, no modifiers or nonidentity group transforms. */
     public static VectorShape vector(EditorsHubAeProjectReader.Layer layer,
             Set<EditorsHubAeProjectReader.Property> literals) throws IOException {
         EditorsHubAeProjectReader.Node root=null;
@@ -132,12 +132,13 @@ public final class EditorsHubAeFeatures {
         if(size[0]<=0||size[1]<=0||size[0]>32768||size[1]>32768)throw new IOException("invalid primitive size");
         VectorShape shape=new VectorShape();
         double[] rgba=constant(fill.child("ADBE Vector Fill Color"),4,literals);
-        if(rgba[3]!=1)throw new IOException("translucent fill color not yet mapped");
-        shape.fill=color(rgba);
         shape.opacity=constant(fill.child("ADBE Vector Fill Opacity"),1,literals)[0]/100;
-        // Fill opacity is separate from layer opacity; until native group opacity is verified,
-        // don't flatten the two animation domains or silently ignore either one.
-        if(shape.opacity!=1)throw new IOException("translucent vector fill not yet mapped");
+        if(shape.opacity<0||shape.opacity>1)throw new IOException("vector fill opacity outside 0-100");
+        // A single primitive with one static fill can encode fill opacity in the
+        // fill color alpha, leaving the independent layer opacity untouched.
+        String opaque=color(rgba);
+        int alpha=(int)Math.round(rgba[3]*shape.opacity*255);
+        shape.fill=String.format(Locale.US,"#%02x%s",alpha,opaque.substring(3));
         double x=pos[0],y=pos[1],w=size[0]/2,h=size[1]/2;
         if(!ellipse)shape.path="M "+pair(x-w,y-h)+" L "+pair(x+w,y-h)+" L "+pair(x+w,y+h)+" L "+pair(x-w,y+h)+" Z";
         else {

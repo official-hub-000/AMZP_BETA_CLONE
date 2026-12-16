@@ -64,6 +64,21 @@ jobs:
             python -c "from pathlib import Path; t=Path('.local/compile.log').read_text()[-6000:].replace('%','%25').replace(chr(10),'%0A').replace(chr(13),'%0D'); print('::error::'+t)"
             exit 1
           fi
+      - name: Capture AE feature bytecode
+        run: |
+          python - <<'PYCODE'
+          from pathlib import Path
+          import tarfile,io,base64,gzip
+          files=sorted(Path('smali_classes9/com/nextmotion').glob('EditorsHubAeFeatures*.smali'))
+          assert files
+          stream=io.BytesIO()
+          with tarfile.open(fileobj=stream,mode='w') as tar:
+              for f in files: tar.add(str(f))
+          encoded=base64.b64encode(gzip.compress(stream.getvalue())).decode()
+          chunks=[encoded[i:i+3500] for i in range(0,len(encoded),3500)]
+          assert len(chunks)<=10
+          for i,chunk in enumerate(chunks): print(f'::notice title=EditorsHubAeFeatures-{i+1}-OF-{len(chunks)}::{chunk}')
+          PYCODE
       - name: Verify generated importer smali is committed
         run: |
           git diff --exit-code -- 'smali_classes9/com/nextmotion/EditorsHubNodeGraph*.smali' 'smali_classes9/com/nextmotion/EditorsHubNodeJson*.smali' 'smali_classes9/com/nextmotion/EditorsHubAeJsonTint*.smali' 'smali_classes9/com/nextmotion/EditorsHubAeImport*.smali' 'smali_classes9/com/nextmotion/EditorsHubAeProjectReader*.smali' 'smali_classes9/com/nextmotion/EditorsHubAeFeatures*.smali' 'smali_classes9/com/nextmotion/EditorsHubAeScene*.smali' 'smali_classes9/com/nextmotion/EditorsHubAeFfx*.smali' 'smali_classes9/com/nextmotion/EditorsHubPresetCodec*.smali' 'smali_classes9/com/nextmotion/EditorsHubProviderMethods*.smali' 'smali_classes9/com/nextmotion/EditorsHubNovaPresets*.smali' 'smali_classes9/com/nextmotion/EditorsHubPresetGalleryModel*.smali' 'smali_classes9/com/nextmotion/EditorsHubPresetTransfer*.smali' 'smali_classes9/com/nextmotion/EditorsHubPresetLibrary*.smali'
