@@ -3724,7 +3724,7 @@
 
     move-result v6
 
-    if-nez v6, :cond_ed
+    if-nez v6, :cond_f5
 
     const-string v6, ".ehpreset"
 
@@ -3732,7 +3732,7 @@
 
     move-result v6
 
-    if-nez v6, :cond_ed
+    if-nez v6, :cond_f5
 
     const-string v6, ".json"
 
@@ -3740,7 +3740,7 @@
 
     move-result v6
 
-    if-nez v6, :cond_ed
+    if-nez v6, :cond_f5
 
     const-string v6, ".nv"
 
@@ -3748,7 +3748,15 @@
 
     move-result v6
 
-    if-nez v6, :cond_ed
+    if-nez v6, :cond_f5
+
+    const-string v6, ".nova"
+
+    invoke-virtual {v1, v6}, Ljava/lang/String;->endsWith(Ljava/lang/String;)Z
+
+    move-result v6
+
+    if-nez v6, :cond_f5
 
     const-string v6, ".ffx"
 
@@ -3756,7 +3764,7 @@
 
     move-result v1
 
-    if-nez v1, :cond_ed
+    if-nez v1, :cond_f5
 
     const-string v0, "unsupported archive member"
 
@@ -3767,7 +3775,7 @@
     throw v0
 
     .line 109
-    :cond_ed
+    :cond_f5
     const/high16 v1, 0x200000
 
     const/high16 v6, 0x1000000
@@ -3791,7 +3799,7 @@
 
     const/4 v8, 0x4
 
-    if-lt v1, v8, :cond_115
+    if-lt v1, v8, :cond_11d
 
     const/4 v1, 0x0
 
@@ -3799,7 +3807,7 @@
 
     const/16 v8, 0x50
 
-    if-ne v1, v8, :cond_115
+    if-ne v1, v8, :cond_11d
 
     const/4 v1, 0x1
 
@@ -3807,7 +3815,7 @@
 
     const/16 v8, 0x4b
 
-    if-ne v1, v8, :cond_115
+    if-ne v1, v8, :cond_11d
 
     const-string v0, "nested archives are not supported"
 
@@ -3818,20 +3826,20 @@
     throw v0
 
     .line 111
-    :cond_115
+    :cond_11d
     invoke-virtual {p0, v6}, Lcom/nextmotion/EditorsHubNovaPresets;->tryDecode([B)Ljava/util/ArrayList;
 
     move-result-object v1
 
     .line 112
-    if-nez v1, :cond_11f
+    if-nez v1, :cond_127
 
     invoke-static {v6, v7}, Lcom/nextmotion/EditorsHubPresetCodec;->decode([BLjava/lang/String;)Ljava/util/ArrayList;
 
     move-result-object v1
 
     .line 113
-    :cond_11f
+    :cond_127
     invoke-virtual {v0, v1}, Ljava/util/ArrayList;->addAll(Ljava/util/Collection;)Z
 
     invoke-virtual {v0}, Ljava/util/ArrayList;->size()I
@@ -3840,7 +3848,7 @@
 
     const/16 v6, 0x40
 
-    if-le v1, v6, :cond_131
+    if-le v1, v6, :cond_139
 
     const-string v0, "too many effect stacks"
 
@@ -3849,10 +3857,10 @@
     move-result-object v0
 
     throw v0
-    :try_end_131
-    .catchall {:try_start_62 .. :try_end_131} :catchall_5d
+    :try_end_139
+    .catchall {:try_start_62 .. :try_end_139} :catchall_5d
 
-    :cond_131
+    :cond_139
     move v1, v3
 
     goto/16 :goto_37
