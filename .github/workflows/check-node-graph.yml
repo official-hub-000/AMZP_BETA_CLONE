@@ -64,21 +64,69 @@ jobs:
             python -c "from pathlib import Path; t=Path('.local/compile.log').read_text()[-6000:].replace('%','%25').replace(chr(10),'%0A').replace(chr(13),'%0D'); print('::error::'+t)"
             exit 1
           fi
-      - name: Capture new importer smali
+      - name: Capture EditorsHubNovaPresets smali
         run: |
           python - <<'PYCODE'
           from pathlib import Path
           import tarfile,io,base64,gzip
-          for family in ['EditorsHubNovaPresets','EditorsHubPresetGalleryModel','EditorsHubPresetTransfer','EditorsHubPresetLibrary']:
-              files=sorted(Path('smali_classes9/com/nextmotion').glob(family+'*.smali'))
-              assert files
-              stream=io.BytesIO()
-              with tarfile.open(fileobj=stream,mode='w') as tar:
-                  for f in files: tar.add(str(f))
-              encoded=base64.b64encode(gzip.compress(stream.getvalue())).decode()
-              chunks=[encoded[i:i+3500] for i in range(0,len(encoded),3500)]
-              assert len(chunks)<=10, (family,len(chunks))
-              for i,chunk in enumerate(chunks): print(f'::notice title={family}-{i+1}-OF-{len(chunks)}::{chunk}')
+          family='EditorsHubNovaPresets'
+          files=sorted(Path('smali_classes9/com/nextmotion').glob(family+'*.smali'))
+          assert files
+          stream=io.BytesIO()
+          with tarfile.open(fileobj=stream,mode='w') as tar:
+              for f in files: tar.add(str(f))
+          encoded=base64.b64encode(gzip.compress(stream.getvalue())).decode()
+          chunks=[encoded[i:i+3500] for i in range(0,len(encoded),3500)]
+          assert len(chunks)<=10, (family,len(chunks))
+          for i,chunk in enumerate(chunks): print(f'::notice title={family}-{i+1}-OF-{len(chunks)}::{chunk}')
+          PYCODE
+      - name: Capture EditorsHubPresetGalleryModel smali
+        run: |
+          python - <<'PYCODE'
+          from pathlib import Path
+          import tarfile,io,base64,gzip
+          family='EditorsHubPresetGalleryModel'
+          files=sorted(Path('smali_classes9/com/nextmotion').glob(family+'*.smali'))
+          assert files
+          stream=io.BytesIO()
+          with tarfile.open(fileobj=stream,mode='w') as tar:
+              for f in files: tar.add(str(f))
+          encoded=base64.b64encode(gzip.compress(stream.getvalue())).decode()
+          chunks=[encoded[i:i+3500] for i in range(0,len(encoded),3500)]
+          assert len(chunks)<=10, (family,len(chunks))
+          for i,chunk in enumerate(chunks): print(f'::notice title={family}-{i+1}-OF-{len(chunks)}::{chunk}')
+          PYCODE
+      - name: Capture EditorsHubPresetTransfer smali
+        run: |
+          python - <<'PYCODE'
+          from pathlib import Path
+          import tarfile,io,base64,gzip
+          family='EditorsHubPresetTransfer'
+          files=sorted(Path('smali_classes9/com/nextmotion').glob(family+'*.smali'))
+          assert files
+          stream=io.BytesIO()
+          with tarfile.open(fileobj=stream,mode='w') as tar:
+              for f in files: tar.add(str(f))
+          encoded=base64.b64encode(gzip.compress(stream.getvalue())).decode()
+          chunks=[encoded[i:i+3500] for i in range(0,len(encoded),3500)]
+          assert len(chunks)<=10, (family,len(chunks))
+          for i,chunk in enumerate(chunks): print(f'::notice title={family}-{i+1}-OF-{len(chunks)}::{chunk}')
+          PYCODE
+      - name: Capture EditorsHubPresetLibrary smali
+        run: |
+          python - <<'PYCODE'
+          from pathlib import Path
+          import tarfile,io,base64,gzip
+          family='EditorsHubPresetLibrary'
+          files=sorted(Path('smali_classes9/com/nextmotion').glob(family+'*.smali'))
+          assert files
+          stream=io.BytesIO()
+          with tarfile.open(fileobj=stream,mode='w') as tar:
+              for f in files: tar.add(str(f))
+          encoded=base64.b64encode(gzip.compress(stream.getvalue())).decode()
+          chunks=[encoded[i:i+3500] for i in range(0,len(encoded),3500)]
+          assert len(chunks)<=10, (family,len(chunks))
+          for i,chunk in enumerate(chunks): print(f'::notice title={family}-{i+1}-OF-{len(chunks)}::{chunk}')
           PYCODE
       - name: Verify generated importer smali is committed
         run: |
