@@ -14,7 +14,7 @@ public final class ImportActivity extends Activity {
         if(state!=null)return;
         Intent pick=new Intent(Intent.ACTION_OPEN_DOCUMENT).setType("*/*").addCategory(Intent.CATEGORY_OPENABLE);
         pick.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION|Intent.FLAG_GRANT_PERSISTABLE_URI_PERMISSION);
-        try{startActivityForResult(pick,41);}catch(ActivityNotFoundException e){Toast.makeText(this,"No file picker is installed on this device",Toast.LENGTH_LONG).show();finish();}
+        try{startActivityForResult(pick,41);}catch(ActivityNotFoundException e){Toast.makeText(this,"No file picker is installed on this device",Toast.LENGTH_LONG).show();restoreHome();finish();}
     }
     protected void onActivityResult(int request,int result,Intent data){
         super.onActivityResult(request,result,data);
@@ -30,7 +30,12 @@ public final class ImportActivity extends Activity {
             owner.setClipData(android.content.ClipData.newRawUri("Selected project",uri));
             owner.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP|Intent.FLAG_ACTIVITY_SINGLE_TOP|Intent.FLAG_GRANT_READ_URI_PERMISSION);
             startActivity(owner);
+        } else if(request==41) {
+            restoreHome();
         }
         finish();
+    }
+    private void restoreHome(){
+        getSharedPreferences("editorshub_studio",0).edit().putBoolean("picker_cancelled",true).commit();
     }
 }

@@ -43,6 +43,13 @@ class UiGuards(unittest.TestCase):
         self.assertIn('No import has been confirmed',source)
         self.assertIn('Choose again',source)
         self.assertLess(source.index('remove("pending_project_uri")'),source.index('bridge.importProject(pending)'))
+    def test_cancelled_picker_returns_to_home_without_dispatch(self):
+        picker=(ROOT/"ImportActivity.java").read_text()
+        studio=(ROOT/"Studio.java").read_text()
+        self.assertIn("else if(request==41)",picker)
+        self.assertIn("restoreHome();",picker)
+        self.assertIn('putBoolean("picker_cancelled",true)',picker)
+        self.assertIn('if(pending==null)state.show()',studio)
     def test_no_engine_source_or_stubs_compiled(self):
         script=(ROOT/'compile.sh').read_text()
         self.assertIn('toolchain_local/nova_ui/*.java',script);self.assertNotIn('smali',script)

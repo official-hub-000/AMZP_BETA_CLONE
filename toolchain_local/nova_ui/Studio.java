@@ -64,6 +64,10 @@ final class Studio {
         try{
             if(bridge.ready()){
                 String pending=preferences.getString("pending_project_uri",null);
+                if(preferences.getBoolean("picker_cancelled",false)){
+                    preferences.edit().remove("picker_cancelled").apply();
+                    if(pending==null)state.show();
+                }
                 if(pending!=null){
                     // Consume once before invoking the native importer to avoid repeat
                     // dispatches. An invocation failure is reported, not swallowed by

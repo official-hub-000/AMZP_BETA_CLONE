@@ -21,11 +21,16 @@ def check(apk):
     logger.remove()
     from androguard.core.dex import DEX
     found=set()
+    trace={}
+    trace_methods={('Ljz3;','Mc'),('Liq3;','invokeSuspend'),('Lhq3;','invokeSuspend')}
     with ZipFile(apk) as z:
         for name in ('classes.dex','classes2.dex'):
             dex=DEX(z.read(name))
             for cls in dex.get_classes():
                 name=cls.get_name()
+                for m in cls.get_methods():
+                    if (name,m.get_name()) in trace_methods:
+                        trace[(name,m.get_name())]='\n'.join(i.get_output() for i in m.get_instructions())
                 if name not in METHODS and name not in FIELDS:continue
                 found.add(name)
                 for member,descriptor in METHODS.get(name,{}).items():
@@ -38,6 +43,16 @@ def check(apk):
                     assert matching[0].get_access_flags()&1,(name,member,'not public')
             del dex
     assert found==set(METHODS)|set(FIELDS)
+    # These are structural guards, not evidence that an import works at runtime.
+    expected={
+      ('Ljz3;','Mc'):('Liq3;-><init>', 'Importando o projeto', 'Ljz3;->qi'),
+      ('Liq3;','invokeSuspend'):('Lhq3;-><init>', 'Ljz3;->Hj', 'Ljz3;->ch', 'Ljz3;->Cb', 'Ljz3;->af'),
+      ('Lhq3;','invokeSuspend'):('openAssetFileDescriptor', 'getUsableSpace', 'Ljz3;->Y', 'Ljava/io/File;->delete'),
+    }
+    for key, needles in expected.items():
+        assert key in trace, key
+        for needle in needles: assert needle in trace[key], (key, needle)
+    print('PASS: native asynchronous project dispatch, store refresh, editor open and failure paths are present (not a runtime import test)')
     print('PASS: every Nova bridge method, constructor, route and project field exists and is public in the real DEX')
 
 if __name__=='__main__':

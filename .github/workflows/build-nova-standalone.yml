@@ -1,4 +1,4 @@
-name: Build Nova standalone integration checkpoint
+name: Build Nova standalone phone-test update
 
 on:
   push:
@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
 concurrency:
   group: editorshub-nova-standalone-checkpoint
   cancel-in-progress: false
@@ -102,7 +102,23 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: nova-v4-validation-only
-          path: deliverables/*.json
+          name: nova-v4-validation
+          path: |
+            deliverables/*.json
+            deliverables/*.sha256
+      - name: Publish clearly scoped phone-test APK
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          if gh release view editorshub-nova-v4-phone-test >/dev/null 2>&1; then
+            echo '::error::Release already exists; refusing to overwrite it'
+            exit 1
+          fi
+          gh release create editorshub-nova-v4-phone-test \
+            --target "$GITHUB_SHA" --prerelease \
+            --title 'EditorsHub Nova v4 - phone test' \
+            --notes 'Phone-test update, not the completed EditorsHub app. Includes the original Nova project import dispatcher and EditorsHub Home; actual project imports, media relinking, rendering and other format compatibility have not been verified on an Android device. Original Nova editor interface remains in place. Back up projects and media before updating; do not uninstall to resolve a signing mismatch.' \
+            deliverables/EditorsHub_Nova_v4.apk deliverables/EditorsHub_Nova_v4.apk.sha256 deliverables/EditorsHub_Nova_v4.validation.json
 
 # Native project imports are dispatched through the verified ViewModel bridge.
