@@ -41,6 +41,31 @@ final class NovaBridge {
         if(!"EDITOR".equals(screenName()))throw new IllegalStateException("Open a project first");
         vm.getClass().getMethod("Qh",long.class).invoke(vm,Long.valueOf(timeUs));
     }
+    static final class LayerEntry {
+        final String id,name;
+        final long startUs,endUs;
+        LayerEntry(Object layer) throws Exception {
+            Class<?> type=layer.getClass();
+            id=(String)type.getMethod("getId").invoke(layer);
+            name=(String)type.getMethod("getName").invoke(layer);
+            startUs=((Number)type.getMethod("getStartUs").invoke(layer)).longValue();
+            endUs=((Number)type.getMethod("getEndUs").invoke(layer)).longValue();
+        }
+    }
+    List<LayerEntry> editorLayers() throws Exception {
+        Object project=editorProject();
+        List<?> layers=(List<?>)project.getClass().getMethod("getLayers").invoke(project);
+        ArrayList<LayerEntry> result=new ArrayList<LayerEntry>(layers.size());
+        for(Object layer:layers)result.add(new LayerEntry(layer));
+        return result;
+    }
+    String selectedEditorLayer() throws Exception {
+        return (String)vm.getClass().getMethod("Fb").invoke(vm);
+    }
+    void selectEditorLayer(String id) throws Exception {
+        if(!"EDITOR".equals(screenName()))throw new IllegalStateException("Open a project first");
+        vm.getClass().getMethod("Fj",String.class).invoke(vm,id);
+    }
     Object editorProject() throws Exception {
         Object holder=vm.getClass().getField("k").get(vm);
         return holder.getClass().getMethod("getProject").invoke(holder);
