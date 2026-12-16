@@ -262,6 +262,33 @@
 
     .line 268
     :cond_bf
+    iget-object v0, p0, Lcom/nextmotion/EditorsHubAeImport$13;->this$0:Lcom/nextmotion/EditorsHubAeImport;
+
+    invoke-static {v0, v1, v5}, Lcom/nextmotion/EditorsHubAeImport;->access$29(Lcom/nextmotion/EditorsHubAeImport;Ljava/lang/Object;I)I
+
+    move-result v0
+
+    iget-object v2, p0, Lcom/nextmotion/EditorsHubAeImport$13;->this$0:Lcom/nextmotion/EditorsHubAeImport;
+
+    invoke-static {v2}, Lcom/nextmotion/EditorsHubAeImport;->access$26(Lcom/nextmotion/EditorsHubAeImport;)Lcom/nextmotion/EditorsHubAeScene$Result;
+
+    move-result-object v2
+
+    iget v2, v2, Lcom/nextmotion/EditorsHubAeScene$Result;->effectsConverted:I
+
+    if-eq v0, v2, :cond_d7
+
+    .line 269
+    new-instance v0, Ljava/io/IOException;
+
+    const-string v1, "Native parser did not retain all converted effects; no project was created"
+
+    invoke-direct {v0, v1}, Ljava/io/IOException;-><init>(Ljava/lang/String;)V
+
+    throw v0
+
+    .line 270
+    :cond_d7
     invoke-virtual {v1}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
 
     move-result-object v0
@@ -294,9 +321,9 @@
 
     iget v2, v2, Lcom/nextmotion/EditorsHubAeProjectReader$Composition;->width:I
 
-    if-ne v0, v2, :cond_103
+    if-ne v0, v2, :cond_11b
 
-    .line 269
+    .line 271
     invoke-virtual {v1}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
 
     move-result-object v0
@@ -329,10 +356,10 @@
 
     iget v1, v1, Lcom/nextmotion/EditorsHubAeProjectReader$Composition;->height:I
 
-    if-eq v0, v1, :cond_10b
+    if-eq v0, v1, :cond_123
 
-    .line 270
-    :cond_103
+    .line 272
+    :cond_11b
     new-instance v0, Ljava/io/IOException;
 
     const-string v1, "Native parser changed the composition dimensions; no project was created"
@@ -341,8 +368,8 @@
 
     throw v0
 
-    .line 271
-    :cond_10b
+    .line 273
+    :cond_123
     iget-object v0, p0, Lcom/nextmotion/EditorsHubAeImport$13;->this$0:Lcom/nextmotion/EditorsHubAeImport;
 
     new-instance v1, Lcom/nextmotion/EditorsHubAeImport$13$1;
@@ -351,6 +378,6 @@
 
     invoke-static {v0, v1}, Lcom/nextmotion/EditorsHubAeImport;->access$3(Lcom/nextmotion/EditorsHubAeImport;Ljava/lang/Runnable;)V
 
-    .line 272
+    .line 274
     return-void
 .end method

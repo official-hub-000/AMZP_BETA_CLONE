@@ -215,7 +215,7 @@
     .registers 1
 
     .prologue
-    .line 313
+    .line 335
     invoke-static {p0}, Lcom/nextmotion/EditorsHubAeImport;->remove(Ljava/io/File;)V
 
     return-void
@@ -360,7 +360,7 @@
     .end annotation
 
     .prologue
-    .line 274
+    .line 276
     invoke-direct {p0, p1, p2}, Lcom/nextmotion/EditorsHubAeImport;->nativeLayerCount(Ljava/lang/Object;I)I
 
     move-result v0
@@ -368,14 +368,21 @@
     return v0
 .end method
 
-.method static synthetic access$29(Lcom/nextmotion/EditorsHubAeImport;)V
-    .registers 1
+.method static synthetic access$29(Lcom/nextmotion/EditorsHubAeImport;Ljava/lang/Object;I)I
+    .registers 4
+    .annotation system Ldalvik/annotation/Throws;
+        value = {
+            Ljava/lang/Exception;
+        }
+    .end annotation
 
     .prologue
-    .line 284
-    invoke-direct {p0}, Lcom/nextmotion/EditorsHubAeImport;->confirm()V
+    .line 288
+    invoke-direct {p0, p1, p2}, Lcom/nextmotion/EditorsHubAeImport;->nativeEffectCount(Ljava/lang/Object;I)I
 
-    return-void
+    move-result v0
+
+    return v0
 .end method
 
 .method static synthetic access$3(Lcom/nextmotion/EditorsHubAeImport;Ljava/lang/Runnable;)V
@@ -392,13 +399,23 @@
     .registers 1
 
     .prologue
-    .line 291
+    .line 306
+    invoke-direct {p0}, Lcom/nextmotion/EditorsHubAeImport;->confirm()V
+
+    return-void
+.end method
+
+.method static synthetic access$31(Lcom/nextmotion/EditorsHubAeImport;)V
+    .registers 1
+
+    .prologue
+    .line 313
     invoke-direct {p0}, Lcom/nextmotion/EditorsHubAeImport;->handoff()V
 
     return-void
 .end method
 
-.method static synthetic access$31(Lcom/nextmotion/EditorsHubAeImport;Ljava/io/File;)Landroid/net/Uri;
+.method static synthetic access$32(Lcom/nextmotion/EditorsHubAeImport;Ljava/io/File;)Landroid/net/Uri;
     .registers 3
     .annotation system Ldalvik/annotation/Throws;
         value = {
@@ -415,7 +432,7 @@
     return-object v0
 .end method
 
-.method static synthetic access$32(Lcom/nextmotion/EditorsHubAeImport;Z)V
+.method static synthetic access$33(Lcom/nextmotion/EditorsHubAeImport;Z)V
     .registers 2
 
     .prologue
@@ -743,7 +760,7 @@
     .registers 4
 
     .prologue
-    .line 285
+    .line 307
     new-instance v0, Landroid/app/AlertDialog$Builder;
 
     invoke-direct {v0, p0}, Landroid/app/AlertDialog$Builder;-><init>(Landroid/content/Context;)V
@@ -754,7 +771,7 @@
 
     move-result-object v0
 
-    .line 286
+    .line 308
     new-instance v1, Ljava/lang/StringBuilder;
 
     iget-object v2, p0, Lcom/nextmotion/EditorsHubAeImport;->converted:Lcom/nextmotion/EditorsHubAeScene$Result;
@@ -783,7 +800,7 @@
 
     move-result-object v0
 
-    .line 287
+    .line 309
     const-string v1, "Continue to import"
 
     new-instance v2, Lcom/nextmotion/EditorsHubAeImport$14;
@@ -794,7 +811,7 @@
 
     move-result-object v0
 
-    .line 288
+    .line 310
     const-string v1, "Add footage"
 
     new-instance v2, Lcom/nextmotion/EditorsHubAeImport$15;
@@ -805,7 +822,7 @@
 
     move-result-object v0
 
-    .line 289
+    .line 311
     const-string v1, "Cancel"
 
     new-instance v2, Lcom/nextmotion/EditorsHubAeImport$16;
@@ -820,10 +837,10 @@
 
     move-result-object v0
 
-    .line 285
+    .line 307
     invoke-direct {p0, v0}, Lcom/nextmotion/EditorsHubAeImport;->replace(Landroid/app/AlertDialog;)V
 
-    .line 290
+    .line 312
     return-void
 .end method
 
@@ -1182,7 +1199,7 @@
     .registers 3
 
     .prologue
-    .line 292
+    .line 314
     const-string v0, "Preparing scene document\u2026"
 
     new-instance v1, Lcom/nextmotion/EditorsHubAeImport$17;
@@ -1191,7 +1208,7 @@
 
     invoke-direct {p0, v0, v1}, Lcom/nextmotion/EditorsHubAeImport;->run(Ljava/lang/String;Lcom/nextmotion/EditorsHubAeImport$Work;)V
 
-    .line 306
+    .line 328
     return-void
 .end method
 
@@ -1672,6 +1689,266 @@
     goto :goto_2e
 .end method
 
+.method private nativeEffectCount(Ljava/lang/Object;I)I
+    .registers 15
+    .annotation system Ldalvik/annotation/Throws;
+        value = {
+            Ljava/lang/Exception;
+        }
+    .end annotation
+
+    .prologue
+    const/16 v11, 0x7d0
+
+    const/4 v10, 0x1
+
+    const/4 v2, 0x0
+
+    .line 289
+    const/16 v0, 0xc
+
+    if-le p2, v0, :cond_10
+
+    new-instance v0, Ljava/io/IOException;
+
+    const-string v1, "Native scene nesting exceeds import limit"
+
+    invoke-direct {v0, v1}, Ljava/io/IOException;-><init>(Ljava/lang/String;)V
+
+    throw v0
+
+    .line 290
+    :cond_10
+    const-string v0, "com.alightcreative.app.motion.scene.visualeffect.VisualEffectKt"
+
+    invoke-static {v0}, Ljava/lang/Class;->forName(Ljava/lang/String;)Ljava/lang/Class;
+
+    move-result-object v0
+
+    .line 291
+    const-string v1, "visualEffectById"
+
+    new-array v3, v10, [Ljava/lang/Class;
+
+    const-class v4, Ljava/lang/String;
+
+    aput-object v4, v3, v2
+
+    invoke-virtual {v0, v1, v3}, Ljava/lang/Class;->getMethod(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
+
+    move-result-object v3
+
+    .line 292
+    invoke-virtual {p1}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+
+    move-result-object v0
+
+    const-string v1, "getElements"
+
+    new-array v4, v2, [Ljava/lang/Class;
+
+    invoke-virtual {v0, v1, v4}, Ljava/lang/Class;->getMethod(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
+
+    move-result-object v0
+
+    new-array v1, v2, [Ljava/lang/Object;
+
+    invoke-virtual {v0, p1, v1}, Ljava/lang/reflect/Method;->invoke(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;
+
+    move-result-object v0
+
+    check-cast v0, Ljava/util/List;
+
+    .line 293
+    invoke-interface {v0}, Ljava/util/List;->iterator()Ljava/util/Iterator;
+
+    move-result-object v4
+
+    move v1, v2
+
+    :goto_3b
+    invoke-interface {v4}, Ljava/util/Iterator;->hasNext()Z
+
+    move-result v0
+
+    if-nez v0, :cond_42
+
+    .line 304
+    return v1
+
+    .line 293
+    :cond_42
+    invoke-interface {v4}, Ljava/util/Iterator;->next()Ljava/lang/Object;
+
+    move-result-object v5
+
+    .line 294
+    invoke-virtual {v5}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+
+    move-result-object v0
+
+    const-string v6, "getVisualEffects"
+
+    new-array v7, v2, [Ljava/lang/Class;
+
+    invoke-virtual {v0, v6, v7}, Ljava/lang/Class;->getMethod(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
+
+    move-result-object v0
+
+    new-array v6, v2, [Ljava/lang/Object;
+
+    invoke-virtual {v0, v5, v6}, Ljava/lang/reflect/Method;->invoke(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;
+
+    move-result-object v0
+
+    check-cast v0, Ljava/util/Map;
+
+    .line 295
+    invoke-interface {v0}, Ljava/util/Map;->values()Ljava/util/Collection;
+
+    move-result-object v0
+
+    invoke-interface {v0}, Ljava/util/Collection;->iterator()Ljava/util/Iterator;
+
+    move-result-object v6
+
+    :cond_62
+    invoke-interface {v6}, Ljava/util/Iterator;->hasNext()Z
+
+    move-result v0
+
+    if-nez v0, :cond_8d
+
+    .line 300
+    invoke-virtual {v5}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+
+    move-result-object v0
+
+    const-string v6, "getNestedScene"
+
+    new-array v7, v2, [Ljava/lang/Class;
+
+    invoke-virtual {v0, v6, v7}, Ljava/lang/Class;->getMethod(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
+
+    move-result-object v0
+
+    new-array v6, v2, [Ljava/lang/Object;
+
+    invoke-virtual {v0, v5, v6}, Ljava/lang/reflect/Method;->invoke(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;
+
+    move-result-object v0
+
+    .line 301
+    if-eqz v0, :cond_d6
+
+    add-int/lit8 v5, p2, 0x1
+
+    invoke-direct {p0, v0, v5}, Lcom/nextmotion/EditorsHubAeImport;->nativeEffectCount(Ljava/lang/Object;I)I
+
+    move-result v0
+
+    add-int/2addr v0, v1
+
+    .line 302
+    :goto_83
+    if-le v0, v11, :cond_d3
+
+    new-instance v0, Ljava/io/IOException;
+
+    const-string v1, "Native scene effect limit"
+
+    invoke-direct {v0, v1}, Ljava/io/IOException;-><init>(Ljava/lang/String;)V
+
+    throw v0
+
+    .line 295
+    :cond_8d
+    invoke-interface {v6}, Ljava/util/Iterator;->next()Ljava/lang/Object;
+
+    move-result-object v0
+
+    .line 296
+    invoke-virtual {v0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+
+    move-result-object v7
+
+    const-string v8, "getId"
+
+    new-array v9, v2, [Ljava/lang/Class;
+
+    invoke-virtual {v7, v8, v9}, Ljava/lang/Class;->getMethod(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
+
+    move-result-object v7
+
+    new-array v8, v2, [Ljava/lang/Object;
+
+    invoke-virtual {v7, v0, v8}, Ljava/lang/reflect/Method;->invoke(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;
+
+    move-result-object v0
+
+    check-cast v0, Ljava/lang/String;
+
+    .line 297
+    if-eqz v0, :cond_b2
+
+    const/4 v7, 0x0
+
+    new-array v8, v10, [Ljava/lang/Object;
+
+    aput-object v0, v8, v2
+
+    invoke-virtual {v3, v7, v8}, Ljava/lang/reflect/Method;->invoke(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;
+
+    move-result-object v7
+
+    if-nez v7, :cond_c7
+
+    :cond_b2
+    new-instance v1, Ljava/io/IOException;
+
+    new-instance v2, Ljava/lang/StringBuilder;
+
+    const-string v3, "Required converted effect is unavailable: "
+
+    invoke-direct {v2, v3}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+
+    invoke-virtual {v2, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v0
+
+    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v0
+
+    invoke-direct {v1, v0}, Ljava/io/IOException;-><init>(Ljava/lang/String;)V
+
+    throw v1
+
+    .line 298
+    :cond_c7
+    add-int/lit8 v1, v1, 0x1
+
+    if-le v1, v11, :cond_62
+
+    new-instance v0, Ljava/io/IOException;
+
+    const-string v1, "Native scene effect limit"
+
+    invoke-direct {v0, v1}, Ljava/io/IOException;-><init>(Ljava/lang/String;)V
+
+    throw v0
+
+    :cond_d3
+    move v1, v0
+
+    goto/16 :goto_3b
+
+    :cond_d6
+    move v0, v1
+
+    goto :goto_83
+.end method
+
 .method private nativeLayerCount(Ljava/lang/Object;I)I
     .registers 10
     .annotation system Ldalvik/annotation/Throws;
@@ -1683,7 +1960,7 @@
     .prologue
     const/4 v1, 0x0
 
-    .line 275
+    .line 277
     const/16 v0, 0xc
 
     if-le p2, v0, :cond_d
@@ -1696,7 +1973,7 @@
 
     throw v0
 
-    .line 276
+    .line 278
     :cond_d
     invoke-virtual {p1}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
 
@@ -1718,7 +1995,7 @@
 
     check-cast v0, Ljava/util/List;
 
-    .line 277
+    .line 279
     invoke-interface {v0}, Ljava/util/List;->iterator()Ljava/util/Iterator;
 
     move-result-object v2
@@ -1733,16 +2010,16 @@
 
     if-nez v3, :cond_2d
 
-    .line 282
+    .line 284
     return v0
 
-    .line 277
+    .line 279
     :cond_2d
     invoke-interface {v2}, Ljava/util/Iterator;->next()Ljava/lang/Object;
 
     move-result-object v3
 
-    .line 278
+    .line 280
     add-int/lit8 v0, v0, 0x1
 
     const/16 v4, 0x7d0
@@ -1757,7 +2034,7 @@
 
     throw v0
 
-    .line 279
+    .line 281
     :cond_3f
     invoke-virtual {v3}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
 
@@ -1777,7 +2054,7 @@
 
     move-result-object v3
 
-    .line 280
+    .line 282
     if-eqz v3, :cond_26
 
     add-int/lit8 v4, p2, 0x1
@@ -2021,7 +2298,7 @@
 
     invoke-direct {p0, v0, v1}, Lcom/nextmotion/EditorsHubAeImport;->run(Ljava/lang/String;Lcom/nextmotion/EditorsHubAeImport$Work;)V
 
-    .line 273
+    .line 275
     return-void
 .end method
 
@@ -2209,14 +2486,14 @@
     .registers 5
 
     .prologue
-    .line 314
+    .line 336
     if-nez p0, :cond_3
 
-    .line 315
+    .line 337
     :goto_2
     return-void
 
-    .line 314
+    .line 336
     :cond_3
     invoke-virtual {p0}, Ljava/io/File;->listFiles()[Ljava/io/File;
 
@@ -3298,7 +3575,7 @@
     .registers 4
 
     .prologue
-    .line 308
+    .line 330
     iget-object v0, p0, Lcom/nextmotion/EditorsHubAeImport;->cancelled:Ljava/util/concurrent/atomic/AtomicBoolean;
 
     const/4 v1, 0x1
@@ -3311,7 +3588,7 @@
 
     invoke-virtual {v0}, Ljava/lang/Thread;->interrupt()V
 
-    .line 309
+    .line 331
     :cond_d
     iget-object v1, p0, Lcom/nextmotion/EditorsHubAeImport;->dialog:Landroid/app/AlertDialog;
 
@@ -3327,7 +3604,7 @@
 
     invoke-virtual {v1}, Landroid/app/AlertDialog;->dismiss()V
 
-    .line 310
+    .line 332
     :cond_1c
     iget-boolean v1, p0, Lcom/nextmotion/EditorsHubAeImport;->handedOff:Z
 
@@ -3346,10 +3623,10 @@
 
     invoke-static {v0}, Lcom/nextmotion/EditorsHubAeImport;->remove(Ljava/io/File;)V
 
-    .line 311
+    .line 333
     :cond_2d
     invoke-super {p0}, Landroid/app/Activity;->onDestroy()V
 
-    .line 312
+    .line 334
     return-void
 .end method
