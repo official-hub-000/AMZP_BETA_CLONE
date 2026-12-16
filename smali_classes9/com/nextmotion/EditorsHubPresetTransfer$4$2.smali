@@ -3,7 +3,7 @@
 .source "EditorsHubPresetTransfer.java"
 
 # interfaces
-.implements Ljava/lang/Runnable;
+.implements Lcom/nextmotion/EditorsHubNovaPresets$Assets;
 
 
 # annotations
@@ -20,18 +20,14 @@
 # instance fields
 .field final synthetic this$1:Lcom/nextmotion/EditorsHubPresetTransfer$4;
 
-.field private final synthetic val$error:Ljava/lang/Exception;
-
 
 # direct methods
-.method constructor <init>(Lcom/nextmotion/EditorsHubPresetTransfer$4;Ljava/lang/Exception;)V
-    .registers 3
+.method constructor <init>(Lcom/nextmotion/EditorsHubPresetTransfer$4;)V
+    .registers 2
 
     .prologue
-    .line 79
+    .line 87
     iput-object p1, p0, Lcom/nextmotion/EditorsHubPresetTransfer$4$2;->this$1:Lcom/nextmotion/EditorsHubPresetTransfer$4;
-
-    iput-object p2, p0, Lcom/nextmotion/EditorsHubPresetTransfer$4$2;->val$error:Ljava/lang/Exception;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
@@ -40,26 +36,25 @@
 
 
 # virtual methods
-.method public run()V
-    .registers 4
+.method public read(Ljava/lang/String;)Ljava/lang/String;
+    .registers 3
+    .annotation system Ldalvik/annotation/Throws;
+        value = {
+            Ljava/lang/Exception;
+        }
+    .end annotation
 
     .prologue
-    .line 79
+    .line 87
     iget-object v0, p0, Lcom/nextmotion/EditorsHubPresetTransfer$4$2;->this$1:Lcom/nextmotion/EditorsHubPresetTransfer$4;
 
     invoke-static {v0}, Lcom/nextmotion/EditorsHubPresetTransfer$4;->access$0(Lcom/nextmotion/EditorsHubPresetTransfer$4;)Lcom/nextmotion/EditorsHubPresetTransfer;
 
     move-result-object v0
 
-    const-string v1, "No presets imported"
+    invoke-static {v0, p1}, Lcom/nextmotion/FxPack;->readAsset(Landroid/content/Context;Ljava/lang/String;)Ljava/lang/String;
 
-    iget-object v2, p0, Lcom/nextmotion/EditorsHubPresetTransfer$4$2;->val$error:Ljava/lang/Exception;
+    move-result-object v0
 
-    invoke-static {v2}, Lcom/nextmotion/EditorsHubPresetTransfer;->access$2(Ljava/lang/Exception;)Ljava/lang/String;
-
-    move-result-object v2
-
-    invoke-static {v0, v1, v2}, Lcom/nextmotion/EditorsHubPresetTransfer;->access$3(Lcom/nextmotion/EditorsHubPresetTransfer;Ljava/lang/String;Ljava/lang/String;)V
-
-    return-void
+    return-object v0
 .end method

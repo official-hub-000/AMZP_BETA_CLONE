@@ -28,7 +28,7 @@
     .registers 3
 
     .prologue
-    .line 88
+    .line 103
     iput-object p1, p0, Lcom/nextmotion/EditorsHubPresetTransfer$5$1;->this$1:Lcom/nextmotion/EditorsHubPresetTransfer$5;
 
     iput-object p2, p0, Lcom/nextmotion/EditorsHubPresetTransfer$5$1;->val$stacks:Ljava/util/ArrayList;
@@ -42,7 +42,7 @@
     .registers 2
 
     .prologue
-    .line 88
+    .line 103
     iget-object v0, p0, Lcom/nextmotion/EditorsHubPresetTransfer$5$1;->this$1:Lcom/nextmotion/EditorsHubPresetTransfer$5;
 
     return-object v0
@@ -54,7 +54,7 @@
     .registers 4
 
     .prologue
-    .line 89
+    .line 104
     :try_start_0
     iget-object v0, p0, Lcom/nextmotion/EditorsHubPresetTransfer$5$1;->this$1:Lcom/nextmotion/EditorsHubPresetTransfer$5;
 
@@ -72,11 +72,11 @@
 
     if-eqz v0, :cond_11
 
-    .line 91
+    .line 106
     :goto_10
     return-void
 
-    .line 89
+    .line 104
     :cond_11
     iget-object v0, p0, Lcom/nextmotion/EditorsHubPresetTransfer$5$1;->this$1:Lcom/nextmotion/EditorsHubPresetTransfer$5;
 
@@ -108,7 +108,7 @@
 
     move-result v0
 
-    .line 90
+    .line 105
     iget-object v1, p0, Lcom/nextmotion/EditorsHubPresetTransfer$5$1;->this$1:Lcom/nextmotion/EditorsHubPresetTransfer$5;
 
     invoke-static {v1}, Lcom/nextmotion/EditorsHubPresetTransfer$5;->access$0(Lcom/nextmotion/EditorsHubPresetTransfer$5;)Lcom/nextmotion/EditorsHubPresetTransfer;
@@ -125,7 +125,7 @@
 
     goto :goto_10
 
-    .line 91
+    .line 106
     :catch_3e
     move-exception v0
 

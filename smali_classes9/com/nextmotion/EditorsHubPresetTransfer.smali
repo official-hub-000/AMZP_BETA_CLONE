@@ -61,17 +61,27 @@
     return-object v0
 .end method
 
-.method static synthetic access$1(Lcom/nextmotion/EditorsHubPresetTransfer;Ljava/util/ArrayList;)V
+.method static synthetic access$1(Lcom/nextmotion/EditorsHubPresetTransfer;Ljava/lang/String;Ljava/lang/String;)V
+    .registers 3
+
+    .prologue
+    .line 56
+    invoke-direct {p0, p1, p2}, Lcom/nextmotion/EditorsHubPresetTransfer;->message(Ljava/lang/String;Ljava/lang/String;)V
+
+    return-void
+.end method
+
+.method static synthetic access$2(Lcom/nextmotion/EditorsHubPresetTransfer;Ljava/util/ArrayList;)V
     .registers 2
 
     .prologue
-    .line 82
+    .line 97
     invoke-direct {p0, p1}, Lcom/nextmotion/EditorsHubPresetTransfer;->confirm(Ljava/util/ArrayList;)V
 
     return-void
 .end method
 
-.method static synthetic access$2(Ljava/lang/Exception;)Ljava/lang/String;
+.method static synthetic access$3(Ljava/lang/Exception;)Ljava/lang/String;
     .registers 2
 
     .prologue
@@ -81,16 +91,6 @@
     move-result-object v0
 
     return-object v0
-.end method
-
-.method static synthetic access$3(Lcom/nextmotion/EditorsHubPresetTransfer;Ljava/lang/String;Ljava/lang/String;)V
-    .registers 3
-
-    .prologue
-    .line 56
-    invoke-direct {p0, p1, p2}, Lcom/nextmotion/EditorsHubPresetTransfer;->message(Ljava/lang/String;Ljava/lang/String;)V
-
-    return-void
 .end method
 
 .method static synthetic access$4(Lcom/nextmotion/EditorsHubPresetTransfer;Z)V
@@ -127,7 +127,7 @@
     .registers 3
 
     .prologue
-    .line 102
+    .line 117
     invoke-direct {p0, p1, p2}, Lcom/nextmotion/EditorsHubPresetTransfer;->startWorker(Ljava/lang/Runnable;Ljava/lang/String;)V
 
     return-void
@@ -232,7 +232,7 @@
     .end annotation
 
     .prologue
-    .line 83
+    .line 98
     const/4 v0, 0x0
 
     iput-boolean v0, p0, Lcom/nextmotion/EditorsHubPresetTransfer;->processing:Z
@@ -267,12 +267,12 @@
 
     invoke-direct {p0, v0}, Lcom/nextmotion/EditorsHubPresetTransfer;->replace(Ljava/lang/String;)V
 
-    .line 84
-    const-string v0, "Effect IDs and parameter types passed native parser validation. Native XML keys and curves stay as stored. FFX supports static Tint only; AE JSON Tint supports explicitly linear keys normalized to source layer duration; Node supports static Tint. Media and cross-layer links are not copied. Other effects, curves, modulation, masks, expressions, HDR and plugins are not converted."
+    .line 99
+    const-string v0, "Effect IDs and parameter types passed native parser validation. Native XML keys and curves stay as stored. Nova effect stacks support selected installed effects and linear/Bezier keys; full projects and unsupported payloads are not converted. FFX supports static Tint only; AE JSON Tint supports explicitly linear keys normalized to source layer duration; Node supports static Tint. Media and cross-layer links are not copied. Other effects, curves, modulation, masks, expressions, HDR and plugins are not converted."
 
     invoke-direct {p0, v0}, Lcom/nextmotion/EditorsHubPresetTransfer;->words(Ljava/lang/String;)V
 
-    .line 85
+    .line 100
     invoke-virtual {p1}, Ljava/util/ArrayList;->iterator()Ljava/util/Iterator;
 
     move-result-object v1
@@ -284,7 +284,7 @@
 
     if-nez v0, :cond_42
 
-    .line 86
+    .line 101
     const-string v0, "Add all to my preset library"
 
     new-instance v1, Lcom/nextmotion/EditorsHubPresetTransfer$5;
@@ -293,15 +293,15 @@
 
     invoke-direct {p0, v0, v1}, Lcom/nextmotion/EditorsHubPresetTransfer;->button(Ljava/lang/String;Ljava/lang/Runnable;)V
 
-    .line 92
+    .line 107
     iget-object v0, p0, Lcom/nextmotion/EditorsHubPresetTransfer;->sheet:Lcom/nextmotion/EditorsHubSheet;
 
     invoke-virtual {v0}, Lcom/nextmotion/EditorsHubSheet;->show()V
 
-    .line 93
+    .line 108
     return-void
 
-    .line 85
+    .line 100
     :cond_42
     invoke-interface {v1}, Ljava/util/Iterator;->next()Ljava/lang/Object;
 
@@ -354,7 +354,7 @@
     .registers 3
 
     .prologue
-    .line 81
+    .line 96
     if-eqz p0, :cond_10
 
     const-string v0, "content"
@@ -384,7 +384,7 @@
     .registers 4
 
     .prologue
-    .line 95
+    .line 110
     const/4 v0, 0x1
 
     iput-boolean v0, p0, Lcom/nextmotion/EditorsHubPresetTransfer;->processing:Z
@@ -397,18 +397,18 @@
 
     invoke-direct {p0, v0}, Lcom/nextmotion/EditorsHubPresetTransfer;->progress(Ljava/lang/String;)V
 
-    .line 96
+    .line 111
     new-instance v0, Lcom/nextmotion/EditorsHubPresetTransfer$6;
 
     invoke-direct {v0, p0, p1}, Lcom/nextmotion/EditorsHubPresetTransfer$6;-><init>(Lcom/nextmotion/EditorsHubPresetTransfer;Landroid/net/Uri;)V
 
-    .line 100
+    .line 115
     const-string v1, "EditorsHub-preset-export"
 
-    .line 96
+    .line 111
     invoke-direct {p0, v0, v1}, Lcom/nextmotion/EditorsHubPresetTransfer;->startWorker(Ljava/lang/Runnable;Ljava/lang/String;)V
 
-    .line 101
+    .line 116
     return-void
 .end method
 
@@ -608,7 +608,7 @@
     .registers 4
 
     .prologue
-    .line 102
+    .line 117
     new-instance v0, Ljava/lang/Thread;
 
     invoke-direct {v0, p1, p2}, Ljava/lang/Thread;-><init>(Ljava/lang/Runnable;Ljava/lang/String;)V
@@ -691,7 +691,7 @@
 
     if-eq p1, v1, :cond_c
 
-    .line 80
+    .line 95
     :goto_b
     return-void
 
@@ -858,7 +858,7 @@
 
     invoke-direct {v0, p0, v1}, Lcom/nextmotion/EditorsHubPresetTransfer$4;-><init>(Lcom/nextmotion/EditorsHubPresetTransfer;Ljava/util/ArrayList;)V
 
-    .line 79
+    .line 94
     const-string v1, "EditorsHub-preset-import"
 
     .line 71
@@ -1103,7 +1103,7 @@
     .line 40
     :cond_9f
     :try_start_9f
-    const-string v0, "Choose native/AM XML; static FFX Tint; AE JSON Tint; or Node .nv static Tint"
+    const-string v0, "Choose Nova effect stacks, native/AM XML, static FFX Tint, AE JSON Tint, or Node .nv static Tint"
 
     invoke-direct {p0, v0}, Lcom/nextmotion/EditorsHubPresetTransfer;->progress(Ljava/lang/String;)V
 
@@ -1155,7 +1155,7 @@
     .registers 3
 
     .prologue
-    .line 103
+    .line 118
     iget-object v0, p0, Lcom/nextmotion/EditorsHubPresetTransfer;->cancelled:Ljava/util/concurrent/atomic/AtomicBoolean;
 
     const/4 v1, 0x1

@@ -28,7 +28,7 @@
     .registers 3
 
     .prologue
-    .line 96
+    .line 111
     iput-object p1, p0, Lcom/nextmotion/EditorsHubPresetTransfer$6;->this$0:Lcom/nextmotion/EditorsHubPresetTransfer;
 
     iput-object p2, p0, Lcom/nextmotion/EditorsHubPresetTransfer$6;->val$uri:Landroid/net/Uri;
@@ -42,7 +42,7 @@
     .registers 2
 
     .prologue
-    .line 96
+    .line 111
     iget-object v0, p0, Lcom/nextmotion/EditorsHubPresetTransfer$6;->this$0:Lcom/nextmotion/EditorsHubPresetTransfer;
 
     return-object v0
@@ -54,7 +54,7 @@
     .registers 5
 
     .prologue
-    .line 97
+    .line 112
     :try_start_0
     iget-object v0, p0, Lcom/nextmotion/EditorsHubPresetTransfer$6;->this$0:Lcom/nextmotion/EditorsHubPresetTransfer;
 
@@ -94,11 +94,11 @@
 
     if-eqz v1, :cond_27
 
-    .line 100
+    .line 115
     :goto_26
     return-void
 
-    .line 98
+    .line 113
     :cond_27
     iget-object v1, p0, Lcom/nextmotion/EditorsHubPresetTransfer$6;->this$0:Lcom/nextmotion/EditorsHubPresetTransfer;
 
@@ -126,7 +126,7 @@
     :try_end_3f
     .catch Ljava/lang/Exception; {:try_start_0 .. :try_end_3f} :catch_3f
 
-    .line 100
+    .line 115
     :catch_3f
     move-exception v0
 
@@ -140,7 +140,7 @@
 
     goto :goto_26
 
-    .line 98
+    .line 113
     :cond_4b
     :try_start_4b
     invoke-virtual {v1, v0}, Ljava/io/OutputStream;->write([B)V
@@ -152,7 +152,7 @@
     :try_start_51
     invoke-virtual {v1}, Ljava/io/OutputStream;->close()V
 
-    .line 99
+    .line 114
     iget-object v0, p0, Lcom/nextmotion/EditorsHubPresetTransfer$6;->this$0:Lcom/nextmotion/EditorsHubPresetTransfer;
 
     new-instance v1, Lcom/nextmotion/EditorsHubPresetTransfer$6$1;
@@ -163,7 +163,7 @@
 
     goto :goto_26
 
-    .line 98
+    .line 113
     :catchall_5f
     move-exception v0
 
