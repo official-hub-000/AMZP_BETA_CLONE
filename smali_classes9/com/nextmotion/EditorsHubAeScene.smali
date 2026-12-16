@@ -152,6 +152,60 @@
     return-object v0
 .end method
 
+.method static blend(I)Ljava/lang/String;
+    .registers 2
+
+    .prologue
+    .line 169
+    packed-switch p0, :pswitch_data_12
+
+    .line 174
+    :pswitch_3
+    const/4 v0, 0x0
+
+    :goto_4
+    return-object v0
+
+    .line 170
+    :pswitch_5
+    const-string v0, "normal"
+
+    goto :goto_4
+
+    .line 171
+    :pswitch_8
+    const-string v0, "multiply"
+
+    goto :goto_4
+
+    .line 172
+    :pswitch_b
+    const-string v0, "screen"
+
+    goto :goto_4
+
+    .line 173
+    :pswitch_e
+    const-string v0, "overlay"
+
+    goto :goto_4
+
+    .line 169
+    nop
+
+    :pswitch_data_12
+    .packed-switch 0x0
+        :pswitch_5
+        :pswitch_3
+        :pswitch_5
+        :pswitch_3
+        :pswitch_3
+        :pswitch_8
+        :pswitch_b
+        :pswitch_e
+    .end packed-switch
+.end method
+
 .method public static convert(Lcom/nextmotion/EditorsHubAeProjectReader$Project;JLjava/util/Map;)Lcom/nextmotion/EditorsHubAeScene$Result;
     .registers 10
     .annotation system Ldalvik/annotation/Signature;
@@ -275,7 +329,7 @@
     .registers 5
 
     .prologue
-    .line 164
+    .line 178
     iget-object v0, p0, Lcom/nextmotion/EditorsHubAeProjectReader$Layer;->explicitName:Ljava/lang/String;
 
     invoke-virtual {v0}, Ljava/lang/String;->length()I
@@ -343,7 +397,7 @@
     .end annotation
 
     .prologue
-    .line 219
+    .line 233
     invoke-static {p0, p1}, Ljava/lang/Double;->isNaN(D)Z
 
     move-result v0
@@ -375,7 +429,7 @@
 
     throw v0
 
-    .line 220
+    .line 234
     :cond_21
     const-wide v0, 0x408f400000000000L    # 1000.0
 
@@ -399,7 +453,7 @@
     .end annotation
 
     .prologue
-    .line 223
+    .line 237
     invoke-static {p0, p1}, Ljava/lang/Double;->isNaN(D)Z
 
     move-result v0
@@ -431,7 +485,7 @@
 
     throw v0
 
-    .line 224
+    .line 238
     :cond_21
     invoke-static {p0, p1}, Ljava/lang/Double;->toString(D)Ljava/lang/String;
 
@@ -449,7 +503,7 @@
     .end annotation
 
     .prologue
-    .line 180
+    .line 194
     move-object/from16 v0, p2
 
     iget-object v2, v0, Lcom/nextmotion/EditorsHubAeProjectReader$Layer;->transforms:Ljava/util/Map;
@@ -462,7 +516,7 @@
 
     check-cast v2, Lcom/nextmotion/EditorsHubAeProjectReader$Property;
 
-    .line 181
+    .line 195
     move-object/from16 v0, p0
 
     iget-object v3, v0, Lcom/nextmotion/EditorsHubAeScene;->layerLiterals:Ljava/util/Set;
@@ -471,12 +525,12 @@
 
     move-result-object v3
 
-    .line 182
+    .line 196
     if-eqz v2, :cond_186
 
     if-nez v3, :cond_186
 
-    .line 183
+    .line 197
     move-object/from16 v0, p0
 
     iget-object v3, v0, Lcom/nextmotion/EditorsHubAeScene;->result:Lcom/nextmotion/EditorsHubAeScene$Result;
@@ -523,7 +577,7 @@
 
     move-object v14, v2
 
-    .line 188
+    .line 202
     :goto_47
     if-eqz v14, :cond_85
 
@@ -547,7 +601,7 @@
 
     if-eqz v2, :cond_85
 
-    .line 189
+    .line 203
     const-wide/16 v2, 0x0
 
     cmpl-double v2, p6, v2
@@ -564,7 +618,7 @@
 
     aput-wide v4, v2, v3
 
-    .line 190
+    .line 204
     :cond_6b
     iget-object v2, v14, Lcom/nextmotion/EditorsHubAeProjectReader$Property;->value:[D
 
@@ -598,7 +652,7 @@
 
     aput-wide v4, v2, v3
 
-    .line 192
+    .line 206
     :cond_85
     if-eqz v14, :cond_b3
 
@@ -644,7 +698,7 @@
 
     invoke-interface {v2, v3}, Ljava/util/Set;->add(Ljava/lang/Object;)Z
 
-    .line 193
+    .line 207
     :cond_b3
     if-eqz v14, :cond_c4
 
@@ -662,7 +716,7 @@
 
     invoke-interface {v2, v3}, Ljava/util/Set;->add(Ljava/lang/Object;)Z
 
-    .line 194
+    .line 208
     :cond_c4
     if-eqz v14, :cond_134
 
@@ -672,7 +726,7 @@
 
     iget-object v3, v14, Lcom/nextmotion/EditorsHubAeProjectReader$Property;->value:[D
 
-    .line 196
+    .line 210
     :goto_cc
     if-eqz v14, :cond_137
 
@@ -686,7 +740,7 @@
 
     const/4 v2, 0x1
 
-    .line 197
+    .line 211
     :goto_d7
     const/16 v4, 0x3c
 
@@ -700,7 +754,7 @@
 
     invoke-virtual {v4, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    .line 198
+    .line 212
     if-nez v2, :cond_10b
 
     const-string v2, " value=\""
@@ -739,7 +793,7 @@
 
     invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(C)Ljava/lang/StringBuilder;
 
-    .line 199
+    .line 213
     :cond_10b
     const/16 v2, 0x3e
 
@@ -747,7 +801,7 @@
 
     invoke-virtual {v0, v2}, Ljava/lang/StringBuilder;->append(C)Ljava/lang/StringBuilder;
 
-    .line 200
+    .line 214
     if-eqz v14, :cond_120
 
     iget-object v2, v14, Lcom/nextmotion/EditorsHubAeProjectReader$Property;->keys:Ljava/util/List;
@@ -763,7 +817,7 @@
 
     if-nez v2, :cond_139
 
-    .line 204
+    .line 218
     :cond_120
     const-string v2, "</"
 
@@ -783,22 +837,22 @@
 
     invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(C)Ljava/lang/StringBuilder;
 
-    .line 205
+    .line 219
     return-void
 
     :cond_134
     move-object/from16 v3, p5
 
-    .line 194
+    .line 208
     goto :goto_cc
 
-    .line 196
+    .line 210
     :cond_137
     const/4 v2, 0x0
 
     goto :goto_d7
 
-    .line 200
+    .line 214
     :cond_139
     invoke-interface {v14}, Ljava/util/Iterator;->next()Ljava/lang/Object;
 
@@ -806,7 +860,7 @@
 
     check-cast v2, Lcom/nextmotion/EditorsHubAeProjectReader$Key;
 
-    .line 201
+    .line 215
     const-string v3, "<kf t=\""
 
     move-object/from16 v0, p1
@@ -837,7 +891,7 @@
 
     move-result-object v15
 
-    .line 202
+    .line 216
     iget-object v3, v2, Lcom/nextmotion/EditorsHubAeProjectReader$Key;->value:[D
 
     move-object/from16 v2, p0
@@ -1144,19 +1198,19 @@
 
     if-nez v2, :cond_f8
 
-    .line 159
+    .line 162
     const-string v2, "</scene>"
 
     invoke-virtual {v3, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    .line 160
+    .line 163
     invoke-virtual {v3}, Ljava/lang/StringBuilder;->length()I
 
     move-result v2
 
     const/high16 v4, 0x800000
 
-    if-le v2, v4, :cond_738
+    if-le v2, v4, :cond_79d
 
     new-instance v2, Ljava/io/IOException;
 
@@ -1261,7 +1315,7 @@
 
     cmpg-double v2, v11, v13
 
-    if-gez v2, :cond_740
+    if-gez v2, :cond_7a5
 
     move-object/from16 v0, p0
 
@@ -1405,10 +1459,10 @@
 
     cmp-long v2, v15, v13
 
-    if-nez v2, :cond_485
+    if-nez v2, :cond_4cf
 
     .line 80
-    if-nez v5, :cond_4bb
+    if-nez v5, :cond_505
 
     const/4 v2, 0x0
 
@@ -1428,17 +1482,17 @@
 
     const/4 v14, 0x4
 
-    if-ne v13, v14, :cond_73d
+    if-ne v13, v14, :cond_7a2
 
     iget-boolean v13, v4, Lcom/nextmotion/EditorsHubAeProjectReader$Layer;->adjustment:Z
 
-    if-nez v13, :cond_73d
+    if-nez v13, :cond_7a2
 
     const-wide/16 v13, 0x0
 
     cmpl-double v13, v11, v13
 
-    if-lez v13, :cond_73d
+    if-lez v13, :cond_7a2
 
     .line 84
     new-instance v13, Ljava/util/HashSet;
@@ -1457,7 +1511,7 @@
 
     invoke-interface {v14, v13}, Ljava/util/Set;->addAll(Ljava/util/Collection;)Z
     :try_end_1f8
-    .catch Ljava/io/IOException; {:try_start_1ed .. :try_end_1f8} :catch_4ce
+    .catch Ljava/io/IOException; {:try_start_1ed .. :try_end_1f8} :catch_518
 
     move-object v13, v2
 
@@ -1465,29 +1519,29 @@
     :goto_1f9
     iget-boolean v2, v4, Lcom/nextmotion/EditorsHubAeProjectReader$Layer;->adjustment:Z
 
-    if-nez v2, :cond_502
+    if-nez v2, :cond_54c
 
     const-wide/16 v14, 0x0
 
     cmpl-double v2, v11, v14
 
-    if-lez v2, :cond_502
+    if-lez v2, :cond_54c
 
     if-nez v13, :cond_213
 
     iget v2, v4, Lcom/nextmotion/EditorsHubAeProjectReader$Layer;->type:I
 
-    if-nez v2, :cond_502
+    if-nez v2, :cond_54c
 
     if-nez v20, :cond_213
 
-    if-eqz v5, :cond_502
+    if-eqz v5, :cond_54c
 
     iget-boolean v2, v5, Lcom/nextmotion/EditorsHubAeProjectReader$Item;->solid:Z
 
     if-nez v2, :cond_213
 
-    if-eqz v6, :cond_502
+    if-eqz v6, :cond_54c
 
     :cond_213
     const/4 v2, 0x1
@@ -1496,9 +1550,9 @@
 
     .line 89
     :goto_216
-    if-eqz v18, :cond_50c
+    if-eqz v18, :cond_556
 
-    if-eqz v20, :cond_507
+    if-eqz v20, :cond_551
 
     const-string v2, "embedScene"
 
@@ -1581,7 +1635,7 @@
     :try_start_261
     iget-boolean v2, v5, Lcom/nextmotion/EditorsHubAeProjectReader$Item;->still:Z
 
-    if-eqz v2, :cond_511
+    if-eqz v2, :cond_55b
 
     :cond_265
     new-instance v2, Ljava/io/IOException;
@@ -1706,25 +1760,12 @@
     :cond_2d6
     iget v2, v4, Lcom/nextmotion/EditorsHubAeProjectReader$Layer;->blend:I
 
-    if-eqz v2, :cond_2e7
+    invoke-static {v2}, Lcom/nextmotion/EditorsHubAeScene;->blend(I)Ljava/lang/String;
 
-    move-object/from16 v0, p0
-
-    iget-object v2, v0, Lcom/nextmotion/EditorsHubAeScene;->result:Lcom/nextmotion/EditorsHubAeScene$Result;
-
-    iget-object v2, v2, Lcom/nextmotion/EditorsHubAeScene$Result;->notes:Ljava/util/Set;
-
-    const-string v17, "AE blend modes use normal compositing in this beta."
-
-    move-object/from16 v0, v17
-
-    invoke-interface {v2, v0}, Ljava/util/Set;->add(Ljava/lang/Object;)Z
+    move-result-object v17
 
     .line 106
-    :cond_2e7
-    iget-boolean v2, v4, Lcom/nextmotion/EditorsHubAeProjectReader$Layer;->is3d:Z
-
-    if-eqz v2, :cond_2f8
+    if-nez v17, :cond_5aa
 
     move-object/from16 v0, p0
 
@@ -1732,72 +1773,127 @@
 
     iget-object v2, v2, Lcom/nextmotion/EditorsHubAeScene$Result;->notes:Ljava/util/Set;
 
-    const-string v17, "3D layers use only their 2D transform components."
+    new-instance v21, Ljava/lang/StringBuilder;
 
-    move-object/from16 v0, v17
+    const-string v22, "Unsupported AE blend mode "
+
+    invoke-direct/range {v21 .. v22}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+
+    iget v0, v4, Lcom/nextmotion/EditorsHubAeProjectReader$Layer;->blend:I
+
+    move/from16 v22, v0
+
+    invoke-virtual/range {v21 .. v22}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+
+    move-result-object v21
+
+    const-string v22, " on "
+
+    invoke-virtual/range {v21 .. v22}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v21
+
+    invoke-static {v4, v5}, Lcom/nextmotion/EditorsHubAeScene;->label(Lcom/nextmotion/EditorsHubAeProjectReader$Layer;Lcom/nextmotion/EditorsHubAeProjectReader$Item;)Ljava/lang/String;
+
+    move-result-object v22
+
+    invoke-virtual/range {v21 .. v22}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v21
+
+    const-string v22, "; normal compositing used."
+
+    invoke-virtual/range {v21 .. v22}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v21
+
+    invoke-virtual/range {v21 .. v21}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v21
+
+    move-object/from16 v0, v21
 
     invoke-interface {v2, v0}, Ljava/util/Set;->add(Ljava/lang/Object;)Z
 
-    .line 107
-    :cond_2f8
-    if-nez v18, :cond_33e
-
     .line 108
+    :cond_310
+    :goto_310
+    iget-boolean v2, v4, Lcom/nextmotion/EditorsHubAeProjectReader$Layer;->is3d:Z
+
+    if-eqz v2, :cond_321
+
+    move-object/from16 v0, p0
+
+    iget-object v2, v0, Lcom/nextmotion/EditorsHubAeScene;->result:Lcom/nextmotion/EditorsHubAeScene$Result;
+
+    iget-object v2, v2, Lcom/nextmotion/EditorsHubAeScene$Result;->notes:Ljava/util/Set;
+
+    const-string v21, "3D layers use only their 2D transform components."
+
+    move-object/from16 v0, v21
+
+    invoke-interface {v2, v0}, Ljava/util/Set;->add(Ljava/lang/Object;)Z
+
+    .line 109
+    :cond_321
+    if-nez v18, :cond_367
+
+    .line 110
     move-object/from16 v0, p0
 
     iget-object v2, v0, Lcom/nextmotion/EditorsHubAeScene;->result:Lcom/nextmotion/EditorsHubAeScene$Result;
 
     iget v0, v2, Lcom/nextmotion/EditorsHubAeScene$Result;->placeholders:I
 
-    move/from16 v17, v0
+    move/from16 v21, v0
 
-    add-int/lit8 v17, v17, 0x1
+    add-int/lit8 v21, v21, 0x1
 
-    move/from16 v0, v17
+    move/from16 v0, v21
 
     iput v0, v2, Lcom/nextmotion/EditorsHubAeScene$Result;->placeholders:I
 
-    .line 109
+    .line 111
     move-object/from16 v0, p0
 
     iget-object v2, v0, Lcom/nextmotion/EditorsHubAeScene;->result:Lcom/nextmotion/EditorsHubAeScene$Result;
 
     iget-object v0, v2, Lcom/nextmotion/EditorsHubAeScene$Result;->notes:Ljava/util/Set;
 
-    move-object/from16 v17, v0
+    move-object/from16 v21, v0
 
     new-instance v2, Ljava/lang/StringBuilder;
 
-    const-string v21, "Non-rendering placeholder: "
+    const-string v22, "Non-rendering placeholder: "
 
-    move-object/from16 v0, v21
+    move-object/from16 v0, v22
 
     invoke-direct {v2, v0}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
 
     invoke-static {v4, v5}, Lcom/nextmotion/EditorsHubAeScene;->label(Lcom/nextmotion/EditorsHubAeProjectReader$Layer;Lcom/nextmotion/EditorsHubAeProjectReader$Item;)Ljava/lang/String;
 
-    move-result-object v21
+    move-result-object v22
 
-    move-object/from16 v0, v21
+    move-object/from16 v0, v22
 
     invoke-virtual {v2, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    move-result-object v21
+    move-result-object v22
 
-    if-eqz v5, :cond_560
+    if-eqz v5, :cond_5c5
 
     iget-boolean v2, v5, Lcom/nextmotion/EditorsHubAeProjectReader$Item;->solid:Z
 
-    if-nez v2, :cond_560
+    if-nez v2, :cond_5c5
 
-    if-nez v20, :cond_560
+    if-nez v20, :cond_5c5
 
-    if-nez v6, :cond_560
+    if-nez v6, :cond_5c5
 
     const-string v2, " (media not supplied)"
 
-    :goto_32f
-    move-object/from16 v0, v21
+    :goto_358
+    move-object/from16 v0, v22
 
     invoke-virtual {v0, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -1807,12 +1903,12 @@
 
     move-result-object v2
 
-    move-object/from16 v0, v17
+    move-object/from16 v0, v21
 
     invoke-interface {v0, v2}, Ljava/util/Set;->add(Ljava/lang/Object;)Z
 
-    .line 111
-    :cond_33e
+    .line 113
+    :cond_367
     const/16 v2, 0x3c
 
     invoke-virtual {v3, v2}, Ljava/lang/StringBuilder;->append(C)Ljava/lang/StringBuilder;
@@ -1823,9 +1919,9 @@
 
     move-result-object v2
 
-    const-string v17, " id=\""
+    const-string v21, " id=\""
 
-    move-object/from16 v0, v17
+    move-object/from16 v0, v21
 
     invoke-virtual {v2, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -1841,9 +1937,9 @@
 
     move-result-object v2
 
-    const-string v17, "\" label=\""
+    const-string v21, "\" label=\""
 
-    move-object/from16 v0, v17
+    move-object/from16 v0, v21
 
     invoke-virtual {v2, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -1851,22 +1947,22 @@
 
     invoke-static {v4, v5}, Lcom/nextmotion/EditorsHubAeScene;->label(Lcom/nextmotion/EditorsHubAeProjectReader$Layer;Lcom/nextmotion/EditorsHubAeProjectReader$Item;)Ljava/lang/String;
 
-    move-result-object v17
+    move-result-object v21
 
-    invoke-static/range {v17 .. v17}, Lcom/nextmotion/EditorsHubAeScene;->xml(Ljava/lang/String;)Ljava/lang/String;
+    invoke-static/range {v21 .. v21}, Lcom/nextmotion/EditorsHubAeScene;->xml(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v17
+    move-result-object v21
 
-    move-object/from16 v0, v17
+    move-object/from16 v0, v21
 
     invoke-virtual {v2, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
     move-result-object v2
 
-    .line 112
-    const-string v17, "\" startTime=\""
+    .line 114
+    const-string v21, "\" startTime=\""
 
-    move-object/from16 v0, v17
+    move-object/from16 v0, v21
 
     invoke-virtual {v2, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -1874,17 +1970,17 @@
 
     invoke-static {v7, v8}, Lcom/nextmotion/EditorsHubAeScene;->ms(D)I
 
-    move-result v17
+    move-result v21
 
-    move/from16 v0, v17
+    move/from16 v0, v21
 
     invoke-virtual {v2, v0}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
 
     move-result-object v2
 
-    const-string v17, "\" endTime=\""
+    const-string v21, "\" endTime=\""
 
-    move-object/from16 v0, v17
+    move-object/from16 v0, v21
 
     invoke-virtual {v2, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -1892,11 +1988,54 @@
 
     invoke-static {v9, v10}, Lcom/nextmotion/EditorsHubAeScene;->ms(D)I
 
-    move-result v17
+    move-result v21
 
-    move/from16 v0, v17
+    move/from16 v0, v21
 
     invoke-virtual {v2, v0}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+
+    move-result-object v2
+
+    const/16 v21, 0x22
+
+    move/from16 v0, v21
+
+    invoke-virtual {v2, v0}, Ljava/lang/StringBuilder;->append(C)Ljava/lang/StringBuilder;
+
+    .line 115
+    iget-boolean v2, v4, Lcom/nextmotion/EditorsHubAeProjectReader$Layer;->enabled:Z
+
+    if-nez v2, :cond_3cd
+
+    const-string v2, " hidden=\"true\""
+
+    invoke-virtual {v3, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    .line 116
+    :cond_3cd
+    if-eqz v18, :cond_3ee
+
+    if-eqz v17, :cond_3ee
+
+    const-string v2, "normal"
+
+    move-object/from16 v0, v17
+
+    invoke-virtual {v0, v2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v2
+
+    if-nez v2, :cond_3ee
+
+    const-string v2, " blending=\""
+
+    invoke-virtual {v3, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v2
+
+    move-object/from16 v0, v17
+
+    invoke-virtual {v2, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
     move-result-object v2
 
@@ -1906,17 +2045,8 @@
 
     invoke-virtual {v2, v0}, Ljava/lang/StringBuilder;->append(C)Ljava/lang/StringBuilder;
 
-    .line 113
-    iget-boolean v2, v4, Lcom/nextmotion/EditorsHubAeProjectReader$Layer;->enabled:Z
-
-    if-nez v2, :cond_3a4
-
-    const-string v2, " hidden=\"true\""
-
-    invoke-virtual {v3, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    .line 114
-    :cond_3a4
+    .line 117
+    :cond_3ee
     iget-wide v0, v4, Lcom/nextmotion/EditorsHubAeProjectReader$Layer;->parentId:J
 
     move-wide/from16 v21, v0
@@ -1925,9 +2055,9 @@
 
     cmp-long v2, v21, v23
 
-    if-eqz v2, :cond_3da
+    if-eqz v2, :cond_424
 
-    .line 115
+    .line 118
     const/4 v2, 0x0
 
     move-object/from16 v0, p1
@@ -1942,16 +2072,16 @@
 
     move/from16 v17, v2
 
-    :cond_3bb
-    :goto_3bb
+    :cond_405
+    :goto_405
     invoke-interface/range {v21 .. v21}, Ljava/util/Iterator;->hasNext()Z
 
     move-result v2
 
-    if-nez v2, :cond_564
+    if-nez v2, :cond_5c9
 
-    .line 116
-    if-eqz v17, :cond_57b
+    .line 119
+    if-eqz v17, :cond_5e0
 
     const-string v2, " parent=\""
 
@@ -1975,12 +2105,12 @@
 
     invoke-virtual {v2, v0}, Ljava/lang/StringBuilder;->append(C)Ljava/lang/StringBuilder;
 
-    .line 119
-    :cond_3da
-    :goto_3da
-    if-eqz v18, :cond_404
+    .line 122
+    :cond_424
+    :goto_424
+    if-eqz v18, :cond_44e
 
-    .line 120
+    .line 123
     const-string v2, " speed=\""
 
     invoke-virtual {v3, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
@@ -2013,16 +2143,16 @@
 
     invoke-virtual {v2, v11}, Ljava/lang/StringBuilder;->append(C)Ljava/lang/StringBuilder;
 
-    .line 121
-    if-eqz v13, :cond_5a3
+    .line 124
+    if-eqz v13, :cond_608
 
     const-string v2, " fillType=\"color\""
 
     invoke-virtual {v3, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    .line 132
-    :cond_404
-    :goto_404
+    .line 135
+    :cond_44e
+    :goto_44e
     const/16 v2, 0x3e
 
     invoke-virtual {v3, v2}, Ljava/lang/StringBuilder;->append(C)Ljava/lang/StringBuilder;
@@ -2031,11 +2161,11 @@
 
     move-object/from16 v6, p1
 
-    .line 133
+    .line 136
     invoke-direct/range {v2 .. v10}, Lcom/nextmotion/EditorsHubAeScene;->transform(Ljava/lang/StringBuilder;Lcom/nextmotion/EditorsHubAeProjectReader$Layer;Lcom/nextmotion/EditorsHubAeProjectReader$Item;Lcom/nextmotion/EditorsHubAeProjectReader$Composition;DD)V
 
-    .line 134
-    if-eqz v18, :cond_41e
+    .line 137
+    if-eqz v18, :cond_468
 
     iget-object v2, v4, Lcom/nextmotion/EditorsHubAeProjectReader$Layer;->effects:Ljava/util/List;
 
@@ -2043,15 +2173,15 @@
 
     move-result-object v6
 
-    :goto_418
+    :goto_462
     invoke-interface {v6}, Ljava/util/Iterator;->hasNext()Z
 
     move-result v2
 
-    if-nez v2, :cond_5fa
+    if-nez v2, :cond_65f
 
-    .line 143
-    :cond_41e
+    .line 146
+    :cond_468
     move-object/from16 v0, p0
 
     iget-object v2, v0, Lcom/nextmotion/EditorsHubAeScene;->result:Lcom/nextmotion/EditorsHubAeScene$Result;
@@ -2088,10 +2218,10 @@
 
     iput v4, v2, Lcom/nextmotion/EditorsHubAeScene$Result;->expressionsSkipped:I
 
-    .line 144
-    if-eqz v13, :cond_65a
+    .line 147
+    if-eqz v13, :cond_6bf
 
-    .line 145
+    .line 148
     const-string v2, "<fillColor value=\""
 
     invoke-virtual {v3, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
@@ -2120,7 +2250,7 @@
 
     invoke-virtual {v2, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    .line 146
+    .line 149
     move-object/from16 v0, p0
 
     iget-object v2, v0, Lcom/nextmotion/EditorsHubAeScene;->result:Lcom/nextmotion/EditorsHubAeScene$Result;
@@ -2131,7 +2261,7 @@
 
     iput v4, v2, Lcom/nextmotion/EditorsHubAeScene$Result;->vectorShapes:I
 
-    .line 147
+    .line 150
     move-object/from16 v0, p0
 
     iget-object v2, v0, Lcom/nextmotion/EditorsHubAeScene;->result:Lcom/nextmotion/EditorsHubAeScene$Result;
@@ -2142,9 +2272,9 @@
 
     invoke-interface {v2, v4}, Ljava/util/Set;->add(Ljava/lang/Object;)Z
 
-    .line 157
-    :cond_474
-    :goto_474
+    .line 160
+    :cond_4be
+    :goto_4be
     const-string v2, "</"
 
     invoke-virtual {v3, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
@@ -2162,7 +2292,7 @@
     goto/16 :goto_dd
 
     .line 76
-    :cond_485
+    :cond_4cf
     invoke-static/range {v15 .. v16}, Ljava/lang/Long;->valueOf(J)Ljava/lang/Long;
 
     move-result-object v2
@@ -2171,7 +2301,7 @@
 
     move-result v2
 
-    if-nez v2, :cond_497
+    if-nez v2, :cond_4e1
 
     new-instance v2, Ljava/io/IOException;
 
@@ -2182,7 +2312,7 @@
     throw v2
 
     .line 77
-    :cond_497
+    :cond_4e1
     const-wide/16 v13, 0x0
 
     move-object/from16 v0, p1
@@ -2193,13 +2323,13 @@
 
     move-result-object v17
 
-    :cond_4a1
-    :goto_4a1
+    :cond_4eb
+    :goto_4eb
     invoke-interface/range {v17 .. v17}, Ljava/util/Iterator;->hasNext()Z
 
     move-result v2
 
-    if-nez v2, :cond_4aa
+    if-nez v2, :cond_4f4
 
     move-wide v15, v13
 
@@ -2207,7 +2337,7 @@
     goto/16 :goto_1ca
 
     .line 77
-    :cond_4aa
+    :cond_4f4
     invoke-interface/range {v17 .. v17}, Ljava/util/Iterator;->next()Ljava/lang/Object;
 
     move-result-object v2
@@ -2220,14 +2350,14 @@
 
     cmp-long v18, v20, v15
 
-    if-nez v18, :cond_4a1
+    if-nez v18, :cond_4eb
 
     iget-wide v13, v2, Lcom/nextmotion/EditorsHubAeProjectReader$Layer;->parentId:J
 
-    goto :goto_4a1
+    goto :goto_4eb
 
     .line 80
-    :cond_4bb
+    :cond_505
     move-object/from16 v0, p0
 
     iget-object v2, v0, Lcom/nextmotion/EditorsHubAeScene;->media:Ljava/util/Map;
@@ -2249,7 +2379,7 @@
     goto/16 :goto_1d4
 
     .line 86
-    :catch_4ce
+    :catch_518
     move-exception v13
 
     move-object/from16 v0, p0
@@ -2303,7 +2433,7 @@
     goto/16 :goto_1f9
 
     .line 88
-    :cond_502
+    :cond_54c
     const/4 v2, 0x0
 
     move/from16 v18, v2
@@ -2311,14 +2441,14 @@
     goto/16 :goto_216
 
     .line 89
-    :cond_507
+    :cond_551
     const-string v2, "shape"
 
     move-object v14, v2
 
     goto/16 :goto_21d
 
-    :cond_50c
+    :cond_556
     const-string v2, "nullobj"
 
     move-object v14, v2
@@ -2326,8 +2456,8 @@
     goto/16 :goto_21d
 
     .line 96
-    :cond_511
-    :try_start_511
+    :cond_55b
+    :try_start_55b
     iget-object v2, v4, Lcom/nextmotion/EditorsHubAeProjectReader$Layer;->timeRemap:Lcom/nextmotion/EditorsHubAeProjectReader$Property;
 
     invoke-static {v2, v7, v8, v9, v10}, Lcom/nextmotion/EditorsHubAeFeatures;->affineRemap(Lcom/nextmotion/EditorsHubAeProjectReader$Property;DD)[D
@@ -2343,7 +2473,7 @@
 
     cmpl-double v17, v21, v23
 
-    if-lez v17, :cond_548
+    if-lez v17, :cond_592
 
     const/16 v17, 0x0
 
@@ -2369,7 +2499,7 @@
 
     cmpl-double v17, v21, v23
 
-    if-lez v17, :cond_548
+    if-lez v17, :cond_592
 
     .line 98
     new-instance v2, Ljava/io/IOException;
@@ -2383,7 +2513,7 @@
     throw v2
 
     .line 99
-    :cond_548
+    :cond_592
     const/16 v17, 0x0
 
     aget-wide v15, v2, v17
@@ -2405,19 +2535,47 @@
     move/from16 v0, v17
 
     iput v0, v2, Lcom/nextmotion/EditorsHubAeScene$Result;->remapsConverted:I
-    :try_end_55e
-    .catch Ljava/io/IOException; {:try_start_511 .. :try_end_55e} :catch_26f
+    :try_end_5a8
+    .catch Ljava/io/IOException; {:try_start_55b .. :try_end_5a8} :catch_26f
 
     goto/16 :goto_2ac
 
-    .line 109
-    :cond_560
+    .line 107
+    :cond_5aa
+    if-eqz v18, :cond_310
+
+    const-string v2, "normal"
+
+    move-object/from16 v0, v17
+
+    invoke-virtual {v0, v2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v2
+
+    if-nez v2, :cond_310
+
+    move-object/from16 v0, p0
+
+    iget-object v2, v0, Lcom/nextmotion/EditorsHubAeScene;->result:Lcom/nextmotion/EditorsHubAeScene$Result;
+
+    iget-object v2, v2, Lcom/nextmotion/EditorsHubAeScene$Result;->notes:Ljava/util/Set;
+
+    const-string v21, "Multiply, screen and overlay blend modes use native equivalents; exact rendering may differ."
+
+    move-object/from16 v0, v21
+
+    invoke-interface {v2, v0}, Ljava/util/Set;->add(Ljava/lang/Object;)Z
+
+    goto/16 :goto_310
+
+    .line 111
+    :cond_5c5
     const-string v2, " (unsupported layer)"
 
-    goto/16 :goto_32f
+    goto/16 :goto_358
 
-    .line 115
-    :cond_564
+    .line 118
+    :cond_5c9
     invoke-interface/range {v21 .. v21}, Ljava/util/Iterator;->next()Ljava/lang/Object;
 
     move-result-object v2
@@ -2434,16 +2592,16 @@
 
     cmp-long v2, v22, v24
 
-    if-nez v2, :cond_3bb
+    if-nez v2, :cond_405
 
     const/4 v2, 0x1
 
     move/from16 v17, v2
 
-    goto/16 :goto_3bb
+    goto/16 :goto_405
 
-    .line 117
-    :cond_57b
+    .line 120
+    :cond_5e0
     move-object/from16 v0, p0
 
     iget-object v2, v0, Lcom/nextmotion/EditorsHubAeScene;->result:Lcom/nextmotion/EditorsHubAeScene$Result;
@@ -2480,32 +2638,32 @@
 
     invoke-interface {v2, v0}, Ljava/util/Set;->add(Ljava/lang/Object;)Z
 
-    goto/16 :goto_3da
+    goto/16 :goto_424
 
-    .line 122
-    :cond_5a3
-    if-nez v20, :cond_404
+    .line 125
+    :cond_608
+    if-nez v20, :cond_44e
 
-    .line 123
+    .line 126
     iget-boolean v2, v5, Lcom/nextmotion/EditorsHubAeProjectReader$Item;->solid:Z
 
-    if-eqz v2, :cond_5b0
+    if-eqz v2, :cond_615
 
     const-string v2, " fillType=\"color\""
 
     invoke-virtual {v3, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    goto/16 :goto_404
+    goto/16 :goto_44e
 
-    .line 125
-    :cond_5b0
+    .line 128
+    :cond_615
     const-string v2, "content://"
 
     invoke-virtual {v6, v2}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
 
     move-result v2
 
-    if-nez v2, :cond_5c8
+    if-nez v2, :cond_62d
 
     const-string v2, "file://"
 
@@ -2513,7 +2671,7 @@
 
     move-result v2
 
-    if-nez v2, :cond_5c8
+    if-nez v2, :cond_62d
 
     new-instance v2, Ljava/io/IOException;
 
@@ -2523,22 +2681,22 @@
 
     throw v2
 
-    .line 126
-    :cond_5c8
+    .line 129
+    :cond_62d
     iget-boolean v2, v5, Lcom/nextmotion/EditorsHubAeProjectReader$Item;->still:Z
 
-    .line 127
+    .line 130
     const-string v11, " fillType=\"media\" "
 
     invoke-virtual {v3, v11}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
     move-result-object v11
 
-    if-eqz v2, :cond_5f7
+    if-eqz v2, :cond_65c
 
     const-string v2, "fillImage"
 
-    :goto_5d4
+    :goto_639
     invoke-virtual {v11, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
     move-result-object v2
@@ -2561,7 +2719,7 @@
 
     invoke-virtual {v2, v6}, Ljava/lang/StringBuilder;->append(C)Ljava/lang/StringBuilder;
 
-    .line 128
+    .line 131
     move-object/from16 v0, p0
 
     iget-object v2, v0, Lcom/nextmotion/EditorsHubAeScene;->result:Lcom/nextmotion/EditorsHubAeScene$Result;
@@ -2572,34 +2730,34 @@
 
     iput v6, v2, Lcom/nextmotion/EditorsHubAeScene$Result;->media:I
 
-    goto/16 :goto_404
+    goto/16 :goto_44e
 
-    .line 127
-    :cond_5f7
+    .line 130
+    :cond_65c
     const-string v2, "fillVideo"
 
-    goto :goto_5d4
+    goto :goto_639
 
-    .line 134
-    :cond_5fa
+    .line 137
+    :cond_65f
     invoke-interface {v6}, Ljava/util/Iterator;->next()Ljava/lang/Object;
 
     move-result-object v2
 
     check-cast v2, Lcom/nextmotion/EditorsHubAeProjectReader$Node;
 
-    .line 135
+    .line 138
     new-instance v4, Ljava/util/HashSet;
 
     invoke-direct {v4}, Ljava/util/HashSet;-><init>()V
 
-    .line 137
-    :try_start_605
+    .line 140
+    :try_start_66a
     invoke-static {v2, v4}, Lcom/nextmotion/EditorsHubAeFeatures;->tint(Lcom/nextmotion/EditorsHubAeProjectReader$Node;Ljava/util/Set;)Ljava/lang/String;
 
     move-result-object v7
 
-    .line 138
+    .line 141
     invoke-virtual {v3, v7}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
     move-object/from16 v0, p0
@@ -2627,16 +2785,16 @@
     iget-object v7, v0, Lcom/nextmotion/EditorsHubAeScene;->layerLiterals:Ljava/util/Set;
 
     invoke-interface {v7, v4}, Ljava/util/Set;->addAll(Ljava/util/Collection;)Z
-    :try_end_627
-    .catch Ljava/io/IOException; {:try_start_605 .. :try_end_627} :catch_629
+    :try_end_68c
+    .catch Ljava/io/IOException; {:try_start_66a .. :try_end_68c} :catch_68e
 
-    goto/16 :goto_418
+    goto/16 :goto_462
 
-    .line 139
-    :catch_629
+    .line 142
+    :catch_68e
     move-exception v4
 
-    .line 140
+    .line 143
     move-object/from16 v0, p0
 
     iget-object v7, v0, Lcom/nextmotion/EditorsHubAeScene;->result:Lcom/nextmotion/EditorsHubAeScene$Result;
@@ -2681,13 +2839,13 @@
 
     invoke-interface {v7, v2}, Ljava/util/Set;->add(Ljava/lang/Object;)Z
 
-    goto/16 :goto_418
+    goto/16 :goto_462
 
-    .line 149
-    :cond_65a
-    if-eqz v18, :cond_674
+    .line 152
+    :cond_6bf
+    if-eqz v18, :cond_6d9
 
-    if-eqz v20, :cond_674
+    if-eqz v20, :cond_6d9
 
     check-cast v5, Lcom/nextmotion/EditorsHubAeProjectReader$Composition;
 
@@ -2707,16 +2865,16 @@
 
     invoke-virtual {v3, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    goto/16 :goto_474
+    goto/16 :goto_4be
 
-    .line 150
-    :cond_674
-    if-eqz v18, :cond_474
+    .line 153
+    :cond_6d9
+    if-eqz v18, :cond_4be
 
-    .line 151
+    .line 154
     iget-boolean v2, v5, Lcom/nextmotion/EditorsHubAeProjectReader$Item;->solid:Z
 
-    if-eqz v2, :cond_69d
+    if-eqz v2, :cond_702
 
     const-string v2, "<fillColor value=\""
 
@@ -2754,8 +2912,8 @@
 
     invoke-virtual {v2, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    .line 152
-    :cond_69d
+    .line 155
+    :cond_702
     iget v2, v5, Lcom/nextmotion/EditorsHubAeProjectReader$Item;->width:I
 
     int-to-double v6, v2
@@ -2772,20 +2930,20 @@
 
     div-double/2addr v4, v8
 
-    .line 153
+    .line 156
     const-wide/16 v8, 0x0
 
     cmpg-double v2, v6, v8
 
-    if-lez v2, :cond_6b5
+    if-lez v2, :cond_71a
 
     const-wide/16 v8, 0x0
 
     cmpg-double v2, v4, v8
 
-    if-gtz v2, :cond_6bd
+    if-gtz v2, :cond_722
 
-    :cond_6b5
+    :cond_71a
     new-instance v2, Ljava/io/IOException;
 
     const-string v3, "Source has no visual dimensions"
@@ -2794,8 +2952,8 @@
 
     throw v2
 
-    .line 154
-    :cond_6bd
+    .line 157
+    :cond_722
     const-string v2, "<path d=\"M "
 
     invoke-virtual {v3, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
@@ -2858,7 +3016,7 @@
 
     move-result-object v2
 
-    .line 155
+    .line 158
     const-string v8, " L "
 
     invoke-virtual {v2, v8}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
@@ -2921,22 +3079,22 @@
 
     invoke-virtual {v2, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    goto/16 :goto_474
+    goto/16 :goto_4be
 
-    .line 161
-    :cond_738
+    .line 164
+    :cond_79d
     invoke-virtual {v3}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
 
     move-result-object v2
 
     return-object v2
 
-    :cond_73d
+    :cond_7a2
     move-object v13, v2
 
     goto/16 :goto_1f9
 
-    :cond_740
+    :cond_7a5
     move-wide/from16 v27, v6
 
     move-wide v7, v9
@@ -2955,14 +3113,14 @@
     .end annotation
 
     .prologue
-    .line 168
+    .line 182
     const-string v2, "<transform lockAspectRatio=\"false\">"
 
     move-object/from16 v0, p1
 
     invoke-virtual {v0, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    .line 169
+    .line 183
     if-nez p3, :cond_e5
 
     move-object/from16 v0, p4
@@ -2985,7 +3143,7 @@
 
     move-wide/from16 v21, v0
 
-    .line 170
+    .line 184
     const-string v5, "ADBE Position"
 
     const-string v6, "location"
@@ -3048,7 +3206,7 @@
 
     invoke-direct/range {v2 .. v18}, Lcom/nextmotion/EditorsHubAeScene;->prop(Ljava/lang/StringBuilder;Lcom/nextmotion/EditorsHubAeProjectReader$Layer;Ljava/lang/String;Ljava/lang/String;[DDDDDDI)V
 
-    .line 171
+    .line 185
     move-object/from16 v0, p2
 
     iget v2, v0, Lcom/nextmotion/EditorsHubAeProjectReader$Layer;->type:I
@@ -3087,7 +3245,7 @@
 
     invoke-direct/range {v2 .. v18}, Lcom/nextmotion/EditorsHubAeScene;->prop(Ljava/lang/StringBuilder;Lcom/nextmotion/EditorsHubAeProjectReader$Layer;Ljava/lang/String;Ljava/lang/String;[DDDDDDI)V
 
-    .line 173
+    .line 187
     :goto_76
     const-string v5, "ADBE Scale"
 
@@ -3119,7 +3277,7 @@
 
     invoke-direct/range {v2 .. v18}, Lcom/nextmotion/EditorsHubAeScene;->prop(Ljava/lang/StringBuilder;Lcom/nextmotion/EditorsHubAeProjectReader$Layer;Ljava/lang/String;Ljava/lang/String;[DDDDDDI)V
 
-    .line 174
+    .line 188
     const-string v5, "ADBE Rotate Z"
 
     const-string v6, "rotation"
@@ -3154,7 +3312,7 @@
 
     invoke-direct/range {v2 .. v18}, Lcom/nextmotion/EditorsHubAeScene;->prop(Ljava/lang/StringBuilder;Lcom/nextmotion/EditorsHubAeProjectReader$Layer;Ljava/lang/String;Ljava/lang/String;[DDDDDDI)V
 
-    .line 175
+    .line 189
     const-string v5, "ADBE Opacity"
 
     const-string v6, "opacity"
@@ -3189,17 +3347,17 @@
 
     invoke-direct/range {v2 .. v18}, Lcom/nextmotion/EditorsHubAeScene;->prop(Ljava/lang/StringBuilder;Lcom/nextmotion/EditorsHubAeProjectReader$Layer;Ljava/lang/String;Ljava/lang/String;[DDDDDDI)V
 
-    .line 176
+    .line 190
     const-string v2, "</transform>"
 
     move-object/from16 v0, p1
 
     invoke-virtual {v0, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    .line 177
+    .line 191
     return-void
 
-    .line 169
+    .line 183
     :cond_e5
     move-object/from16 v0, p3
 
@@ -3214,7 +3372,7 @@
 
     goto/16 :goto_16
 
-    .line 172
+    .line 186
     :cond_f1
     const-string v5, "ADBE Anchor Point"
 
@@ -3260,14 +3418,14 @@
 
     goto/16 :goto_76
 
-    .line 171
+    .line 185
     :array_11c
     .array-data 8
         0x0
         0x0
     .end array-data
 
-    .line 173
+    .line 187
     :array_128
     .array-data 8
         0x4059000000000000L    # 100.0
@@ -3275,7 +3433,7 @@
         0x4059000000000000L    # 100.0
     .end array-data
 
-    .line 172
+    .line 186
     :array_138
     .array-data 8
         0x3fe0000000000000L    # 0.5
@@ -3293,12 +3451,12 @@
     .end annotation
 
     .prologue
-    .line 208
+    .line 222
     new-instance v7, Ljava/lang/StringBuilder;
 
     invoke-direct {v7}, Ljava/lang/StringBuilder;-><init>()V
 
-    .line 209
+    .line 223
     const/4 v2, 0x0
 
     move v6, v2
@@ -3306,14 +3464,14 @@
     :goto_7
     if-lt v6, p2, :cond_e
 
-    .line 216
+    .line 230
     invoke-virtual {v7}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
 
     move-result-object v2
 
     return-object v2
 
-    .line 210
+    .line 224
     :cond_e
     array-length v2, p1
 
@@ -3321,7 +3479,7 @@
 
     aget-wide v2, p1, v6
 
-    .line 212
+    .line 226
     :goto_13
     move-object/from16 v0, p10
 
@@ -3353,7 +3511,7 @@
 
     mul-double/2addr v4, v8
 
-    .line 213
+    .line 227
     :goto_2d
     mul-double/2addr v4, v2
 
@@ -3364,7 +3522,7 @@
     :goto_31
     add-double/2addr v2, v4
 
-    .line 214
+    .line 228
     if-lez v6, :cond_39
 
     const/16 v4, 0x2c
@@ -3378,14 +3536,14 @@
 
     invoke-virtual {v7, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    .line 209
+    .line 223
     add-int/lit8 v2, v6, 0x1
 
     move v6, v2
 
     goto :goto_7
 
-    .line 210
+    .line 224
     :cond_44
     move-object/from16 v0, p11
 
@@ -3402,7 +3560,7 @@
 
     goto :goto_13
 
-    .line 213
+    .line 227
     :cond_4f
     const/4 v2, 0x1
 
@@ -3427,12 +3585,12 @@
     .registers 5
 
     .prologue
-    .line 227
+    .line 241
     new-instance v1, Ljava/lang/StringBuilder;
 
     invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
 
-    .line 228
+    .line 242
     const/4 v0, 0x0
 
     :goto_6
@@ -3442,14 +3600,14 @@
 
     if-lt v0, v2, :cond_11
 
-    .line 232
+    .line 246
     invoke-virtual {v1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
 
     move-result-object v0
 
     return-object v0
 
-    .line 229
+    .line 243
     :cond_11
     invoke-virtual {p0, v0}, Ljava/lang/String;->charAt(I)C
 
@@ -3463,14 +3621,14 @@
 
     invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    .line 228
+    .line 242
     :cond_1e
     :goto_1e
     add-int/lit8 v0, v0, 0x1
 
     goto :goto_6
 
-    .line 229
+    .line 243
     :cond_21
     const/16 v3, 0x3c
 
@@ -3493,7 +3651,7 @@
 
     goto :goto_1e
 
-    .line 230
+    .line 244
     :cond_35
     const/16 v3, 0x22
 
