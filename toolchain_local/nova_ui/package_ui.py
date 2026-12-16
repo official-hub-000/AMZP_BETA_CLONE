@@ -28,6 +28,7 @@ def manifest(text):
     assert app.get(NS+'name')=='com.novaeditor.NovaApp'
     assert UI not in text,'Already prepared'
     addition='''        <provider android:name="com.editorshub.nova.ui.StudioProvider" android:authorities="com.editorshub.nova.standalone.studio" android:exported="false" android:initOrder="10"/>
+        <activity android:name="com.editorshub.nova.ui.EditorActivity" android:exported="false" android:theme="@android:style/Theme.Material.NoActionBar"/>
         <activity android:name="com.editorshub.nova.ui.ImportActivity" android:exported="false" android:theme="@android:style/Theme.Material.NoActionBar"/>
 '''
     assert text.count('    </application>')==1
@@ -53,4 +54,4 @@ def prepare(base,source,dex,assets,version=VERSION,code=CODE):
 
 if __name__=='__main__':
     p=argparse.ArgumentParser();p.add_argument('--base',type=Path,required=True);p.add_argument('--source',type=Path,required=True);p.add_argument('--dex',type=Path,required=True);p.add_argument('--assets',type=Path,default=Path('assets/editorshub_ui'));p.add_argument('--next',action='store_true',help='Build the standalone v6 internal development build (code 1155)');a=p.parse_args()
-    prepare(a.base,a.source,a.dex,a.assets,'0.1128.0-eh-nova6-test' if a.next else VERSION,'1155' if a.next else CODE)
+    prepare(a.base,a.source,a.dex,a.assets,'0.1128.0-eh-nova7-dev' if a.next else VERSION,'1156' if a.next else CODE)

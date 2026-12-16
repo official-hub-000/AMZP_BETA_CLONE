@@ -11,7 +11,7 @@ class UiGuards(unittest.TestCase):
         text='<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="'+package.PACKAGE+'"><application android:name="com.novaeditor.NovaApp">\n    </application></manifest>'
         result=E.fromstring(package.manifest(text));app=result.find('application')
         self.assertEqual(app.get(package.NS+'name'),'com.novaeditor.NovaApp')
-        self.assertEqual(len(list(app)),2)
+        self.assertEqual(len(list(app)),3)
         self.assertTrue(all(x.get(package.NS+'exported')=='false' for x in app))
         with self.assertRaises(AssertionError):package.manifest(package.manifest(text))
         with self.assertRaises(AssertionError):package.manifest(text.replace(package.PACKAGE,'wrong.package'))
@@ -61,15 +61,21 @@ class UiGuards(unittest.TestCase):
         self.assertIn('bridge.selectEditorLayer(',timeline)
         self.assertIn('bridge.seekEditor(',timeline)
         self.assertIn('getMethod("Fj",String.class)',bridge)
-    def test_editor_workspace_replaces_visible_root_and_restores_native_fallback(self):
+    def test_editor_has_own_activity_not_an_overlay(self):
         studio=(ROOT/'Studio.java').read_text()
-        workspace=(ROOT/'EditorWorkspace.java').read_text()
-        self.assertIn('editorWorkspace.update("EDITOR".equals(screen))',studio)
-        for expected in ('new EditorTimeline(activity)', 'preview.addView(surface', 'child.setVisibility(View.INVISIBLE)',
-                         'content.addView(root', 'sourceParent.addView(surface', 'Open native editor (development fallback)'):
-            self.assertIn(expected,workspace)
-        for command in ('TOCAR_PAUSAR','SALVAR','DIVIDIR','MOVER_ESQUERDA','CHAVE_DE_POSICAO'):
-            self.assertIn('"'+command+'"',workspace)
+        editor=(ROOT/'EditorActivity.java').read_text()
+        session=(ROOT/'EditorSession.java').read_text()
+        preview=(ROOT/'NativePreview.java').read_text()
+        self.assertIn('EditorSession.update(owner,bridge,"EDITOR".equals(screen))',studio)
+        self.assertIn('startActivity(new Intent(owner,EditorActivity.class))',session)
+        self.assertIn('setContentView(root)',editor)
+        self.assertIn('new EditorTimeline(this)',editor)
+        self.assertIn('new NativePreview(this,bridge.nativeViewModel())',editor)
+        self.assertNotIn('View.INVISIBLE',editor)
+        self.assertNotIn('sourceParent',editor)
+        self.assertIn('Class.forName("ao9")',preview)
+        self.assertIn('Class.forName("wx8")',preview)
+        self.assertFalse((ROOT/'EditorWorkspace.java').exists())
     def test_no_engine_source_or_stubs_compiled(self):
         script=(ROOT/'compile.sh').read_text()
         self.assertIn('toolchain_local/nova_ui/*.java',script);self.assertNotIn('smali',script)

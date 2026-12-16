@@ -7,6 +7,12 @@ from zipfile import ZipFile
 METHODS={
  'Ljz3;':{'Kb':'()Loa0;','ti':'(Loa0;)V','Cb':'()Ljava/util/List;','Mc':'(Ljava/lang/String;)V','Wa':'()J','id':'()Z','Qh':'(J)V','Fj':'(Ljava/lang/String;)V','Fb':'()Ljava/lang/String;','af':'(Lwq9;)V','K5':'(Ljava/lang/String;IILcom/novaeditor/model/FrameRate;JLcom/novaeditor/model/RgbaColor;)V'},
  'La5c;':{'v':'(Ljz3;Lc9;)V'},
+ 'Lc28;':{'<init>':'(Lcom/novaeditor/model/ProjectHolder;Lcom/novaeditor/effects/EffectRegistry;Landroid/content/Context;Lqd7;)V'},
+ 'Lao9;':{'invoke':'(Ljava/lang/Object;)Ljava/lang/Object;'},
+ 'Lwx8;':{'invoke':'(Ljava/lang/Object;)Ljava/lang/Object;'},
+ 'Lzn9;':{'<init>':'(Ljz3;)V'},
+ 'Lnm8;':{'<init>':'(ILjz3;)V'},
+ 'Lqn8;':{'<init>':'(ILjz3;)V'},
  'Lc9;':{'valueOf':'(Ljava/lang/String;)Lc9;'},
  'Lcom/novaeditor/model/ProjectHolder;':{'getProject':'()Lcom/novaeditor/model/Project;'},
  'Lcom/novaeditor/model/Project;':{'getName':'()Ljava/lang/String;','getDurationUs':'()J','getLayers':'()Ljava/util/List;'},
@@ -15,7 +21,9 @@ METHODS={
  'Lcom/novaeditor/model/RgbaColor;':{'<init>':'(FFFF)V'},
 }
 FIELDS={
- 'Ljz3;':{'k':'Lcom/novaeditor/model/ProjectHolder;'},
+ 'Ljz3;':{'k':'Lcom/novaeditor/model/ProjectHolder;','b':'Lcom/novaeditor/effects/EffectRegistry;','c':'Lqd7;','u4':'Lu91;'},
+ 'Lc28;':{'S':'Lzn9;','T':'Lnm8;','U':'Lqn8;','V':'Lnm8;','G':'Lu91;'},
+ 'Lpp7;':{'s':'Leo9;'},
  'Lcom/novaeditor/MainActivity;':{'A':'Ljz3;'},
  'Lwq9;':{'a':'Ljava/io/File;','b':'Ljava/lang/String;','c':'J','e':'Ljava/io/File;','f':'Lv87;'},
  'Lv87;':{'f':'I','g':'I','h':'Ljava/lang/String;'},
@@ -27,6 +35,8 @@ def check(apk):
     logger.remove()
     from androguard.core.dex import DEX
     found=set()
+    constructors={('Lao9;','(Lc28;[Landroid/opengl/GLSurfaceView;Ljz3;)V'),('Lao9;','([Landroid/opengl/GLSurfaceView;Ljz3;Lc28;)V'),('Lwx8;','(ILjava/lang/Object;Ljava/lang/Object;)V')}
+    matched_constructors=set()
     trace={}
     trace_methods={('Ljz3;','Mc'),('Liq3;','invokeSuspend'),('Lhq3;','invokeSuspend'),('Lc9;','<clinit>'),('La5c;','v'),('La5c;','w')}
     with ZipFile(apk) as z:
@@ -35,6 +45,8 @@ def check(apk):
             for cls in dex.get_classes():
                 name=cls.get_name()
                 for m in cls.get_methods():
+                    if m.get_name()=='<init>' and (name,m.get_descriptor().replace(' ','')) in constructors and m.get_access_flags()&1:
+                        matched_constructors.add((name,m.get_descriptor().replace(' ','')))
                     if (name,m.get_name()) in trace_methods:
                         trace[(name,m.get_name())]='\n'.join(i.get_output() for i in m.get_instructions())
                 if name not in METHODS and name not in FIELDS:continue
@@ -49,6 +61,7 @@ def check(apk):
                     assert matching[0].get_access_flags()&1,(name,member,'not public')
             del dex
     assert found==set(METHODS)|set(FIELDS)
+    assert matched_constructors==constructors,(matched_constructors,constructors)
     # These are structural guards, not evidence that an import works at runtime.
     expected={
       ('Ljz3;','Mc'):('Liq3;-><init>', 'Importando o projeto', 'Ljz3;->qi'),
@@ -59,7 +72,7 @@ def check(apk):
         assert key in trace, key
         for needle in needles: assert needle in trace[key], (key, needle)
     import re
-    workspace=(Path(__file__).parent/'EditorWorkspace.java').read_text()
+    workspace=(Path(__file__).parent/'EditorActivity.java').read_text()
     commands=set(re.findall(r'(?:action|command|nativeAction)\("([A-Z_]+)"', workspace))
     assert commands
     for command in commands: assert '"'+command+'"' in trace[('Lc9;','<clinit>')], command

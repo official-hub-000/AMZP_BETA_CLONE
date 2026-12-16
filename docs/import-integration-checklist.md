@@ -67,3 +67,9 @@ The editor screen now attempts to replace the visible native root with an Editor
 | Startup, library, presets, downloads, tools, 3D, settings, import/relink, completion/share | Incomplete; some original native routes remain. No capability is claimed to be redesigned merely because its original screen opens. |
 
 No screenshots are available because no Android runtime was used. This phone-test build is not complete, and the existing project and media should be backed up before testing. No private sample is included in CI or release.
+
+### Correction after v6 phone captures
+
+The v6 screenshots demonstrated that the attempted replacement retained Nova's view tree behind another root. That approach is rejected. The new development code removes `EditorWorkspace`: it starts a separate, non-exported `EditorActivity` with its own root and an independently created Nova GL preview using the original renderer/factory and update callbacks. The original activity is a separately named development fallback, not a hidden root used for layer selection. The new activity mounts the centered-playhead timeline and native commands directly. The preview adapter captures and conditionally restores shared callbacks, but ownership and lifecycle have **not** been verified on Android. This is in-development source, not evidence of a working replacement or completion of the v182 design.
+
+Preview rendering/playback, audio sync, project edits and restoration after switching to the native fallback must be exercised on a device or emulator. Media, effects, project settings and export are still explicitly native fallbacks; the rest of the requested replacement tree remains unfinished. There are no new real screenshots yet. The build workflow produces only a private validation artifact and does not publish a v7 release automatically.

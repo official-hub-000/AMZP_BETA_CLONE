@@ -26,6 +26,7 @@ final class NovaBridge {
         vm=candidate;
         return true;
     }
+    Object nativeViewModel(){return vm;}
     String screenName() throws Exception { return ((Enum<?>)screen.invoke(vm)).name(); }
     boolean home() throws Exception { return "HOME".equals(screenName()); }
     // Native keyboard-action dispatcher: the same commands used by the shipped editor.
