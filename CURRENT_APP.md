@@ -1,3 +1,9 @@
+# Active development target: EditorsHub Nova standalone
+
+The user approved the verified Drive-based Nova engine as the target on this branch. The standalone package is `com.editorshub.nova.standalone`; AMZP remains a separate preserved target and is not to be removed or substituted. The standalone v3 Home is incomplete and must not be presented as the finished EditorsHub editor UI. Its source and provenance are in `toolchain_local/nova_ui/`, `toolchain_local/nova_standalone/`, and [Nova v3 notes](docs/nova-ui-v3.md). Previous AMZP status follows as historical context. No project migration or device validation is implied.
+
+---
+
 # Active app: EditorsHub (native `com.alightcreative.motioo`, Nova Lab retired)
 
 At the user's request, the active application is returned from the separate
