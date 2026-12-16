@@ -20,7 +20,7 @@ on:
       - 'toolchain_local/studio/EditorsHubPreset*.java'
   workflow_dispatch:
 permissions:
-  contents: write
+  contents: read
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -112,17 +112,6 @@ jobs:
           print('v180 payload, manifest, signer and compiled import menu verified')
           PY
           (cd deliverables && sha256sum AMZP_3dlabs_v180-import-wip.apk > SHA256SUMS.txt)
-      - name: Publish requested test APK
-        if: github.event_name == 'workflow_dispatch'
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          test "$GITHUB_REF_NAME" = "arena/6f1dc3c0-amzp-beta-clone"
-          gh release create editorshub-v180-current-import-test \
-            --target "$GITHUB_SHA" \
-            --title "EditorsHub v180 current import test" \
-            --notes "Test build based on v180. Preset and AE imports are partial, not full Nova/After Effects compatibility. Existing projects are not intentionally removed. No device verification has been performed." \
-            deliverables/AMZP_3dlabs_v180-import-wip.apk deliverables/SHA256SUMS.txt
       - uses: actions/upload-artifact@v4
         with:
           name: EditorsHub-v180-import-wip
