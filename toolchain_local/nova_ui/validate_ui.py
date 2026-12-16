@@ -33,7 +33,9 @@ def validate(base,apk,java='java',version=VERSION,code=CODE):
         for k in (NS+'versionName',NS+'versionCode'):before.set(k,after.get(k))
         app=after.find('application');original=before.find('application')
         added=[x for x in app if x.get(NS+'name','').startswith(UI)]
-        assert {(x.tag,x.get(NS+'name')) for x in added}=={('provider',UI+'StudioProvider'),('activity',UI+'ImportActivity'),('activity',UI+'EditorActivity')}
+        components={('provider',UI+'StudioProvider'),('activity',UI+'ImportActivity')}
+        if version!=VERSION:components.add(('activity',UI+'EditorActivity'))
+        assert {(x.tag,x.get(NS+'name')) for x in added}==components
         for x in added:
             assert x.get(NS+'exported')=='false'
             if x.tag=='provider':assert x.get(NS+'authorities')==PACKAGE+'.studio'
@@ -56,8 +58,9 @@ def validate(base,apk,java='java',version=VERSION,code=CODE):
         assert {n for n in z.namelist() if re.fullmatch(r'classes\d*\.dex',n)}=={'classes.dex','classes2.dex','classes3.dex'}
         added_classes=dex_classes(z.read('classes3.dex'));assert added_classes and all(n.startswith(PREFIX) for n in added_classes)
         assert not added_classes&original_classes
-        for name in ('Studio','StudioProvider','StudioState','NovaBridge','EditorActivity','EditorSession','NativePreview','EditorTimeline','ImportActivity','EditorsHubUi','EditorsHubPalette'):
-            assert PREFIX+name+';' in added_classes
+        required=['Studio','StudioProvider','StudioState','NovaBridge','ImportActivity','EditorsHubUi','EditorsHubPalette']
+        if version!=VERSION:required+=['EditorActivity','EditorSession','NativePreview','EditorTimeline']
+        for name in required:assert PREFIX+name+';' in added_classes
         counts['classes3.dex']=len(added_classes)
         res=ARSCParser(z.read('resources.arsc'));prior=ARSCParser(old.read('resources.arsc'))
         index=lambda table:{(x.get('type'),x.get('name')):x.get('id') for x in E.fromstring(table.get_public_resources(PACKAGE)) if x.tag=='public'}
@@ -77,4 +80,4 @@ def validate(base,apk,java='java',version=VERSION,code=CODE):
             'scope':'Experimental independent editor Activity uses native preview factory and editing commands; Android behavior and render lifecycle are unverified.'}
 
 if __name__=='__main__':
-    p=argparse.ArgumentParser();p.add_argument('--base',type=Path,required=True);p.add_argument('--apk',type=Path,required=True);p.add_argument('--java',default='java');p.add_argument('--report',type=Path,required=True);p.add_argument('--next',action='store_true');a=p.parse_args();result=validate(a.base,a.apk,a.java,'0.1128.0-eh-nova7-dev' if a.next else VERSION,'1156' if a.next else CODE);a.report.parent.mkdir(parents=True,exist_ok=True);a.report.write_text(json.dumps(result,indent=2)+'\n');print(json.dumps(result,indent=2))
+    p=argparse.ArgumentParser();p.add_argument('--base',type=Path,required=True);p.add_argument('--apk',type=Path,required=True);p.add_argument('--java',default='java');p.add_argument('--report',type=Path,required=True);p.add_argument('--next',action='store_true');a=p.parse_args();result=validate(a.base,a.apk,a.java,'0.1128.0-eh-nova7-test' if a.next else VERSION,'1156' if a.next else CODE);a.report.parent.mkdir(parents=True,exist_ok=True);a.report.write_text(json.dumps(result,indent=2)+'\n');print(json.dumps(result,indent=2))

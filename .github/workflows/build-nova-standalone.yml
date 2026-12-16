@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
 concurrency:
   group: editorshub-nova-standalone-checkpoint
   cancel-in-progress: false
@@ -90,18 +90,31 @@ jobs:
           python toolchain_local/nova_ui/package_ui.py --base .local/nova-ui-v3/EditorsHub_Nova_v2.apk --source .local/nova-ui-v3/source --dex .local/nova-ui-v3/compiled/classes3.dex --next
           java -Xmx1g -jar toolchain_local/apktool.jar b .local/nova-ui-v3/source -p .local/nova-ui-v3/framework -o .local/nova-ui-v3/unsigned.apk
           python toolchain_local/align_apk.py .local/nova-ui-v3/unsigned.apk .local/nova-ui-v3/aligned.apk
-          java -jar toolchain_local/apksigner.jar sign --ks toolchain_local/amzp.keystore --ks-pass pass:amzpmod2026 --out deliverables/EditorsHub_Nova_v7_dev.apk .local/nova-ui-v3/aligned.apk
+          java -jar toolchain_local/apksigner.jar sign --ks toolchain_local/amzp.keystore --ks-pass pass:amzpmod2026 --out deliverables/EditorsHub_Nova_v7.apk .local/nova-ui-v3/aligned.apk
       - name: Validate exact engine preservation, additive UI, resources, identity and signer
         run: |
           trap 'echo "::error::APK validation failed; see report and validator output"' ERR
-          python toolchain_local/nova_ui/validate_ui.py --base .local/nova-ui-v3/EditorsHub_Nova_v2.apk --apk deliverables/EditorsHub_Nova_v7_dev.apk --report deliverables/EditorsHub_Nova_v7_dev.validation.json --next
-          (cd deliverables && sha256sum EditorsHub_Nova_v7_dev.apk > EditorsHub_Nova_v7_dev.apk.sha256)
+          python toolchain_local/nova_ui/validate_ui.py --base .local/nova-ui-v3/EditorsHub_Nova_v2.apk --apk deliverables/EditorsHub_Nova_v7.apk --report deliverables/EditorsHub_Nova_v7.validation.json --next
+          (cd deliverables && sha256sum EditorsHub_Nova_v7.apk > EditorsHub_Nova_v7.apk.sha256)
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: nova-v7-dev-validation
+          name: nova-v7-test-validation
           path: |
             deliverables/*.json
             deliverables/*.sha256
             deliverables/*.apk
-      # v7 is internal until independent renderer lifecycle and actual UI are verified.
+      - name: Publish independent editor prototype phone test
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          if gh release view editorshub-nova-v7-editor-prototype >/dev/null 2>&1; then
+            echo '::error::Release exists; refusing to overwrite it'
+            exit 1
+          fi
+          gh release create editorshub-nova-v7-editor-prototype \
+            --target "$GITHUB_SHA" --prerelease \
+            --title 'EditorsHub Nova v7 - independent editor prototype' \
+            --notes 'Not the completed EditorsHub app. Replaces the v6 hidden-root editor with an independent EditorActivity and a separately created native preview; includes direct timeline selection, transport and basic editing commands. Its appearance is still incomplete. Preview, renderer lifecycle, playback, editing and saving have not been tested on Android and may fail. Media, effects, project settings and export still use the explicitly named native fallback. Back up projects and media; do not uninstall to resolve signing conflicts.' \
+            deliverables/EditorsHub_Nova_v7.apk deliverables/EditorsHub_Nova_v7.apk.sha256 deliverables/EditorsHub_Nova_v7.validation.json
