@@ -105,7 +105,7 @@ public final class EditorsHubNovaPresets {
             if(!names.add(path))throw bad("duplicate package path");
             if(entry.isDirectory())continue;
             String lower=path.toLowerCase(Locale.ROOT);
-            if(!lower.endsWith(".xml")&&!lower.endsWith(".ehpreset")&&!lower.endsWith(".json")&&!lower.endsWith(".nv")&&!lower.endsWith(".ffx"))throw bad("unsupported archive member");
+            if(!lower.endsWith(".xml")&&!lower.endsWith(".ehpreset")&&!lower.endsWith(".json")&&!lower.endsWith(".nv")&&!lower.endsWith(".nova")&&!lower.endsWith(".ffx"))throw bad("unsupported archive member");
             byte[] member=EditorsHubPresetCodec.read(zip,Math.min(EditorsHubPresetCodec.MAX_BYTES,EditorsHubPresetCodec.MAX_TOTAL-total));total+=member.length;
             if(member.length>=4&&member[0]=='P'&&member[1]=='K')throw bad("nested archives are not supported");
             ArrayList<EditorsHubPresetCodec.Stack> part=tryDecode(member);

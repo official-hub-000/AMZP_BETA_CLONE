@@ -68,6 +68,10 @@ public final class EditorsHubNovaPresetsTest {
         byte[] nativeXml="<editorshub-preset version=\"1\" name=\"Native\"><effect id=\"example.effect\"/></editorshub-preset>".getBytes("UTF-8");
         byte[] mixed=zip(new String[]{"nova.json","native.xml"},new byte[][]{preset(effect(SCALAR)).getBytes("UTF-8"),nativeXml});
         ok(nova.decodeTransfer(mixed,"batch").size()==2,"mixed Nova and native preset ZIP");
+        byte[] novaMember=zip(new String[]{"look.nova","native.xml"},new byte[][]{preset(effect(SCALAR)).getBytes("UTF-8"),nativeXml});
+        ok(nova.decodeTransfer(novaMember,"batch").size()==2,"mixed ZIP accepts text Nova preset with .nova extension");
+        byte[] withBom=("\uFEFF"+preset(effect(SCALAR))).getBytes("UTF-8");
+        ok(nova.decodeTransfer(withBom,"look.nova").size()==1,"Nova UTF-8 BOM is accepted");
         String publicFfx=System.getenv("FFX_REFERENCE_FILE");
         if(publicFfx!=null){
             final byte[] reference=Files.readAllBytes(new File(publicFfx).toPath());
