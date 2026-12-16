@@ -53,3 +53,17 @@ The v5 floating editor controls were rejected and have been removed from the dev
 An in-progress `EditorTimeline` is implemented as an independent editor component: it reads the real native project layer IDs, names and spans, renders a centered playhead, sends scrubbing through the original frame-snapping seek method and selects a layer through the native selection method. It is not yet mounted in a workspace, has not been run on Android, and does not implement clip edits or accessibility-complete selection. Geometry and static engine interface tests are not evidence of device operation. The project header, real preview container, transport, add-media, property/effect panels, dialogs, settings and export replacements are still needed.
 
 Preview integration investigation identified the native `c28` renderer and `lo9` GL surface, but the original preview's construction and teardown also mutate ViewModel callbacks and GL/audio lifecycle state. Reusing the surface safely without disrupting the fallback is not yet implemented. A captured screen must come from a running actual workspace rather than a mockup; no emulator or Android device is available in this sandbox, and no screen capture is claimed. An Android runner or device is required to obtain real screenshots before release.
+
+### v6 experimental replacement workspace (not complete)
+
+The editor screen now attempts to replace the visible native root with an EditorsHub workspace, transferring Nova's existing GL preview view into the new preview container and mounting the previously unmounted `EditorTimeline`. The workspace reads the native layer list, selects native layer IDs, seeks and displays playhead time. Its transport, save, undo/redo, split, trim, duplicate, transform nudges and property-keyframe buttons dispatch native commands. Native root and GL surface are retained and restored for a clearly named fallback. These mechanisms have not been run on Android; GL transfer, lifecycle restoration, preview, audio, operations and persistence may fail.
+
+| Area | Current status |
+| --- | --- |
+| Home/project creation | Existing EditorsHub Home and create form, still incomplete. |
+| Editor header/preview/transport/timeline | Experimental replacement root and native bindings, device unverified. |
+| Layer selection and simple edit/transform/keyframe commands | New timeline and direct controls; native execution unverified. Full property panels and clip manipulation unfinished. |
+| Media/effects/project settings/export | Explicitly labelled native fallback, not redesigned or integrated. |
+| Startup, library, presets, downloads, tools, 3D, settings, import/relink, completion/share | Incomplete; some original native routes remain. No capability is claimed to be redesigned merely because its original screen opens. |
+
+No screenshots are available because no Android runtime was used. This phone-test build is not complete, and the existing project and media should be backed up before testing. No private sample is included in CI or release.

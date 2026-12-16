@@ -56,7 +56,7 @@ def validate(base,apk,java='java',version=VERSION,code=CODE):
         assert {n for n in z.namelist() if re.fullmatch(r'classes\d*\.dex',n)}=={'classes.dex','classes2.dex','classes3.dex'}
         added_classes=dex_classes(z.read('classes3.dex'));assert added_classes and all(n.startswith(PREFIX) for n in added_classes)
         assert not added_classes&original_classes
-        for name in ('Studio','StudioProvider','StudioState','NovaBridge','ImportActivity','EditorsHubUi','EditorsHubPalette'):
+        for name in ('Studio','StudioProvider','StudioState','NovaBridge','EditorWorkspace','EditorTimeline','ImportActivity','EditorsHubUi','EditorsHubPalette'):
             assert PREFIX+name+';' in added_classes
         counts['classes3.dex']=len(added_classes)
         res=ARSCParser(z.read('resources.arsc'));prior=ARSCParser(old.read('resources.arsc'))
@@ -74,7 +74,7 @@ def validate(base,apk,java='java',version=VERSION,code=CODE):
             'originalAssetsNativeResourcesByteIdentical':len(retained),'nativeLibrariesVerified':len(native),
             'addedUiAssetFiles':len(assets),'addedClassesOnlyInUiNamespace':True,'publicResourceIdsUnchanged':True,
             'AndroidRuntimeTested':False,'AndroidRenderingVerified':False,'fullFormatCompatibilityVerified':False,
-            'scope':'EditorsHub Home; experimental timeline component is not installed and original Nova editor remains the fallback. APK signature and engine preservation verified, not Android operation.'}
+            'scope':'Experimental replacement editor root mounts native GL preview and centered timeline with native editing commands; native fallback remains. UI, rendering and behavior not Android-tested.'}
 
 if __name__=='__main__':
-    p=argparse.ArgumentParser();p.add_argument('--base',type=Path,required=True);p.add_argument('--apk',type=Path,required=True);p.add_argument('--java',default='java');p.add_argument('--report',type=Path,required=True);p.add_argument('--next',action='store_true');a=p.parse_args();result=validate(a.base,a.apk,a.java,'0.1128.0-eh-nova6-dev' if a.next else VERSION,'1155' if a.next else CODE);a.report.parent.mkdir(parents=True,exist_ok=True);a.report.write_text(json.dumps(result,indent=2)+'\n');print(json.dumps(result,indent=2))
+    p=argparse.ArgumentParser();p.add_argument('--base',type=Path,required=True);p.add_argument('--apk',type=Path,required=True);p.add_argument('--java',default='java');p.add_argument('--report',type=Path,required=True);p.add_argument('--next',action='store_true');a=p.parse_args();result=validate(a.base,a.apk,a.java,'0.1128.0-eh-nova6-test' if a.next else VERSION,'1155' if a.next else CODE);a.report.parent.mkdir(parents=True,exist_ok=True);a.report.write_text(json.dumps(result,indent=2)+'\n');print(json.dumps(result,indent=2))

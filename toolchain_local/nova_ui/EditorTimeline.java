@@ -8,7 +8,7 @@ import android.view.View;
 import java.util.ArrayList;
 import java.util.List;
 
-/** EditorsHub timeline component in development. Not installed until preview and workspace are ready. */
+/** EditorsHub centered-playhead timeline, backed by the native project and selection. */
 final class EditorTimeline extends View {
     interface ErrorHandler { void onTimelineError(Exception error); }
     private final Paint paint=new Paint(3);
@@ -56,8 +56,9 @@ final class EditorTimeline extends View {
             else if(vertical){scrollY=Math.max(0,Math.min(Math.max(0,layers.size()*row-(getHeight()-ruler)),scrollY+lastY-e.getY()));invalidate();}
             lastX=e.getX();lastY=e.getY();return true;
         case MotionEvent.ACTION_UP:
-            if(!horizontal&&!vertical){if(e.getX()<label&&e.getY()>=ruler){int index=(int)((e.getY()-ruler+scrollY)/row);if(index>=0&&index<layers.size())try{bridge.selectEditorLayer(layers.get(index).id);selected=layers.get(index).id;invalidate();}catch(Exception ex){report(ex);}}
-            else if(e.getX()>=label)seek(TimelineMath.timeForX(e.getX(),position,label+(getWidth()-label)/2f,scale*density,duration));performClick();}return true;
+            if(!horizontal&&!vertical){
+                if(e.getY()>=ruler){int index=(int)((e.getY()-ruler+scrollY)/row);if(index>=0&&index<layers.size())try{bridge.selectEditorLayer(layers.get(index).id);selected=layers.get(index).id;invalidate();}catch(Exception ex){report(ex);}}
+                if(e.getX()>=label)seek(TimelineMath.timeForX(e.getX(),position,label+(getWidth()-label)/2f,scale*density,duration));performClick();}return true;
         case MotionEvent.ACTION_CANCEL:return true;
         default:return true;
         }

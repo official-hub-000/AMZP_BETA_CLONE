@@ -58,6 +58,13 @@ def check(apk):
     for key, needles in expected.items():
         assert key in trace, key
         for needle in needles: assert needle in trace[key], (key, needle)
+    import re
+    workspace=(Path(__file__).parent/'EditorWorkspace.java').read_text()
+    commands=set(re.findall(r'(?:action|command|nativeAction)\("([A-Z_]+)"', workspace))
+    assert commands
+    for command in commands: assert '"'+command+'"' in trace[('Lc9;','<clinit>')], command
+    assert 'La5c;->w' in trace[('La5c;','v')]
+    print('PASS: editor workspace commands are present in native dispatcher (not a runtime test)')
     print('PASS: native asynchronous project dispatch, store refresh, editor open and failure paths are present (not a runtime import test)')
     print('PASS: every Nova bridge method, constructor, route and project field exists and is public in the real DEX')
 

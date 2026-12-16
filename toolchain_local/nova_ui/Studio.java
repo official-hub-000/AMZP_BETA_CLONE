@@ -41,6 +41,7 @@ import java.util.concurrent.Executors;
 final class Studio {
     private final Activity owner;
     private final NovaBridge bridge;
+    private final EditorWorkspace editorWorkspace;
     private final StudioState state;
     private final Handler ui=new Handler(Looper.getMainLooper());
     private final ExecutorService thumbnails=Executors.newSingleThreadExecutor();
@@ -79,6 +80,7 @@ final class Studio {
                     catch(LinkageError importError) { reportImportFailure(importError); }
                 }
                 String screen=bridge.screenName();
+                editorWorkspace.update("EDITOR".equals(screen));
                 boolean nativeHome="HOME".equals(screen);
                 boolean show=state.update(nativeHome);
                 if(show){
@@ -95,13 +97,13 @@ final class Studio {
         if(resumed&&!destroyed)ui.postDelayed(this,250);
     }};
     Studio(Activity a,boolean restored){
-        owner=a;bridge=new NovaBridge(a);preferences=a.getSharedPreferences("editorshub_studio",0);
+        owner=a;bridge=new NovaBridge(a);editorWorkspace=new EditorWorkspace(a,bridge);preferences=a.getSharedPreferences("editorshub_studio",0);
         Intent i=a.getIntent();boolean inbound=i!=null&&(i.getData()!=null||Intent.ACTION_SEND.equals(i.getAction())||Intent.ACTION_SEND_MULTIPLE.equals(i.getAction()));
         state=new StudioState(restored||inbound);
     }
     void resume(){resumed=true;ui.removeCallbacks(tick);ui.post(tick);}
-    void pause(){resumed=false;ui.removeCallbacks(tick);if(dialog!=null)dialog.hide();returnChip(false);}
-    void destroy(){destroyed=true;pause();if(sheet!=null)sheet.dismiss();if(dialog!=null)dialog.dismiss();if(returnHome!=null&&returnHome.getParent() instanceof ViewGroup)((ViewGroup)returnHome.getParent()).removeView(returnHome);thumbnails.shutdownNow();cache.evictAll();}
+    void pause(){resumed=false;ui.removeCallbacks(tick);if(dialog!=null)dialog.hide();editorWorkspace.pause();returnChip(false);}
+    void destroy(){destroyed=true;pause();editorWorkspace.destroy();if(sheet!=null)sheet.dismiss();if(dialog!=null)dialog.dismiss();if(returnHome!=null&&returnHome.getParent() instanceof ViewGroup)((ViewGroup)returnHome.getParent()).removeView(returnHome);thumbnails.shutdownNow();cache.evictAll();}
     private void reportImportFailure(Throwable error){
         Log.e("EditorsHubStudio","Native project handoff failed",error);state.show();
         new AlertDialog.Builder(owner).setTitle("Could not start project import")
@@ -111,7 +113,7 @@ final class Studio {
     }
     private void failOpen(Throwable error){
         Log.e("EditorsHubStudio","Presentation unavailable; original Nova UI retained",error);
-        state.handoff();if(dialog!=null)dialog.hide();returnChip(true);
+        state.handoff();editorWorkspace.pause();if(dialog!=null)dialog.hide();returnChip(true);
     }
     private void returnChip(boolean show){
         if(returnHome==null&&show){

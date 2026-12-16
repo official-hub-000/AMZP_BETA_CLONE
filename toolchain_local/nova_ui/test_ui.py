@@ -61,6 +61,15 @@ class UiGuards(unittest.TestCase):
         self.assertIn('bridge.selectEditorLayer(',timeline)
         self.assertIn('bridge.seekEditor(',timeline)
         self.assertIn('getMethod("Fj",String.class)',bridge)
+    def test_editor_workspace_replaces_visible_root_and_restores_native_fallback(self):
+        studio=(ROOT/'Studio.java').read_text()
+        workspace=(ROOT/'EditorWorkspace.java').read_text()
+        self.assertIn('editorWorkspace.update("EDITOR".equals(screen))',studio)
+        for expected in ('new EditorTimeline(activity)', 'preview.addView(surface', 'child.setVisibility(View.INVISIBLE)',
+                         'content.addView(root', 'sourceParent.addView(surface', 'Open native editor (development fallback)'):
+            self.assertIn(expected,workspace)
+        for command in ('TOCAR_PAUSAR','SALVAR','DIVIDIR','MOVER_ESQUERDA','CHAVE_DE_POSICAO'):
+            self.assertIn('"'+command+'"',workspace)
     def test_no_engine_source_or_stubs_compiled(self):
         script=(ROOT/'compile.sh').read_text()
         self.assertIn('toolchain_local/nova_ui/*.java',script);self.assertNotIn('smali',script)
