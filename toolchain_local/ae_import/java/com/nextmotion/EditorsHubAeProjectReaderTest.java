@@ -88,6 +88,11 @@ public final class EditorsHubAeProjectReaderTest {
     private static EditorsHubAeScene.Result extensionScene(int type,byte[]... properties) throws Exception {
         return EditorsHubAeScene.convert(read(root(list("Fold",comp(2,extensionLayer(type,type==4?0:3,properties)),comp(3)))),2,new java.util.HashMap<String,String>());
     }
+    private static EditorsHubAeScene.Result blendScene(int code) throws Exception {
+        byte[] layer=extensionLayer(4,0,vector(false));
+        layer[find(layer,"ldta")+8+99]=(byte)code;
+        return EditorsHubAeScene.convert(read(root(list("Fold",comp(2,layer)))),2,new java.util.HashMap<String,String>());
+    }
     private static byte[] tint(boolean enabled,byte[]... parameters) throws Exception {
         return group("ADBE Effect Parade",chunk("tdmn",ascii("ADBE Tint")),
             list("sspc",list("tdgp",chunk("tdsb",new byte[]{0,0,0,(byte)(enabled?1:0)}),concat(parameters))));
@@ -161,6 +166,15 @@ public final class EditorsHubAeProjectReaderTest {
             r=extensionScene(0,group("ADBE Transform Group",prop("ADBE Opacity",new double[]{100},expr,false)));
             check(r.expressionsConverted==0&&r.expressionsSkipped==1&&r.xml.contains("<opacity value=\"1.0\""),"reject expression: "+expr);passed++;
         }
+        r=blendScene(2);
+        check(r.vectorShapes==1&&!r.xml.contains("blending=")&&!r.report().contains("Unsupported AE blend"),"normal blend code omitted without false warning");passed++;
+        for(int blend:new int[]{5,6,7}) {
+            String expected=blend==5?"multiply":blend==6?"screen":"overlay";
+            r=blendScene(blend);
+            check(r.vectorShapes==1&&r.xml.contains("blending=\""+expected+"\"")&&!r.report().contains("Unsupported AE blend"),"native blend mapping "+expected);passed++;
+        }
+        r=blendScene(255);
+        check(r.vectorShapes==1&&!r.xml.contains("blending=")&&r.report().contains("Unsupported AE blend mode 255"),"unknown blend mode is disclosed");passed++;
         r=extensionScene(4,vector(false));
         check(r.vectorShapes==1&&r.placeholders==0&&r.xml.contains("M -40.0,-10.0 L 60.0,-10.0")&&r.xml.contains("#ffff0080")&&r.xml.contains("<pivot value=\"0.0,0.0\""),"filled rectangle shape");passed++;
         r=extensionScene(4,translucentVector(1,50));

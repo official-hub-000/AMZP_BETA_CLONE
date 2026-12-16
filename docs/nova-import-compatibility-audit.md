@@ -56,3 +56,15 @@ validates and inspects chunk structure, including container bounds and padding.
 This host tool does **not** decode parameters/keyframes, map effects, import a
 preset into the app, or establish visual equivalence. The sample contains
 third-party effects, so support cannot be inferred from format detection alone.
+
+### AE layer compositing
+
+The AEP reader's layer blend byte can distinguish normal (2), multiply (5),
+ screen (6), and overlay (7); the converter emits the corresponding native
+`blending` IDs for renderable layers. Code 0 remains the legacy/default case;
+other codes fall back to normal with an explicit report. Code meanings were
+cross-checked against the independently developed EffectCraft AEP importer,
+commit `40a9e70bf3cf69671cec237faa132309f650643c`,
+`crates/aep/src/import/build.rs` (Apache-2.0). Native IDs were checked against
+`BlendingMode.smali`. These are semantic mappings, not a pixel-parity or device
+verification; unsupported adjustment layers still remain placeholders.

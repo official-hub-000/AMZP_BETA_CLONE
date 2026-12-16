@@ -102,7 +102,9 @@ public final class EditorsHubAeScene {
                 }
             }
             if(layer.matte!=0)result.notes.add("Track matte omitted: "+label(layer,source));
-            if(layer.blend!=0)result.notes.add("AE blend modes use normal compositing in this beta.");
+            String blending=blend(layer.blend);
+            if(blending==null)result.notes.add("Unsupported AE blend mode "+layer.blend+" on "+label(layer,source)+"; normal compositing used.");
+            else if(visual&&!blending.equals("normal"))result.notes.add("Multiply, screen and overlay blend modes use native equivalents; exact rendering may differ.");
             if(layer.is3d)result.notes.add("3D layers use only their 2D transform components.");
             if(!visual) {
                 result.placeholders++;
@@ -111,6 +113,7 @@ public final class EditorsHubAeScene {
             out.append('<').append(tag).append(" id=\"").append(layer.id).append("\" label=\"").append(xml(label(layer,source)))
                .append("\" startTime=\"").append(ms(start)).append("\" endTime=\"").append(ms(end)).append('"');
             if(!layer.enabled)out.append(" hidden=\"true\"");
+            if(visual&&blending!=null&&!blending.equals("normal"))out.append(" blending=\"").append(blending).append('"');
             if(layer.parentId!=0) {
                 boolean exists=false;for(EditorsHubAeProjectReader.Layer candidate:comp.layers)if(candidate.id==layer.parentId)exists=true;
                 if(exists)out.append(" parent=\"").append(layer.parentId).append('"');
@@ -159,6 +162,17 @@ public final class EditorsHubAeScene {
         out.append("</scene>");
         if(out.length()>8*1024*1024)throw new IOException("Converted XML exceeds size limit");
         return out.toString();
+    }
+    /** AEP ldta blend codes; only map native modes with directly corresponding semantics.
+     * 0 is retained as a legacy/default value in synthetic or older files. */
+    static String blend(int code) {
+        switch(code) {
+            case 0: case 2: return "normal";
+            case 5: return "multiply";
+            case 6: return "screen";
+            case 7: return "overlay";
+            default: return null;
+        }
     }
     private static String label(EditorsHubAeProjectReader.Layer layer,EditorsHubAeProjectReader.Item source) {
         return layer.explicitName.length()>0?layer.explicitName:source!=null?source.name:"AE layer "+layer.id;
