@@ -171,6 +171,8 @@ public final class EditorsHubPresetCodec {
                 String lower=path.toLowerCase(Locale.ROOT);
                 // Reject unsupported archive members instead of claiming a partially imported package.
                 if(!lower.endsWith(".xml")&&!lower.endsWith(".ehpreset")&&!lower.endsWith(".json")&&!lower.endsWith(".nv")&&!lower.endsWith(".ffx"))throw new IllegalArgumentException("ZIP contains unsupported file: "+text(path,"file",240));
+                if(data.length>=4&&data[0]=='P'&&data[1]=='K'&&((data[2]==3&&data[3]==4)||(data[2]==5&&data[3]==6)||(data[2]==7&&data[3]==8)))
+                    throw new IllegalArgumentException("Nested ZIP archives are not supported");
                 out.addAll(decode(data,path));if(out.size()>MAX_STACKS)throw new IllegalArgumentException("Too many presets in ZIP");
             }}finally{zip.close();}
             if(out.isEmpty())throw new IllegalArgumentException("ZIP has no presets");return out;
