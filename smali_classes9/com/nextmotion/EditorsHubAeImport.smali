@@ -1883,7 +1883,7 @@
     move-result-object v0
 
     .line 65
-    const-string v1, "Choose .aep, or a ZIP/RAR containing a project and its footage. Import creates a new AM project through the existing project importer.\n\nThis is a partial converter, not full AE parity. Limited mappings cover explicit static Tint, simple filled rectangles/ellipses, numeric literal expressions and positive constant-slope time remap. Other plugins, general expressions, text, complex shapes, masks, 3D and audio mixing are not translated. Transform curves currently use linear interpolation. A detailed report appears before you continue. Original files and existing projects are not overwritten."
+    const-string v1, "Choose .aep, or a ZIP/RAR containing a project and its footage. Import creates a new AM project through the existing project importer.\n\nThis is a partial converter, not full AE parity. Limited mappings cover explicit static Tint, approximate Luma Key, simple filled rectangles/ellipses, numeric literal expressions and positive constant-slope time remap. Other plugins, general expressions, text, complex shapes, masks, 3D and audio mixing are not translated. Transform curves currently use linear interpolation. A detailed report appears before you continue. Original files and existing projects are not overwritten."
 
     invoke-virtual {v0, v1}, Landroid/app/AlertDialog$Builder;->setMessage(Ljava/lang/CharSequence;)Landroid/app/AlertDialog$Builder;
 
