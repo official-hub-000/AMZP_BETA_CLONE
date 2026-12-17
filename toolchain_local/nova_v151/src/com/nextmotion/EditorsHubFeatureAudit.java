@@ -24,8 +24,10 @@ import java.io.File;
 import java.io.FileOutputStream;
 import java.io.InputStream;
 import java.io.InputStreamReader;
+import java.lang.ref.WeakReference;
 import java.nio.charset.StandardCharsets;
 import java.text.SimpleDateFormat;
+import java.util.ArrayDeque;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.HashSet;
@@ -38,10 +40,10 @@ import org.json.JSONObject;
 import org.xmlpull.v1.XmlPullParser;
 
 /**
- * Safe, on-device feature diagnostics. It exercises read-only integrity checks and
- * inventories the real UI controls as screens are visited. It deliberately does
- * not synthesize taps: delete, export, import, and project-edit actions can be
- * destructive or require user-selected files.
+ * On-device feature diagnostics. Read-only integrity checks run on launch; an
+ * explicit, bounded tap-test can activate visible controls. Because button
+ * actions can modify projects or open pickers, the UI obtains user confirmation
+ * before starting the tap pass.
  */
 public final class EditorsHubFeatureAudit {
     private static final String AUTHORITY = "com.alightcreative.app.motion.fileprovides";
@@ -52,19 +54,45 @@ public final class EditorsHubFeatureAudit {
     private static final Handler MAIN = new Handler(Looper.getMainLooper());
     private static final AtomicBoolean STARTED = new AtomicBoolean(false);
     private static final AtomicBoolean PROMPT_SHOWN = new AtomicBoolean(false);
+    private static final AtomicBoolean TAP_ACTIVE = new AtomicBoolean(false);
+    private static final ArrayDeque<TapTarget> TAP_QUEUE = new ArrayDeque<TapTarget>();
+    private static final Set<String> TAP_SEEN = new HashSet<String>();
+    private static int tapAttempts;
+    private static int tapSuccesses;
+    private static int tapSkipped;
     private static volatile File currentReport;
+    private static volatile WeakReference<Activity> tapActivity = new WeakReference<Activity>(null);
+    private static volatile WeakReference<Activity> currentActivity = new WeakReference<Activity>(null);
+    private static Runnable tapIdleStop;
+
+    private static final class TapTarget {
+        final WeakReference<Activity> activity;
+        final WeakReference<View> view;
+        final WeakReference<View> root;
+        final String label;
+        final String screen;
+        TapTarget(Activity activity, View view, View root, String label, String screen) {
+            this.activity = new WeakReference<Activity>(activity);
+            this.view = new WeakReference<View>(view);
+            this.root = new WeakReference<View>(root);
+            this.label = label;
+            this.screen = screen;
+        }
+    }
 
     private EditorsHubFeatureAudit() {}
 
     /** Begin a report automatically on first app screen; no permission or network required. */
     public static void onAppOpened(final Activity activity) {
         if (activity == null || activity.isFinishing()) return;
+        currentActivity = new WeakReference<Activity>(activity);
         if (STARTED.compareAndSet(false, true)) {
             begin(activity.getApplicationContext(), new Runnable() {
                 @Override public void run() {
                     MAIN.postDelayed(new Runnable() {
                         @Override public void run() {
                             captureScreen(activity);
+                            if (TAP_ACTIVE.get()) enqueueActivity(activity);
                             if (PROMPT_SHOWN.compareAndSet(false, true)) showReady(activity);
                         }
                     }, 500);
@@ -72,7 +100,10 @@ public final class EditorsHubFeatureAudit {
             });
         } else {
             MAIN.postDelayed(new Runnable() {
-                @Override public void run() { captureScreen(activity); }
+                @Override public void run() {
+                    captureScreen(activity);
+                    if (TAP_ACTIVE.get()) enqueueActivity(activity);
+                }
             }, 500);
         }
     }
@@ -95,14 +126,135 @@ public final class EditorsHubFeatureAudit {
         });
     }
 
+    private static void confirmTapTest(final Activity activity) {
+        if (activity == null || activity.isFinishing()) return;
+        new AlertDialog.Builder(activity, android.R.style.Theme_DeviceDefault_Dialog_Alert)
+                .setTitle("Tap-test app controls?")
+                .setMessage("This will automatically tap visible app buttons and options, navigate feature screens, and may open file pickers or change app settings. It will not choose files in Android's system picker. Use an empty project and do not run it while valuable work is open.")
+                .setPositiveButton("Start tap test", new android.content.DialogInterface.OnClickListener() {
+                    @Override public void onClick(android.content.DialogInterface dialog, int which) { beginTapTest(activity); }
+                })
+                .setNegativeButton("Cancel", null)
+                .show();
+    }
+
+    private static void beginTapTest(final Activity activity) {
+        tapActivity = new WeakReference<Activity>(activity);
+        synchronized (LOCK) {
+            TAP_QUEUE.clear();
+            TAP_SEEN.clear();
+            tapAttempts = 0;
+            tapSuccesses = 0;
+            tapSkipped = 0;
+            TAP_ACTIVE.set(true);
+        }
+        append(activity.getApplicationContext(), "\n=== AUTOMATED TAP TEST STARTED: " + timestamp() + " ===\n");
+        append(activity.getApplicationContext(), "Tap test only activates controls inside the app process; external system pickers are not auto-selected.\n");
+        enqueueActivity(activity);
+        pumpTapQueue();
+    }
+
+    private static void enqueueActivity(Activity activity) {
+        if (activity == null || activity.isFinishing()) return;
+        View root = activity.getWindow() != null ? activity.getWindow().getDecorView() : null;
+        enqueueTapTree(activity, root, activity.getClass().getName());
+    }
+
+    private static void enqueueTapTree(Activity activity, View root, String screen) {
+        if (!TAP_ACTIVE.get() || activity == null || root == null) return;
+        if (Looper.myLooper() != Looper.getMainLooper()) {
+            MAIN.post(new Runnable() { @Override public void run() { enqueueTapTree(activity, root, screen); } });
+            return;
+        }
+        synchronized (LOCK) { if (tapIdleStop != null) MAIN.removeCallbacks(tapIdleStop); tapIdleStop = null; }
+        collectTapTargets(activity, root, root, screen, "0", 0);
+    }
+
+    private static void collectTapTargets(Activity activity, View view, View root, String screen, String path, int depth) {
+        if (!TAP_ACTIVE.get() || view == null || depth > 60) return;
+        if (view.getVisibility() == View.VISIBLE && view.isEnabled() && isControl(view)) {
+            String label = labelOf(view);
+            int id = view.getId();
+            String idName = id == View.NO_ID ? "no-id" : "0x" + Integer.toHexString(id);
+            String key = screen + "|" + path + "|" + view.getClass().getName() + "|" + idName + "|" + clean(label);
+            synchronized (LOCK) {
+                if (!TAP_SEEN.contains(key) && TAP_SEEN.size() < 1500 && tapAttempts + TAP_QUEUE.size() < 500) {
+                    TAP_SEEN.add(key);
+                    TAP_QUEUE.add(new TapTarget(activity, view, root, label, screen));
+                }
+            }
+        }
+        if (view instanceof ViewGroup) {
+            ViewGroup group = (ViewGroup) view;
+            int count = Math.min(group.getChildCount(), 1000);
+            for (int i = 0; i < count; i++) collectTapTargets(activity, group.getChildAt(i), root, screen, path + "." + i, depth + 1);
+        }
+    }
+
+    private static void pumpTapQueue() {
+        if (!TAP_ACTIVE.get()) return;
+        final TapTarget target;
+        synchronized (LOCK) { target = TAP_QUEUE.poll(); }
+        if (target == null) { scheduleTapFinish(); return; }
+        final View view = target.view.get();
+        final Activity activity = target.activity.get();
+        final View root = target.root.get();
+        if (view == null || activity == null || activity.isFinishing() || !view.isShown() || !view.isEnabled()) {
+            synchronized (LOCK) { tapSkipped++; }
+            append(activity != null ? activity.getApplicationContext() : null, "[TAP-SKIP] " + target.screen + " :: " + clean(target.label) + " (control no longer visible)\n");
+            MAIN.postDelayed(new Runnable() { @Override public void run() { pumpTapQueue(); } }, 120);
+            return;
+        }
+        boolean clicked = false;
+        Throwable failure = null;
+        try { clicked = view.performClick(); }
+        catch (Throwable t) { failure = t; }
+        synchronized (LOCK) { tapAttempts++; if (clicked) tapSuccesses++; else tapSkipped++; }
+        append(activity.getApplicationContext(), "[TAP] " + target.screen + " :: " + view.getClass().getSimpleName() + " :: label=" + clean(target.label) + " => " + (failure != null ? "THREW " + describe(failure) : (clicked ? "click callback invoked" : "performClick returned false")) + "\n");
+        if (root != null && root.isShown()) enqueueTapTree(activity, root, target.screen);
+        MAIN.postDelayed(new Runnable() { @Override public void run() { pumpTapQueue(); } }, 350);
+    }
+
+    private static void scheduleTapFinish() {
+        synchronized (LOCK) {
+            if (tapIdleStop != null) MAIN.removeCallbacks(tapIdleStop);
+            tapIdleStop = new Runnable() {
+                @Override public void run() {
+                    boolean more;
+                    synchronized (LOCK) { more = !TAP_QUEUE.isEmpty(); if (!more) TAP_ACTIVE.set(false); }
+                    if (more) { pumpTapQueue(); return; }
+                    appendFromCurrentReport("\n=== AUTOMATED TAP TEST FINISHED ===\nAttempts=" + tapAttempts + ", callbacks accepted=" + tapSuccesses + ", skipped/no callback=" + tapSkipped + "\n");
+                    Activity activity = currentActivity.get();
+                    if (activity == null || activity.isFinishing()) activity = tapActivity.get();
+                    if (activity != null && !activity.isFinishing()) showReady(activity);
+                }
+            };
+            MAIN.postDelayed(tapIdleStop, 2500);
+        }
+    }
+
+    private static void appendFromCurrentReport(String value) {
+        try {
+            File f = currentReport;
+            if (f == null) return;
+            synchronized (LOCK) {
+                FileOutputStream out = new FileOutputStream(f, true);
+                write(out, value);
+                out.close();
+            }
+        } catch (Throwable ignored) {}
+    }
+
     private static void begin(final Context context, final Runnable onChecksDone) {
         try {
             File dir = new File(context.getCacheDir(), "share");
             if (!dir.exists() && !dir.mkdirs()) throw new Exception("Could not create report folder");
             currentReport = new File(dir, "EditorsHub_feature_report.txt");
             synchronized (LOCK) {
-                FileOutputStream out = new FileOutputStream(currentReport, false);
-                write(out, "EditorsHub on-device feature self-test\n");
+                boolean continuing = currentReport.exists() && currentReport.length() > 0;
+                FileOutputStream out = new FileOutputStream(currentReport, continuing);
+                if (continuing) write(out, "\n=== NEW APP RUN: " + timestamp() + " (previous session may have ended unexpectedly) ===\n");
+                else write(out, "EditorsHub on-device feature self-test\n");
                 write(out, "Started: " + timestamp() + "\n");
                 write(out, "Package: " + context.getPackageName() + "\n");
                 write(out, "Android: " + Build.VERSION.RELEASE + " (API " + Build.VERSION.SDK_INT + ")\n");
@@ -111,7 +263,7 @@ public final class EditorsHubFeatureAudit {
                     PackageInfo pi = context.getPackageManager().getPackageInfo(context.getPackageName(), 0);
                     write(out, "App version: " + clean(pi.versionName) + " (code " + pi.versionCode + ")\n");
                 } catch (Throwable t) { write(out, "App version: unavailable (" + describe(t) + ")\n"); }
-                write(out, "\nNOTE: checks are read-only. Buttons are inventoried, not tapped automatically, to avoid deleting or changing projects.\n\n");
+                write(out, "\nNOTE: static checks are read-only. The optional tap test activates visible controls only after explicit confirmation; this can navigate screens, open pickers, and change app settings. It never selects a file from Android's external picker.\n\n");
                 out.close();
             }
             EditorsHubUiKit.runIo(new Runnable() {
@@ -271,14 +423,17 @@ public final class EditorsHubFeatureAudit {
         if (activity == null || activity.isFinishing()) return;
         View root = activity.getWindow() != null ? activity.getWindow().getDecorView() : null;
         captureViewTree(activity, root, activity.getClass().getName());
+        if (TAP_ACTIVE.get()) enqueueTapTree(activity, root, activity.getClass().getName());
     }
 
     /** Called by feature dialogs after display so their options are included too. */
     public static void captureDialog(Activity activity, Dialog dialog, String label) {
         if (activity == null || dialog == null) return;
+        currentActivity = new WeakReference<Activity>(activity);
         try {
             View root = dialog.getWindow() != null ? dialog.getWindow().getDecorView() : null;
             captureViewTree(activity, root, "dialog: " + label);
+            if (TAP_ACTIVE.get()) enqueueTapTree(activity, root, "dialog: " + label);
         } catch (Throwable t) { append(activity.getApplicationContext(), "[FAIL] dialog inventory: " + describe(t) + "\n"); }
     }
 
@@ -342,9 +497,12 @@ public final class EditorsHubFeatureAudit {
         try {
             new AlertDialog.Builder(activity, android.R.style.Theme_DeviceDefault_Dialog_Alert)
                     .setTitle("Feature self-test report ready")
-                    .setMessage("The app checked its Nova feature classes, bundled catalogs/assets, sharing configuration, and inventoried visible controls.\n\nIt does not tap buttons automatically because that could delete projects, import files, or change your work. Navigate through features to add their controls to the report, then share it.")
+                    .setMessage("The app checked its Nova feature classes, bundled catalogs/assets, sharing configuration, and inventoried visible controls.\n\nTap-test controls will activate visible buttons/options and may navigate screens, open pickers, or change settings. Use an empty project and do not run while valuable work is open.")
                     .setPositiveButton("Share report", new android.content.DialogInterface.OnClickListener() {
                         @Override public void onClick(android.content.DialogInterface dialog, int which) { share(activity); }
+                    })
+                    .setNeutralButton("Tap-test controls", new android.content.DialogInterface.OnClickListener() {
+                        @Override public void onClick(android.content.DialogInterface dialog, int which) { confirmTapTest(activity); }
                     })
                     .setNegativeButton("Later", null)
                     .show();

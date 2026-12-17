@@ -139,8 +139,10 @@ def main() -> None:
         errors.append("EditorsHubFeatureAudit is not invoked from activity lifecycle")
     if "Run feature self-test & share report" not in app_txt:
         errors.append("Nova tools menu missing manual feature audit action")
-    if "performClick(" in audit_txt or "callOnClick(" in audit_txt:
-        errors.append("Feature audit must not synthesize potentially destructive clicks")
+    if "performClick()" not in audit_txt or "confirmTapTest" not in audit_txt or "TAP_QUEUE.size() < 500" not in audit_txt:
+        errors.append("Feature audit is missing the confirmed, bounded visible-control tap test")
+    if "Use an empty project" not in audit_txt:
+        errors.append("Feature tap test must warn users to run only on an empty project")
 
     print(f"browser_catalog: {len(effs)} effects, missing_assets={missing_assets}, missing_thumbs={missing_thumbs}")
     print(f"importer_map: {len(params)} schemas, AE={len(im['aeMatch'])}, NV={len(im['nvPath'])}, bad_refs={bad_refs}")
