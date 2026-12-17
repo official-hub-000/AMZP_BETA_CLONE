@@ -97,7 +97,9 @@ jobs:
           summary = [l for l in txt if len(l) > 6 and l[0:2].isdigit() and l[2] == ':']
           errs = []
           for i, l in enumerate(txt):
-              if any(k in l for k in ('[E]', 'overflowed by', 'relevant error-causing widget', 'Expected:', 'Actual:', 'Failed assertion', 'EXCEPTION CAUGHT')):
+              if 'EXCEPTION CAUGHT' in l:
+                  errs.extend(txt[i:min(len(txt), i + 7)])
+              elif any(k in l for k in ('[E]', 'overflowed by', 'relevant error-causing widget', 'Expected:', 'Actual:', 'Failed assertion', 'The following ')):
                   errs.append(l)
                   if 'relevant error-causing widget' in l and i + 1 < len(txt):
                       errs.append(txt[i + 1].strip())

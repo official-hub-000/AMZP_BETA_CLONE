@@ -607,6 +607,8 @@ class _EditorScreenState extends State<EditorScreen> {
           IconButton(
             key: const Key('editor_play_button'),
             padding: EdgeInsets.zero,
+            visualDensity: VisualDensity.compact,
+            style: IconButton.styleFrom(tapTargetSize: MaterialTapTargetSize.shrinkWrap),
             constraints: const BoxConstraints(minWidth: 38, minHeight: 40),
             icon: store.isPlaying
                 ? const Icon(Icons.pause, color: V151Palette.y1, size: 22)
@@ -629,6 +631,8 @@ class _EditorScreenState extends State<EditorScreen> {
 
   Widget _pbIcon(String svg, IconData fb, VoidCallback? onTap) => IconButton(
         padding: EdgeInsets.zero,
+        visualDensity: VisualDensity.compact,
+        style: IconButton.styleFrom(tapTargetSize: MaterialTapTargetSize.shrinkWrap),
         constraints: const BoxConstraints(minWidth: 34, minHeight: 40),
         icon: V151Icon(svg, size: 17, color: onTap == null ? Colors.white24 : Colors.white, fallback: fb),
         onPressed: onTap,
@@ -636,6 +640,8 @@ class _EditorScreenState extends State<EditorScreen> {
 
   Widget _railBtn(String svg, IconData fb, bool active, VoidCallback onTap) => IconButton(
         padding: EdgeInsets.zero,
+        visualDensity: VisualDensity.compact,
+        style: IconButton.styleFrom(tapTargetSize: MaterialTapTargetSize.shrinkWrap),
         constraints: const BoxConstraints(minWidth: 40, minHeight: 34),
         icon: V151Icon(svg, size: 18, color: active ? V151Palette.y1 : Colors.white70, fallback: fb),
         onPressed: onTap,
