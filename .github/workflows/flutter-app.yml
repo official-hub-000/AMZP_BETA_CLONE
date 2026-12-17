@@ -1,0 +1,146 @@
+name: Build & Verify EditorsHub Flutter App
+
+on:
+  push:
+    branches:
+      - 'arena/**'
+    paths:
+      - 'flutter_app/**'
+      - '.github/workflows/flutter-app.yml'
+  workflow_dispatch:
+    inputs:
+      publish_prerelease:
+        description: 'Publish pre-release APK tag (editorshub-flutter-v151)'
+        type: boolean
+        default: true
+
+permissions:
+  contents: write
+
+concurrency:
+  group: flutter-app-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify-and-build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      FLUTTER_VERSION: '3.38.5'
+      RELEASE_TAG: 'editorshub-flutter-v151'
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+
+      - name: Setup Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Setup Gradle (with Google Maven Central mirror)
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-home-cache-cleanup: true
+
+      - name: Install Maven Central mirror init script
+        run: |
+          mkdir -p "$HOME/.gradle/init.d"
+          cp flutter_app/tool/central_mirror.init.gradle "$HOME/.gradle/init.d/central_mirror.init.gradle"
+
+      - name: Setup Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          channel: stable
+          cache: true
+
+      - name: Bootstrap Android project & flutter pub get
+        working-directory: flutter_app
+        run: |
+          bash bootstrap_android.sh
+          flutter pub get
+
+      - name: Check formatting summary
+        working-directory: flutter_app
+        run: dart format --output=none --summary=only --line-length=100 lib test integration_test
+
+      - name: Flutter analyze
+        working-directory: flutter_app
+        run: flutter analyze --no-fatal-infos
+
+      - name: Flutter unit & widget tests
+        working-directory: flutter_app
+        run: flutter test -r expanded
+
+      - name: Build ARM64 debug APK
+        working-directory: flutter_app
+        run: |
+          flutter build apk --debug --target-platform android-arm64
+          mkdir -p ../dist_flutter
+          cp build/app/outputs/flutter-apk/app-debug.apk ../dist_flutter/EditorsHub_flutter_v151_arm64-debug.apk
+          cd ../dist_flutter
+          sha256sum EditorsHub_flutter_v151_arm64-debug.apk > EditorsHub_flutter_v151_arm64-debug.apk.sha256
+          ls -lh
+          cat EditorsHub_flutter_v151_arm64-debug.apk.sha256
+
+      - name: Upload APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: editorshub-flutter-v151-apk
+          path: dist_flutter/*
+          retention-days: 30
+
+      - name: Enable KVM for Android emulator
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+
+      - name: Run integration smoke test on API 35 emulator
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 35
+          target: google_apis
+          arch: x86_64
+          profile: pixel_6
+          emulator-options: -no-snapshot-save -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
+          disable-animations: true
+          working-directory: flutter_app
+          script: flutter test integration_test/app_smoke_test.dart -r expanded
+
+      - name: Publish separate pre-release (leaving Latest untouched)
+        if: ${{ github.event_name == 'push' || inputs.publish_prerelease }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          NOTES="Standalone Flutter UI preview matching EditorsHub v151 (package \`com.editorshub.editorshub_flutter\`, separate from \`com.alightcreative.motioo\`). Built & verified from commit \`${GITHUB_SHA}\` (analyze, unit/widget/multi-viewport overflow tests, ARM64 debug APK, and API 35 Pixel 6 emulator smoke test).
+
+          **Assets**
+          - \`EditorsHub_flutter_v151_arm64-debug.apk\` (ARM64 debug build)
+          - \`EditorsHub_flutter_v151_arm64-debug.apk.sha256\`
+
+          See \`flutter_app/README.md\` for full feature coverage and honest disclosure of unbundled closed-source/encrypted components (\`libX.so\`, encrypted \`assets/effects/*.xml\` & \`assets/shapes/*.xml\`, video/GIF codecs)."
+
+          if gh release view "$RELEASE_TAG" >/dev/null 2>&1; then
+            gh release upload "$RELEASE_TAG" \
+              dist_flutter/EditorsHub_flutter_v151_arm64-debug.apk \
+              dist_flutter/EditorsHub_flutter_v151_arm64-debug.apk.sha256 \
+              --clobber
+            gh release edit "$RELEASE_TAG" \
+              --target "$GITHUB_SHA" \
+              --prerelease \
+              --latest=false \
+              --title "EditorsHub Flutter v151 (Pre-release)" \
+              --notes "$NOTES"
+          else
+            gh release create "$RELEASE_TAG" \
+              dist_flutter/EditorsHub_flutter_v151_arm64-debug.apk \
+              dist_flutter/EditorsHub_flutter_v151_arm64-debug.apk.sha256 \
+              --target "$GITHUB_SHA" \
+              --prerelease \
+              --latest=false \
+              --title "EditorsHub Flutter v151 (Pre-release)" \
+              --notes "$NOTES"
+          fi

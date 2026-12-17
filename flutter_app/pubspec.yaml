@@ -1,0 +1,76 @@
+name: editorshub_flutter
+description: EditorsHub v151 standalone Flutter UI and interactive local 2D/3D studio.
+publish_to: none
+version: 1.0.0+151
+
+environment:
+  sdk: '>=3.8.0 <4.0.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+  cupertino_icons: ^1.0.8
+  flutter_svg: ^2.0.17
+  shared_preferences: ^2.5.3
+  video_player: ^2.9.5
+  xml: ^6.6.1
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  integration_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/branding/intro_dark.mp4
+    - assets/branding/editorshub_intro_poster.png
+    - assets/branding/add_layer_button.webp
+    - assets/branding/logo_gradient.webp
+    - assets/branding/ic_launcher.webp
+    - assets/data/amzp_fx_catalog.json
+    - assets/icons/
+    - assets/thumbs/fx/
+  fonts:
+    - family: Roboto
+      fonts:
+        - asset: assets/fonts/roboto_regular.ttf
+          weight: 400
+        - asset: assets/fonts/roboto_medium.ttf
+          weight: 500
+        - asset: assets/fonts/roboto_bold.ttf
+          weight: 700
+    - family: RobotoNumbers
+      fonts:
+        - asset: assets/fonts/roboto_medium_numbers.ttf
+          weight: 500
+    - family: SpaceGrotesk
+      fonts:
+        - asset: assets/fonts/spacegrotesk_regular.ttf
+          weight: 400
+        - asset: assets/fonts/spacegrotesk_medium.ttf
+          weight: 500
+        - asset: assets/fonts/spacegrotesk_semibold.ttf
+          weight: 600
+        - asset: assets/fonts/spacegrotesk_bold.ttf
+          weight: 700
+    - family: Hind
+      fonts:
+        - asset: assets/fonts/hind_regular.ttf
+          weight: 400
+        - asset: assets/fonts/hind_medium.ttf
+          weight: 500
+        - asset: assets/fonts/hind_semibold.ttf
+          weight: 600
+        - asset: assets/fonts/hind_bold.ttf
+          weight: 700
+    - family: SerifPro
+      fonts:
+        - asset: assets/fonts/serifpro_regular.ttf
+          weight: 400
+        - asset: assets/fonts/serifpro_semibold.ttf
+          weight: 600
+        - asset: assets/fonts/serifpro_bold.ttf
+          weight: 700

@@ -1,0 +1,41 @@
+// Official Google-hosted Maven Central mirror first, keeping normal fallbacks.
+def routeCentral = { repositories ->
+    repositories.all { repository ->
+        if (repository instanceof org.gradle.api.artifacts.repositories.MavenArtifactRepository &&
+            ['repo.maven.apache.org', 'repo1.maven.org'].contains(repository.url.host)) {
+            repository.setUrl('https://maven-central.storage-download.googleapis.com/maven2')
+        }
+    }
+}
+gradle.beforeSettings { settings ->
+    routeCentral(settings.pluginManagement.repositories)
+    routeCentral(settings.dependencyResolutionManagement.repositories)
+    settings.pluginManagement.repositories.maven {
+        name = 'CentralMirror'
+        url = uri('https://maven-central.storage-download.googleapis.com/maven2')
+    }
+    settings.pluginManagement.repositories.gradlePluginPortal()
+    settings.dependencyResolutionManagement.repositories.maven {
+        name = 'CentralMirror'
+        url = uri('https://maven-central.storage-download.googleapis.com/maven2')
+    }
+}
+gradle.beforeProject { project ->
+    routeCentral(project.repositories)
+    routeCentral(project.buildscript.repositories)
+    project.buildscript.repositories.maven {
+        name = 'CentralMirror'
+        url = uri('https://maven-central.storage-download.googleapis.com/maven2')
+    }
+}
+gradle.settingsEvaluated { settings ->
+    if (settings.dependencyResolutionManagement.repositoriesMode.get() ==
+        org.gradle.api.initialization.resolve.RepositoriesMode.PREFER_PROJECT) {
+        gradle.beforeProject { project ->
+            project.repositories.maven {
+                name = 'CentralMirror'
+                url = uri('https://maven-central.storage-download.googleapis.com/maven2')
+            }
+        }
+    }
+}
