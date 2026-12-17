@@ -1,0 +1,1 @@
+package com.alightcreative.app.motion.scene; import java.util.List; public final class KeyableFloat implements Keyable<Float> { public KeyableFloat(boolean k, List<Keyframe<Float>> kf, List<Object> a) {} public boolean getKeyed(){return false;} public List<Keyframe<Float>> getKeyframes(){return null;} }

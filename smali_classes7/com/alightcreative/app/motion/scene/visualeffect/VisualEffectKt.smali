@@ -2428,7 +2428,7 @@
 .end method
 
 .method private static final initVisualEffects$lambda$37(Landroid/content/Context;Ljava/lang/String;LVbv/c;Landroid/content/Context;)Lkotlin/Unit;
-    .locals 3
+    .locals 4
 
     sget-object p3, Lcom/alightcreative/app/motion/scene/visualeffect/VisualEffectKt;->visualEffectsInitState:Ljava/util/concurrent/atomic/AtomicBoolean;
 
@@ -2472,6 +2472,9 @@
     :catch_pre
     :pre_after
     invoke-static {p0}, Lkotlin/jvm/internal/Intrinsics;->checkNotNull(Ljava/lang/Object;)V
+
+    # Keep the caller-supplied IAP/parser context for bundled effects.
+    move-object v3, p2
 
     invoke-static {p0, p1, p2}, Lcom/alightcreative/app/motion/scene/visualeffect/VisualEffectKt;->loadVisualEffects(Landroid/content/Context;Ljava/lang/String;LVbv/c;)Ljava/util/List;
 
@@ -2518,6 +2521,11 @@
 
     :catch_gm
     :gm_after
+    # v179: populate the same registry used by native categories/search before releasing readers.
+    sget-object p2, Lcom/alightcreative/app/motion/scene/visualeffect/VisualEffectKt;->loadedVisualEffects:Ljava/util/Map;
+
+    invoke-static {p0, p2, v3}, Lcom/nextmotion/EditorsHubNativeCatalog;->install(Landroid/content/Context;Ljava/util/Map;LVbv/c;)V
+
     sget-object p2, Lcom/alightcreative/app/motion/scene/visualeffect/VisualEffectKt;->visualEffectsLoaded:Ljava/util/concurrent/CountDownLatch;
 
     invoke-virtual {p2}, Ljava/util/concurrent/CountDownLatch;->countDown()V
@@ -7177,6 +7185,13 @@
     move-result-object p0
 
     :gmcond
+    if-nez p0, :eh_nova_done
+
+    invoke-static {v1}, Lcom/nextmotion/EditorsHubNovaEffects;->resolve(Ljava/lang/String;)Lcom/alightcreative/app/motion/scene/visualeffect/VisualEffect;
+
+    move-result-object p0
+
+    :eh_nova_done
     return-object p0
 .end method
 

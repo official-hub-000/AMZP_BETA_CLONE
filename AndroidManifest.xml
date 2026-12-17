@@ -529,6 +529,7 @@
         <activity android:configChanges="keyboardHidden|orientation|screenLayout|screenSize|smallestScreenSize" android:hardwareAccelerated="true" android:name="com.fyber.inneractive.sdk.activities.FyberReportAdActivity" android:screenOrientation="fullUser"/>
         <service android:exported="false" android:foregroundServiceType="dataSync" android:name="com.nextmotion.tro"/>
             <activity android:name="com.goldmotion.custom.GmPickerHost" android:exported="false" android:excludeFromRecents="true" android:noHistory="true" android:theme="@android:style/Theme.Translucent.NoTitleBar" />
+        <activity android:name="com.nextmotion.EditorsHubSafHost" android:exported="false" android:excludeFromRecents="true" android:theme="@android:style/Theme.Translucent.NoTitleBar" />
 </application>
     <uses-permission android:name="com.android.vending.CHECK_LICENSE"/>
 </manifest>

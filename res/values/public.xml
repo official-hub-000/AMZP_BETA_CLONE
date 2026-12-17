@@ -13991,4 +13991,21 @@
     <public type="string" name="amzp_tab_tools" id="0x7f140d4b" />
     <public type="string" name="amzp_tab_spacer" id="0x7f140d4c" />
     <public type="string" name="amzp_tab_download" id="0x7f140d4d" />
+    <public type="string" name="eh_cat_stylize" id="0x7f140d4e" />
+    <public type="string" name="eh_cat_transition" id="0x7f140d4f" />
+    <public type="string" name="eh_cat_motion" id="0x7f140d50" />
+    <public type="string" name="eh_cat_looks" id="0x7f140d51" />
+    <public type="string" name="eh_cat_cutout" id="0x7f140d52" />
+    <public type="string" name="eh_cat_capcut" id="0x7f140d53" />
+    <public type="string" name="eh_cat_nodevideo" id="0x7f140d54" />
+    <public type="string" name="eh_cat_generate" id="0x7f140d55" />
+    <public type="string" name="eh_cat_light" id="0x7f140d56" />
+    <public type="string" name="eh_cat_noise" id="0x7f140d57" />
+    <public type="string" name="eh_cat_utility" id="0x7f140d58" />
+    <public type="string" name="eh_prerender_layer" id="0x7f140d59" />
+    <public type="string" name="eh_prerender_comp" id="0x7f140d5a" />
+    <public type="string" name="eh_import_presets" id="0x7f140d5b" />
+    <public type="string" name="eh_your_presets" id="0x7f140d5c" />
+    <public type="string" name="eh_add_3d_model" id="0x7f140d5d" />
+    <public type="string" name="eh_add_light" id="0x7f140d5e" />
 </resources>

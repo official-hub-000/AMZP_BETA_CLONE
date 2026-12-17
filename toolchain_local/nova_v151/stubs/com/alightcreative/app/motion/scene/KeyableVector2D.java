@@ -1,0 +1,1 @@
+package com.alightcreative.app.motion.scene; import java.util.List; public final class KeyableVector2D implements Keyable<Vector2D> { public KeyableVector2D(boolean k, List<Keyframe<Vector2D>> kf, List<Object> a) {} public boolean getKeyed(){return false;} public List<Keyframe<Vector2D>> getKeyframes(){return null;} }

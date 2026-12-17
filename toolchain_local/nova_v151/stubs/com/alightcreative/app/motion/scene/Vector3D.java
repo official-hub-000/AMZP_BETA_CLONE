@@ -1,0 +1,1 @@
+package com.alightcreative.app.motion.scene; import kotlin.jvm.internal.DefaultConstructorMarker; public final class Vector3D { public Vector3D(float x, float y, float z) {} public Vector3D(float x, float y, float z, int m, DefaultConstructorMarker d) {} public float getX() { return 0; } public float getY() { return 0; } public float getZ() { return 0; } }

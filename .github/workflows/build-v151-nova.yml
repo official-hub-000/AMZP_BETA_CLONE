@@ -1,0 +1,89 @@
+name: Build & Release EditorsHub v151-nova
+
+on:
+  push:
+    branches:
+      - arena/8e9961dd-amzp-beta-clone
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-apk:
+    runs-on: ubuntu-latest
+    env:
+      LC_ALL: C.UTF-8
+      LANG: C.UTF-8
+      VERSION_TAG: v151-nova
+      RELEASE_TAG: editorshub-v151-nova-features
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: Set up Python & JDK tools
+        run: |
+          python3 --version
+          pip install --quiet jdk4py==25.0.5.1
+
+      - name: Run static repository & catalog validation
+        run: python3 toolchain_local/nova_v151/validate_repo.py
+
+      - name: Compile Java features to smali
+        run: bash toolchain_local/nova_v151/build_nova_smali.sh
+
+      - name: Run JVM unit tests (incl. real org.json)
+        run: |
+          mkdir -p build_out/nova_tests
+          curl -fsSL "https://repo1.maven.org/maven2/org/json/json/20240303/json-20240303.jar" -o build_out/nova_tests/json.jar
+          ANDROID_JAR="$(ls -1 /usr/local/lib/android/sdk/platforms/android-*/android.jar | sort -V | tail -n 1)"
+          javac -source 8 -target 8 -Xlint:-options -encoding UTF-8 -cp "build_out/nova_tests/json.jar:build_out/nova_compile/classes:build_out/nova_compile/stubs:$ANDROID_JAR" \
+            -d build_out/nova_tests toolchain_local/nova_v151/tests/EditorsHubUnitTests.java
+          java -cp "build_out/nova_tests/json.jar:build_out/nova_compile/classes:build_out/nova_compile/stubs:build_out/nova_tests:$ANDROID_JAR" \
+            com.nextmotion.EditorsHubUnitTests assets/editorshub_native/importer_map.json
+
+      - name: Build, align, and sign APK (v151-nova)
+        run: |
+          mkdir -p deliverables
+          sh toolchain_local/build_signed.sh "${VERSION_TAG}"
+
+      - name: Probe & verify final signed APK
+        run: |
+          APK="deliverables/AMZP_3dlabs_${VERSION_TAG}.apk"
+          python3 toolchain_local/probe_release.py "$APK" "${VERSION_TAG}"
+          JAVA_HOME=$(python3 -c "import jdk4py;print(jdk4py.JAVA_HOME)")
+          "$JAVA_HOME/bin/java" -jar toolchain_local/apksigner.jar verify --print-certs "$APK" | tee "deliverables/AMZP_3dlabs_${VERSION_TAG}.verify.txt"
+          python3 - <<'PY'
+          import zipfile, json
+          apk = "deliverables/AMZP_3dlabs_v151-nova.apk"
+          with zipfile.ZipFile(apk) as z:
+              names = set(z.namelist())
+              assert "assets/editorshub_native/browser_catalog.json" in names
+              assert "assets/editorshub_native/importer_map.json" in names
+              assert "assets/editorshub_native/model3d_ctrl.xml" in names
+              assert "assets/editorshub_native/light_ctrl.xml" in names
+              nova_xmls = [n for n in names if n.startswith("assets/editorshub_nova/") and n.endswith(".xml")]
+              assert len(nova_xmls) == 2171, f"Expected 2171 nova XMLs, got {len(nova_xmls)}"
+              bc = json.loads(z.read("assets/editorshub_native/browser_catalog.json"))
+              print(f"VERIFIED APK: {len(nova_xmls)} Nova XMLs, {len(bc['effects'])} catalog entries, {len(names)} total ZIP entries")
+          PY
+          sha256sum "$APK" > "deliverables/AMZP_3dlabs_${VERSION_TAG}.sha256"
+          cat "deliverables/AMZP_3dlabs_${VERSION_TAG}.sha256"
+          ls -lh "$APK"
+
+      - name: Publish GitHub Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          APK="deliverables/AMZP_3dlabs_${VERSION_TAG}.apk"
+          SHA_FILE="deliverables/AMZP_3dlabs_${VERSION_TAG}.sha256"
+          if gh release view "${RELEASE_TAG}" >/dev/null 2>&1; then
+            gh release upload "${RELEASE_TAG}" "$APK" "$SHA_FILE" --clobber
+          else
+            gh release create "${RELEASE_TAG}" "$APK" "$SHA_FILE" \
+              --target "${{ github.sha }}" \
+              --title "EditorsHub 10.0.1.1-v151-nova (Nova Editor Features)" \
+              --notes "Built from v151 (3c71e225f) preserving all v151 UI, 2x4 AMZP Tools, 230 FX, 3D Labs, and signing certificate, adding Nova Editor features: Pre-render & Pre-render the composition, Nova Effects Browser (2,401 effects + favorites/search/collections/categories), multi-format Preset Importer (.ffx/.aep/.json/.xml/.nv/.nova/.zip) + Your presets, and Add -> Element 3D model (.obj/.glb/.gltf + primitives) & Light (Point/Directional/Spot)."
+          fi

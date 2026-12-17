@@ -163,6 +163,8 @@
 
     invoke-virtual {p0, v0}, Landroid/app/Application;->registerActivityLifecycleCallbacks(Landroid/app/Application$ActivityLifecycleCallbacks;)V
 
+    invoke-static {p0}, Lcom/nextmotion/EditorsHubNovaApp;->install(Landroid/app/Application;)V
+
     # LabsTabBar DISABLED: using native LABS tab as Tools tab instead of pill overlay.
     # PosLock disabled: its enforce()/pinWalk() loop was hiding AmzpToolsPage
     # content (setVisibility INVISIBLE + setAlpha 0 on views), causing black screen.

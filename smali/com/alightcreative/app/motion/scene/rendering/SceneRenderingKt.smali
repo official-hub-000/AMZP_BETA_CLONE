@@ -521,6 +521,8 @@
 
     move/from16 v2, p2
 
+    invoke-static {v0, v2}, Lcom/nextmotion/EditorsHub3dRenderer;->beginScene(Lcom/alightcreative/app/motion/scene/Scene;I)V
+
     sget v3, Lcom/alightcreative/app/motion/scene/rendering/SceneRenderingKt;->renderDepth:I
 
     move-object/from16 v13, p0
