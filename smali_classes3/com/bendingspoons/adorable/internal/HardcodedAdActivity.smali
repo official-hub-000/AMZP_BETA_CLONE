@@ -505,6 +505,11 @@
     .locals 12
 
     invoke-super {p0, p1}, Landroidx/fragment/app/MY;->onCreate(Landroid/os/Bundle;)V
+    # [AMZP v48] hardcoded ad: close immediately
+    invoke-virtual {p0}, Landroid/app/Activity;->finish()V
+
+    return-void
+
 
     sget-object p1, Lcom/bendingspoons/adorable/internal/HardcodedAdActivity$xfY;->ojl:Lcom/bendingspoons/adorable/internal/HardcodedAdActivity$xfY$xfY;
 

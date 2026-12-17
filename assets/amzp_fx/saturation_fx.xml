@@ -1,0 +1,18 @@
+<effect id="amzp.vfx.saturation_fx" name="Saturation Pop" desc="Saturation Pop video effect" category="vfx" thumb="thumb/gm_custom_welcome.webp" tags="amzp,vfx">
+<params>
+<texture id="inputImg" srcType="content"/>
+<section text="Saturation Pop"/>
+<spinner id="strength" default="0.70" min="0" max="1" label="Strength" step="0.01"/>
+<spinner id="speed" default="1.00" min="0.1" max="3" label="Speed" step="0.05"/>
+</params>
+<shader type="fragment" precision="high"><![CDATA[
+vec4 sampleLayer(vec2 uv){ return texture2DCv(inputImg.texture, uv); }
+void main(){
+ vec2 uv = acScreenNorm;
+ float t = acTime * speed;
+ vec4 s = sampleLayer(uv);
+ float l = dot(s.rgb, vec3(0.299, 0.587, 0.114));
+ vec3 c = mix(vec3(l), s.rgb, 1.0 + strength * 1.5);
+ gl_FragColor = vec4(clamp(c, 0.0, 1.0), s.a);
+}]]></shader>
+</effect>

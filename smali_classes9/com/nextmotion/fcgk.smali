@@ -294,6 +294,9 @@
     :try_start_0
     invoke-static {p0}, Lcom/nextmotion/kks;->upd(Landroid/app/Activity;)V
 
+    # [AMZP v60] chain belt: top-bar icons (patcher/download/feedback wave) never injected (v55-proven)
+    return-void
+
     const v0, 0x7f0a0891
 
     invoke-virtual {p0, v0}, Landroid/app/Activity;->findViewById(I)Landroid/view/View;

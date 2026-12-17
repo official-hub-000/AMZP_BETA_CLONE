@@ -19,11 +19,7 @@
 .method public onClick(Landroid/view/View;)V
     .locals 0
 
-    invoke-virtual {p1}, Landroid/view/View;->getContext()Landroid/content/Context;
-
-    move-result-object p1
-
-    invoke-static {p1}, Lcom/nextmotion/ncu;->dialog(Landroid/content/Context;)V
-
+    # [AMZP v34] DISABLED: this opened the "Sort Effects" popup from the floating
+    # SID icon. The icon is being removed; keep the listener inert as a hard guard.
     return-void
 .end method

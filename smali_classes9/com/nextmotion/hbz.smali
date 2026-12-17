@@ -8253,6 +8253,79 @@
 
     iput v3, v1, Landroid/view/WindowManager$LayoutParams;->y:I
 
+    # [AMZP v13] pin the floating tools button to the LEFT edge: x = 16dp
+    move-object/from16 v7, p0
+
+    invoke-virtual {v7}, Landroid/app/Activity;->getResources()Landroid/content/res/Resources;
+
+    move-result-object v7
+
+    invoke-virtual {v7}, Landroid/content/res/Resources;->getDisplayMetrics()Landroid/util/DisplayMetrics;
+
+    move-result-object v7
+
+    iget v8, v7, Landroid/util/DisplayMetrics;->density:F
+
+    const/high16 v9, 0x41800000    # 16.0f
+
+    mul-float/2addr v8, v9
+
+    float-to-int v8, v8
+
+    iput v8, v1, Landroid/view/WindowManager$LayoutParams;->x:I
+
+    # [AMZP v15] y: bottom edge of the bubble on the bottom tab strip (beside home tabs)
+    iget v9, v7, Landroid/util/DisplayMetrics;->heightPixels:I
+
+    move-object/from16 v8, p0
+
+    const v10, 0x7f0a0831
+
+    invoke-virtual {v8, v10}, Landroid/app/Activity;->findViewById(I)Landroid/view/View;
+
+    move-result-object v8
+
+    if-eqz v8, :amzp_yf15
+
+    invoke-virtual {v8}, Landroid/view/View;->getHeight()I
+
+    move-result v10
+
+    if-lez v10, :amzp_yf15
+
+    const/4 v7, 0x2
+
+    new-array v7, v7, [I
+
+    invoke-virtual {v8, v7}, Landroid/view/View;->getLocationOnScreen([I)V
+
+    const/4 v8, 0x1
+
+    aget v8, v7, v8
+
+    add-int/2addr v10, v8
+
+    sub-int v9, v9, v10
+
+    goto :amzp_yd15
+
+    :amzp_yf15
+    iget v7, v7, Landroid/util/DisplayMetrics;->density:F
+
+    const/high16 v10, 0x41c00000    # 24.0f
+
+    mul-float/2addr v10, v7
+
+    float-to-int v9, v10
+
+    :amzp_yd15
+    iput v9, v1, Landroid/view/WindowManager$LayoutParams;->y:I
+
+
+    # [AMZP v13] swap the SID icon for the tools icon (re-asserted on every show)
+    invoke-static {v0}, Lcom/amzp/tools/ToolsFab;->dress(Landroid/view/Window;)V
+
+
     new-array v3, v6, [Ljava/lang/Object;
 
     aput-object v1, v3, v4

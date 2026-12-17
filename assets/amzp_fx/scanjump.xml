@@ -1,0 +1,18 @@
+<effect id="amzp.vfx.scanjump" name="Scan Jump" desc="Scan Jump video effect" category="vfx" thumb="thumb/gm_custom_welcome.webp" tags="amzp,vfx">
+<params>
+<texture id="inputImg" srcType="content"/>
+<section text="Scan Jump"/>
+<spinner id="strength" default="0.70" min="0" max="1" label="Strength" step="0.01"/>
+<spinner id="speed" default="1.00" min="0.1" max="3" label="Speed" step="0.05"/>
+</params>
+<shader type="fragment" precision="high"><![CDATA[
+vec4 sampleLayer(vec2 uv){ return texture2DCv(inputImg.texture, uv); }
+void main(){
+ vec2 uv = acScreenNorm;
+ float t = acTime * speed;
+ vec2 uv2 = uv;
+ float j = floor(t * 11.0);
+ uv2.y = fract(uv.y + step(0.82, fract(sin(j * 91.7) * 43758.5453)) * 0.12 * strength);
+ gl_FragColor = sampleLayer(uv2);
+}]]></shader>
+</effect>

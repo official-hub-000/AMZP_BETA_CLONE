@@ -1,3 +1,8 @@
 build/
 deliverables/
 toolchain_local/ref_classes7.dex
+build_out/
+.local/
+.venv/
+*.apk
+build_v*

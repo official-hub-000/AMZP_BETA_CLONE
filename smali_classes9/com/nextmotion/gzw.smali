@@ -1805,6 +1805,9 @@
 .method public static install(Landroid/app/Activity;)V
     .locals 7
 
+    # [AMZP v60] chain belt: download-arrow icon never injected
+    return-void
+
     const v0, 0x7f0a0891
 
     :try_start_0
