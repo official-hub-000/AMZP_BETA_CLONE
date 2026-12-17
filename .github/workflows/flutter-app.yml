@@ -149,6 +149,7 @@ jobs:
           sudo udevadm trigger --name-match=kvm
 
       - name: Run integration smoke test on API 35 emulator
+        id: itest
         uses: reactivecircus/android-emulator-runner@v2
         with:
           api-level: 35
@@ -160,13 +161,25 @@ jobs:
           working-directory: flutter_app
           script: |
             set +e
-            flutter test integration_test/app_smoke_test.dart -r compact > /tmp/itest.log 2>&1
+            adb devices > /tmp/itest.log 2>&1
+            flutter test integration_test/app_smoke_test.dart -d emulator-5554 -r expanded >> /tmp/itest.log 2>&1
             rc=$?
             cat /tmp/itest.log
-            if [ $rc -ne 0 ]; then
-              python3 -c "txt=open('/tmp/itest.log',errors='replace').read().splitlines(); out='\n'.join(txt[-70:])[:3800]; print('::error title=integration-test::'+out.replace('%','%25').replace('\r','').replace('\n','%0A'))"
-            fi
             exit $rc
+
+      - name: Report integration test failure details
+        if: failure() && steps.itest.outcome == 'failure'
+        run: |
+          python3 - <<'PY'
+          import os
+          p = '/tmp/itest.log'
+          if not os.path.exists(p):
+              print('::error title=integration-test::/tmp/itest.log missing (emulator failed before script)')
+          else:
+              txt = open(p, errors='replace').read().splitlines()
+              out = '\n'.join(txt[-80:])[:3800]
+              print('::error title=integration-test::' + out.replace('%', '%25').replace('\r', '').replace('\n', '%0A'))
+          PY
 
       - name: Publish separate pre-release (leaving Latest untouched)
         if: ${{ github.event_name == 'push' || inputs.publish_prerelease }}

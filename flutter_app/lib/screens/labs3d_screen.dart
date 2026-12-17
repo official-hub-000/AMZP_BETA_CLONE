@@ -138,6 +138,8 @@ class _Labs3DScreenState extends State<Labs3DScreen> {
               child: Row(
                 children: [
                   IconButton(
+                    key: const Key('labs3d_back_button'),
+                    tooltip: MaterialLocalizations.of(context).backButtonTooltip,
                     icon: const V151Icon('ac_ic_back', size: 18, color: Colors.white, fallback: Icons.arrow_back),
                     onPressed: () {
                       store.labsStop();
