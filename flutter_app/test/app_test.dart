@@ -271,7 +271,6 @@ void main() {
           final errors = <FlutterErrorDetails>[];
           final prevOnError = FlutterError.onError;
           FlutterError.onError = errors.add;
-          addTearDown(() => FlutterError.onError = prevOnError);
 
           final store = (await tester.runAsync(() => _createStore(settings: settings)))!;
           _setViewport(tester, sz);
@@ -280,22 +279,22 @@ void main() {
             tester.platformDispatcher.clearTextScaleFactorTestValue();
           });
           try {
-          await tester.pumpWidget(
-            EditorsHubApp(store: store, showIntro: false, enableIntroVideo: false),
-          );
-          await tester.pumpAndSettle();
+            await tester.pumpWidget(
+              EditorsHubApp(store: store, showIntro: false, enableIntroVideo: false),
+            );
+            await tester.pumpAndSettle();
 
-          // Open first project in editor
-          final titleFinder = find.text(store.projects.first.title).first;
-          await tester.ensureVisible(titleFinder);
-          await tester.tap(titleFinder);
-          await tester.pumpAndSettle();
-
-          expect(errors, isEmpty, reason: errors.map((e) => e.exceptionAsString()).join('\n'));
+            // Open first project in editor
+            final titleFinder = find.text(store.projects.first.title).first;
+            await tester.ensureVisible(titleFinder);
+            await tester.tap(titleFinder);
+            await tester.pumpAndSettle();
           } finally {
             await tester.pumpWidget(const SizedBox.shrink());
             store.dispose();
+            FlutterError.onError = prevOnError;
           }
+          expect(errors, isEmpty, reason: errors.map((e) => e.exceptionAsString()).join('\n'));
         });
       }
     }

@@ -129,17 +129,21 @@ class _HomeShellState extends State<HomeShell> {
                           ),
                           Expanded(
                             child: Center(
-                              child: _tab == 0
-                                  ? EhWordmark(color: p.shellText, fontSize: 18)
-                                  : Text(
-                                      _headerTitle(),
-                                      style: TextStyle(
-                                        color: p.shellText,
-                                        fontFamily: 'SpaceGrotesk',
-                                        fontWeight: FontWeight.w700,
-                                        fontSize: 18,
+                              child: FittedBox(
+                                fit: BoxFit.scaleDown,
+                                child: _tab == 0
+                                    ? EhWordmark(color: p.shellText, fontSize: 18)
+                                    : Text(
+                                        _headerTitle(),
+                                        maxLines: 1,
+                                        style: TextStyle(
+                                          color: p.shellText,
+                                          fontFamily: 'SpaceGrotesk',
+                                          fontWeight: FontWeight.w700,
+                                          fontSize: 18,
+                                        ),
                                       ),
-                                    ),
+                              ),
                             ),
                           ),
                           IconButton(

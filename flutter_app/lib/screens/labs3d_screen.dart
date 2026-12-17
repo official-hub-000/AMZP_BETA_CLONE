@@ -249,16 +249,28 @@ class _Labs3DScreenState extends State<Labs3DScreen> {
                   children: [
                     Row(
                       children: [
-                        _tabBtn('Transform', 0),
-                        _tabBtn('Material', 1),
-                        _tabBtn('Presets', 2),
-                        const Spacer(),
+                        Expanded(
+                          child: SingleChildScrollView(
+                            scrollDirection: Axis.horizontal,
+                            child: Row(
+                              children: [
+                                _tabBtn('Transform', 0),
+                                _tabBtn('Material', 1),
+                                _tabBtn('Presets', 2),
+                              ],
+                            ),
+                          ),
+                        ),
                         if (sel != null) ...[
                           IconButton(
+                            padding: EdgeInsets.zero,
+                            constraints: const BoxConstraints(minWidth: 36, minHeight: 36),
                             icon: const Icon(Icons.copy, color: Colors.white70, size: 17),
                             onPressed: store.labsDuplicateSelected,
                           ),
                           IconButton(
+                            padding: EdgeInsets.zero,
+                            constraints: const BoxConstraints(minWidth: 36, minHeight: 36),
                             icon: const Icon(Icons.delete_outline, color: Color(0xFFF16586), size: 18),
                             onPressed: store.labsDeleteSelected,
                           ),
@@ -381,15 +393,16 @@ class _Labs3DScreenState extends State<Labs3DScreen> {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           if (n.type == Primitive3D.text3d) ...[
-            TextField(
-              controller: TextEditingController(text: n.text),
+            TextFormField(
+              key: ValueKey('text3d_${n.id}'),
+              initialValue: n.text,
               style: const TextStyle(color: Colors.white, fontSize: 13),
               decoration: const InputDecoration(
                 labelText: '3D Text',
                 labelStyle: TextStyle(color: Colors.white54),
                 isDense: true,
               ),
-              onSubmitted: (v) => store.labsUpdateNode(n.id, (x) => x.copyWith(text: v.isEmpty ? 'EDITORS' : v)),
+              onFieldSubmitted: (v) => store.labsUpdateNode(n.id, (x) => x.copyWith(text: v.isEmpty ? 'EDITORS' : v)),
             ),
             const SizedBox(height: 10),
           ],

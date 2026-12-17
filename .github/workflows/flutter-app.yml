@@ -99,6 +99,8 @@ jobs:
           for i, l in enumerate(txt):
               if any(k in l for k in ('[E]', 'overflowed by', 'relevant error-causing widget', 'Expected:', 'Actual:', 'Failed assertion', 'EXCEPTION CAUGHT')):
                   errs.append(l)
+                  if 'relevant error-causing widget' in l and i + 1 < len(txt):
+                      errs.append(txt[i + 1].strip())
           out = (f'rc={os.environ.get("RC")}\n'
                  + '=== TESTS ===\n' + '\n'.join(summary[-25:])
                  + '\n=== ERRORS ===\n' + '\n'.join(errs[:35])
