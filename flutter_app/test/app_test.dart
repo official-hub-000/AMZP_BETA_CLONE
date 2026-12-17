@@ -20,6 +20,12 @@ Future<AppStore> _createStore({AppSettings? settings, bool resetCatalog = false}
   return store;
 }
 
+void _setViewport(WidgetTester tester, Size size) {
+  tester.view.devicePixelRatio = 1.0;
+  tester.view.physicalSize = size;
+  addTearDown(tester.view.reset);
+}
+
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
@@ -97,7 +103,7 @@ void main() {
       expect(store.canUndo, isTrue);
 
       store.setPlayhead(1000);
-      store.splitLayer('l_test');
+      store.splitLayer(added!.id);
       expect(store.activeProject!.layers.length, 2);
 
       store.undo();
@@ -130,9 +136,8 @@ void main() {
   group('Widget flows & navigation', () {
     testWidgets('Intro -> skip -> Home tabs -> Create Project -> Editor -> Add Shape -> Export', (tester) async {
       final store = (await tester.runAsync(_createStore))!;
-      addTearDown(store.dispose);
-      addTearDown(() => tester.binding.setSurfaceSize(null));
-      await tester.binding.setSurfaceSize(const Size(390, 844));
+      _setViewport(tester, const Size(390, 844));
+      try {
       await tester.pumpWidget(EditorsHubApp(store: store, showIntro: true, enableIntroVideo: false));
       await tester.pump(const Duration(milliseconds: 200));
 
@@ -200,7 +205,7 @@ void main() {
       await tester.tap(find.byKey(const Key('add_effect_button')));
       await tester.pumpAndSettle();
       expect(find.byKey(const Key('effect_browser_search_toggle')), findsOneWidget);
-      await tester.pageBack();
+      await tester.tap(find.byKey(const Key('effect_browser_back')));
       await tester.pumpAndSettle();
 
       // Back out of selection -> open Export sheet
@@ -217,13 +222,16 @@ void main() {
       await tester.tap(find.byKey(const Key('export_confirm_button')));
       await tester.pumpAndSettle();
       expect(find.text('CI Demo.xml'), findsOneWidget);
+      } finally {
+        await tester.pumpWidget(const SizedBox.shrink());
+        store.dispose();
+      }
     });
 
     testWidgets('3D Labs opens and adds primitive without error', (tester) async {
       final store = (await tester.runAsync(_createStore))!;
-      addTearDown(store.dispose);
-      addTearDown(() => tester.binding.setSurfaceSize(null));
-      await tester.binding.setSurfaceSize(const Size(390, 844));
+      _setViewport(tester, const Size(390, 844));
+      try {
       await tester.pumpWidget(EditorsHubApp(store: store, showIntro: false, enableIntroVideo: false));
       await tester.pumpAndSettle();
 
@@ -237,6 +245,10 @@ void main() {
       await tester.tap(find.text('Torus'));
       await tester.pumpAndSettle();
       expect(store.scene3d.nodes.length, before + 1);
+      } finally {
+        await tester.pumpWidget(const SizedBox.shrink());
+        store.dispose();
+      }
     });
   });
 
@@ -262,14 +274,12 @@ void main() {
           addTearDown(() => FlutterError.onError = prevOnError);
 
           final store = (await tester.runAsync(() => _createStore(settings: settings)))!;
-          addTearDown(store.dispose);
-          addTearDown(() => tester.binding.setSurfaceSize(null));
-
-          await tester.binding.setSurfaceSize(sz);
+          _setViewport(tester, sz);
           tester.platformDispatcher.textScaleFactorTestValue = 1.3;
           addTearDown(() {
             tester.platformDispatcher.clearTextScaleFactorTestValue();
           });
+          try {
           await tester.pumpWidget(
             EditorsHubApp(store: store, showIntro: false, enableIntroVideo: false),
           );
@@ -282,6 +292,10 @@ void main() {
           await tester.pumpAndSettle();
 
           expect(errors, isEmpty, reason: errors.map((e) => e.exceptionAsString()).join('\n'));
+          } finally {
+            await tester.pumpWidget(const SizedBox.shrink());
+            store.dispose();
+          }
         });
       }
     }

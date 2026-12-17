@@ -152,18 +152,19 @@ class _CreateProjectSheetState extends State<CreateProjectSheet> {
                         const SizedBox(height: 16),
                         // 6 Aspect ratios row
                         SizedBox(
-                          height: 58,
+                          height: 62,
                           child: Row(
-                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
                             children: [
                               for (final preset in AspectPreset.all)
-                                AspectRatioButton(
-                                  preset: preset,
-                                  selected: _aspect.id == preset.id,
-                                  onTap: () => _selectAspect(preset),
-                                  fgColor: fg,
-                                  activeColor: p.shellIsDark ? V151Palette.y1 : const Color(0xFF1E2239),
-                                  activeTextColor: p.shellIsDark ? const Color(0xFF101010) : V151Palette.y1,
+                                Expanded(
+                                  child: AspectRatioButton(
+                                    preset: preset,
+                                    selected: _aspect.id == preset.id,
+                                    onTap: () => _selectAspect(preset),
+                                    fgColor: fg,
+                                    activeColor: p.shellIsDark ? V151Palette.y1 : const Color(0xFF1E2239),
+                                    activeTextColor: p.shellIsDark ? const Color(0xFF101010) : V151Palette.y1,
+                                  ),
                                 ),
                             ],
                           ),

@@ -335,13 +335,17 @@ class AspectRatioButton extends StatelessWidget {
                   : null,
             ),
             const SizedBox(height: 5),
-            Text(
-              preset.label,
-              style: TextStyle(
-                fontFamily: 'Roboto',
-                fontSize: 9.5,
-                fontWeight: selected ? FontWeight.w700 : FontWeight.w500,
-                color: selected ? fgColor : fgColor.withValues(alpha: 0.65),
+            FittedBox(
+              fit: BoxFit.scaleDown,
+              child: Text(
+                preset.label,
+                maxLines: 1,
+                style: TextStyle(
+                  fontFamily: 'Roboto',
+                  fontSize: 9.5,
+                  fontWeight: selected ? FontWeight.w700 : FontWeight.w500,
+                  color: selected ? fgColor : fgColor.withValues(alpha: 0.65),
+                ),
               ),
             ),
           ],

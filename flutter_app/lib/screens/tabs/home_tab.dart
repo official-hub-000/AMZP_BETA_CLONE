@@ -133,6 +133,7 @@ class HomeTab extends StatelessWidget {
                       onTap: onCreateProject,
                       child: Container(
                         height: 38,
+                        padding: const EdgeInsets.symmetric(horizontal: 6),
                         decoration: BoxDecoration(
                           gradient: V151Palette.fabGradient,
                           borderRadius: BorderRadius.circular(8),
@@ -141,14 +142,18 @@ class HomeTab extends StatelessWidget {
                           mainAxisAlignment: MainAxisAlignment.center,
                           children: [
                             Icon(Icons.add, size: 18, color: Color(0xFF141620)),
-                            SizedBox(width: 5),
-                            Text(
-                              'New Project',
-                              style: TextStyle(
-                                color: Color(0xFF141620),
-                                fontSize: 13,
-                                fontWeight: FontWeight.w700,
-                                fontFamily: 'SpaceGrotesk',
+                            SizedBox(width: 4),
+                            Flexible(
+                              child: Text(
+                                'New Project',
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                                style: TextStyle(
+                                  color: Color(0xFF141620),
+                                  fontSize: 12.5,
+                                  fontWeight: FontWeight.w700,
+                                  fontFamily: 'SpaceGrotesk',
+                                ),
                               ),
                             ),
                           ],
@@ -162,6 +167,7 @@ class HomeTab extends StatelessWidget {
                       onTap: () => onSwitchTab(2),
                       child: Container(
                         height: 38,
+                        padding: const EdgeInsets.symmetric(horizontal: 6),
                         decoration: BoxDecoration(
                           color: Colors.white.withValues(alpha: 0.1),
                           borderRadius: BorderRadius.circular(8),
@@ -171,14 +177,18 @@ class HomeTab extends StatelessWidget {
                           mainAxisAlignment: MainAxisAlignment.center,
                           children: [
                             Icon(Icons.auto_fix_high, size: 16, color: V151Palette.y1),
-                            SizedBox(width: 6),
-                            Text(
-                              'Tools & FX',
-                              style: TextStyle(
-                                color: Colors.white,
-                                fontSize: 13,
-                                fontWeight: FontWeight.w600,
-                                fontFamily: 'SpaceGrotesk',
+                            SizedBox(width: 4),
+                            Flexible(
+                              child: Text(
+                                'Tools & FX',
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                                style: TextStyle(
+                                  color: Colors.white,
+                                  fontSize: 12.5,
+                                  fontWeight: FontWeight.w600,
+                                  fontFamily: 'SpaceGrotesk',
+                                ),
                               ),
                             ),
                           ],

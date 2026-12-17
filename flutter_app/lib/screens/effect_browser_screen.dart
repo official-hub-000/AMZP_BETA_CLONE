@@ -161,6 +161,8 @@ class _EffectBrowserScreenState extends State<EffectBrowserScreen> {
         backgroundColor: p.a9,
         foregroundColor: Colors.white,
         leading: IconButton(
+          key: const Key('effect_browser_back'),
+          tooltip: MaterialLocalizations.of(context).backButtonTooltip,
           icon: const V151Icon('ac_ic_back', size: 20, color: Colors.white, fallback: Icons.arrow_back),
           onPressed: () => Navigator.of(context).pop(),
         ),

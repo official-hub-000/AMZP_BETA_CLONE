@@ -87,15 +87,15 @@ class _ProjectSettingsSheetState extends State<ProjectSettingsSheet> {
               ),
               const SizedBox(height: 12),
               SizedBox(
-                height: 58,
+                height: 62,
                 child: Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
                     for (final preset in AspectPreset.all)
-                      AspectRatioButton(
-                        preset: preset,
-                        selected: _aspect.id == preset.id,
-                        onTap: () {
+                      Expanded(
+                        child: AspectRatioButton(
+                          preset: preset,
+                          selected: _aspect.id == preset.id,
+                          onTap: () {
                           setState(() {
                             _aspect = preset;
                             if (!preset.isCustom) {
@@ -108,6 +108,7 @@ class _ProjectSettingsSheetState extends State<ProjectSettingsSheet> {
                         fgColor: Colors.white,
                         activeColor: V151Palette.y1,
                         activeTextColor: const Color(0xFF101010),
+                        ),
                       ),
                   ],
                 ),

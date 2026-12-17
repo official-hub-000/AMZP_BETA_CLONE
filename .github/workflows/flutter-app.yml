@@ -84,21 +84,25 @@ jobs:
 
       - name: Flutter unit & widget tests
         working-directory: flutter_app
-        timeout-minutes: 5
+        timeout-minutes: 4
         run: |
           set +e
-          timeout 180 flutter test --timeout=25s -r expanded > /tmp/test.log 2>&1
+          stdbuf -oL -eL timeout 120 flutter test --timeout=20s --no-pub -r expanded > /tmp/test.log 2>&1
           rc=$?
           cat /tmp/test.log
           if [ $rc -ne 0 ]; then
-            python3 - <<'PY'
+            RC=$rc python3 - <<'PY'
+          import os
           txt = open('/tmp/test.log', errors='replace').read().splitlines()
-          chunks = []
+          summary = [l for l in txt if len(l) > 6 and l[0:2].isdigit() and l[2] == ':']
+          errs = []
           for i, l in enumerate(txt):
-              if '[E]' in l or 'EXCEPTION CAUGHT' in l or 'Test failed' in l or 'Expected:' in l or 'Actual:' in l or 'Error:' in l:
-                  chunks.append('\n'.join(txt[max(0, i-1):min(len(txt), i+4)]))
-          tail = '\n'.join(txt[-35:])
-          out = ('\n---\n'.join(chunks[:8]) + '\n=== TAIL ===\n' + tail)[:3800]
+              if any(k in l for k in ('[E]', 'overflowed by', 'relevant error-causing widget', 'Expected:', 'Actual:', 'Failed assertion', 'EXCEPTION CAUGHT')):
+                  errs.append(l)
+          out = (f'rc={os.environ.get("RC")}\n'
+                 + '=== TESTS ===\n' + '\n'.join(summary[-25:])
+                 + '\n=== ERRORS ===\n' + '\n'.join(errs[:35])
+                 + '\n=== TAIL ===\n' + '\n'.join(txt[-20:]))[:3800]
           print('::error title=flutter-test::' + out.replace('%', '%25').replace('\r', '').replace('\n', '%0A'))
           PY
           fi
