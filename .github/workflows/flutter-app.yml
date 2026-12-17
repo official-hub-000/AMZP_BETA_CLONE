@@ -84,9 +84,10 @@ jobs:
 
       - name: Flutter unit & widget tests
         working-directory: flutter_app
+        timeout-minutes: 5
         run: |
           set +e
-          flutter test -r compact > /tmp/test.log 2>&1
+          timeout 180 flutter test --timeout=25s -r expanded > /tmp/test.log 2>&1
           rc=$?
           cat /tmp/test.log
           if [ $rc -ne 0 ]; then
@@ -95,8 +96,9 @@ jobs:
           chunks = []
           for i, l in enumerate(txt):
               if '[E]' in l or 'EXCEPTION CAUGHT' in l or 'Test failed' in l or 'Expected:' in l or 'Actual:' in l or 'Error:' in l:
-                  chunks.append('\n'.join(txt[max(0, i-1):min(len(txt), i+5)]))
-          out = ('\n---\n'.join(chunks) if chunks else '\n'.join(txt[-80:]))[:3800]
+                  chunks.append('\n'.join(txt[max(0, i-1):min(len(txt), i+4)]))
+          tail = '\n'.join(txt[-35:])
+          out = ('\n---\n'.join(chunks[:8]) + '\n=== TAIL ===\n' + tail)[:3800]
           print('::error title=flutter-test::' + out.replace('%', '%25').replace('\r', '').replace('\n', '%0A'))
           PY
           fi
@@ -164,13 +166,19 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          NOTES="Standalone Flutter UI preview matching EditorsHub v151 (package \`com.editorshub.editorshub_flutter\`, separate from \`com.alightcreative.motioo\`). Built & verified from commit \`${GITHUB_SHA}\` (analyze, unit/widget/multi-viewport overflow tests, ARM64 debug APK, and API 35 Pixel 6 emulator smoke test).
+          cat <<EOF > /tmp/release_notes.md
+          Standalone Flutter UI preview matching EditorsHub v151 (package \`com.editorshub.editorshub_flutter\`, separate from \`com.alightcreative.motioo\`).
 
-          **Assets**
+          - **Commit**: \`${GITHUB_SHA}\`
+          - **Branch**: \`arena/bc0757e8-amzp-beta-clone\`
+          - **Checks**: \`flutter analyze\`, unit/widget/multi-viewport (320×568–800×1280, 1.3× text scale) tests, ARM64 debug APK build, and API 35 Pixel 6 emulator smoke test.
+
+          ### Assets
           - \`EditorsHub_flutter_v151_arm64-debug.apk\` (ARM64 debug build)
           - \`EditorsHub_flutter_v151_arm64-debug.apk.sha256\`
 
-          See \`flutter_app/README.md\` for full feature coverage and honest disclosure of unbundled closed-source/encrypted components (\`libX.so\`, encrypted \`assets/effects/*.xml\` & \`assets/shapes/*.xml\`, video/GIF codecs)."
+          See \`flutter_app/README.md\` for full parity details and honest disclosure of unbundled closed-source/encrypted components (\`libX.so\`, encrypted \`assets/effects/*.xml\` & \`assets/shapes/*.xml\`, native video/GIF codecs).
+          EOF
 
           if gh release view "$RELEASE_TAG" >/dev/null 2>&1; then
             gh release upload "$RELEASE_TAG" \
@@ -182,7 +190,7 @@ jobs:
               --prerelease \
               --latest=false \
               --title "EditorsHub Flutter v151 (Pre-release)" \
-              --notes "$NOTES"
+              --notes-file /tmp/release_notes.md
           else
             gh release create "$RELEASE_TAG" \
               dist_flutter/EditorsHub_flutter_v151_arm64-debug.apk \
@@ -191,5 +199,5 @@ jobs:
               --prerelease \
               --latest=false \
               --title "EditorsHub Flutter v151 (Pre-release)" \
-              --notes "$NOTES"
+              --notes-file /tmp/release_notes.md
           fi

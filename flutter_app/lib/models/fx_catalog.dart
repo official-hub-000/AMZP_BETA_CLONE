@@ -88,7 +88,8 @@ class FxCatalog {
   static Future<void> load({AssetBundle? bundle}) async {
     if (_loaded && _items.isNotEmpty) return;
     final b = bundle ?? rootBundle;
-    final raw = await b.loadString('assets/data/amzp_fx_catalog.json');
+    final data = await b.load('assets/data/amzp_fx_catalog.json');
+    final raw = utf8.decode(data.buffer.asUint8List(data.offsetInBytes, data.lengthInBytes));
     final decoded = jsonDecode(raw) as List<dynamic>;
     _items = [
       for (final e in decoded) FxDefinition.fromJson(Map<String, dynamic>.from(e as Map)),

@@ -9,9 +9,9 @@ import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-Future<AppStore> _createStore({AppSettings? settings}) async {
+Future<AppStore> _createStore({AppSettings? settings, bool resetCatalog = false}) async {
   SharedPreferences.setMockInitialValues({});
-  FxCatalog.resetForTest();
+  if (resetCatalog) FxCatalog.resetForTest();
   final store = AppStore();
   await store.init(bundle: rootBundle);
   if (settings != null) {
@@ -23,9 +23,13 @@ Future<AppStore> _createStore({AppSettings? settings}) async {
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
+  setUpAll(() async {
+    await FxCatalog.load(bundle: rootBundle);
+  });
+
   group('Core models & AppStore', () {
     test('FxCatalog loads 230 real v151 amzp_fx entries', () async {
-      await _createStore();
+      await _createStore(resetCatalog: true);
       expect(FxCatalog.isLoaded, isTrue);
       expect(FxCatalog.items.length, 230);
       expect(FxCatalog.items.where((e) => e.category == 'filter').length, 102);
@@ -125,7 +129,9 @@ void main() {
 
   group('Widget flows & navigation', () {
     testWidgets('Intro -> skip -> Home tabs -> Create Project -> Editor -> Add Shape -> Export', (tester) async {
-      final store = await _createStore();
+      final store = (await tester.runAsync(_createStore))!;
+      addTearDown(store.dispose);
+      addTearDown(() => tester.binding.setSurfaceSize(null));
       await tester.binding.setSurfaceSize(const Size(390, 844));
       await tester.pumpWidget(EditorsHubApp(store: store, showIntro: true, enableIntroVideo: false));
       await tester.pump(const Duration(milliseconds: 200));
@@ -211,11 +217,12 @@ void main() {
       await tester.tap(find.byKey(const Key('export_confirm_button')));
       await tester.pumpAndSettle();
       expect(find.text('CI Demo.xml'), findsOneWidget);
-      store.dispose();
     });
 
     testWidgets('3D Labs opens and adds primitive without error', (tester) async {
-      final store = await _createStore();
+      final store = (await tester.runAsync(_createStore))!;
+      addTearDown(store.dispose);
+      addTearDown(() => tester.binding.setSurfaceSize(null));
       await tester.binding.setSurfaceSize(const Size(390, 844));
       await tester.pumpWidget(EditorsHubApp(store: store, showIntro: false, enableIntroVideo: false));
       await tester.pumpAndSettle();
@@ -230,7 +237,6 @@ void main() {
       await tester.tap(find.text('Torus'));
       await tester.pumpAndSettle();
       expect(store.scene3d.nodes.length, before + 1);
-      store.dispose();
     });
   });
 
@@ -255,8 +261,9 @@ void main() {
           FlutterError.onError = errors.add;
           addTearDown(() => FlutterError.onError = prevOnError);
 
-          final store = await _createStore(settings: settings);
+          final store = (await tester.runAsync(() => _createStore(settings: settings)))!;
           addTearDown(store.dispose);
+          addTearDown(() => tester.binding.setSurfaceSize(null));
 
           await tester.binding.setSurfaceSize(sz);
           tester.platformDispatcher.textScaleFactorTestValue = 1.3;
