@@ -51,7 +51,8 @@ class _TimelineWidgetState extends State<TimelineWidget> {
     if (!store.isPlaying || store.playheadMs == _lastSyncedTimeMs) return;
     _lastSyncedTimeMs = store.playheadMs;
     final target = (store.playheadMs * _pxPerMs - trackViewportW * 0.45)
-        .clamp(0.0, math.max(0.0, _totalTrackW(trackViewportW) - trackViewportW));
+        .clamp(0.0, math.max(0.0, _totalTrackW(trackViewportW) - trackViewportW))
+        .toDouble();
     _scrollX = target;
   }
 

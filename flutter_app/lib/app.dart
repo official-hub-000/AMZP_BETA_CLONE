@@ -39,7 +39,7 @@ class _EditorsHubAppState extends State<EditorsHubApp> {
   @override
   Widget build(BuildContext context) {
     return AppStoreScope(
-      notifier: widget.store,
+      store: widget.store,
       child: AnimatedBuilder(
         animation: widget.store,
         builder: (context, _) {
