@@ -1,7 +1,0 @@
-.class public interface abstract Lpwg/AWD;
-.super Ljava/lang/Object;
-
-
-# virtual methods
-.method public abstract zza(Lcom/google/android/gms/common/api/Status;)V
-.end method

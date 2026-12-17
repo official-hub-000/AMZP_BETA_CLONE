@@ -6,8 +6,6 @@
 .method static synthetic constructor <clinit>()V
     .locals 1
 
-    invoke-static {}, Lcom/pairip/StartupLauncher;->launch()V
-
     new-instance v0, Ljava/lang/NoClassDefFoundError;
 
     invoke-direct {v0}, Ljava/lang/NoClassDefFoundError;-><init>()V

@@ -1,7 +1,0 @@
-.class public interface abstract LYfo/CU;
-.super Ljava/lang/Object;
-
-
-# virtual methods
-.method public abstract getNumber()I
-.end method

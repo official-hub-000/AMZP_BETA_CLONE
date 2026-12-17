@@ -1,94 +1,155 @@
 .class public Landroidx/work/impl/diagnostics/DiagnosticsReceiver;
 .super Landroid/content/BroadcastReceiver;
+.source "r8-map-id-e6b0407961694d703291d31b2574df16c319706a17fd650927e331bd66b66e0d"
 
 
 # static fields
-.field private static final hUw:Ljava/lang/String;
+.field public static final a:Ljava/lang/String;
 
 
 # direct methods
 .method static constructor <clinit>()V
     .locals 1
 
+    .line 1
     const-string v0, "DiagnosticsRcvr"
 
-    invoke-static {v0}, Landroidx/work/F;->q(Ljava/lang/String;)Ljava/lang/String;
+    .line 3
+    invoke-static {v0}, Lr21;->j(Ljava/lang/String;)Ljava/lang/String;
 
+    .line 6
     move-result-object v0
 
-    sput-object v0, Landroidx/work/impl/diagnostics/DiagnosticsReceiver;->hUw:Ljava/lang/String;
+    .line 7
+    sput-object v0, Landroidx/work/impl/diagnostics/DiagnosticsReceiver;->a:Ljava/lang/String;
 
+    .line 9
     return-void
 .end method
 
 .method public constructor <init>()V
     .locals 0
 
+    .line 1
     invoke-direct {p0}, Landroid/content/BroadcastReceiver;-><init>()V
 
+    .line 4
     return-void
 .end method
 
 
 # virtual methods
-.method public onReceive(Landroid/content/Context;Landroid/content/Intent;)V
-    .locals 4
+.method public final onReceive(Landroid/content/Context;Landroid/content/Intent;)V
+    .locals 1
 
-    const/4 v0, 0x0
-
+    .line 1
     if-nez p2, :cond_0
 
-    goto :goto_0
+    .line 3
+    return-void
 
+    .line 4
     :cond_0
-    invoke-static {}, Landroidx/work/F;->cD()Landroidx/work/F;
+    invoke-static {}, Lr21;->g()Lr21;
 
-    move-result-object p2
+    .line 7
+    move-result-object p0
 
-    sget-object v1, Landroidx/work/impl/diagnostics/DiagnosticsReceiver;->hUw:Ljava/lang/String;
+    .line 8
+    invoke-virtual {p0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
 
-    new-array v2, v0, [Ljava/lang/Throwable;
-
-    const-string v3, "Requesting diagnostics"
-
-    invoke-virtual {p2, v1, v3, v2}, Landroidx/work/F;->hUw(Ljava/lang/String;Ljava/lang/String;[Ljava/lang/Throwable;)V
-
+    .line 11
     :try_start_0
-    invoke-static {p1}, Landroidx/work/Ki;->x(Landroid/content/Context;)Landroidx/work/Ki;
+    invoke-virtual {p1}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
 
+    .line 14
+    invoke-static {p1}, Le9b;->a(Landroid/content/Context;)Le9b;
+
+    .line 17
+    move-result-object p0
+
+    .line 18
+    invoke-virtual {p0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+
+    .line 21
+    const-class p1, Landroidx/work/impl/workers/DiagnosticsWorker;
+
+    .line 23
+    new-instance p2, Lfu2;
+
+    .line 25
+    invoke-direct {p2, p1}, Lfu2;-><init>(Ljava/lang/Class;)V
+
+    .line 28
+    invoke-virtual {p2}, Lfu2;->d()Lfj7;
+
+    .line 31
     move-result-object p1
 
-    const-class p2, Landroidx/work/impl/workers/DiagnosticsWorker;
+    .line 32
+    invoke-static {p1}, Lbi1;->N(Ljava/lang/Object;)Ljava/util/List;
 
-    invoke-static {p2}, Landroidx/work/Zv9;->x(Ljava/lang/Class;)Landroidx/work/Zv9;
+    .line 35
+    move-result-object p1
 
-    move-result-object p2
+    .line 36
+    invoke-interface {p1}, Ljava/util/List;->isEmpty()Z
 
-    invoke-virtual {p1, p2}, Landroidx/work/Ki;->j(Landroidx/work/Sq;)Landroidx/work/AWD;
+    .line 39
+    move-result p2
+
+    .line 40
+    if-nez p2, :cond_1
+
+    .line 42
+    new-instance p2, Ly8b;
+
+    .line 44
+    const/4 v0, 0x0
+
+    .line 45
+    invoke-direct {p2, p0, v0, p1}, Ly8b;-><init>(Le9b;Ljava/lang/String;Ljava/util/List;)V
+
+    .line 48
+    invoke-virtual {p2}, Ly8b;->a()Lp97;
+
+    .line 51
+    return-void
+
+    .line 52
+    :cond_1
+    new-instance p0, Ljava/lang/IllegalArgumentException;
+
+    .line 54
+    const-string p1, "enqueue needs at least one WorkRequest."
+
+    .line 56
+    invoke-direct {p0, p1}, Ljava/lang/IllegalArgumentException;-><init>(Ljava/lang/String;)V
+
+    .line 59
+    throw p0
     :try_end_0
     .catch Ljava/lang/IllegalStateException; {:try_start_0 .. :try_end_0} :catch_0
 
-    return-void
-
+    .line 60
     :catch_0
-    move-exception p1
+    move-exception p0
 
-    invoke-static {}, Landroidx/work/F;->cD()Landroidx/work/F;
+    .line 61
+    invoke-static {}, Lr21;->g()Lr21;
 
-    move-result-object p2
+    .line 64
+    move-result-object p1
 
-    sget-object v1, Landroidx/work/impl/diagnostics/DiagnosticsReceiver;->hUw:Ljava/lang/String;
+    .line 65
+    sget-object p2, Landroidx/work/impl/diagnostics/DiagnosticsReceiver;->a:Ljava/lang/String;
 
-    const-string v2, "WorkManager is not initialized"
+    .line 67
+    const-string v0, "WorkManager is not initialized"
 
-    const/4 v3, 0x1
+    .line 69
+    invoke-virtual {p1, p2, v0, p0}, Lr21;->f(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)V
 
-    new-array v3, v3, [Ljava/lang/Throwable;
-
-    aput-object p1, v3, v0
-
-    invoke-virtual {p2, v1, v2, v3}, Landroidx/work/F;->j(Ljava/lang/String;Ljava/lang/String;[Ljava/lang/Throwable;)V
-
-    :goto_0
+    .line 72
     return-void
 .end method

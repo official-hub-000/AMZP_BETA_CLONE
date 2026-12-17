@@ -1,7 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
-<paths
-  xmlns:android="http://schemas.android.com/apk/res/android">
-    <cache-path name="share" path="share/" />
-    <cache-path name="export" path="export/" />
-    <cache-path name="debug" path="debug/" />
+<paths>
+    <external-files-path name="exports" path="Movies/" />
+    <external-files-path name="projetos" path="Projetos/" />
+    <external-files-path name="psd" path="PSD/" />
+    <external-files-path name="quadros" path="Quadros/" />
+    <external-files-path name="exportacoes" path="Exportacoes/" />
+    <files-path name="exportacoes_internas" path="Exportacoes/" />
+    <cache-path name="pins" path="pins/" />
+    <cache-path name="temas" path="temas/" />
 </paths>

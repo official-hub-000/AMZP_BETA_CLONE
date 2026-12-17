@@ -1,57 +1,103 @@
 .class public abstract Landroidx/work/Worker;
-.super Landroidx/work/ListenableWorker;
-
-
-# instance fields
-.field mFuture:Landroidx/work/impl/utils/futures/CU;
-    .annotation system Ldalvik/annotation/Signature;
-        value = {
-            "Landroidx/work/impl/utils/futures/CU;"
-        }
-    .end annotation
-.end field
+.super Lhk6;
+.source "r8-map-id-e6b0407961694d703291d31b2574df16c319706a17fd650927e331bd66b66e0d"
 
 
 # direct methods
 .method public constructor <init>(Landroid/content/Context;Landroidx/work/WorkerParameters;)V
     .locals 0
 
-    invoke-direct {p0, p1, p2}, Landroidx/work/ListenableWorker;-><init>(Landroid/content/Context;Landroidx/work/WorkerParameters;)V
+    .line 1
+    invoke-virtual {p1}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
 
+    .line 4
+    invoke-virtual {p2}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+
+    .line 7
+    invoke-direct {p0, p1, p2}, Lhk6;-><init>(Landroid/content/Context;Landroidx/work/WorkerParameters;)V
+
+    .line 10
     return-void
 .end method
 
 
 # virtual methods
-.method public abstract doWork()Landroidx/work/ListenableWorker$xfY;
+.method public final a()Ll41;
+    .locals 3
+
+    .line 1
+    iget-object v0, p0, Lhk6;->b:Landroidx/work/WorkerParameters;
+
+    .line 3
+    iget-object v0, v0, Landroidx/work/WorkerParameters;->b:Ljava/util/concurrent/ExecutorService;
+
+    .line 5
+    invoke-virtual {v0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+
+    .line 8
+    new-instance v1, Lkd;
+
+    .line 10
+    invoke-direct {v1, p0}, Lkd;-><init>(Landroidx/work/Worker;)V
+
+    .line 13
+    new-instance p0, Lrb5;
+
+    .line 15
+    const/16 v2, 0x9
+
+    .line 17
+    invoke-direct {p0, v2, v0, v1}, Lrb5;-><init>(ILjava/lang/Object;Ljava/lang/Object;)V
+
+    .line 20
+    invoke-static {p0}, Ld;->k(Lj41;)Ll41;
+
+    .line 23
+    move-result-object p0
+
+    .line 24
+    return-object p0
 .end method
 
-.method public final startWork()Lcom/google/common/util/concurrent/XSt;
-    .locals 2
-    .annotation system Ldalvik/annotation/Signature;
-        value = {
-            "()",
-            "Lcom/google/common/util/concurrent/XSt;"
-        }
-    .end annotation
+.method public final b()Ll41;
+    .locals 3
 
-    invoke-static {}, Landroidx/work/impl/utils/futures/CU;->FT()Landroidx/work/impl/utils/futures/CU;
+    .line 1
+    iget-object v0, p0, Lhk6;->b:Landroidx/work/WorkerParameters;
 
-    move-result-object v0
+    .line 3
+    iget-object v0, v0, Landroidx/work/WorkerParameters;->b:Ljava/util/concurrent/ExecutorService;
 
-    iput-object v0, p0, Landroidx/work/Worker;->mFuture:Landroidx/work/impl/utils/futures/CU;
+    .line 5
+    invoke-virtual {v0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
 
-    invoke-virtual {p0}, Landroidx/work/ListenableWorker;->getBackgroundExecutor()Ljava/util/concurrent/Executor;
+    .line 8
+    new-instance v1, Lr00;
 
-    move-result-object v0
+    .line 10
+    const/4 v2, 0x7
 
-    new-instance v1, Landroidx/work/Worker$xfY;
+    .line 11
+    invoke-direct {v1, p0, v2}, Lr00;-><init>(Ljava/lang/Object;I)V
 
-    invoke-direct {v1, p0}, Landroidx/work/Worker$xfY;-><init>(Landroidx/work/Worker;)V
+    .line 14
+    new-instance p0, Lrb5;
 
-    invoke-interface {v0, v1}, Ljava/util/concurrent/Executor;->execute(Ljava/lang/Runnable;)V
+    .line 16
+    const/16 v2, 0x9
 
-    iget-object v0, p0, Landroidx/work/Worker;->mFuture:Landroidx/work/impl/utils/futures/CU;
+    .line 18
+    invoke-direct {p0, v2, v0, v1}, Lrb5;-><init>(ILjava/lang/Object;Ljava/lang/Object;)V
 
-    return-object v0
+    .line 21
+    invoke-static {p0}, Ld;->k(Lj41;)Ll41;
+
+    .line 24
+    move-result-object p0
+
+    .line 25
+    return-object p0
+.end method
+
+.method public abstract c()Lfk6;
 .end method
