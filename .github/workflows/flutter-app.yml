@@ -33,7 +33,7 @@ jobs:
         uses: actions/checkout@v5
 
       - name: Setup Java 17
-        uses: actions/setup-java@v4
+        uses: actions/setup-java@v5
         with:
           distribution: temurin
           java-version: '17'
@@ -63,20 +63,61 @@ jobs:
 
       - name: Check formatting summary
         working-directory: flutter_app
-        run: dart format --output=none --summary=only --line-length=100 lib test integration_test
+        run: dart format --output=none --summary=line --line-length=100 lib test integration_test
 
       - name: Flutter analyze
         working-directory: flutter_app
-        run: flutter analyze --no-fatal-infos
+        run: |
+          set +e
+          flutter analyze --no-fatal-infos > /tmp/analyze.log 2>&1
+          rc=$?
+          cat /tmp/analyze.log
+          if [ $rc -ne 0 ]; then
+            python3 - <<'PY'
+          txt = open('/tmp/analyze.log', errors='replace').read()
+          lines = [l for l in txt.splitlines() if 'error' in l.lower() or 'warning' in l.lower() or 'issues found' in l.lower()]
+          out = '\n'.join(lines[:60] if lines else txt.splitlines()[-60:])[:3800]
+          print('::error title=flutter-analyze::' + out.replace('%', '%25').replace('\r', '').replace('\n', '%0A'))
+          PY
+          fi
+          exit $rc
 
       - name: Flutter unit & widget tests
         working-directory: flutter_app
-        run: flutter test -r expanded
+        run: |
+          set +e
+          flutter test -r compact > /tmp/test.log 2>&1
+          rc=$?
+          cat /tmp/test.log
+          if [ $rc -ne 0 ]; then
+            python3 - <<'PY'
+          txt = open('/tmp/test.log', errors='replace').read().splitlines()
+          chunks = []
+          for i, l in enumerate(txt):
+              if '[E]' in l or 'EXCEPTION CAUGHT' in l or 'Test failed' in l or 'Expected:' in l or 'Actual:' in l or 'Error:' in l:
+                  chunks.append('\n'.join(txt[max(0, i-1):min(len(txt), i+5)]))
+          out = ('\n---\n'.join(chunks) if chunks else '\n'.join(txt[-80:]))[:3800]
+          print('::error title=flutter-test::' + out.replace('%', '%25').replace('\r', '').replace('\n', '%0A'))
+          PY
+          fi
+          exit $rc
 
       - name: Build ARM64 debug APK
         working-directory: flutter_app
         run: |
-          flutter build apk --debug --target-platform android-arm64
+          set +e
+          flutter build apk --debug --target-platform android-arm64 > /tmp/build.log 2>&1
+          rc=$?
+          tail -n 120 /tmp/build.log
+          if [ $rc -ne 0 ]; then
+            python3 - <<'PY'
+          txt = open('/tmp/build.log', errors='replace').read().splitlines()
+          out = '\n'.join(txt[-60:])[:3800]
+          print('::error title=flutter-build::' + out.replace('%', '%25').replace('\r', '').replace('\n', '%0A'))
+          PY
+            exit $rc
+          fi
+          set -e
           mkdir -p ../dist_flutter
           cp build/app/outputs/flutter-apk/app-debug.apk ../dist_flutter/EditorsHub_flutter_v151_arm64-debug.apk
           cd ../dist_flutter
@@ -107,7 +148,15 @@ jobs:
           emulator-options: -no-snapshot-save -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
           disable-animations: true
           working-directory: flutter_app
-          script: flutter test integration_test/app_smoke_test.dart -r expanded
+          script: |
+            set +e
+            flutter test integration_test/app_smoke_test.dart -r compact > /tmp/itest.log 2>&1
+            rc=$?
+            cat /tmp/itest.log
+            if [ $rc -ne 0 ]; then
+              python3 -c "txt=open('/tmp/itest.log',errors='replace').read().splitlines(); out='\n'.join(txt[-70:])[:3800]; print('::error title=integration-test::'+out.replace('%','%25').replace('\r','').replace('\n','%0A'))"
+            fi
+            exit $rc
 
       - name: Publish separate pre-release (leaving Latest untouched)
         if: ${{ github.event_name == 'push' || inputs.publish_prerelease }}
