@@ -269,7 +269,7 @@ public final class EditorsHubUnitTests {
         check(!EditorsHubAeScene.isImageName("Solid_TV OFF.mp4"), "isImageName MP4 false");
 
         // Aurea bundled presets JSON integrity
-        File apFile = new File(new File(mapPath).getParentFile(), "aurea_presets.json");
+        File apFile = new File("assets/editorshub_native/aurea_presets.json");
         check(apFile.exists(), "aurea_presets.json exists");
         try {
             String apRaw = new String(Files.readAllBytes(apFile.toPath()), StandardCharsets.UTF_8);
