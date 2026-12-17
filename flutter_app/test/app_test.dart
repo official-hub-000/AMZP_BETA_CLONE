@@ -284,10 +284,15 @@ void main() {
             );
             await tester.pumpAndSettle();
 
-            // Open first project in editor
-            final titleFinder = find.text(store.projects.first.title).first;
-            await tester.ensureVisible(titleFinder);
-            await tester.tap(titleFinder);
+            // Open first project in editor (scroll into view on compact 320x568 viewports)
+            final firstProj = store.projects.firstWhere((p) => !p.isElement);
+            final titleFinder = find.text(firstProj.title);
+            await tester.scrollUntilVisible(
+              titleFinder,
+              140,
+              scrollable: find.byType(Scrollable).first,
+            );
+            await tester.tap(titleFinder.first);
             await tester.pumpAndSettle();
           } finally {
             await tester.pumpWidget(const SizedBox.shrink());
