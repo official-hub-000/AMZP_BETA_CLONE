@@ -343,7 +343,9 @@ public final class EditorsHubFeatureAudit {
             new AlertDialog.Builder(activity, android.R.style.Theme_DeviceDefault_Dialog_Alert)
                     .setTitle("Feature self-test report ready")
                     .setMessage("The app checked its Nova feature classes, bundled catalogs/assets, sharing configuration, and inventoried visible controls.\n\nIt does not tap buttons automatically because that could delete projects, import files, or change your work. Navigate through features to add their controls to the report, then share it.")
-                    .setPositiveButton("Share report", (dialog, which) -> share(activity))
+                    .setPositiveButton("Share report", new android.content.DialogInterface.OnClickListener() {
+                        @Override public void onClick(android.content.DialogInterface dialog, int which) { share(activity); }
+                    })
                     .setNegativeButton("Later", null)
                     .show();
         } catch (Throwable t) { append(activity.getApplicationContext(), "[WARN] report prompt failed: " + describe(t) + "\n"); }
