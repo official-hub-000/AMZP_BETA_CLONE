@@ -86,30 +86,64 @@ jobs:
 
       - name: Probe & verify final signed APK
         run: |
-          APK="deliverables/AMZP_3dlabs_${VERSION_TAG}.apk"
-          python3 toolchain_local/probe_release.py "$APK" "${VERSION_TAG}"
-          JAVA_HOME=$(python3 -c "import jdk4py;print(jdk4py.JAVA_HOME)")
-          "$JAVA_HOME/bin/java" -jar toolchain_local/apksigner.jar verify --print-certs "$APK" | tee "deliverables/AMZP_3dlabs_${VERSION_TAG}.verify.txt"
-          python3 - <<'PY'
-          import zipfile, json
+          run_probe() {
+            APK="deliverables/AMZP_3dlabs_${VERSION_TAG}.apk"
+            python3 toolchain_local/probe_release.py "$APK" "${VERSION_TAG}"
+            JAVA_HOME=$(python3 -c "import jdk4py;print(jdk4py.JAVA_HOME)")
+            "$JAVA_HOME/bin/java" -jar toolchain_local/apksigner.jar verify --print-certs "$APK" | tee "deliverables/AMZP_3dlabs_${VERSION_TAG}.verify.txt"
+            python3 - <<'PY'
+          import zipfile, json, sys
+          sys.path.insert(0, "toolchain_local")
+          from probe_release import classes_in
           apk = "deliverables/AMZP_3dlabs_v151-nova.apk"
           with zipfile.ZipFile(apk) as z:
               names = set(z.namelist())
-              assert "assets/editorshub_native/browser_catalog.json" in names
-              assert "assets/editorshub_native/importer_map.json" in names
-              assert "assets/editorshub_native/model3d_ctrl.xml" in names
-              assert "assets/editorshub_native/light_ctrl.xml" in names
+              for req in (
+                  "assets/editorshub_native/browser_catalog.json",
+                  "assets/editorshub_native/importer_map.json",
+                  "assets/editorshub_native/model3d_ctrl.xml",
+                  "assets/editorshub_native/light_ctrl.xml",
+              ):
+                  assert req in names, f"missing {req}"
               nova_xmls = [n for n in names if n.startswith("assets/editorshub_nova/") and n.endswith(".xml")]
               assert len(nova_xmls) == 2171, f"Expected 2171 nova XMLs, got {len(nova_xmls)}"
+              _, all_cls = classes_in(z)
+              for c in (
+                  "Lcom/nextmotion/EditorsHubIntro;",
+                  "Lcom/nextmotion/EditorsHubTools;",
+                  "Lcom/nextmotion/EditorsHubNovaApp;",
+                  "Lcom/nextmotion/EditorsHubNovaBrowser;",
+                  "Lcom/nextmotion/EditorsHubPreRender;",
+                  "Lcom/nextmotion/EditorsHubForeignImporter;",
+                  "Lcom/nextmotion/EditorsHubPresetUi;",
+                  "Lcom/nextmotion/EditorsHubElementAdd;",
+                  "Lcom/nextmotion/EditorsHub3dRenderer;",
+                  "Lcom/nextmotion/EditorsHubSafHost;",
+                  "Lcom/nextmotion/EditorsHubNativeCatalog;",
+                  "Lcom/nextmotion/EditorsHubNovaEffects;",
+              ):
+                  assert c in all_cls, f"missing DEX class {c}"
               bc = json.loads(z.read("assets/editorshub_native/browser_catalog.json"))
-              print(f"VERIFIED APK: {len(nova_xmls)} Nova XMLs, {len(bc['effects'])} catalog entries, {len(names)} total ZIP entries")
+              print(f"VERIFIED APK: {len(nova_xmls)} Nova XMLs, {len(bc['effects'])} catalog entries, {len(all_cls)} total DEX classes, {len(names)} ZIP entries")
           PY
+          }
+          if ! run_probe > /tmp/nova_probe.log 2>&1; then
+            cat /tmp/nova_probe.log
+            python3 -c '
+          lines = open("/tmp/nova_probe.log", errors="replace").read().splitlines()[-30:]
+          for i in range(0, len(lines), 5):
+              chunk = " | ".join(l.replace("%","%25").replace("\r","").replace("\n"," ") for l in lines[i:i+5])
+              print(f"::error title=probe::{chunk}")
+          '
+            exit 1
+          fi
+          cat /tmp/nova_probe.log
+          APK="deliverables/AMZP_3dlabs_${VERSION_TAG}.apk"
           sha256sum "$APK" > "deliverables/AMZP_3dlabs_${VERSION_TAG}.sha256"
-          cat "deliverables/AMZP_3dlabs_${VERSION_TAG}.sha256"
-          ls -lh "$APK"
           SZ=$(stat -c%s "$APK")
           SHA=$(awk '{print $1}' "deliverables/AMZP_3dlabs_${VERSION_TAG}.sha256")
-          echo "::notice title=apk-verified::size=${SZ} sha256=${SHA}"
+          SUMMARY=$(grep -E '^PASS:|^VERIFIED APK:|SHA-256 digest:' /tmp/nova_probe.log | tr '\n' ' | ')
+          echo "::notice title=apk-verified::size=${SZ} sha256=${SHA} | ${SUMMARY}"
 
       - name: Publish GitHub Release
         env:

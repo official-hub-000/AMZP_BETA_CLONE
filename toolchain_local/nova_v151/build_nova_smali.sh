@@ -45,7 +45,7 @@ java -cp "$WORK/disasm:toolchain_local/apktool.jar" Disassemble "$WORK/dex/class
 
 # 5. Copy ONLY generated Nova v151 classes into smali_classes9/com/nextmotion/
 #    (NEVER delete v151's existing EditorsHubIntro*.smali or EditorsHubTools*.smali!)
-for prefix in EditorsHub3dRenderer EditorsHubAeProjectReader EditorsHubElementAdd EditorsHubForeignImporter EditorsHubNativeCatalog EditorsHubNodeGraph EditorsHubNovaApp EditorsHubNovaBrowser EditorsHubNovaEffects EditorsHubPreRender EditorsHubPresetCodec EditorsHubPresetEngine EditorsHubPresetStore EditorsHubPresetUi EditorsHubSafHost EditorsHubUiKit; do
+for prefix in EditorsHub3dRenderer EditorsHubAeProjectReader EditorsHubElementAdd EditorsHubForeignImporter EditorsHubNativeCatalog EditorsHubNodeGraph EditorsHubNovaApp EditorsHubNovaBrowser EditorsHubNovaEffects EditorsHubPreRender EditorsHubPresetCodec EditorsHubPresetEngine EditorsHubPresetStore EditorsHubPresetUi EditorsHubSafHost EditorsHubStrictJson EditorsHubUiKit; do
   rm -f "smali_classes9/com/nextmotion/${prefix}.smali" "smali_classes9/com/nextmotion/${prefix}"\$*.smali
 done
 cp "$WORK/smali/com/nextmotion/"*.smali smali_classes9/com/nextmotion/
