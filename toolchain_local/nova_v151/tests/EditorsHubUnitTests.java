@@ -254,5 +254,30 @@ public final class EditorsHubUnitTests {
 
         String rewritten = EditorsHubNativeCatalog.attribute("<effect id=\"x\" category=\"old\"", "category", "stylize");
         check(rewritten.contains("category=\"stylize\"") && !rewritten.contains("category=\"old\""), "attribute rewrite");
+        String patched = EditorsHubNativeCatalog.patchRoot("<effect id=\"x\" category=\"old\"><params/></effect>", "blur", "editorshub_nova/thumb/t.webp");
+        check(patched.contains("category=\"blur\"") && patched.contains("thumb=\"editorshub_nova/thumb/t.webp\""), "patchRoot rewrite");
+
+        // AE blend modes & image detection
+        check("normal".equals(EditorsHubAeScene.blend(2)), "AE blend normal");
+        check("linear-dodge".equals(EditorsHubAeScene.blend(4)), "AE blend Add -> linear-dodge");
+        check("multiply".equals(EditorsHubAeScene.blend(5)), "AE blend multiply");
+        check("screen".equals(EditorsHubAeScene.blend(6)), "AE blend screen");
+        check("overlay".equals(EditorsHubAeScene.blend(7)), "AE blend overlay");
+        check("exclusion".equals(EditorsHubAeScene.blend(25)), "AE blend exclusion");
+        check("luminance".equals(EditorsHubAeScene.blend(16)), "AE blend luminosity");
+        check(EditorsHubAeScene.isImageName("Spotlight.PNG"), "isImageName PNG");
+        check(!EditorsHubAeScene.isImageName("Solid_TV OFF.mp4"), "isImageName MP4 false");
+
+        // Aurea bundled presets JSON integrity
+        File apFile = new File(new File(mapPath).getParentFile(), "aurea_presets.json");
+        check(apFile.exists(), "aurea_presets.json exists");
+        try {
+            String apRaw = new String(Files.readAllBytes(apFile.toPath()), StandardCharsets.UTF_8);
+            org.json.JSONObject apObj = new org.json.JSONObject(apRaw);
+            check(apObj.getJSONArray("presets").length() == 14, "aurea_presets has 14 presets");
+            check(apObj.getJSONObject("keyMap").length() == 11, "aurea_presets has 11 mapped keys");
+        } catch (Exception ex) {
+            throw new AssertionError("FAIL: aurea_presets.json parse: " + ex.getMessage(), ex);
+        }
     }
 }

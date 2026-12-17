@@ -123,6 +123,7 @@ jobs:
                   assert req in names, f"missing {req}"
               nova_xmls = [n for n in names if n.startswith("assets/editorshub_nova/") and n.endswith(".xml")]
               assert len(nova_xmls) == 2171, f"Expected 2171 nova XMLs, got {len(nova_xmls)}"
+              assert "assets/editorshub_native/aurea_presets.json" in names, "missing aurea_presets.json"
               _, all_cls = classes_in(z)
               for c in (
                   "Lcom/nextmotion/EditorsHubIntro;",

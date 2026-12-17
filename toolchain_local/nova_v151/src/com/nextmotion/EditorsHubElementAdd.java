@@ -102,20 +102,44 @@ public final class EditorsHubElementAdd {
                 if (sv.getChildCount() == 1 && sv.getChildAt(0) == container) {
                     ViewGroup.LayoutParams origLp = container.getLayoutParams();
                     sv.removeViewAt(0);
+                    container.setMinimumHeight(0);
+                    container.setPadding(container.getPaddingLeft(), container.getPaddingTop(), container.getPaddingRight(), 0);
                     LinearLayout wrapper = new LinearLayout(ctx);
                     wrapper.setOrientation(LinearLayout.VERTICAL);
                     wrapper.setGravity(Gravity.CENTER_HORIZONTAL);
                     LinearLayout.LayoutParams clp = new LinearLayout.LayoutParams(
-                            origLp != null ? origLp.width : ViewGroup.LayoutParams.WRAP_CONTENT,
-                            origLp != null ? origLp.height : ViewGroup.LayoutParams.WRAP_CONTENT);
+                            origLp != null && origLp.width > 0 ? origLp.width : ViewGroup.LayoutParams.WRAP_CONTENT,
+                            ViewGroup.LayoutParams.WRAP_CONTENT);
                     clp.gravity = Gravity.CENTER_HORIZONTAL;
                     wrapper.addView(container, clp);
                     LinearLayout.LayoutParams rlp = new LinearLayout.LayoutParams(
                             ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
                     rlp.gravity = Gravity.CENTER_HORIZONTAL;
+                    rlp.topMargin = EditorsHubUiKit.dp(ctx, 2);
                     wrapper.addView(row, rlp);
                     sv.addView(wrapper, new FrameLayout.LayoutParams(
                             ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+                    container.post(new Runnable() {
+                        @Override public void run() {
+                            try {
+                                int maxBottom = 0;
+                                for (int i = 0; i < container.getChildCount(); i++) {
+                                    View c = container.getChildAt(i);
+                                    if (c != null && c.getVisibility() != View.GONE && c.getBottom() > maxBottom) {
+                                        maxBottom = c.getBottom();
+                                    }
+                                }
+                                int targetH = maxBottom + EditorsHubUiKit.dp(ctx, 4);
+                                if (maxBottom > 0 && container.getHeight() > targetH + EditorsHubUiKit.dp(ctx, 16)) {
+                                    ViewGroup.LayoutParams lp = container.getLayoutParams();
+                                    if (lp != null) {
+                                        lp.height = targetH;
+                                        container.setLayoutParams(lp);
+                                    }
+                                }
+                            } catch (Throwable ignored) {}
+                        }
+                    });
                     return;
                 }
             }
@@ -325,9 +349,10 @@ public final class EditorsHubElementAdd {
         int end = Math.max(now + 2000, scene.getTotalTime());
         String label = SceneKt.makeNumberedLabel(scene, baseLabel);
         int sz = Math.max(scene.getWidth(), scene.getHeight());
-        SceneElement el = EditorsHubUiKit.makeRectShape(scene, sz, sz, now, end, label, FillType.NONE, null);
+        SceneElement el = EditorsHubUiKit.makeRectShape(
+                scene, sz, sz, now, end, label, FillType.COLOR, new SolidColor(0f, 0f, 0f, 0f), null);
         Map<String, KeyableUserParameterValue> params = new HashMap<String, KeyableUserParameterValue>();
-        params.put("meshSlot", new KeyableUserParameterValue(slot));
+        params.put("meshSlot", new KeyableUserParameterValue((float) slot));
         attachControlEffect(holder, el, EditorsHub3dRenderer.FX_MODEL3D, "editorshub_native/model3d_ctrl.xml", params, act);
     }
 
@@ -361,7 +386,8 @@ public final class EditorsHubElementAdd {
         int end = Math.max(now + 2000, scene.getTotalTime());
         String label = SceneKt.makeNumberedLabel(scene, baseLabel);
         int sz = Math.max(240, Math.min(scene.getWidth(), scene.getHeight()) / 2);
-        SceneElement el = EditorsHubUiKit.makeRectShape(scene, sz, sz, now, end, label, FillType.NONE, null);
+        SceneElement el = EditorsHubUiKit.makeRectShape(
+                scene, sz, sz, now, end, label, FillType.COLOR, new SolidColor(0f, 0f, 0f, 0f), null);
         Map<String, KeyableUserParameterValue> params = new HashMap<String, KeyableUserParameterValue>();
         params.put("lightType", new KeyableUserParameterValue(lightType));
         params.put("lightColor", new KeyableUserParameterValue(new SolidColor(1.0f, 0.94f, 0.86f, 1.0f)));
@@ -390,7 +416,7 @@ public final class EditorsHubElementAdd {
             }
             long instId = Math.max(maxId + 1L, VisualEffectKt.nextEffectInstanceId());
             KeyableVisualEffectRef ref = new KeyableVisualEffectRef(
-                    fxId, instId, merged, 0, false, false, Collections.<Integer>emptySet());
+                    fxId, instId, merged, 0, false, true, Collections.<Integer>emptySet());
             map.put(Long.valueOf(instId), ref);
             List<Long> order = new ArrayList<Long>();
             if (el.getVisualEffectOrder() != null) order.addAll(el.getVisualEffectOrder());

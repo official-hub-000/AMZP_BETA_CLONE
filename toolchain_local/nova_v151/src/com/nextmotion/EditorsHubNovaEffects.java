@@ -8,16 +8,26 @@ import com.alightcreative.app.motion.scene.visualeffect.VisualEffect;
 import com.alightcreative.app.motion.scene.visualeffect.VisualEffectKt;
 import com.alightcreative.app.motion.scene.visualeffect.VisualEffectParserKt;
 import com.goldmotion.custom.GmCustomRegistry;
+import com.strxid.zza.CrashReport;
 import java.io.ByteArrayOutputStream;
 import java.io.InputStream;
-import java.util.HashMap;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
 import java.util.Map;
+import java.util.Set;
+import java.util.concurrent.ConcurrentHashMap;
 import org.json.JSONArray;
 import org.json.JSONObject;
 
 /**
- * Runtime hooks and lazy asset loader for the bundled Nova/EditorsHub effect catalog.
+ * Runtime hooks, lazy on-demand asset loader, and GL shader crash recovery for the bundled
+ * Nova/EditorsHub effect catalog.
+ *
  * Matches v180's exact URI base ("file:///android_asset") and GLES texture-unit mapping.
+ * Also guards oEu/PA.e0E so any shader compile/link/GL failure (for example GLSL ES 1.00
+ * non-constant loop bounds in a third-party shader) cleanly degrades to a passthrough blit
+ * instead of throwing uncaught on the GL thread and restarting the app.
  */
 public final class EditorsHubNovaEffects {
     private static final String TAG = "EditorsHubNova";
@@ -25,9 +35,20 @@ public final class EditorsHubNovaEffects {
     private static volatile Context sAppContext;
     private static volatile Vbv.c sIap;
     private static volatile int sMaxTexUnits;
-    private static final Map<String, String> sAssetById = new HashMap<String, String>();
-    private static final Map<String, VisualEffect> sCache = new HashMap<String, VisualEffect>();
+
+    private static final class EntryMeta {
+        final String asset;
+        final String category;
+        final String thumb;
+        EntryMeta(String a, String c, String t) { asset = a; category = c; thumb = t; }
+    }
+
+    private static final Map<String, EntryMeta> sMetaById = new ConcurrentHashMap<String, EntryMeta>();
+    private static final Map<String, VisualEffect> sCache = new ConcurrentHashMap<String, VisualEffect>();
+    private static final Set<String> sFailedShaders = Collections.newSetFromMap(new ConcurrentHashMap<String, Boolean>());
+    private static final Set<String> sToastedShaders = Collections.newSetFromMap(new ConcurrentHashMap<String, Boolean>());
     private static volatile boolean sIndexLoaded;
+    private static volatile List<EditorsHubPresetCodec.PresetDoc> sAureaPresets;
 
     private EditorsHubNovaEffects() {}
 
@@ -68,6 +89,70 @@ public final class EditorsHubNovaEffects {
         } catch (Throwable ignored) {
             return null;
         }
+    }
+
+    /** Drains queued GLES20 errors (bounded) so later fV/F.j() checks never trip on stale errors. */
+    public static void drainGlErrors() {
+        try {
+            for (int i = 0; i < 32; i++) {
+                if (GLES20.glGetError() == GLES20.GL_NO_ERROR) break;
+            }
+        } catch (Throwable ignored) {}
+    }
+
+    /** Fast check called from oEu/PA.e0E before compiling or rendering an effect shader. */
+    public static boolean isShaderFailed(VisualEffect fx) {
+        if (fx == null) return false;
+        String id = fx.getId();
+        return id != null && sFailedShaders.contains(id);
+    }
+
+    /** Clears recorded shader failures (for example after an EGL context reset). */
+    public static void clearFailedShaders() {
+        sFailedShaders.clear();
+        sToastedShaders.clear();
+    }
+
+    /**
+     * Called from oEu/PA.e0E catchall blocks when eEN.T(...) or OuM.render(...) throws, or when
+     * isShaderFailed(fx) returned true. Records the failing ID so it is never recompiled on every
+     * frame, drains GL errors, reports once to the user, and draws an unmodified passthrough frame.
+     */
+    public static void recoverShader(Throwable err, fV.vh vh, fV.s input, VisualEffect fx, fV.eEN env) {
+        drainGlErrors();
+        if (err != null) {
+            String id = (fx != null && fx.getId() != null) ? fx.getId() : "unknown";
+            String name = null;
+            if (fx != null) {
+                try { name = fx.getName(); } catch (Throwable ignored) {}
+            }
+            if (name == null || name.length() == 0) name = id;
+            sFailedShaders.add(id);
+            String msg = err.getMessage();
+            if (msg != null && msg.length() > 160) msg = msg.substring(0, 160);
+            String line = "Effect shader bypassed (" + name + " / " + id + "): "
+                    + err.getClass().getSimpleName() + (msg != null ? " - " + msg : "");
+            Log.e(TAG, line, err);
+            try { CrashReport.mark(line); } catch (Throwable ignored) {}
+            if (sToastedShaders.add(id)) {
+                final String toastMsg = "Skipped unsupported GPU shader: " + name;
+                EditorsHubUiKit.runMain(new Runnable() {
+                    @Override public void run() {
+                        Context c = appContext();
+                        if (c != null) EditorsHubUiKit.toastLong(c, toastMsg);
+                    }
+                });
+            }
+        }
+        if (env != null && vh != null && input != null) {
+            try {
+                fV.MfS copy = fV.Mp.cD(env);
+                if (copy != null) copy.render(vh, input, 1.0f);
+            } catch (Throwable ignored) {
+                drainGlErrors();
+            }
+        }
+        drainGlErrors();
     }
 
     private static int queryMaxTexUnits() {
@@ -129,79 +214,85 @@ public final class EditorsHubNovaEffects {
         }
     }
 
-    private static synchronized void ensureIndexLoaded(Context ctx) {
+    static synchronized void ensureIndexLoaded(Context ctx) {
         if (sIndexLoaded || ctx == null) return;
-        sIndexLoaded = true;
-        synchronized (sAssetById) {
-            sAssetById.put("editorshub.nova.model3d_ctrl", "editorshub_native/model3d_ctrl.xml");
-            sAssetById.put("editorshub.nova.light_ctrl", "editorshub_native/light_ctrl.xml");
-        }
+        sMetaById.put("editorshub.nova.model3d_ctrl", new EntryMeta("editorshub_native/model3d_ctrl.xml", "", ""));
+        sMetaById.put("editorshub.nova.light_ctrl", new EntryMeta("editorshub_native/light_ctrl.xml", "", ""));
         try {
             String raw = readAsset(ctx, "editorshub_native/index.json");
-            if (raw == null) return;
-            JSONObject root = new JSONObject(raw);
-            JSONArray arr = root.optJSONArray("effects");
-            if (arr == null) return;
-            synchronized (sAssetById) {
-                for (int i = 0; i < arr.length(); i++) {
-                    JSONObject row = arr.optJSONObject(i);
-                    if (row == null) continue;
-                    String id = row.optString("id", "");
-                    String asset = row.optString("asset", "");
-                    if (id.length() > 0 && asset.length() > 0) {
-                        sAssetById.put(id, asset);
+            if (raw != null) {
+                JSONObject root = new JSONObject(raw);
+                JSONArray arr = root.optJSONArray("effects");
+                if (arr != null) {
+                    for (int i = 0; i < arr.length(); i++) {
+                        JSONObject row = arr.optJSONObject(i);
+                        if (row == null) continue;
+                        String id = row.optString("id", "");
+                        String asset = row.optString("asset", "");
+                        if (id.length() > 0 && asset.length() > 0) {
+                            sMetaById.put(id, new EntryMeta(
+                                    asset, row.optString("category", ""), row.optString("thumb", "")));
+                        }
                     }
                 }
             }
+            sIndexLoaded = true;
         } catch (Throwable t) {
             Log.w(TAG, "Failed loading native index", t);
         }
     }
 
     public static void registerAssetPath(String id, String asset) {
-        if (id == null || asset == null) return;
-        synchronized (sAssetById) {
-            sAssetById.put(id, asset);
-        }
+        registerMeta(id, asset, "", "");
+    }
+
+    static void registerMeta(String id, String asset, String category, String thumb) {
+        if (id == null || asset == null || id.length() == 0 || asset.length() == 0) return;
+        sMetaById.put(id, new EntryMeta(asset, category != null ? category : "", thumb != null ? thumb : ""));
     }
 
     public static VisualEffect loadAndRegister(Context ctx, String id, String asset, Vbv.c iap) {
         if (id == null || id.length() == 0) return null;
         if (ctx == null) ctx = appContext();
         if (ctx == null) return null;
-        synchronized (sCache) {
-            VisualEffect cached = sCache.get(id);
-            if (cached != null) return cached;
-        }
-        if (asset == null || asset.length() == 0) {
-            if ("editorshub.nova.model3d_ctrl".equals(id)) asset = "editorshub_native/model3d_ctrl.xml";
-            else if ("editorshub.nova.light_ctrl".equals(id)) asset = "editorshub_native/light_ctrl.xml";
-            else {
+        VisualEffect cached = sCache.get(id);
+        if (cached != null) return cached;
+
+        EntryMeta meta = sMetaById.get(id);
+        if (meta == null && (asset == null || asset.length() == 0)) {
+            if ("editorshub.nova.model3d_ctrl".equals(id)) {
+                asset = "editorshub_native/model3d_ctrl.xml";
+            } else if ("editorshub.nova.light_ctrl".equals(id)) {
+                asset = "editorshub_native/light_ctrl.xml";
+            } else {
                 ensureIndexLoaded(ctx);
-                synchronized (sAssetById) {
-                    asset = sAssetById.get(id);
-                }
+                meta = sMetaById.get(id);
             }
         }
-        if (asset == null || asset.length() == 0 || asset.contains("..")) return null;
+        String path = (asset != null && asset.length() > 0) ? asset : (meta != null ? meta.asset : null);
+        if (path == null || path.length() == 0 || path.contains("..") || !path.endsWith(".xml")) return null;
+        if (!(path.startsWith("editorshub_nova/") || path.startsWith("amzp_fx/") || path.startsWith("editorshub_native/"))) {
+            return null;
+        }
         try {
-            String xml = readAsset(ctx, asset);
+            String xml = readAsset(ctx, path);
             if (xml == null || xml.length() == 0) return null;
+            if (meta != null && (meta.category.length() > 0 || meta.thumb.length() > 0)) {
+                xml = EditorsHubNativeCatalog.patchRoot(xml, meta.category, meta.thumb);
+            }
             Vbv.c envIap = resolveIap(ctx, iap);
             // Must pass base URI "file:///android_asset" so fV/OuM.appendEncodedPath(texSrc) resolves cleanly.
             VisualEffect fx = VisualEffectParserKt.visualEffectFromXml(xml, assetBaseUri(), envIap);
             if (fx == null) return null;
             String key = fx.getId() != null ? fx.getId() : id;
-            synchronized (sCache) {
-                sCache.put(id, fx);
-                sCache.put(key, fx);
-            }
+            sCache.put(id, fx);
+            sCache.put(key, fx);
             try {
                 VisualEffectKt.amzpRegister(fx);
             } catch (Throwable ignored) {}
             return fx;
         } catch (Throwable t) {
-            Log.w(TAG, "Cannot load effect " + id + " from " + asset + ": " + t.getMessage());
+            Log.w(TAG, "Cannot load effect " + id + " from " + path + ": " + t.getMessage());
             return null;
         }
     }
@@ -210,18 +301,66 @@ public final class EditorsHubNovaEffects {
     public static VisualEffect resolve(String id) {
         if (id == null || id.length() == 0) return null;
         if (!id.startsWith("editorshub.nova.") && !id.startsWith("amzp.")) return null;
-        synchronized (sCache) {
-            VisualEffect cached = sCache.get(id);
-            if (cached != null) return cached;
-        }
+        VisualEffect cached = sCache.get(id);
+        if (cached != null) return cached;
         Context ctx = appContext();
         if (ctx == null) return null;
-        ensureIndexLoaded(ctx);
-        String asset;
-        synchronized (sAssetById) {
-            asset = sAssetById.get(id);
+        return loadAndRegister(ctx, id, null, null);
+    }
+
+    /** Loads the bundled Aurea Editor presets mapped to verified GLSL ES 1.00-safe effects. */
+    public static List<EditorsHubPresetCodec.PresetDoc> loadAureaPresets(Context ctx) {
+        List<EditorsHubPresetCodec.PresetDoc> cached = sAureaPresets;
+        if (cached != null) return cached;
+        List<EditorsHubPresetCodec.PresetDoc> out = new ArrayList<EditorsHubPresetCodec.PresetDoc>();
+        try {
+            if (ctx == null) ctx = appContext();
+            String raw = readAsset(ctx, "editorshub_native/aurea_presets.json");
+            if (raw != null) {
+                JSONObject root = new JSONObject(raw);
+                JSONArray arr = root.optJSONArray("presets");
+                if (arr != null) {
+                    for (int i = 0; i < arr.length(); i++) {
+                        JSONObject p = arr.optJSONObject(i);
+                        if (p == null) continue;
+                        EditorsHubPresetCodec.PresetDoc doc = new EditorsHubPresetCodec.PresetDoc();
+                        doc.id = "aurea_" + p.optString("id", String.valueOf(i));
+                        doc.name = p.optString("name", "Aurea Preset " + (i + 1));
+                        doc.source = "Aurea Editor";
+                        JSONArray effs = p.optJSONArray("effects");
+                        if (effs == null) continue;
+                        for (int j = 0; j < effs.length(); j++) {
+                            JSONObject e = effs.optJSONObject(j);
+                            if (e == null) continue;
+                            String eid = e.optString("id", "");
+                            if (eid.length() == 0) continue;
+                            EditorsHubPresetCodec.EffectSpec spec = new EditorsHubPresetCodec.EffectSpec();
+                            spec.id = eid;
+                            spec.displayName = e.optString("name", eid);
+                            JSONObject params = e.optJSONObject("params");
+                            if (params != null) {
+                                java.util.Iterator<String> it = params.keys();
+                                while (it.hasNext()) {
+                                    String k = it.next();
+                                    Object v = params.opt(k);
+                                    if (v == null || v == JSONObject.NULL) continue;
+                                    EditorsHubPresetCodec.ParamSpec ps = new EditorsHubPresetCodec.ParamSpec();
+                                    ps.name = k;
+                                    ps.type = (v instanceof Boolean) ? "bool" : (v instanceof String ? "string" : "float");
+                                    ps.value = String.valueOf(v);
+                                    spec.params.add(ps);
+                                }
+                            }
+                            doc.effects.add(spec);
+                        }
+                        if (!doc.effects.isEmpty()) out.add(doc);
+                    }
+                }
+            }
+        } catch (Throwable t) {
+            Log.w(TAG, "Failed loading Aurea presets", t);
         }
-        if (asset == null) return null;
-        return loadAndRegister(ctx, id, asset, null);
+        sAureaPresets = out;
+        return out;
     }
 }

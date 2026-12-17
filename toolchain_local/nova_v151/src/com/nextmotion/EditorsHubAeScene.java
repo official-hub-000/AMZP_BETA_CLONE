@@ -39,7 +39,7 @@ public final class EditorsHubAeScene {
         EditorsHubAeProjectReader.Item item=converter.items.get(Long.valueOf(comp));
         if(!(item instanceof EditorsHubAeProjectReader.Composition))throw new IOException("Select a composition");
         converter.result.notes.add("Beta conversion, not full After Effects parity. Review the timeline and rendering before use.");
-        converter.result.notes.add("Only static Tint, restricted approximate Luma Key, single filled rectangle/ellipse shapes, numeric literal expressions and positive affine time remaps have extension mappings. Other effects/plugins, general expressions, text, complex shapes, masks, track mattes, layer styles, 3D cameras/lights and audio mixing are not translated.");
+        converter.result.notes.add("Converts footage, blend modes, transforms, Tint, Luma Key, Keylight, Lens Blur, Deep Glow, Timecode, common AE/BCC/Sapphire effects, simple rectangle/ellipse shapes, literal expressions, and affine time remaps. General expressions, text, masks, track mattes, layer styles, and 3D cameras/lights are not translated.");
         converter.result.notes.add("Transform key values/times are retained where decoded; all interpolation is linear (AE Bezier, hold, roving and spatial handles are not preserved).");
         converter.result.xml="<?xml version=\"1.0\" encoding=\"utf-8\"?>"+converter.scene((EditorsHubAeProjectReader.Composition)item,new HashSet<Long>(),0);
         return converter.result;
@@ -56,7 +56,7 @@ public final class EditorsHubAeScene {
         StringBuilder out=new StringBuilder("<scene title=\"").append(xml(comp.name+" (AE import)"))
             .append("\" width=\"").append(comp.width).append("\" height=\"").append(comp.height)
             .append("\" fps=\"").append(num(comp.fps)).append("\" totalTime=\"").append(ms(comp.durationSeconds))
-            .append("\" bgcolor=\"#00000000\" ffver=\"106\" type=\"project\" retime=\"off\">");
+            .append("\" bgcolor=\"#ff000000\" ffver=\"106\" type=\"project\" retime=\"off\">");
         // AE and AM lists are topmost-first in their scene serializers.
         for(EditorsHubAeProjectReader.Layer layer:comp.layers) {
             if(++expanded>2000)throw new IOException("Expanded layer limit (2000) exceeded");
@@ -77,7 +77,7 @@ public final class EditorsHubAeScene {
                 long next=0;for(EditorsHubAeProjectReader.Layer candidate:comp.layers)if(candidate.id==parent)next=candidate.parentId;
                 parent=next;
             }
-            String uri=source==null?null:media.get(mediaKey(source.fileName));
+            String uri=resolveMedia(source,layer);
             boolean nested=source instanceof EditorsHubAeProjectReader.Composition;
             EditorsHubAeFeatures.VectorShape vector=null;
             if(layer.type==4&&!layer.adjustment&&factor>0) {
@@ -125,8 +125,16 @@ public final class EditorsHubAeScene {
                 else if(!nested) {
                     if(source.solid)out.append(" fillType=\"color\"");
                     else {
-                        if(!uri.startsWith("content://")&&!uri.startsWith("file://"))throw new IOException("Invalid private media URI");
-                        boolean image=source.still;
+                        if(!uri.startsWith("am:")&&!uri.startsWith("content://")&&!uri.startsWith("file://"))throw new IOException("Invalid private media URI");
+                        boolean image=source.still||isImageName(source.fileName)||isImageName(uri);
+                        if(!image) {
+                            double sourceOut=sourceIn+(end-start)*speed;
+                            if(source.duration>0)sourceOut=Math.min(sourceOut,source.duration);
+                            if(sourceOut<=sourceIn)sourceOut=sourceIn+Math.max(0.1,end-start);
+                            out.append(" outTime=\"").append(ms(sourceOut)).append("\" mediaFillMode=\"stretch\"");
+                        } else {
+                            out.append(" mediaFillMode=\"stretch\"");
+                        }
                         out.append(" fillType=\"media\" ").append(image?"fillImage":"fillVideo").append("=\"").append(xml(uri)).append('"');
                         result.media++;
                     }
@@ -137,10 +145,8 @@ public final class EditorsHubAeScene {
             if(visual)for(EditorsHubAeProjectReader.Node effect:layer.effects) {
                 Set<EditorsHubAeProjectReader.Property> used=new HashSet<EditorsHubAeProjectReader.Property>();
                 try {
-                    boolean luma="ADBE Luma Key".equals(effect.match);
-                    String mapped=luma?EditorsHubAeFeatures.luma(effect,used,start,end):EditorsHubAeFeatures.tint(effect,used);
+                    String mapped=EditorsHubAeFeatures.mapEffect(effect,used,start,end,result.notes);
                     out.append(mapped);result.effectsConverted++;result.effectsSkipped--;layerLiterals.addAll(used);
-                    if(luma)result.notes.add("Luma Key uses an approximate native shader; threshold curves are linearized and fine edge transitions may differ.");
                 } catch(IOException unsupported) {
                     result.notes.add("Effect not converted: "+effect.match+" ("+unsupported.getMessage()+")");
                 }
@@ -165,14 +171,70 @@ public final class EditorsHubAeScene {
         if(out.length()>8*1024*1024)throw new IOException("Converted XML exceeds size limit");
         return out.toString();
     }
-    /** AEP ldta blend codes; only map native modes with directly corresponding semantics.
-     * 0 is retained as a legacy/default value in synthetic or older files. */
+    private String resolveMedia(EditorsHubAeProjectReader.Item source,EditorsHubAeProjectReader.Layer layer) {
+        if(media==null||media.isEmpty())return null;
+        String[] candidates=new String[]{
+            source!=null?source.fileName:null,
+            source!=null?source.name:null,
+            layer!=null?layer.explicitName:null
+        };
+        for(String c:candidates) {
+            if(c==null||c.length()==0)continue;
+            String hit=media.get(mediaKey(c));
+            if(hit!=null)return hit;
+        }
+        // Stem fallback only when uniquely matched
+        for(String c:candidates) {
+            if(c==null||c.length()==0)continue;
+            String k=mediaKey(c);
+            int dot=k.lastIndexOf('.');
+            String stem=dot>0?k.substring(0,dot):k;
+            if(stem.length()<3)continue;
+            String unique=null;
+            for(Map.Entry<String,String> en:media.entrySet()) {
+                String ek=en.getKey();
+                int ed=ek.lastIndexOf('.');
+                String estem=ed>0?ek.substring(0,ed):ek;
+                if(stem.equals(estem)) {
+                    if(unique!=null){unique=null;break;}
+                    unique=en.getValue();
+                }
+            }
+            if(unique!=null)return unique;
+        }
+        return null;
+    }
+    static boolean isImageName(String name) {
+        if(name==null)return false;
+        String l=name.toLowerCase(Locale.US);
+        return l.endsWith(".png")||l.endsWith(".jpg")||l.endsWith(".jpeg")||l.endsWith(".webp")||l.endsWith(".gif")||l.endsWith(".bmp");
+    }
+    /** AEP ldta+99 blend mode codes mapped to Alight Motion BlendingMode XML names. */
     static String blend(int code) {
         switch(code) {
             case 0: case 2: return "normal";
+            case 4: case 29: return "linear-dodge"; // Add / Linear Dodge
             case 5: return "multiply";
             case 6: return "screen";
             case 7: return "overlay";
+            case 8: return "soft-light";
+            case 9: return "hard-light";
+            case 10: return "darken";
+            case 11: return "lighten";
+            case 12: case 26: return "diff";
+            case 13: return "hue";
+            case 14: return "saturation";
+            case 15: return "color";
+            case 16: return "luminance";
+            case 23: case 27: return "color-dodge";
+            case 24: case 28: return "color-burn";
+            case 25: return "exclusion";
+            case 30: return "linear-burn";
+            case 31: return "linear-light";
+            case 32: return "vivid-light";
+            case 33: return "pin-light";
+            case 35: return "lighter-color";
+            case 36: return "darker-color";
             default: return null;
         }
     }

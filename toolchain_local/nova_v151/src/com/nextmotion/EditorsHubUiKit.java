@@ -512,9 +512,14 @@ final class EditorsHubUiKit {
         }
     }
 
-    /** Builds a rectangular ShapeElement centered in the scene matching Yk.smali's exact contract. */
+    /** Builds a rectangular ShapeElement centered in the scene matching Yk.smali:3486's exact contract. */
     static SceneElement makeRectShape(Scene scene, int width, int height, int startTime, int endTime,
                                       String label, FillType fillType, Uri fillVideo) {
+        return makeRectShape(scene, width, height, startTime, endTime, label, fillType, null, fillVideo);
+    }
+
+    static SceneElement makeRectShape(Scene scene, int width, int height, int startTime, int endTime,
+                                      String label, FillType fillType, SolidColor fillColor, Uri fillVideo) {
         float cx = (scene != null ? scene.getWidth() : width) / 2.0f;
         float cy = (scene != null ? scene.getHeight() : height) / 2.0f;
         KeyableTransform tr = new KeyableTransform(
@@ -526,10 +531,13 @@ final class EditorsHubUiKit {
                 MapsKt.<String, KeyableUserParameterValue>mapOf(TuplesKt.to("size", new KeyableUserParameterValue(new Vector2D(hw, hh))));
         LiveShapeRef liveShape = new LiveShapeRef("com.alightcreative.shapes.rect", shapeParams);
         CompoundCubicBSpline spline = CubicBSplineKt.toCompound(xfY.hUw(-hw, -hh, hw, hh));
-        int mask = fillVideo != null ? 0xd6d0 : 0xd6f0;
+        int dur = Math.max(100, endTime - startTime);
+        // Bitmask (1 = use default): 0x10=fillColor, 0x20=fillImage, 0x40=fillVideo, 0x200=inTime, 0x400=outTime
+        int mask = fillVideo != null ? 0xd0b0 : (fillColor != null ? 0xd6e0 : 0xd6f0);
         return ShapeElementKt.ShapeElement$default(
-                tr, startTime, Math.max(startTime + 100, endTime), spline, null,
-                fillVideo, null, 0L, label, 0, 0, fillType, false, liveShape,
+                tr, startTime, startTime + dur, spline,
+                fillColor != null ? KeyableKt.keyable(fillColor) : null,
+                null, fillVideo, 0L, label, 0, fillVideo != null ? dur : 0, fillType, false, liveShape,
                 null, null, mask, (Object) null);
     }
 

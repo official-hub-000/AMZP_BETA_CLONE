@@ -165,7 +165,7 @@ public final class EditorsHubPresetEngine {
 
                 nextId = Math.max(nextId + 1L, VisualEffectKt.nextEffectInstanceId());
                 KeyableVisualEffectRef ref = new KeyableVisualEffectRef(
-                        realId, nextId, kvMap, 0, spec.hidden, false, Collections.<Integer>emptySet());
+                        realId, nextId, kvMap, 0, spec.hidden, true, Collections.<Integer>emptySet());
                 map.put(Long.valueOf(nextId), ref);
                 order.add(Long.valueOf(nextId));
                 applied++;

@@ -92,6 +92,7 @@ public final class EditorsHubNovaBrowser {
         final List<String> highlights = new ArrayList<String>();
         final List<String> tryThese = new ArrayList<String>();
         final List<CollectionDef> collections = new ArrayList<CollectionDef>();
+        final List<EditorsHubPresetCodec.PresetDoc> aureaPresets = new ArrayList<EditorsHubPresetCodec.PresetDoc>();
         final LinkedHashMap<String, Integer> providerCounts = new LinkedHashMap<String, Integer>();
     }
 
@@ -117,6 +118,7 @@ public final class EditorsHubNovaBrowser {
                 @Override public void run() { act.finish(); }
             }, new Runnable() {
                 @Override public void run() {
+                    EditorsHubNativeCatalog.ensureClassicLoadedAsync(act.getApplicationContext());
                     parent.setTag(0x7f140d5c, Boolean.TRUE);
                     View v = parent.findViewWithTag(OVERLAY_TAG);
                     if (v != null) parent.removeView(v);
@@ -196,6 +198,7 @@ public final class EditorsHubNovaBrowser {
                         cat.byId.put(e.id, e);
                     }
                 }
+                cat.aureaPresets.addAll(EditorsHubNovaEffects.loadAureaPresets(ctx));
                 // Build provider pill counts in Nova-like order
                 Map<String, Integer> counts = new HashMap<String, Integer>();
                 for (Entry e : cat.all) {
@@ -406,12 +409,19 @@ public final class EditorsHubNovaBrowser {
             }
         });
 
+        final android.os.Handler searchHandler = new android.os.Handler(android.os.Looper.getMainLooper());
+        final Runnable searchTask = new Runnable() {
+            @Override public void run() {
+                if (!act.isFinishing()) renderRef[0].run();
+            }
+        };
         search.addTextChangedListener(new TextWatcher() {
             @Override public void beforeTextChanged(CharSequence s, int a, int b, int c) {}
             @Override public void onTextChanged(CharSequence s, int a, int b, int c) {
                 st.query = s != null ? s.toString().trim().toLowerCase(Locale.US) : "";
                 st.limit = PAGE_SIZE;
-                renderRef[0].run();
+                searchHandler.removeCallbacks(searchTask);
+                searchHandler.postDelayed(searchTask, st.query.length() == 0 ? 0L : 180L);
             }
             @Override public void afterTextChanged(Editable s) {}
         });
@@ -517,6 +527,67 @@ public final class EditorsHubNovaBrowser {
             }
             hsv.addView(row);
             body.addView(hsv);
+        }
+
+        // 2b. Aurea Studio presets (mapped to GLSL ES 1.00-safe bundled shaders)
+        if (!st.catalog.aureaPresets.isEmpty()) {
+            addSectionHeader(act, body, "Aurea Studio presets");
+            HorizontalScrollView ahsv = new HorizontalScrollView(act);
+            ahsv.setHorizontalScrollBarEnabled(false);
+            LinearLayout arow = new LinearLayout(act);
+            arow.setOrientation(LinearLayout.HORIZONTAL);
+            int[] atints = new int[]{0xFF38BDF8, 0xFFA78BFA, 0xFF2DD4BF, 0xFFF472B6, 0xFFFBBF24, 0xFF34D399};
+            for (int i = 0; i < st.catalog.aureaPresets.size(); i++) {
+                final EditorsHubPresetCodec.PresetDoc ap = st.catalog.aureaPresets.get(i);
+                int tint = atints[i % atints.length];
+                LinearLayout card = new LinearLayout(act);
+                card.setOrientation(LinearLayout.VERTICAL);
+                int p = EditorsHubUiKit.dp(act, 12);
+                card.setPadding(p, p, p, p);
+                card.setBackground(EditorsHubUiKit.roundRectBorder(act, EditorsHubUiKit.BG_CARD, tint & 0x55FFFFFF, 1f, 14f));
+                card.setOnClickListener(new View.OnClickListener() {
+                    @Override public void onClick(View v) {
+                        if (EditorsHubPresetEngine.applyPreset(act, ap) > 0 && onClose != null) {
+                            onClose.run();
+                        }
+                    }
+                });
+                TextView t = new TextView(act);
+                t.setText(ap.name);
+                t.setTextColor(EditorsHubUiKit.TEXT_PRIMARY);
+                t.setTextSize(13.5f);
+                t.setTypeface(null, Typeface.BOLD);
+                t.setMaxLines(1);
+                t.setEllipsize(TextUtils.TruncateAt.END);
+                card.addView(t);
+                StringBuilder sub = new StringBuilder();
+                for (int k = 0; k < ap.effects.size() && k < 2; k++) {
+                    if (k > 0) sub.append(" + ");
+                    sub.append(ap.effects.get(k).displayName);
+                }
+                if (ap.effects.size() > 2) sub.append(" +").append(ap.effects.size() - 2);
+                TextView s = new TextView(act);
+                s.setText(sub.toString());
+                s.setTextColor(EditorsHubUiKit.TEXT_SECONDARY);
+                s.setTextSize(11f);
+                s.setMaxLines(1);
+                s.setEllipsize(TextUtils.TruncateAt.END);
+                LinearLayout.LayoutParams slp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+                slp.topMargin = EditorsHubUiKit.dp(act, 4);
+                card.addView(s, slp);
+                TextView b = new TextView(act);
+                b.setText("Aurea · " + ap.effects.size() + " FX");
+                b.setTextColor(tint);
+                b.setTextSize(10.5f);
+                LinearLayout.LayoutParams blp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+                blp.topMargin = EditorsHubUiKit.dp(act, 8);
+                card.addView(b, blp);
+                LinearLayout.LayoutParams clp = new LinearLayout.LayoutParams(EditorsHubUiKit.dp(act, 168), ViewGroup.LayoutParams.WRAP_CONTENT);
+                clp.rightMargin = EditorsHubUiKit.dp(act, 9);
+                arow.addView(card, clp);
+            }
+            ahsv.addView(arow);
+            body.addView(ahsv);
         }
 
         // 3. Try these carousel
@@ -687,9 +758,7 @@ public final class EditorsHubNovaBrowser {
 
         row.setOnClickListener(new View.OnClickListener() {
             @Override public void onClick(View v) {
-                if (EditorsHubPresetEngine.applyEffectById(act, e.id, e.asset, e.name) && onClose != null) {
-                    onClose.run();
-                }
+                selectSingleEffect(act, e, onClose);
             }
         });
         row.setOnLongClickListener(new View.OnLongClickListener() {
@@ -702,6 +771,41 @@ public final class EditorsHubNovaBrowser {
             }
         });
         return row;
+    }
+
+    /**
+     * When hosted inside EffectBrowserActivity, returns RESULT_OK + "addEffectId" so EditActivity's
+     * native jq8/dZ handler attaches the effect with full undo history and opens its controls.
+     * Otherwise (dialog mode over EditActivity), applies directly via EditorsHubPresetEngine.
+     */
+    private static void selectSingleEffect(final Activity act, final Entry e, final Runnable onClose) {
+        if (act == null || e == null) return;
+        boolean isPicker = act.getClass().getName().endsWith(".EffectBrowserActivity");
+        if (!isPicker) {
+            if (EditorsHubPresetEngine.applyEffectById(act, e.id, e.asset, e.name) && onClose != null) {
+                onClose.run();
+            }
+            return;
+        }
+        EditorsHubUiKit.runIo(new Runnable() {
+            @Override public void run() {
+                final com.alightcreative.app.motion.scene.visualeffect.VisualEffect fx =
+                        EditorsHubNovaEffects.loadAndRegister(act.getApplicationContext(), e.id, e.asset, null);
+                EditorsHubUiKit.runMain(new Runnable() {
+                    @Override public void run() {
+                        if (act.isFinishing() || act.isDestroyed()) return;
+                        if (fx == null || fx.getId() == null) {
+                            EditorsHubUiKit.toastLong(act, "Could not load effect: " + e.name);
+                            return;
+                        }
+                        android.content.Intent res = new android.content.Intent();
+                        res.putExtra("addEffectId", fx.getId());
+                        act.setResult(Activity.RESULT_OK, res);
+                        act.finish();
+                    }
+                });
+            }
+        });
     }
 
     private static void addEffectCarousel(final Activity act, LinearLayout body, Catalog cat, List<String> ids,
@@ -720,9 +824,7 @@ public final class EditorsHubNovaBrowser {
             card.setBackground(EditorsHubUiKit.roundRectBorder(act, EditorsHubUiKit.BG_CARD, EditorsHubUiKit.BORDER, 0.8f, 12f));
             card.setOnClickListener(new View.OnClickListener() {
                 @Override public void onClick(View v) {
-                    if (EditorsHubPresetEngine.applyEffectById(act, e.id, e.asset, e.name) && onClose != null) {
-                        onClose.run();
-                    }
+                    selectSingleEffect(act, e, onClose);
                 }
             });
             card.setOnLongClickListener(new View.OnLongClickListener() {

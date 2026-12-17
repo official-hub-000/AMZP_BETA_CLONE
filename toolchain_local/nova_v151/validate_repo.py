@@ -122,12 +122,43 @@ def main() -> None:
         ("smali/com/alightcreative/app/motion/scene/rendering/SceneRenderingKt.smali", "EditorsHub3dRenderer;->beginScene("),
         ("smali_classes2/jq8/Fiz.smali", "EditorsHubPreRender;->appendMenuItems("),
         ("smali_classes9/com/nextmotion/mhpb.smali", "EditorsHubElementAdd;->attach("),
+        ("smali_classes2/oEu/PA.smali", "EditorsHubNovaEffects;->isShaderFailed("),
+        ("smali_classes2/oEu/PA.smali", "EditorsHubNovaEffects;->recoverShader("),
     ]
     for rel, needle in hooks:
         if needle not in (ROOT / rel).read_text(encoding="utf-8"):
             errors.append(f"Missing smali hook {needle} in {rel}")
 
     # 8. Regression checks for v151-nova bug fixes
+    pa_txt = (ROOT / "smali_classes2/oEu/PA.smali").read_text(encoding="utf-8")
+    if pa_txt.count("EditorsHubNovaEffects;->recoverShader(") != 2:
+        errors.append("oEu/PA.smali must wrap both eEN.T/OuM.render call sites with recoverShader")
+    ve_txt = (ROOT / "smali_classes7/com/alightcreative/app/motion/scene/visualeffect/VisualEffectKt.smali").read_text(encoding="utf-8")
+    if "java/util/concurrent/ConcurrentHashMap" not in ve_txt:
+        errors.append("VisualEffectKt.loadedVisualEffects must use ConcurrentHashMap for thread safety")
+    uikit_txt = (ROOT / "toolchain_local/nova_v151/src/com/nextmotion/EditorsHubUiKit.java").read_text(encoding="utf-8")
+    if "0xd0b0" not in uikit_txt or "0xd6d0" in uikit_txt:
+        errors.append("EditorsHubUiKit.makeRectShape must use 0xd0b0 (fillVideo+inTime+outTime), not 0xd6d0")
+    aeimp_txt = (ROOT / "toolchain_local/nova_v151/src/com/nextmotion/EditorsHubAeImport.java").read_text(encoding="utf-8")
+    if "application/octet-stream" in aeimp_txt:
+        errors.append("EditorsHubAeImport must not send application/octet-stream (CU.l rejects it)")
+    app_txt = (ROOT / "toolchain_local/nova_v151/src/com/nextmotion/EditorsHubNovaApp.java").read_text(encoding="utf-8")
+    if "LAYOUT_THROTTLE_MS" not in app_txt:
+        errors.append("EditorsHubNovaApp layout listener must be throttled")
+    idx_ids = {e["id"] for e in json.loads((NATIVE / "index.json").read_text(encoding="utf-8"))["effects"]}
+    ap_path = NATIVE / "aurea_presets.json"
+    if not ap_path.exists():
+        errors.append("Missing assets/editorshub_native/aurea_presets.json")
+    else:
+        ap = json.loads(ap_path.read_text(encoding="utf-8"))
+        for p in ap.get("presets", []):
+            for fx in p.get("effects", []):
+                if fx.get("id") not in idx_ids:
+                    errors.append(f"aurea_presets.json unknown effect id: {fx.get('id')}")
+    aef_txt = (ROOT / "toolchain_local/nova_v151/src/com/nextmotion/EditorsHubAeFeatures.java").read_text(encoding="utf-8")
+    for eid in sorted(set(re.findall(r'"((?:editorshub\.nova|amzp\.vfx)\.[a-z0-9_]+)"', aef_txt))):
+        if eid not in idx_ids:
+            errors.append(f"EditorsHubAeFeatures references unknown effect id: {eid}")
     pr_txt = (ROOT / "toolchain_local/nova_v151/src/com/nextmotion/EditorsHubPreRender.java").read_text(encoding="utf-8")
     if re.search(r'\brunExport\(\s*final\s+Activity\s+act', pr_txt):
         errors.append("EditorsHubPreRender.runExport still has final Activity act")

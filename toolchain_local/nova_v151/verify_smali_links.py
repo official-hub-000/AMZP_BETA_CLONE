@@ -63,6 +63,7 @@ HOOKED_FILES = (
     "smali/com/alightcreative/app/motion/scene/rendering/SceneRenderingKt.smali",
     "smali_classes2/jq8/Fiz.smali",
     "smali_classes9/com/nextmotion/mhpb.smali",
+    "smali_classes2/oEu/PA.smali",
 )
 
 

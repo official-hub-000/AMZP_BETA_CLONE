@@ -1797,6 +1797,30 @@
 
     invoke-direct {v1, v2, v3}, Lcom/alightcreative/app/motion/scene/Vector2D;-><init>(FF)V
 
+    if-nez v6, :cond_10
+
+    move-object/from16 v24, p4
+
+    goto :goto_9
+
+    :cond_10
+    move-object/from16 v24, v6
+
+    :goto_9
+    invoke-static {v12}, Lcom/nextmotion/EditorsHubNovaEffects;->isShaderFailed(Lcom/alightcreative/app/motion/scene/visualeffect/VisualEffect;)Z
+
+    move-result v2
+
+    if-eqz v2, :eh_ok_1
+
+    const/4 v2, 0x0
+
+    move-object/from16 v22, v2
+
+    goto :eh_rec_1
+
+    :eh_ok_1
+    :try_start_eh1
     iget-object v2, v0, LoEu/PA;->hUw:LfV/eEN;
 
     invoke-virtual/range {p3 .. p3}, Lcom/alightcreative/app/motion/scene/visualeffect/VisualEffectRef;->getRenderGroup()I
@@ -1809,16 +1833,6 @@
 
     iget-object v2, v0, LoEu/PA;->Jd:LfV/vh;
 
-    if-nez v6, :cond_10
-
-    move-object/from16 v24, p4
-
-    goto :goto_9
-
-    :cond_10
-    move-object/from16 v24, v6
-
-    :goto_9
     iget-object v3, v0, LoEu/PA;->j:LFKt/Sq;
 
     iget-object v5, v0, LoEu/PA;->hUw:LfV/eEN;
@@ -1850,6 +1864,28 @@
     move-object/from16 v26, v5
 
     invoke-virtual/range {v22 .. v38}, LfV/OuM;->render(LfV/vh;LfV/s;LFKt/Sq;LfV/eEN;Lcom/alightcreative/app/motion/scene/Rectangle;Lcom/alightcreative/app/motion/scene/Transform;Lcom/alightcreative/app/motion/scene/Transform;Lcom/alightcreative/app/motion/scene/Vector2D;Lcom/alightcreative/app/motion/scene/Vector2D;Lcom/alightcreative/app/motion/scene/Vector2D;ILjava/util/Map;Ljava/util/Map;LfV/s;ZLandroid/graphics/Matrix;)V
+    :try_end_eh1
+    .catchall {:try_start_eh1 .. :try_end_eh1} :catchall_eh1
+
+    goto :goto_a
+
+    :catchall_eh1
+    move-exception v2
+
+    move-object/from16 v22, v2
+
+    :eh_rec_1
+    move-object/from16 v25, v12
+
+    iget-object v2, v0, LoEu/PA;->Jd:LfV/vh;
+
+    move-object/from16 v23, v2
+
+    iget-object v2, v0, LoEu/PA;->hUw:LfV/eEN;
+
+    move-object/from16 v26, v2
+
+    invoke-static/range {v22 .. v26}, Lcom/nextmotion/EditorsHubNovaEffects;->recoverShader(Ljava/lang/Throwable;LfV/vh;LfV/s;Lcom/alightcreative/app/motion/scene/visualeffect/VisualEffect;LfV/eEN;)V
 
     :goto_a
     if-eqz v18, :cond_11
@@ -2148,6 +2184,30 @@
 
     move-object v14, v1
 
+    if-nez v3, :cond_1d
+
+    move-object/from16 v24, v11
+
+    goto :goto_11
+
+    :cond_1d
+    move-object/from16 v24, v3
+
+    :goto_11
+    invoke-static {v12}, Lcom/nextmotion/EditorsHubNovaEffects;->isShaderFailed(Lcom/alightcreative/app/motion/scene/visualeffect/VisualEffect;)Z
+
+    move-result v1
+
+    if-eqz v1, :eh_ok_2
+
+    const/4 v1, 0x0
+
+    move-object/from16 v22, v1
+
+    goto :eh_rec_2
+
+    :eh_ok_2
+    :try_start_eh2
     iget-object v1, v0, LoEu/PA;->hUw:LfV/eEN;
 
     invoke-virtual/range {p3 .. p3}, Lcom/alightcreative/app/motion/scene/visualeffect/VisualEffectRef;->getRenderGroup()I
@@ -2160,16 +2220,6 @@
 
     iget-object v1, v0, LoEu/PA;->Jd:LfV/vh;
 
-    if-nez v3, :cond_1d
-
-    move-object/from16 v24, v11
-
-    goto :goto_11
-
-    :cond_1d
-    move-object/from16 v24, v3
-
-    :goto_11
     iget-object v2, v0, LoEu/PA;->j:LFKt/Sq;
 
     iget-object v3, v0, LoEu/PA;->hUw:LfV/eEN;
@@ -2199,6 +2249,28 @@
     move/from16 v33, v13
 
     invoke-virtual/range {v22 .. v38}, LfV/OuM;->render(LfV/vh;LfV/s;LFKt/Sq;LfV/eEN;Lcom/alightcreative/app/motion/scene/Rectangle;Lcom/alightcreative/app/motion/scene/Transform;Lcom/alightcreative/app/motion/scene/Transform;Lcom/alightcreative/app/motion/scene/Vector2D;Lcom/alightcreative/app/motion/scene/Vector2D;Lcom/alightcreative/app/motion/scene/Vector2D;ILjava/util/Map;Ljava/util/Map;LfV/s;ZLandroid/graphics/Matrix;)V
+    :try_end_eh2
+    .catchall {:try_start_eh2 .. :try_end_eh2} :catchall_eh2
+
+    goto :goto_12
+
+    :catchall_eh2
+    move-exception v1
+
+    move-object/from16 v22, v1
+
+    :eh_rec_2
+    move-object/from16 v25, v12
+
+    iget-object v1, v0, LoEu/PA;->Jd:LfV/vh;
+
+    move-object/from16 v23, v1
+
+    iget-object v1, v0, LoEu/PA;->hUw:LfV/eEN;
+
+    move-object/from16 v26, v1
+
+    invoke-static/range {v22 .. v26}, Lcom/nextmotion/EditorsHubNovaEffects;->recoverShader(Ljava/lang/Throwable;LfV/vh;LfV/s;Lcom/alightcreative/app/motion/scene/visualeffect/VisualEffect;LfV/eEN;)V
 
     :goto_12
     if-eqz v15, :cond_1e

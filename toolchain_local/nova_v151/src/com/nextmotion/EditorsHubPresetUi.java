@@ -29,8 +29,59 @@ import java.util.List;
 public final class EditorsHubPresetUi {
     private static final int MAX_PICK_BYTES = 48 * 1024 * 1024;
     private static final int MAX_FILES = 32;
+    private static final String PREFS = "eh_nova_preset_prefs";
+    private static final String KEY_FAVS = "fav_presets";
+    private static final String KEY_RECENT = "recent_presets";
+    private static final String KEY_FIT = "fit_to_clip";
+    private static final int TAB_SAVED = 0;
+    private static final int TAB_RECENT = 1;
+    private static final int TAB_FAVS = 2;
+    private static final int TAB_AUREA = 3;
 
     private EditorsHubPresetUi() {}
+
+    private static java.util.Set<String> readPrefSet(Activity act, String key) {
+        java.util.LinkedHashSet<String> out = new java.util.LinkedHashSet<String>();
+        try {
+            String raw = act.getSharedPreferences(PREFS, 0).getString(key, "");
+            if (raw != null && raw.length() > 0) {
+                for (String s : raw.split("\n")) {
+                    if (s.length() > 0) out.add(s);
+                }
+            }
+        } catch (Throwable ignored) {}
+        return out;
+    }
+
+    private static void writePrefSet(Activity act, String key, java.util.Collection<String> vals) {
+        try {
+            StringBuilder sb = new StringBuilder();
+            int n = 0;
+            for (String s : vals) {
+                if (s == null || s.length() == 0) continue;
+                if (n++ > 0) sb.append('\n');
+                sb.append(s);
+                if (n >= 64) break;
+            }
+            act.getSharedPreferences(PREFS, 0).edit().putString(key, sb.toString()).apply();
+        } catch (Throwable ignored) {}
+    }
+
+    private static boolean toggleFav(Activity act, String id) {
+        java.util.Set<String> set = readPrefSet(act, KEY_FAVS);
+        boolean added = set.add(id);
+        if (!added) set.remove(id);
+        writePrefSet(act, KEY_FAVS, set);
+        return added;
+    }
+
+    private static void markRecent(Activity act, String id) {
+        if (id == null || id.length() == 0) return;
+        java.util.LinkedHashSet<String> next = new java.util.LinkedHashSet<String>();
+        next.add(id);
+        next.addAll(readPrefSet(act, KEY_RECENT));
+        writePrefSet(act, KEY_RECENT, next);
+    }
 
     public static void show(final Activity act) {
         if (act == null || act.isFinishing()) return;
@@ -41,13 +92,24 @@ public final class EditorsHubPresetUi {
         root.setOrientation(LinearLayout.VERTICAL);
         root.setBackgroundColor(EditorsHubUiKit.BG_ROOT);
 
-        // Header
+        int hp = EditorsHubUiKit.dp(act, 16);
+
+        // Nova-style drag handle + Header ("Presets", "+ Import", "✕")
+        LinearLayout headerWrap = new LinearLayout(act);
+        headerWrap.setOrientation(LinearLayout.VERTICAL);
+        headerWrap.setBackgroundColor(EditorsHubUiKit.BG_SURFACE);
+        headerWrap.setGravity(Gravity.CENTER_HORIZONTAL);
+
+        View handle = new View(act);
+        handle.setBackground(EditorsHubUiKit.roundRect(act, 0x44FFFFFF, 2f));
+        LinearLayout.LayoutParams hlp = new LinearLayout.LayoutParams(EditorsHubUiKit.dp(act, 38), EditorsHubUiKit.dp(act, 4));
+        hlp.topMargin = EditorsHubUiKit.dp(act, 8);
+        headerWrap.addView(handle, hlp);
+
         LinearLayout header = new LinearLayout(act);
         header.setOrientation(LinearLayout.HORIZONTAL);
         header.setGravity(Gravity.CENTER_VERTICAL);
-        int hp = EditorsHubUiKit.dp(act, 16);
-        header.setPadding(hp, EditorsHubUiKit.dp(act, 14), hp, EditorsHubUiKit.dp(act, 12));
-        header.setBackgroundColor(EditorsHubUiKit.BG_SURFACE);
+        header.setPadding(hp, EditorsHubUiKit.dp(act, 10), hp, EditorsHubUiKit.dp(act, 10));
 
         TextView title = new TextView(act);
         title.setText("Presets");
@@ -56,38 +118,64 @@ public final class EditorsHubPresetUi {
         title.setTypeface(null, Typeface.BOLD);
         header.addView(title, new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f));
 
+        final TextView btnImportTop = new TextView(act);
+        btnImportTop.setText("+ Import");
+        btnImportTop.setTextColor(0xFF0A1014);
+        btnImportTop.setTextSize(12.5f);
+        btnImportTop.setTypeface(null, Typeface.BOLD);
+        btnImportTop.setGravity(Gravity.CENTER);
+        btnImportTop.setPadding(EditorsHubUiKit.dp(act, 12), EditorsHubUiKit.dp(act, 6), EditorsHubUiKit.dp(act, 12), EditorsHubUiKit.dp(act, 6));
+        btnImportTop.setBackground(EditorsHubUiKit.roundRect(act, EditorsHubUiKit.ACCENT, 16f));
+        LinearLayout.LayoutParams impLp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        impLp.rightMargin = EditorsHubUiKit.dp(act, 8);
+        header.addView(btnImportTop, impLp);
+
         TextView close = new TextView(act);
         close.setText("✕");
         close.setTextColor(EditorsHubUiKit.TEXT_SECONDARY);
-        close.setTextSize(18f);
+        close.setTextSize(17f);
         close.setGravity(Gravity.CENTER);
-        int csz = EditorsHubUiKit.dp(act, 36);
-        close.setBackground(EditorsHubUiKit.roundRect(act, EditorsHubUiKit.BG_CARD, 18f));
+        int csz = EditorsHubUiKit.dp(act, 34);
+        close.setBackground(EditorsHubUiKit.roundRect(act, EditorsHubUiKit.BG_CARD, 17f));
         close.setOnClickListener(new View.OnClickListener() {
             @Override public void onClick(View v) { dlg.dismiss(); }
         });
         header.addView(close, new LinearLayout.LayoutParams(csz, csz));
-        root.addView(header, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+        headerWrap.addView(header, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+        root.addView(headerWrap, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
 
         ScrollView scroll = new ScrollView(act);
         scroll.setFillViewport(true);
         final LinearLayout body = new LinearLayout(act);
         body.setOrientation(LinearLayout.VERTICAL);
-        body.setPadding(hp, EditorsHubUiKit.dp(act, 14), hp, EditorsHubUiKit.dp(act, 28));
+        body.setPadding(hp, EditorsHubUiKit.dp(act, 12), hp, EditorsHubUiKit.dp(act, 28));
         scroll.addView(body, new ViewGroup.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
         root.addView(scroll, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f));
 
+        final int[] activeTab = new int[]{TAB_SAVED};
+        final String[] query = new String[]{""};
+        final boolean[] fitToClip = new boolean[]{true};
+        try { fitToClip[0] = act.getSharedPreferences(PREFS, 0).getBoolean(KEY_FIT, true); } catch (Throwable ignored) {}
+        @SuppressWarnings("unchecked")
+        final List<PresetDoc>[] savedRef = new List[]{new java.util.ArrayList<PresetDoc>()};
+        @SuppressWarnings("unchecked")
+        final List<PresetDoc>[] aureaRef = new List[]{new java.util.ArrayList<PresetDoc>()};
+        final LinearLayout tabRow = new LinearLayout(act);
         final LinearLayout listBox = new LinearLayout(act);
         listBox.setOrientation(LinearLayout.VERTICAL);
 
+        final Runnable[] renderRef = new Runnable[1];
         final Runnable refresh = new Runnable() {
             @Override public void run() {
                 EditorsHubUiKit.runIo(new Runnable() {
                     @Override public void run() {
-                        final List<PresetDoc> presets = new EditorsHubPresetStore(EditorsHubPresetStore.defaultDir(act)).list();
+                        final List<PresetDoc> saved = new EditorsHubPresetStore(EditorsHubPresetStore.defaultDir(act)).list();
+                        final List<PresetDoc> aurea = EditorsHubNovaEffects.loadAureaPresets(act.getApplicationContext());
                         EditorsHubUiKit.runMain(new Runnable() {
                             @Override public void run() {
-                                renderList(act, dlg, listBox, presets, this);
+                                savedRef[0] = saved != null ? saved : new java.util.ArrayList<PresetDoc>();
+                                aureaRef[0] = aurea != null ? aurea : new java.util.ArrayList<PresetDoc>();
+                                if (renderRef[0] != null) renderRef[0].run();
                             }
                         });
                     }
@@ -95,125 +183,229 @@ public final class EditorsHubPresetUi {
             }
         };
 
-        // Dashed "Import presets" card matching Nova Editor screenshot
-        LinearLayout importCard = new LinearLayout(act);
-        importCard.setOrientation(LinearLayout.VERTICAL);
-        importCard.setGravity(Gravity.CENTER);
-        int cp = EditorsHubUiKit.dp(act, 18);
-        importCard.setPadding(cp, cp, cp, cp);
-        importCard.setBackground(EditorsHubUiKit.dashedRect(act, EditorsHubUiKit.BG_CARD, EditorsHubUiKit.ACCENT, 16f));
-        importCard.setOnClickListener(new View.OnClickListener() {
+        btnImportTop.setOnClickListener(new View.OnClickListener() {
             @Override public void onClick(View v) { startImport(act, refresh); }
         });
 
-        TextView impIcon = new TextView(act);
-        impIcon.setText("⬇");
-        impIcon.setTextColor(EditorsHubUiKit.ACCENT);
-        impIcon.setTextSize(22f);
-        impIcon.setGravity(Gravity.CENTER);
-        int isz = EditorsHubUiKit.dp(act, 42);
-        impIcon.setBackground(EditorsHubUiKit.roundRect(act, EditorsHubUiKit.ACCENT_SOFT, 21f));
-        importCard.addView(impIcon, new LinearLayout.LayoutParams(isz, isz));
+        // Nova-style compact action strip: "Fit to clip" pill + "Aurea library" accent card
+        LinearLayout topCards = new LinearLayout(act);
+        topCards.setOrientation(LinearLayout.HORIZONTAL);
+        topCards.setGravity(Gravity.CENTER_VERTICAL);
 
-        TextView impTitle = new TextView(act);
-        impTitle.setText("Import presets");
-        impTitle.setTextColor(EditorsHubUiKit.TEXT_PRIMARY);
-        impTitle.setTextSize(16f);
-        impTitle.setTypeface(null, Typeface.BOLD);
-        LinearLayout.LayoutParams itLp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-        itLp.topMargin = EditorsHubUiKit.dp(act, 10);
-        importCard.addView(impTitle, itLp);
+        final TextView fitBtn = new TextView(act);
+        fitBtn.setTextSize(12.5f);
+        fitBtn.setTypeface(null, Typeface.BOLD);
+        fitBtn.setGravity(Gravity.CENTER_VERTICAL);
+        fitBtn.setPadding(EditorsHubUiKit.dp(act, 12), EditorsHubUiKit.dp(act, 11), EditorsHubUiKit.dp(act, 12), EditorsHubUiKit.dp(act, 11));
+        final Runnable styleFit = new Runnable() {
+            @Override public void run() {
+                fitBtn.setText(fitToClip[0] ? "◉  Fit to clip" : "○  Fit to clip");
+                fitBtn.setTextColor(fitToClip[0] ? EditorsHubUiKit.TEXT_PRIMARY : EditorsHubUiKit.TEXT_SECONDARY);
+                fitBtn.setBackground(fitToClip[0]
+                        ? EditorsHubUiKit.roundRectBorder(act, EditorsHubUiKit.BG_CARD, EditorsHubUiKit.ACCENT, 1f, 12f)
+                        : EditorsHubUiKit.roundRectBorder(act, EditorsHubUiKit.BG_SURFACE, EditorsHubUiKit.BORDER, 1f, 12f));
+            }
+        };
+        styleFit.run();
+        fitBtn.setOnClickListener(new View.OnClickListener() {
+            @Override public void onClick(View v) {
+                fitToClip[0] = !fitToClip[0];
+                try { act.getSharedPreferences(PREFS, 0).edit().putBoolean(KEY_FIT, fitToClip[0]).apply(); } catch (Throwable ignored) {}
+                styleFit.run();
+            }
+        });
+        LinearLayout.LayoutParams flp = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f);
+        flp.rightMargin = EditorsHubUiKit.dp(act, 8);
+        topCards.addView(fitBtn, flp);
 
-        TextView impSub = new TextView(act);
-        impSub.setText("After Effects (.ffx, .aep, .json) · Alight Motion (.xml)\nNode Video (.nv) · Nova (.nova) · multiple or .zip");
-        impSub.setTextColor(EditorsHubUiKit.TEXT_SECONDARY);
-        impSub.setTextSize(12f);
-        impSub.setGravity(Gravity.CENTER);
-        LinearLayout.LayoutParams isLp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-        isLp.topMargin = EditorsHubUiKit.dp(act, 6);
-        importCard.addView(impSub, isLp);
+        TextView libBtn = new TextView(act);
+        libBtn.setText("✦  Aurea library (14)");
+        libBtn.setTextColor(EditorsHubUiKit.ACCENT);
+        libBtn.setTextSize(12.5f);
+        libBtn.setTypeface(null, Typeface.BOLD);
+        libBtn.setGravity(Gravity.CENTER_VERTICAL);
+        libBtn.setPadding(EditorsHubUiKit.dp(act, 12), EditorsHubUiKit.dp(act, 11), EditorsHubUiKit.dp(act, 12), EditorsHubUiKit.dp(act, 11));
+        libBtn.setBackground(EditorsHubUiKit.roundRectBorder(act, EditorsHubUiKit.ACCENT_SOFT, EditorsHubUiKit.ACCENT, 1f, 12f));
+        libBtn.setOnClickListener(new View.OnClickListener() {
+            @Override public void onClick(View v) {
+                activeTab[0] = TAB_AUREA;
+                if (renderRef[0] != null) renderRef[0].run();
+            }
+        });
+        topCards.addView(libBtn, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1.15f));
+        body.addView(topCards, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
 
-        TextView impHint = new TextView(act);
-        impHint.setText("Preserves effects, values, and keyframes into Your presets");
-        impHint.setTextColor(EditorsHubUiKit.TEXT_MUTED);
-        impHint.setTextSize(11f);
-        impHint.setGravity(Gravity.CENTER);
-        LinearLayout.LayoutParams ihLp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-        ihLp.topMargin = EditorsHubUiKit.dp(act, 4);
-        importCard.addView(impHint, ihLp);
+        // Search input
+        EditText search = new EditText(act);
+        search.setHint("Search presets…");
+        search.setHintTextColor(EditorsHubUiKit.TEXT_MUTED);
+        search.setTextColor(EditorsHubUiKit.TEXT_PRIMARY);
+        search.setTextSize(13.5f);
+        search.setSingleLine(true);
+        search.setPadding(EditorsHubUiKit.dp(act, 14), EditorsHubUiKit.dp(act, 10), EditorsHubUiKit.dp(act, 14), EditorsHubUiKit.dp(act, 10));
+        search.setBackground(EditorsHubUiKit.roundRectBorder(act, EditorsHubUiKit.BG_CARD, EditorsHubUiKit.BORDER, 1f, 12f));
+        LinearLayout.LayoutParams slp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        slp.topMargin = EditorsHubUiKit.dp(act, 10);
+        body.addView(search, slp);
+        search.addTextChangedListener(new android.text.TextWatcher() {
+            @Override public void beforeTextChanged(CharSequence s, int a, int b, int c) {}
+            @Override public void onTextChanged(CharSequence s, int a, int b, int c) {
+                query[0] = s != null ? s.toString().trim().toLowerCase(java.util.Locale.US) : "";
+                if (renderRef[0] != null) renderRef[0].run();
+            }
+            @Override public void afterTextChanged(android.text.Editable s) {}
+        });
 
-        body.addView(importCard, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+        // Tabs: Saved | Recent | Favorites | Aurea
+        tabRow.setOrientation(LinearLayout.HORIZONTAL);
+        LinearLayout.LayoutParams trLp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        trLp.topMargin = EditorsHubUiKit.dp(act, 12);
+        trLp.bottomMargin = EditorsHubUiKit.dp(act, 10);
+        body.addView(tabRow, trLp);
 
-        // Save current layer as preset button
+        // Quick actions row: Save selected layer + Import project
+        LinearLayout quickRow = new LinearLayout(act);
+        quickRow.setOrientation(LinearLayout.HORIZONTAL);
         TextView saveBtn = new TextView(act);
-        saveBtn.setText("+ Save selected layer as preset");
+        saveBtn.setText("+ Save layer");
         saveBtn.setTextColor(EditorsHubUiKit.TEXT_PRIMARY);
-        saveBtn.setTextSize(13.5f);
+        saveBtn.setTextSize(12.5f);
         saveBtn.setGravity(Gravity.CENTER);
-        saveBtn.setPadding(hp, EditorsHubUiKit.dp(act, 12), hp, EditorsHubUiKit.dp(act, 12));
-        saveBtn.setBackground(EditorsHubUiKit.roundRectBorder(act, EditorsHubUiKit.BG_SURFACE, EditorsHubUiKit.BORDER, 1f, 12f));
+        saveBtn.setPadding(EditorsHubUiKit.dp(act, 10), EditorsHubUiKit.dp(act, 9), EditorsHubUiKit.dp(act, 10), EditorsHubUiKit.dp(act, 9));
+        saveBtn.setBackground(EditorsHubUiKit.roundRectBorder(act, EditorsHubUiKit.BG_SURFACE, EditorsHubUiKit.BORDER, 1f, 10f));
         saveBtn.setOnClickListener(new View.OnClickListener() {
             @Override public void onClick(View v) { promptSaveCurrent(act, refresh); }
         });
-        LinearLayout.LayoutParams sbLp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-        sbLp.topMargin = EditorsHubUiKit.dp(act, 12);
-        body.addView(saveBtn, sbLp);
+        LinearLayout.LayoutParams sbLp = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f);
+        sbLp.rightMargin = EditorsHubUiKit.dp(act, 8);
+        quickRow.addView(saveBtn, sbLp);
 
-        // Import full project (.aep / .xml / .amproj / .zip / .rar) button
         TextView projBtn = new TextView(act);
-        projBtn.setText("Import full project (.aep, .xml, .amproj, .zip, .rar)");
+        projBtn.setText("Import project…");
         projBtn.setTextColor(EditorsHubUiKit.ACCENT);
-        projBtn.setTextSize(13f);
+        projBtn.setTextSize(12.5f);
         projBtn.setGravity(Gravity.CENTER);
-        projBtn.setPadding(hp, EditorsHubUiKit.dp(act, 11), hp, EditorsHubUiKit.dp(act, 11));
-        projBtn.setBackground(EditorsHubUiKit.roundRectBorder(act, EditorsHubUiKit.BG_CARD, EditorsHubUiKit.BORDER, 1f, 12f));
+        projBtn.setPadding(EditorsHubUiKit.dp(act, 10), EditorsHubUiKit.dp(act, 9), EditorsHubUiKit.dp(act, 10), EditorsHubUiKit.dp(act, 9));
+        projBtn.setBackground(EditorsHubUiKit.roundRectBorder(act, EditorsHubUiKit.BG_CARD, EditorsHubUiKit.BORDER, 1f, 10f));
         projBtn.setOnClickListener(new View.OnClickListener() {
             @Override public void onClick(View v) {
                 dlg.dismiss();
-                EditorsHubNovaApp.openProjectImporter(act, null);
+                EditorsHubNovaApp.openProjectImporter(act, null, false);
             }
         });
-        LinearLayout.LayoutParams pbLp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-        pbLp.topMargin = EditorsHubUiKit.dp(act, 8);
-        body.addView(projBtn, pbLp);
-
-        // "Your presets" heading
-        TextView secTitle = new TextView(act);
-        secTitle.setText("Your presets");
-        secTitle.setTextColor(EditorsHubUiKit.TEXT_PRIMARY);
-        secTitle.setTextSize(15f);
-        secTitle.setTypeface(null, Typeface.BOLD);
-        LinearLayout.LayoutParams stLp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-        stLp.topMargin = EditorsHubUiKit.dp(act, 20);
-        stLp.bottomMargin = EditorsHubUiKit.dp(act, 8);
-        body.addView(secTitle, stLp);
+        quickRow.addView(projBtn, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+        LinearLayout.LayoutParams qrLp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        qrLp.bottomMargin = EditorsHubUiKit.dp(act, 10);
+        body.addView(quickRow, qrLp);
 
         body.addView(listBox, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
 
-        EditorsHubUiKit.applyEdgeToEdgeInsets(root, header, body);
+        renderRef[0] = new Runnable() {
+            @Override public void run() {
+                String[] labels = new String[]{"Saved", "Recent", "Favorites", "Aurea"};
+                tabRow.removeAllViews();
+                for (int i = 0; i < labels.length; i++) {
+                    final int idx = i;
+                    boolean sel = activeTab[0] == i;
+                    TextView tv = new TextView(act);
+                    tv.setText(labels[i]);
+                    tv.setTextSize(12.5f);
+                    tv.setTypeface(null, sel ? Typeface.BOLD : Typeface.NORMAL);
+                    tv.setTextColor(sel ? 0xFF0A1014 : EditorsHubUiKit.TEXT_SECONDARY);
+                    tv.setGravity(Gravity.CENTER);
+                    tv.setPadding(EditorsHubUiKit.dp(act, 8), EditorsHubUiKit.dp(act, 7), EditorsHubUiKit.dp(act, 8), EditorsHubUiKit.dp(act, 7));
+                    tv.setBackground(sel
+                            ? EditorsHubUiKit.roundRect(act, EditorsHubUiKit.ACCENT, 14f)
+                            : EditorsHubUiKit.roundRectBorder(act, EditorsHubUiKit.BG_CARD, EditorsHubUiKit.BORDER, 1f, 14f));
+                    tv.setOnClickListener(new View.OnClickListener() {
+                        @Override public void onClick(View v) {
+                            activeTab[0] = idx;
+                            renderRef[0].run();
+                        }
+                    });
+                    LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f);
+                    if (i < labels.length - 1) lp.rightMargin = EditorsHubUiKit.dp(act, 6);
+                    tabRow.addView(tv, lp);
+                }
+
+                java.util.Set<String> favs = readPrefSet(act, KEY_FAVS);
+                java.util.List<PresetDoc> allCombined = new java.util.ArrayList<PresetDoc>();
+                allCombined.addAll(savedRef[0]);
+                allCombined.addAll(aureaRef[0]);
+
+                java.util.List<PresetDoc> filtered = new java.util.ArrayList<PresetDoc>();
+                if (activeTab[0] == TAB_SAVED) {
+                    filtered.addAll(savedRef[0]);
+                } else if (activeTab[0] == TAB_AUREA) {
+                    filtered.addAll(aureaRef[0]);
+                } else if (activeTab[0] == TAB_FAVS) {
+                    for (PresetDoc d : allCombined) if (d.id != null && favs.contains(d.id)) filtered.add(d);
+                } else if (activeTab[0] == TAB_RECENT) {
+                    java.util.Set<String> rec = readPrefSet(act, KEY_RECENT);
+                    java.util.Map<String, PresetDoc> byId = new java.util.HashMap<String, PresetDoc>();
+                    for (PresetDoc d : allCombined) if (d.id != null) byId.put(d.id, d);
+                    for (String id : rec) {
+                        PresetDoc hit = byId.get(id);
+                        if (hit != null) filtered.add(hit);
+                    }
+                }
+                String q = query[0];
+                if (q.length() > 0) {
+                    java.util.List<PresetDoc> matched = new java.util.ArrayList<PresetDoc>();
+                    for (PresetDoc d : filtered) {
+                        String nm = d.name != null ? d.name.toLowerCase(java.util.Locale.US) : "";
+                        String sr = d.source != null ? d.source.toLowerCase(java.util.Locale.US) : "";
+                        if (nm.contains(q) || sr.contains(q)) matched.add(d);
+                    }
+                    filtered = matched;
+                }
+                renderList(act, dlg, listBox, filtered, activeTab[0], favs, refresh, renderRef[0]);
+            }
+        };
+
+        EditorsHubUiKit.applyEdgeToEdgeInsets(root, headerWrap, body);
         dlg.setContentView(root);
         EditorsHubUiKit.styleDialogWindow(dlg.getWindow());
+        try {
+            Window w = dlg.getWindow();
+            if (w != null) {
+                WindowManager.LayoutParams wlp = w.getAttributes();
+                int h = act.getResources().getDisplayMetrics().heightPixels;
+                wlp.width = WindowManager.LayoutParams.MATCH_PARENT;
+                wlp.height = (int) (h * 0.86f);
+                wlp.gravity = Gravity.BOTTOM;
+                w.setAttributes(wlp);
+            }
+        } catch (Throwable ignored) {}
         dlg.show();
+        renderRef[0].run();
         refresh.run();
     }
 
-    private static void reloadAsync(final Activity act, final Dialog dlg, final LinearLayout listBox) {
-        EditorsHubUiKit.runIo(new Runnable() {
-            @Override public void run() {
-                final List<PresetDoc> presets = new EditorsHubPresetStore(EditorsHubPresetStore.defaultDir(act)).list();
-                EditorsHubUiKit.runMain(new Runnable() {
-                    @Override public void run() { renderList(act, dlg, listBox, presets, null); }
-                });
-            }
-        });
-    }
-
     private static void renderList(final Activity act, final Dialog dlg, final LinearLayout listBox,
-                                   List<PresetDoc> presets, Runnable unused) {
+                                   List<PresetDoc> presets, int tab, java.util.Set<String> favs,
+                                   final Runnable refresh, final Runnable rerender) {
         listBox.removeAllViews();
+        if (tab == TAB_AUREA) {
+            TextView note = new TextView(act);
+            note.setText("14 presets mapped from Aurea Editor onto verified GLSL ES 1.00-safe bundled shaders (Aurea's closed native libaurea.so is not included).");
+            note.setTextColor(EditorsHubUiKit.TEXT_MUTED);
+            note.setTextSize(11f);
+            LinearLayout.LayoutParams nlp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+            nlp.bottomMargin = EditorsHubUiKit.dp(act, 10);
+            listBox.addView(note, nlp);
+        }
         if (presets == null || presets.isEmpty()) {
             TextView empty = new TextView(act);
-            empty.setText("No saved presets yet.\nTap Import presets above or save a layer's effects.");
+            if (tab == TAB_SAVED) {
+                empty.setText("No saved presets yet.\nTap + Import above (.ffx, .aep, .json, .xml, .nv, .nova, .zip) or + Save layer.");
+            } else if (tab == TAB_RECENT) {
+                empty.setText("No recently applied presets yet.");
+            } else if (tab == TAB_FAVS) {
+                empty.setText("Tap ☆ on any preset to favorite it here.");
+            } else {
+                empty.setText("No matching presets found.");
+            }
             empty.setTextColor(EditorsHubUiKit.TEXT_MUTED);
             empty.setTextSize(13f);
             empty.setGravity(Gravity.CENTER);
@@ -222,75 +414,116 @@ public final class EditorsHubPresetUi {
             listBox.addView(empty);
             return;
         }
-        for (final PresetDoc doc : presets) {
+        int[] palette = new int[]{0xFF38BDF8, 0xFF2DD4BF, 0xFFA78BFA, 0xFFF472B6, 0xFFFBBF24, 0xFF34D399};
+        for (int i = 0; i < presets.size(); i++) {
+            final PresetDoc doc = presets.get(i);
+            final boolean isAurea = "Aurea Editor".equals(doc.source);
+            final int accent = palette[Math.abs((doc.name != null ? doc.name.hashCode() : i)) % palette.length];
             LinearLayout card = new LinearLayout(act);
             card.setOrientation(LinearLayout.VERTICAL);
-            int p = EditorsHubUiKit.dp(act, 14);
+            int p = EditorsHubUiKit.dp(act, 12);
             card.setPadding(p, p, p, p);
             card.setBackground(EditorsHubUiKit.roundRectBorder(act, EditorsHubUiKit.BG_CARD, EditorsHubUiKit.BORDER, 1f, 14f));
             LinearLayout.LayoutParams clp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-            clp.bottomMargin = EditorsHubUiKit.dp(act, 10);
+            clp.bottomMargin = EditorsHubUiKit.dp(act, 8);
 
-            LinearLayout top = new LinearLayout(act);
-            top.setOrientation(LinearLayout.HORIZONTAL);
-            top.setGravity(Gravity.CENTER_VERTICAL);
+            LinearLayout row = new LinearLayout(act);
+            row.setOrientation(LinearLayout.HORIZONTAL);
+            row.setGravity(Gravity.CENTER_VERTICAL);
 
+            TextView icon = new TextView(act);
+            icon.setText(isAurea ? "AU" : "FX");
+            icon.setTextColor(accent);
+            icon.setTextSize(13f);
+            icon.setTypeface(null, Typeface.BOLD);
+            icon.setGravity(Gravity.CENTER);
+            int isz = EditorsHubUiKit.dp(act, 42);
+            icon.setBackground(EditorsHubUiKit.roundRectBorder(act, (accent & 0x26FFFFFF), (accent & 0x66FFFFFF), 1f, 10f));
+            LinearLayout.LayoutParams ilp = new LinearLayout.LayoutParams(isz, isz);
+            ilp.rightMargin = EditorsHubUiKit.dp(act, 12);
+            row.addView(icon, ilp);
+
+            LinearLayout info = new LinearLayout(act);
+            info.setOrientation(LinearLayout.VERTICAL);
             TextView name = new TextView(act);
             name.setText(doc.name);
             name.setTextColor(EditorsHubUiKit.TEXT_PRIMARY);
-            name.setTextSize(14.5f);
+            name.setTextSize(14f);
             name.setTypeface(null, Typeface.BOLD);
-            top.addView(name, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
-
-            TextView badge = new TextView(act);
-            badge.setText(doc.source);
-            badge.setTextColor(EditorsHubUiKit.ACCENT);
-            badge.setTextSize(10.5f);
-            badge.setPadding(EditorsHubUiKit.dp(act, 8), EditorsHubUiKit.dp(act, 3), EditorsHubUiKit.dp(act, 8), EditorsHubUiKit.dp(act, 3));
-            badge.setBackground(EditorsHubUiKit.roundRect(act, EditorsHubUiKit.ACCENT_SOFT, 8f));
-            top.addView(badge);
-            card.addView(top);
+            info.addView(name);
 
             int kfs = doc.totalKeyframes();
-            TextView meta = new TextView(act);
             StringBuilder ms = new StringBuilder();
-            ms.append(doc.effects.size()).append(" effect").append(doc.effects.size() == 1 ? "" : "s");
-            if (kfs > 0) ms.append(" · ").append(kfs).append(" keyframe").append(kfs == 1 ? "" : "s");
-            if (!doc.notes.isEmpty()) ms.append(" · ").append(doc.notes.size()).append(" note").append(doc.notes.size() == 1 ? "" : "s");
+            ms.append(doc.effects.size()).append(" FX");
+            if (kfs > 0) ms.append(" · ").append(kfs).append(" kf");
+            if (doc.source != null && doc.source.length() > 0) ms.append(" · ").append(doc.source);
+            TextView meta = new TextView(act);
             meta.setText(ms.toString());
             meta.setTextColor(EditorsHubUiKit.TEXT_SECONDARY);
-            meta.setTextSize(12f);
-            LinearLayout.LayoutParams mlp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-            mlp.topMargin = EditorsHubUiKit.dp(act, 4);
-            card.addView(meta, mlp);
+            meta.setTextSize(11.5f);
+            info.addView(meta);
+            row.addView(info, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
 
-            LinearLayout actions = new LinearLayout(act);
-            actions.setOrientation(LinearLayout.HORIZONTAL);
-            LinearLayout.LayoutParams alp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-            alp.topMargin = EditorsHubUiKit.dp(act, 10);
+            final boolean isFav = doc.id != null && favs.contains(doc.id);
+            final TextView star = new TextView(act);
+            star.setText(isFav ? "★" : "☆");
+            star.setTextColor(isFav ? EditorsHubUiKit.GOLD : EditorsHubUiKit.TEXT_MUTED);
+            star.setTextSize(19f);
+            star.setGravity(Gravity.CENTER);
+            star.setOnClickListener(new View.OnClickListener() {
+                @Override public void onClick(View v) {
+                    if (doc.id == null) return;
+                    toggleFav(act, doc.id);
+                    rerender.run();
+                }
+            });
+            row.addView(star, new LinearLayout.LayoutParams(EditorsHubUiKit.dp(act, 34), EditorsHubUiKit.dp(act, 34)));
 
-            actions.addView(makeChipBtn(act, "Apply", EditorsHubUiKit.ACCENT, 0xFF0A1014, new View.OnClickListener() {
+            if (!isAurea) {
+                TextView more = new TextView(act);
+                more.setText("⋮");
+                more.setTextColor(EditorsHubUiKit.TEXT_SECONDARY);
+                more.setTextSize(19f);
+                more.setGravity(Gravity.CENTER);
+                more.setOnClickListener(new View.OnClickListener() {
+                    @Override public void onClick(View v) {
+                        new AlertDialog.Builder(act, android.R.style.Theme_DeviceDefault_Dialog_Alert)
+                                .setTitle(doc.name)
+                                .setItems(new String[]{"Apply to selected layer", "Export .ehpreset.xml", "Delete preset"},
+                                        new DialogInterface.OnClickListener() {
+                                            @Override public void onClick(DialogInterface d, int which) {
+                                                if (which == 0) {
+                                                    if (EditorsHubPresetEngine.applyPreset(act, doc) > 0) {
+                                                        markRecent(act, doc.id);
+                                                        dlg.dismiss();
+                                                    }
+                                                } else if (which == 1) {
+                                                    exportPreset(act, doc);
+                                                } else if (which == 2) {
+                                                    EditorsHubUiKit.runIo(new Runnable() {
+                                                        @Override public void run() {
+                                                            new EditorsHubPresetStore(EditorsHubPresetStore.defaultDir(act)).delete(doc.id);
+                                                            refresh.run();
+                                                        }
+                                                    });
+                                                }
+                                            }
+                                        })
+                                .show();
+                    }
+                });
+                row.addView(more, new LinearLayout.LayoutParams(EditorsHubUiKit.dp(act, 30), EditorsHubUiKit.dp(act, 34)));
+            }
+
+            card.addView(row);
+            card.setOnClickListener(new View.OnClickListener() {
                 @Override public void onClick(View v) {
-                    int n = EditorsHubPresetEngine.applyPreset(act, doc);
-                    if (n > 0) dlg.dismiss();
+                    if (EditorsHubPresetEngine.applyPreset(act, doc) > 0) {
+                        markRecent(act, doc.id);
+                        dlg.dismiss();
+                    }
                 }
-            }));
-            actions.addView(makeSpacer(act, 8));
-            actions.addView(makeChipBtn(act, "Export", EditorsHubUiKit.BG_CARD_ALT, EditorsHubUiKit.TEXT_PRIMARY, new View.OnClickListener() {
-                @Override public void onClick(View v) { exportPreset(act, doc); }
-            }));
-            actions.addView(makeSpacer(act, 8));
-            actions.addView(makeChipBtn(act, "Delete", 0x26EF4444, EditorsHubUiKit.DANGER, new View.OnClickListener() {
-                @Override public void onClick(View v) {
-                    EditorsHubUiKit.runIo(new Runnable() {
-                        @Override public void run() {
-                            new EditorsHubPresetStore(EditorsHubPresetStore.defaultDir(act)).delete(doc.id);
-                            reloadAsync(act, dlg, listBox);
-                        }
-                    });
-                }
-            }));
-            card.addView(actions, alp);
+            });
             listBox.addView(card, clp);
         }
     }

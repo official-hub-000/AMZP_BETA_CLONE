@@ -207,7 +207,9 @@ public final class EditorsHubPreRender {
         final int endFrame = Math.max(startFrame + 1, TimeKt.frameNumberFromTime(endMs, fphs));
         final int bitrate = computeBitrate(width, height, fphs);
 
-        File dir = new File(act.getFilesDir(), "prerenders");
+        File dir = null;
+        try { dir = FKt.Tn.T(act); } catch (Throwable ignored) {}
+        if (dir == null) dir = new File(act.getFilesDir(), "media");
         if (!dir.exists()) dir.mkdirs();
         final File outFile = new File(dir, "eh_pr_" + UUID.randomUUID().toString().replace("-", "").substring(0, 12) + ".mp4");
 
@@ -351,7 +353,7 @@ public final class EditorsHubPreRender {
                             String label = SceneKt.makeNumberedLabel(latest, newLabel);
                             SceneElement videoEl = EditorsHubUiKit.makeRectShape(
                                     latest, width, height, startMs, endMs,
-                                    label, FillType.MEDIA, Uri.fromFile(outFile));
+                                    label, FillType.MEDIA, Uri.parse("am:" + outFile.getName()));
                             SceneElement added = SceneHolder.DefaultImpls.add$default(holder, videoEl, 0, 2, null);
                             if (hideAfter != null && !hideAfter.isEmpty()) {
                                 List<SceneElement> updated = new ArrayList<SceneElement>();

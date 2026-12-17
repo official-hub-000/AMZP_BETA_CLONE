@@ -220,9 +220,9 @@
 
     sput-object v0, Lcom/alightcreative/app/motion/scene/visualeffect/VisualEffectKt;->effectParamsCache:Landroid/util/LruCache;
 
-    new-instance v0, Ljava/util/LinkedHashMap;
+    new-instance v0, Ljava/util/concurrent/ConcurrentHashMap;
 
-    invoke-direct {v0}, Ljava/util/LinkedHashMap;-><init>()V
+    invoke-direct {v0}, Ljava/util/concurrent/ConcurrentHashMap;-><init>()V
 
     sput-object v0, Lcom/alightcreative/app/motion/scene/visualeffect/VisualEffectKt;->loadedVisualEffects:Ljava/util/Map;
 

@@ -1,0 +1,364 @@
+{
+  "version": 1,
+  "sourceCommit": "c2f71dbb6",
+  "note": "Mapped from decompile-aurea-editor presets/efeitos.json onto verified GLSL ES 1.00-safe bundled effects.",
+  "keyMap": {
+    "aurea.blur.gaussian": "editorshub.nova.3d0977892af04bb44fc2e853",
+    "aurea.blur.sharpen": "editorshub.nova.4951fef53f89cbce42935eab",
+    "aurea.blur.unsharp": "editorshub.nova.a000a16954db9c72cd102ee1",
+    "aurea.light.glow": "editorshub.nova.52d890388243249a16f20f85",
+    "aurea.color.saturation": "editorshub.nova.120c4370bf09e7a50af79db8",
+    "aurea.color.brightness_contrast": "editorshub.nova.63d58abea96bfb5c5ed0426d",
+    "aurea.color.tint": "editorshub.nova.a131c4934e953c9b31a5c5cd",
+    "aurea.color.exposure": "editorshub.nova.7f532e7f8b37ea35aeaa7a08",
+    "aurea.distort.turbulent_displace_reference": "editorshub.nova.dfe2b9a37f79393a98739efe",
+    "aurea.stylize.omino_diffusion": "editorshub.nova.1970320b1150111a88d9e35f",
+    "aurea.transition.luma_dissolve": "editorshub.nova.3083b07c0be47a1e7866b509"
+  },
+  "presets": [
+    {
+      "id": "aurea_1",
+      "name": "Desfoque suave",
+      "sub": "Aurea Studio preset",
+      "source": "Aurea Editor",
+      "effects": [
+        {
+          "id": "editorshub.nova.3d0977892af04bb44fc2e853",
+          "sourceKey": "aurea.blur.gaussian",
+          "name": "Gaussian Blur",
+          "params": {
+            "strength": 0.25
+          }
+        }
+      ]
+    },
+    {
+      "id": "aurea_2",
+      "name": "Foco de entrada",
+      "sub": "Aurea Studio preset",
+      "source": "Aurea Editor",
+      "effects": [
+        {
+          "id": "editorshub.nova.3d0977892af04bb44fc2e853",
+          "sourceKey": "aurea.blur.gaussian",
+          "name": "Gaussian Blur",
+          "params": {
+            "strength": 0.25
+          }
+        }
+      ]
+    },
+    {
+      "id": "aurea_3",
+      "name": "Brilho neon",
+      "sub": "Aurea Studio preset",
+      "source": "Aurea Editor",
+      "effects": [
+        {
+          "id": "editorshub.nova.52d890388243249a16f20f85",
+          "sourceKey": "aurea.light.glow",
+          "name": "S_Glow",
+          "params": {
+            "brightness": 1.6,
+            "threshold": 0.55,
+            "glowWidth": 0.45
+          }
+        }
+      ]
+    },
+    {
+      "id": "aurea_4",
+      "name": "Preto e branco",
+      "sub": "Aurea Studio preset",
+      "source": "Aurea Editor",
+      "effects": [
+        {
+          "id": "editorshub.nova.120c4370bf09e7a50af79db8",
+          "sourceKey": "aurea.color.saturation",
+          "name": "Hue and Saturation",
+          "params": {
+            "saturation": 0.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "aurea_5",
+      "name": "Contraste forte",
+      "sub": "Aurea Studio preset",
+      "source": "Aurea Editor",
+      "effects": [
+        {
+          "id": "editorshub.nova.63d58abea96bfb5c5ed0426d",
+          "sourceKey": "aurea.color.brightness_contrast",
+          "name": "Brightness & Contrast (AE)",
+          "params": {
+            "brightness": 0.0,
+            "contrast": 0.25
+          }
+        }
+      ]
+    },
+    {
+      "id": "aurea_6",
+      "name": "Sépia",
+      "sub": "Aurea Studio preset",
+      "source": "Aurea Editor",
+      "effects": [
+        {
+          "id": "editorshub.nova.a131c4934e953c9b31a5c5cd",
+          "sourceKey": "aurea.color.tint",
+          "name": "Tint (AE)",
+          "params": {
+            "amountToTint": 80.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "aurea_7",
+      "name": "Sonho",
+      "sub": "Aurea Studio preset",
+      "source": "Aurea Editor",
+      "effects": [
+        {
+          "id": "editorshub.nova.7f532e7f8b37ea35aeaa7a08",
+          "sourceKey": "aurea.color.exposure",
+          "name": "Exposure",
+          "params": {
+            "stops": 0.15
+          }
+        },
+        {
+          "id": "editorshub.nova.52d890388243249a16f20f85",
+          "sourceKey": "aurea.light.glow",
+          "name": "S_Glow",
+          "params": {
+            "brightness": 1.6,
+            "threshold": 0.55,
+            "glowWidth": 0.45
+          }
+        }
+      ]
+    },
+    {
+      "id": "aurea_8",
+      "name": "Preset Turbulência dinâmica",
+      "sub": "Aurea Studio preset",
+      "source": "Aurea Editor",
+      "effects": [
+        {
+          "id": "editorshub.nova.dfe2b9a37f79393a98739efe",
+          "sourceKey": "aurea.distort.turbulent_displace_reference",
+          "name": "Turbulent Displace",
+          "params": {
+            "quantidade": 50.0,
+            "tamanho": 100.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "aurea_9",
+      "name": "CC • Detail",
+      "sub": "Aurea Studio preset",
+      "source": "Aurea Editor",
+      "effects": [
+        {
+          "id": "editorshub.nova.4951fef53f89cbce42935eab",
+          "sourceKey": "aurea.blur.sharpen",
+          "name": "Sharpen",
+          "params": {
+            "sharpenAmount": 0.35
+          }
+        },
+        {
+          "id": "editorshub.nova.a000a16954db9c72cd102ee1",
+          "sourceKey": "aurea.blur.unsharp",
+          "name": "Unsharp Mask",
+          "params": {
+            "amount": 0.5,
+            "radius": 1.5,
+            "threshold": 0.0
+          }
+        },
+        {
+          "id": "editorshub.nova.7f532e7f8b37ea35aeaa7a08",
+          "sourceKey": "aurea.color.exposure",
+          "name": "Exposure",
+          "params": {
+            "stops": 0.15
+          }
+        },
+        {
+          "id": "editorshub.nova.63d58abea96bfb5c5ed0426d",
+          "sourceKey": "aurea.color.brightness_contrast",
+          "name": "Brightness & Contrast (AE)",
+          "params": {
+            "brightness": 0.0,
+            "contrast": 0.25
+          }
+        },
+        {
+          "id": "editorshub.nova.120c4370bf09e7a50af79db8",
+          "sourceKey": "aurea.color.saturation",
+          "name": "Hue and Saturation",
+          "params": {
+            "saturation": 0.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "aurea_10",
+      "name": "CC • Cinema",
+      "sub": "Aurea Studio preset",
+      "source": "Aurea Editor",
+      "effects": [
+        {
+          "id": "editorshub.nova.4951fef53f89cbce42935eab",
+          "sourceKey": "aurea.blur.sharpen",
+          "name": "Sharpen",
+          "params": {
+            "sharpenAmount": 0.35
+          }
+        },
+        {
+          "id": "editorshub.nova.a000a16954db9c72cd102ee1",
+          "sourceKey": "aurea.blur.unsharp",
+          "name": "Unsharp Mask",
+          "params": {
+            "amount": 0.5,
+            "radius": 1.5,
+            "threshold": 0.0
+          }
+        },
+        {
+          "id": "editorshub.nova.7f532e7f8b37ea35aeaa7a08",
+          "sourceKey": "aurea.color.exposure",
+          "name": "Exposure",
+          "params": {
+            "stops": 0.15
+          }
+        },
+        {
+          "id": "editorshub.nova.63d58abea96bfb5c5ed0426d",
+          "sourceKey": "aurea.color.brightness_contrast",
+          "name": "Brightness & Contrast (AE)",
+          "params": {
+            "brightness": 0.0,
+            "contrast": 0.25
+          }
+        },
+        {
+          "id": "editorshub.nova.120c4370bf09e7a50af79db8",
+          "sourceKey": "aurea.color.saturation",
+          "name": "Hue and Saturation",
+          "params": {
+            "saturation": 0.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "aurea_11",
+      "name": "CC • Clean",
+      "sub": "Aurea Studio preset",
+      "source": "Aurea Editor",
+      "effects": [
+        {
+          "id": "editorshub.nova.4951fef53f89cbce42935eab",
+          "sourceKey": "aurea.blur.sharpen",
+          "name": "Sharpen",
+          "params": {
+            "sharpenAmount": 0.35
+          }
+        },
+        {
+          "id": "editorshub.nova.a000a16954db9c72cd102ee1",
+          "sourceKey": "aurea.blur.unsharp",
+          "name": "Unsharp Mask",
+          "params": {
+            "amount": 0.5,
+            "radius": 1.5,
+            "threshold": 0.0
+          }
+        },
+        {
+          "id": "editorshub.nova.7f532e7f8b37ea35aeaa7a08",
+          "sourceKey": "aurea.color.exposure",
+          "name": "Exposure",
+          "params": {
+            "stops": 0.15
+          }
+        },
+        {
+          "id": "editorshub.nova.63d58abea96bfb5c5ed0426d",
+          "sourceKey": "aurea.color.brightness_contrast",
+          "name": "Brightness & Contrast (AE)",
+          "params": {
+            "brightness": 0.0,
+            "contrast": 0.25
+          }
+        },
+        {
+          "id": "editorshub.nova.120c4370bf09e7a50af79db8",
+          "sourceKey": "aurea.color.saturation",
+          "name": "Hue and Saturation",
+          "params": {
+            "saturation": 0.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "aurea_12",
+      "name": "Omino • Diffusion",
+      "sub": "Aurea Studio preset",
+      "source": "Aurea Editor",
+      "effects": [
+        {
+          "id": "editorshub.nova.1970320b1150111a88d9e35f",
+          "sourceKey": "aurea.stylize.omino_diffusion",
+          "name": "Looks: Diffusion",
+          "params": {
+            "glow": 0.4,
+            "size": 0.35
+          }
+        }
+      ]
+    },
+    {
+      "id": "aurea_13",
+      "name": "Luma Dissolve (entrada)",
+      "sub": "Aurea Studio preset",
+      "source": "Aurea Editor",
+      "effects": [
+        {
+          "id": "editorshub.nova.3083b07c0be47a1e7866b509",
+          "sourceKey": "aurea.transition.luma_dissolve",
+          "name": "Luma Fade (NV)",
+          "params": {
+            "_intensity": 0.5
+          }
+        }
+      ]
+    },
+    {
+      "id": "aurea_14",
+      "name": "Luma Dissolve (saída)",
+      "sub": "Aurea Studio preset",
+      "source": "Aurea Editor",
+      "effects": [
+        {
+          "id": "editorshub.nova.3083b07c0be47a1e7866b509",
+          "sourceKey": "aurea.transition.luma_dissolve",
+          "name": "Luma Fade (NV)",
+          "params": {
+            "_intensity": 0.5
+          }
+        }
+      ]
+    }
+  ]
+}

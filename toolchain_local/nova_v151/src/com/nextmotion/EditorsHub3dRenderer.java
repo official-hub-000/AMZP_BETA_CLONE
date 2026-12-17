@@ -71,6 +71,7 @@ public final class EditorsHub3dRenderer {
     private static final ThreadLocal<SceneFrame> sFrame = new ThreadLocal<SceneFrame>();
     private static final ThreadLocal<GlState> sGl = new ThreadLocal<GlState>();
     private static final ConcurrentHashMap<Integer, float[]> sMeshCache = new ConcurrentHashMap<Integer, float[]>();
+    private static final ConcurrentHashMap<Integer, FloatBuffer> sBufCache = new ConcurrentHashMap<Integer, FloatBuffer>();
     private static final ConcurrentHashMap<Integer, String> sSlotFiles = new ConcurrentHashMap<Integer, String>();
     private static volatile long sSlotsMtime = -1L;
 
@@ -301,8 +302,13 @@ public final class EditorsHub3dRenderer {
             GLES20.glUniform4fv(GLES20.glGetUniformLocation(st.meshProg, "uLightCol"), MAX_LIGHTS, lCol, 0);
             GLES20.glUniform4fv(GLES20.glGetUniformLocation(st.meshProg, "uLightCfg"), MAX_LIGHTS, lCfg, 0);
 
-            FloatBuffer vb = ByteBuffer.allocateDirect(mesh.length * 4).order(ByteOrder.nativeOrder()).asFloatBuffer();
-            vb.put(mesh).position(0);
+            FloatBuffer vb = sBufCache.get(Integer.valueOf(slot));
+            if (vb == null || vb.capacity() != mesh.length) {
+                vb = ByteBuffer.allocateDirect(mesh.length * 4).order(ByteOrder.nativeOrder()).asFloatBuffer();
+                vb.put(mesh);
+                sBufCache.put(Integer.valueOf(slot), vb);
+            }
+            vb.position(0);
             int aPos = GLES20.glGetAttribLocation(st.meshProg, "aPos");
             int aNor = GLES20.glGetAttribLocation(st.meshProg, "aNor");
             GLES20.glEnableVertexAttribArray(aPos);
@@ -317,12 +323,14 @@ public final class EditorsHub3dRenderer {
             GLES20.glDisableVertexAttribArray(aPos);
             if (aNor >= 0) GLES20.glDisableVertexAttribArray(aNor);
 
-            // 2) Blit premultiplied result back onto the compositor's bound FBO
+            // 2) Replace the target effect FBO cleanly with the premultiplied 3D render
             GLES20.glBindFramebuffer(GLES20.GL_FRAMEBUFFER, prevFbo[0]);
             GLES20.glViewport(prevVp[0], prevVp[1], prevVp[2], prevVp[3]);
             GLES20.glDisable(GLES20.GL_DEPTH_TEST);
-            GLES20.glEnable(GLES20.GL_BLEND);
-            GLES20.glBlendFunc(GLES20.GL_ONE, GLES20.GL_ONE_MINUS_SRC_ALPHA);
+            GLES20.glDisable(GLES20.GL_SCISSOR_TEST);
+            GLES20.glClearColor(0f, 0f, 0f, 0f);
+            GLES20.glClear(GLES20.GL_COLOR_BUFFER_BIT);
+            GLES20.glDisable(GLES20.GL_BLEND);
             GLES20.glUseProgram(st.blitProg);
             GLES20.glActiveTexture(GLES20.GL_TEXTURE0);
             GLES20.glBindTexture(GLES20.GL_TEXTURE_2D, st.colorTex);
@@ -349,6 +357,7 @@ public final class EditorsHub3dRenderer {
                 GLES20.glBindTexture(GLES20.GL_TEXTURE_2D, prevTex[0]);
                 GLES20.glBindBuffer(GLES20.GL_ARRAY_BUFFER, prevVbo[0]);
                 GLES20.glUseProgram(prevProg[0]);
+                EditorsHubNovaEffects.drainGlErrors();
             }
         } catch (Throwable t) {
             Log.w(TAG, "3D render fallback: " + t.getMessage());
