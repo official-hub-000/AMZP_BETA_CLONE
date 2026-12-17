@@ -4,4 +4,5 @@
     <cache-path name="share" path="share/" />
     <cache-path name="export" path="export/" />
     <cache-path name="debug" path="debug/" />
+    <files-path name="feature_audit" path="feature_audit/" />
 </paths>

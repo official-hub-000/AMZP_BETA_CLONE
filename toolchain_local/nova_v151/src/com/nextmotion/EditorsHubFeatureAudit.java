@@ -3,6 +3,7 @@ package com.nextmotion;
 import android.app.Activity;
 import android.app.AlertDialog;
 import android.app.Dialog;
+import android.content.ComponentCallbacks2;
 import android.content.Context;
 import android.content.Intent;
 import android.content.pm.PackageInfo;
@@ -41,15 +42,14 @@ import org.xmlpull.v1.XmlPullParser;
 
 /**
  * On-device feature diagnostics. Read-only integrity checks run on launch; an
- * explicit, bounded tap-test can activate visible controls. Because button
+ * explicit, no-fixed-cap tap-test can activate visible controls. Because button
  * actions can modify projects or open pickers, the UI obtains user confirmation
  * before starting the tap pass.
  */
 public final class EditorsHubFeatureAudit {
     private static final String AUTHORITY = "com.alightcreative.app.motion.fileprovides";
     private static final String DIR = "feature_audit";
-    private static final int MAX_CONTROLS_PER_SCREEN = 350;
-    private static final int MAX_REPORT_BYTES = 2 * 1024 * 1024;
+    private static final String PREFS = "editorshub_feature_audit";
     private static final Object LOCK = new Object();
     private static final Handler MAIN = new Handler(Looper.getMainLooper());
     private static final AtomicBoolean STARTED = new AtomicBoolean(false);
@@ -57,9 +57,13 @@ public final class EditorsHubFeatureAudit {
     private static final AtomicBoolean TAP_ACTIVE = new AtomicBoolean(false);
     private static final ArrayDeque<TapTarget> TAP_QUEUE = new ArrayDeque<TapTarget>();
     private static final Set<String> TAP_SEEN = new HashSet<String>();
+    private static final Set<String> TAP_DONE = new HashSet<String>();
+    private static volatile File reportDir;
+    private static volatile File completedTapsFile;
     private static int tapAttempts;
     private static int tapSuccesses;
     private static int tapSkipped;
+    private static boolean tapWaitingLogged;
     private static volatile File currentReport;
     private static volatile WeakReference<Activity> tapActivity = new WeakReference<Activity>(null);
     private static volatile WeakReference<Activity> currentActivity = new WeakReference<Activity>(null);
@@ -71,12 +75,14 @@ public final class EditorsHubFeatureAudit {
         final WeakReference<View> root;
         final String label;
         final String screen;
-        TapTarget(Activity activity, View view, View root, String label, String screen) {
+        final String key;
+        TapTarget(Activity activity, View view, View root, String label, String screen, String key) {
             this.activity = new WeakReference<Activity>(activity);
             this.view = new WeakReference<View>(view);
             this.root = new WeakReference<View>(root);
             this.label = label;
             this.screen = screen;
+            this.key = key;
         }
     }
 
@@ -92,8 +98,12 @@ public final class EditorsHubFeatureAudit {
                     MAIN.postDelayed(new Runnable() {
                         @Override public void run() {
                             captureScreen(activity);
-                            if (TAP_ACTIVE.get()) enqueueActivity(activity);
-                            if (PROMPT_SHOWN.compareAndSet(false, true)) showReady(activity);
+                            if (TAP_ACTIVE.get()) {
+                                PROMPT_SHOWN.set(true);
+                                append(activity.getApplicationContext(), "[RESUME] Tap mission resumed automatically on app launch.\n");
+                                enqueueActivity(activity);
+                                pumpTapQueue();
+                            } else if (PROMPT_SHOWN.compareAndSet(false, true)) showReady(activity);
                         }
                     }, 500);
                 }
@@ -102,7 +112,11 @@ public final class EditorsHubFeatureAudit {
             MAIN.postDelayed(new Runnable() {
                 @Override public void run() {
                     captureScreen(activity);
-                    if (TAP_ACTIVE.get()) enqueueActivity(activity);
+                    if (TAP_ACTIVE.get()) {
+                        enqueueActivity(activity);
+                        pumpTapQueue();
+                        if (activity.getClass().getName().endsWith(".EditActivity")) showReady(activity);
+                    }
                 }
             }, 500);
         }
@@ -143,13 +157,18 @@ public final class EditorsHubFeatureAudit {
         synchronized (LOCK) {
             TAP_QUEUE.clear();
             TAP_SEEN.clear();
+            TAP_DONE.clear();
             tapAttempts = 0;
             tapSuccesses = 0;
             tapSkipped = 0;
             TAP_ACTIVE.set(true);
+            if (completedTapsFile != null) try { new FileOutputStream(completedTapsFile, false).close(); } catch (Throwable ignored) {}
         }
-        append(activity.getApplicationContext(), "\n=== AUTOMATED TAP TEST STARTED: " + timestamp() + " ===\n");
-        append(activity.getApplicationContext(), "Tap test only activates controls inside the app process; external system pickers are not auto-selected.\n");
+        activity.getApplicationContext().getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit()
+                .putBoolean("tap_active", true).putInt("tap_attempts", 0).putInt("tap_successes", 0)
+                .putInt("tap_skipped", 0).remove("tap_pending").commit();
+        append(activity.getApplicationContext(), "\n=== AUTOMATED TAP MISSION STARTED: " + timestamp() + " ===\n");
+        append(activity.getApplicationContext(), "No tap-count cap. Progress is persisted and unfinished missions resume after app restart. External system pickers are never auto-selected.\n");
         enqueueActivity(activity);
         pumpTapQueue();
     }
@@ -166,28 +185,28 @@ public final class EditorsHubFeatureAudit {
             MAIN.post(new Runnable() { @Override public void run() { enqueueTapTree(activity, root, screen); } });
             return;
         }
-        synchronized (LOCK) { if (tapIdleStop != null) MAIN.removeCallbacks(tapIdleStop); tapIdleStop = null; }
-        collectTapTargets(activity, root, root, screen, "0", 0);
+        synchronized (LOCK) { if (tapIdleStop != null) MAIN.removeCallbacks(tapIdleStop); tapIdleStop = null; tapWaitingLogged = false; }
+        collectTapTargets(activity, root, root, screen, "0");
+        synchronized (LOCK) { if (!TAP_QUEUE.isEmpty()) MAIN.postDelayed(new Runnable() { @Override public void run() { pumpTapQueue(); } }, 100); }
     }
 
-    private static void collectTapTargets(Activity activity, View view, View root, String screen, String path, int depth) {
-        if (!TAP_ACTIVE.get() || view == null || depth > 60) return;
+    private static void collectTapTargets(Activity activity, View view, View root, String screen, String path) {
+        if (!TAP_ACTIVE.get() || view == null) return;
         if (view.getVisibility() == View.VISIBLE && view.isEnabled() && isControl(view)) {
             String label = labelOf(view);
             int id = view.getId();
             String idName = id == View.NO_ID ? "no-id" : "0x" + Integer.toHexString(id);
             String key = screen + "|" + path + "|" + view.getClass().getName() + "|" + idName + "|" + clean(label);
             synchronized (LOCK) {
-                if (!TAP_SEEN.contains(key) && TAP_SEEN.size() < 1500 && tapAttempts + TAP_QUEUE.size() < 500) {
-                    TAP_SEEN.add(key);
-                    TAP_QUEUE.add(new TapTarget(activity, view, root, label, screen));
+                if (!TAP_DONE.contains(key) && TAP_SEEN.add(key)) {
+                    TAP_QUEUE.add(new TapTarget(activity, view, root, label, screen, key));
                 }
             }
         }
         if (view instanceof ViewGroup) {
             ViewGroup group = (ViewGroup) view;
-            int count = Math.min(group.getChildCount(), 1000);
-            for (int i = 0; i < count; i++) collectTapTargets(activity, group.getChildAt(i), root, screen, path + "." + i, depth + 1);
+            int count = group.getChildCount();
+            for (int i = 0; i < count; i++) collectTapTargets(activity, group.getChildAt(i), root, screen, path + "." + i);
         }
     }
 
@@ -200,36 +219,110 @@ public final class EditorsHubFeatureAudit {
         final Activity activity = target.activity.get();
         final View root = target.root.get();
         if (view == null || activity == null || activity.isFinishing() || !view.isShown() || !view.isEnabled()) {
-            synchronized (LOCK) { tapSkipped++; }
+            if (activity != null) markTapDone(activity.getApplicationContext(), target, false);
             append(activity != null ? activity.getApplicationContext() : null, "[TAP-SKIP] " + target.screen + " :: " + clean(target.label) + " (control no longer visible)\n");
             MAIN.postDelayed(new Runnable() { @Override public void run() { pumpTapQueue(); } }, 120);
             return;
         }
+        activity.getApplicationContext().getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit()
+                .putString("tap_pending", target.key).commit();
         boolean clicked = false;
         Throwable failure = null;
         try { clicked = view.performClick(); }
         catch (Throwable t) { failure = t; }
-        synchronized (LOCK) { tapAttempts++; if (clicked) tapSuccesses++; else tapSkipped++; }
-        append(activity.getApplicationContext(), "[TAP] " + target.screen + " :: " + view.getClass().getSimpleName() + " :: label=" + clean(target.label) + " => " + (failure != null ? "THREW " + describe(failure) : (clicked ? "click callback invoked" : "performClick returned false")) + "\n");
+        markTapDone(activity.getApplicationContext(), target, clicked);
+        append(activity.getApplicationContext(), "[TAP] " + target.screen + " :: " + view.getClass().getSimpleName() + " :: label=" + clean(target.label) + " => " + (failure != null ? "THREW " + describe(failure) : (clicked ? "click callback invoked; feature outcome not verified" : "performClick returned false")) + "\n");
         if (root != null && root.isShown()) enqueueTapTree(activity, root, target.screen);
         MAIN.postDelayed(new Runnable() { @Override public void run() { pumpTapQueue(); } }, 350);
     }
 
     private static void scheduleTapFinish() {
         synchronized (LOCK) {
+            if (!TAP_ACTIVE.get() || tapWaitingLogged) return;
             if (tapIdleStop != null) MAIN.removeCallbacks(tapIdleStop);
             tapIdleStop = new Runnable() {
                 @Override public void run() {
-                    boolean more;
-                    synchronized (LOCK) { more = !TAP_QUEUE.isEmpty(); if (!more) TAP_ACTIVE.set(false); }
-                    if (more) { pumpTapQueue(); return; }
-                    appendFromCurrentReport("\n=== AUTOMATED TAP TEST FINISHED ===\nAttempts=" + tapAttempts + ", callbacks accepted=" + tapSuccesses + ", skipped/no callback=" + tapSkipped + "\n");
-                    Activity activity = currentActivity.get();
-                    if (activity == null || activity.isFinishing()) activity = tapActivity.get();
-                    if (activity != null && !activity.isFinishing()) showReady(activity);
+                    synchronized (LOCK) {
+                        if (!TAP_ACTIVE.get() || !TAP_QUEUE.isEmpty() || tapWaitingLogged) return;
+                        tapWaitingLogged = true;
+                    }
+                    appendFromCurrentReport("\n[WAITING] No new visible controls right now. Tap mission remains active; navigate through remaining features. Progress is saved and resumes after app relaunch. Finish from the report prompt.\n");
                 }
             };
             MAIN.postDelayed(tapIdleStop, 2500);
+        }
+    }
+
+    public static void onTrimMemory(Context context, int level) {
+        if (context == null || !TAP_ACTIVE.get() || level < ComponentCallbacks2.TRIM_MEMORY_COMPLETE) return;
+        append(context.getApplicationContext(), "[PROCESS-RISK] Android reported critical memory pressure during the active mission. This is not proof a crash occurred.\\n");
+        context.getApplicationContext().getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit().putInt("last_process_risk_level", level).commit();
+    }
+
+    public static boolean isTapTestActive() { return TAP_ACTIVE.get(); }
+
+    public static void finishTapTest(Activity activity) {
+        if (activity == null || activity.isFinishing()) return;
+        TAP_ACTIVE.set(false);
+        activity.getApplicationContext().getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit()
+                .putBoolean("tap_active", false).remove("tap_pending").putInt("tap_attempts", tapAttempts)
+                .putInt("tap_successes", tapSuccesses).putInt("tap_skipped", tapSkipped).commit();
+        synchronized (LOCK) { if (tapIdleStop != null) MAIN.removeCallbacks(tapIdleStop); tapIdleStop = null; }
+        appendFromCurrentReport("\n=== TAP MISSION FINISHED BY USER ===\nAttempts=" + tapAttempts + ", callbacks accepted=" + tapSuccesses + ", skipped/no callback=" + tapSkipped + ", unique controls completed=" + TAP_DONE.size() + "\n");
+        showReady(activity);
+    }
+
+    private static void loadTapProgress(Context context) {
+        synchronized (LOCK) {
+            TAP_DONE.clear();
+            TAP_SEEN.clear();
+            TAP_QUEUE.clear();
+            File done = completedTapsFile;
+            if (done != null && done.isFile()) {
+                BufferedReader reader = null;
+                try {
+                    reader = new BufferedReader(new InputStreamReader(new java.io.FileInputStream(done), StandardCharsets.UTF_8));
+                    String line;
+                    while ((line = reader.readLine()) != null) if (!line.isEmpty()) TAP_DONE.add(line);
+                } catch (Throwable t) { appendFromCurrentReport("[WARN] Could not reload tap progress: " + describe(t) + "\\n"); }
+                finally { if (reader != null) try { reader.close(); } catch (Throwable ignored) {} }
+            }
+            android.content.SharedPreferences prefs = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE);
+            TAP_ACTIVE.set(prefs.getBoolean("tap_active", false));
+            tapAttempts = prefs.getInt("tap_attempts", 0);
+            tapSuccesses = prefs.getInt("tap_successes", 0);
+            tapSkipped = prefs.getInt("tap_skipped", 0);
+            String pending = prefs.getString("tap_pending", "");
+            if (TAP_ACTIVE.get() && pending != null && !pending.isEmpty()) {
+                TAP_DONE.add(pending);
+                tapAttempts++;
+                tapSkipped++;
+                try {
+                    FileOutputStream out = new FileOutputStream(completedTapsFile, true);
+                    write(out, pending + "\\n");
+                    out.close();
+                } catch (Throwable ignored) {}
+                prefs.edit().putInt("tap_attempts", tapAttempts).putInt("tap_skipped", tapSkipped).remove("tap_pending").commit();
+                appendFromCurrentReport("[INTERRUPTED] App restarted while this control was being tapped; treated as a likely crash/forced stop and skipped on resume: " + pending + "\\n");
+            }
+            if (TAP_ACTIVE.get()) appendFromCurrentReport("[RESUME] Continuing unfinished tap mission after app open. Completed controls restored=" + TAP_DONE.size() + ", prior taps=" + tapAttempts + "\\n");
+        }
+    }
+
+    private static void markTapDone(Context context, TapTarget target, boolean success) {
+        synchronized (LOCK) {
+            if (TAP_DONE.add(target.key)) {
+                try {
+                    FileOutputStream out = new FileOutputStream(completedTapsFile, true);
+                    write(out, target.key + "\\n");
+                    out.close();
+                } catch (Throwable ignored) {}
+            }
+            tapAttempts++;
+            if (success) tapSuccesses++; else tapSkipped++;
+            context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit()
+                    .putInt("tap_attempts", tapAttempts).putInt("tap_successes", tapSuccesses)
+                    .putInt("tap_skipped", tapSkipped).remove("tap_pending").commit();
         }
     }
 
@@ -247,8 +340,10 @@ public final class EditorsHubFeatureAudit {
 
     private static void begin(final Context context, final Runnable onChecksDone) {
         try {
-            File dir = new File(context.getCacheDir(), "share");
-            if (!dir.exists() && !dir.mkdirs()) throw new Exception("Could not create report folder");
+            File dir = new File(context.getFilesDir(), DIR);
+            if (!dir.exists() && !dir.mkdirs()) throw new Exception("Could not create persistent report folder");
+            reportDir = dir;
+            completedTapsFile = new File(dir, "tap_completed.txt");
             currentReport = new File(dir, "EditorsHub_feature_report.txt");
             synchronized (LOCK) {
                 boolean continuing = currentReport.exists() && currentReport.length() > 0;
@@ -266,6 +361,7 @@ public final class EditorsHubFeatureAudit {
                 write(out, "\nNOTE: static checks are read-only. The optional tap test activates visible controls only after explicit confirmation; this can navigate screens, open pickers, and change app settings. It never selects a file from Android's external picker.\n\n");
                 out.close();
             }
+            loadTapProgress(context);
             EditorsHubUiKit.runIo(new Runnable() {
                 @Override public void run() {
                     try { runChecks(context); }
@@ -453,7 +549,7 @@ public final class EditorsHubFeatureAudit {
     }
 
     private static void collect(Activity activity, View view, List<String> out, Set<String> seen, int depth) {
-        if (view == null || out.size() >= MAX_CONTROLS_PER_SCREEN || depth > 60) return;
+        if (view == null) return;
         if (view.getVisibility() == View.VISIBLE && isControl(view)) {
             String label = labelOf(view);
             int id = view.getId();
@@ -469,8 +565,8 @@ public final class EditorsHubFeatureAudit {
         }
         if (view instanceof ViewGroup) {
             ViewGroup group = (ViewGroup) view;
-            int count = Math.min(group.getChildCount(), 1000);
-            for (int i = 0; i < count && out.size() < MAX_CONTROLS_PER_SCREEN; i++) {
+            int count = group.getChildCount();
+            for (int i = 0; i < count; i++) {
                 collect(activity, group.getChildAt(i), out, seen, depth + 1);
             }
         }
@@ -495,7 +591,7 @@ public final class EditorsHubFeatureAudit {
     private static void showReady(final Activity activity) {
         if (activity == null || activity.isFinishing()) return;
         try {
-            new AlertDialog.Builder(activity, android.R.style.Theme_DeviceDefault_Dialog_Alert)
+            AlertDialog.Builder builder = new AlertDialog.Builder(activity, android.R.style.Theme_DeviceDefault_Dialog_Alert)
                     .setTitle("Feature self-test report ready")
                     .setMessage("The app checked its Nova feature classes, bundled catalogs/assets, sharing configuration, and inventoried visible controls.\n\nTap-test controls will activate visible buttons/options and may navigate screens, open pickers, or change settings. Use an empty project and do not run while valuable work is open.")
                     .setPositiveButton("Share report", new android.content.DialogInterface.OnClickListener() {
@@ -504,8 +600,11 @@ public final class EditorsHubFeatureAudit {
                     .setNeutralButton("Tap-test controls", new android.content.DialogInterface.OnClickListener() {
                         @Override public void onClick(android.content.DialogInterface dialog, int which) { confirmTapTest(activity); }
                     })
-                    .setNegativeButton("Later", null)
-                    .show();
+                    .setNegativeButton("Later", null);
+            if (TAP_ACTIVE.get()) builder.setNeutralButton("Finish mission", new android.content.DialogInterface.OnClickListener() {
+                @Override public void onClick(android.content.DialogInterface dialog, int which) { finishTapTest(activity); }
+            });
+            builder.show();
         } catch (Throwable t) { append(activity.getApplicationContext(), "[WARN] report prompt failed: " + describe(t) + "\n"); }
     }
 
@@ -524,7 +623,7 @@ public final class EditorsHubFeatureAudit {
         } catch (Throwable t) {
             append(activity.getApplicationContext(), "[FAIL] share report: " + describe(t) + "\n");
             new AlertDialog.Builder(activity).setTitle("Could not share report")
-                    .setMessage(describe(t) + "\n\nReport location: cache/share/EditorsHub_feature_report.txt")
+                    .setMessage(describe(t) + "\n\nPersistent report location: app internal files/feature_audit/EditorsHub_feature_report.txt")
                     .setPositiveButton("OK", null).show();
         }
     }
@@ -534,7 +633,6 @@ public final class EditorsHubFeatureAudit {
             File f = currentReport;
             if (f == null) return;
             synchronized (LOCK) {
-                if (f.length() > MAX_REPORT_BYTES) return;
                 FileOutputStream out = new FileOutputStream(f, true);
                 write(out, text);
                 out.close();

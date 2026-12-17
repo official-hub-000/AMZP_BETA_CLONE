@@ -139,8 +139,11 @@ def main() -> None:
         errors.append("EditorsHubFeatureAudit is not invoked from activity lifecycle")
     if "Run feature self-test & share report" not in app_txt:
         errors.append("Nova tools menu missing manual feature audit action")
-    if "performClick()" not in audit_txt or "confirmTapTest" not in audit_txt or "TAP_QUEUE.size() < 500" not in audit_txt:
-        errors.append("Feature audit is missing the confirmed, bounded visible-control tap test")
+    for required in ("performClick()", "confirmTapTest", "TAP_DONE", "tap_active", "finishTapTest", "getFilesDir", "TAP-SKIP", "INTERRUPTED"):
+        if required not in audit_txt:
+            errors.append("Feature audit is missing unlimited tap/persistence behavior: " + required)
+    if "TAP_QUEUE.size() < 500" in audit_txt or "MAX_CONTROLS_PER_SCREEN" in audit_txt or "MAX_REPORT_BYTES" in audit_txt:
+        errors.append("Feature audit must not impose a tap or report-size cap")
     if "Use an empty project" not in audit_txt:
         errors.append("Feature tap test must warn users to run only on an empty project")
 
