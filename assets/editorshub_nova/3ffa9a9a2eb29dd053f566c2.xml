@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<effect id="editorshub.nova.3ffa9a9a2eb29dd053f566c2" name="S_WarpBubble" desc="Sapphire's Warp Bubble: the layer ripples through a moving fractal noise, like bubbles under the image, as in After Effects." category="distortion" tags="s_warpbubble,warp bubble,warpbubble,bolha,bubble,sapphire,boris,distorcer,distort,ondular,ripple,ruido,noise,shake,after effects,distortion,warp,editorshub,nova-port" thumb="editorshub_nova/thumb/prontas_nova.effect.swarpbubble.webp">
+  <params>
+    <texture id="inputImg" srcType="content"/>
+    <slider id="amplitude" label="Amplitude" default="0.25" min="-10.0" max="10.0" step="0.001"/>
+    <slider id="frequency" label="Frequency" default="16.0" min="0.01" max="200.0" step="0.01"/>
+    <slider id="frequencyRelX" label="Frequency Rel X" default="1.0" min="0.01" max="20.0" step="0.01"/>
+    <slider id="octaves" label="Octaves" default="1.0" min="1.0" max="10.0" step="1.0"/>
+    <slider id="seed" label="Seed" default="0.23" min="0.0" max="1000.0" step="0.001"/>
+    <spinner id="rotateWarpDir" label="Rotate Warp Dir" default="0.0" min="-3600.0" max="3600.0" step="0.1" type="angle"/>
+    <slider id="shiftStartX" label="Shift Start X" default="0.0" min="-50000.0" max="50000.0" step="1.0"/>
+    <slider id="shiftStartY" label="Shift Start Y" default="0.0" min="-50000.0" max="50000.0" step="1.0"/>
+    <slider id="shiftSpeedX" label="Shift Speed X" default="96.0" min="-50000.0" max="50000.0" step="1.0"/>
+    <slider id="shiftSpeedY" label="Shift Speed Y" default="0.0" min="-50000.0" max="50000.0" step="1.0"/>
+    <slider id="zDist" label="Z Dist" default="1.0" min="0.001" max="20.0" step="0.001"/>
+    <selector id="wrapX" label="Wrap X" style="dropdown" default="2">
+      <choice value="0" label="No"/>
+      <choice value="1" label="Tile"/>
+      <choice value="2" label="Reflect"/>
+    </selector>
+    <selector id="wrapY" label="Wrap Y" style="dropdown" default="2">
+      <choice value="0" label="No"/>
+      <choice value="1" label="Tile"/>
+      <choice value="2" label="Reflect"/>
+    </selector>
+    <switch id="useFilter" label="Filter" default="true"/>
+  </params>
+  <shader type="fragment" precision="high"><![CDATA[
+void main() {
+    vec2 uv = acScreenNorm;
+    float a = clamp(amplitude * ((amplitude > 2.0) ? 0.0015 : 0.08), -0.35, 0.35);
+    float f = max(frequency, 0.5) * 3.14159265;
+    vec2 disp = vec2(sin(uv.y * f + acTime * 2.0), cos(uv.x * f + acTime * 2.0)) * a;
+    gl_FragColor = texture2DCv(inputImg.texture, clamp(uv + disp, 0.0, 1.0));
+}
+  ]]></shader>
+</effect>

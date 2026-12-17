@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<effect id="editorshub.nova.ca4eea481c414a642a4f9bc7" name="Blend/Color Dodge" desc="" category="other" tags="utility,editorshub,nova-port">
+  <params>
+    <texture id="inputImg" srcType="content"/>
+    <texture id="comp" srcType="comp"/>
+  </params>
+  <shader type="fragment" precision="high"><![CDATA[
+#define NV_LEVE 1
+
+void main() {
+             
+            vec4 texColor = texture2DCv(inputImg.texture,acScreenNorm);
+            vec4 compColor = texture2DCv(comp.texture,acScreenNorm);
+            vec3 top = texColor.rgb;
+            vec3 bot = compColor.rgb * texColor.a;
+
+             
+            vec3 result = bot / (1. - top);
+
+             
+            gl_FragColor = vec4(result,texColor.a);
+        }
+
+  ]]></shader>
+</effect>

@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<effect id="editorshub.nova.7c416bbcc583fbab06a3446b" name="S_DistortRGB" desc="Sapphire's Distort RGB: the image's brightness warps each color channel by a different amount, splitting red, green and blue along the edges, as in After Effects." category="distortion" tags="s_distortrgb,distort rgb,distortrgb,rgb split,aberracao cromatica,chromatic,canais,distorcer,sapphire,boris,after effects,distortion,warp,editorshub,nova-port" thumb="editorshub_nova/thumb/prontas_nova.effect.sdistortrgb.webp">
+  <params>
+    <texture id="inputImg" srcType="content"/>
+    <slider id="amount" label="Amount" default="1.0" min="-5.0" max="5.0" step="0.01"/>
+    <slider id="blurLens" label="Blur Lens" default="96.0" min="0.0" max="1000.0" step="1.0"/>
+    <spinner id="rotateWarpDir" label="Rotate Warp Dir" default="0.0" min="-360.0" max="360.0" step="1.0" type="angle"/>
+    <slider id="warpRed" label="Warp Red" default="0.5" min="-2.0" max="2.0" step="0.01"/>
+    <slider id="warpGreen" label="Warp Green" default="0.75" min="-2.0" max="2.0" step="0.01"/>
+    <slider id="warpBlue" label="Warp Blue" default="1.0" min="-2.0" max="2.0" step="0.01"/>
+    <slider id="amountRelX" label="Amount Rel X" default="1.0" min="0.0" max="4.0" step="0.01"/>
+    <slider id="amountRelY" label="Amount Rel Y" default="1.0" min="0.0" max="4.0" step="0.01"/>
+    <selector id="wrapX" label="Wrap X" style="dropdown" default="2">
+      <choice value="0" label="No"/>
+      <choice value="1" label="Tile"/>
+      <choice value="2" label="Reflect"/>
+    </selector>
+    <selector id="wrapY" label="Wrap Y" style="dropdown" default="2">
+      <choice value="0" label="No"/>
+      <choice value="1" label="Tile"/>
+      <choice value="2" label="Reflect"/>
+    </selector>
+    <switch id="useFilter" label="Filter" default="true"/>
+  </params>
+  <shader type="fragment" precision="high"><![CDATA[
+void main() {
+    vec2 d = acScreenNorm - vec2(0.5);
+    float k = amount * 0.04;
+    vec4 cr = texture2DCv(inputImg.texture, clamp(vec2(0.5) + d * (1.0 + k * warpRed), 0.0, 1.0));
+    vec4 cg = texture2DCv(inputImg.texture, clamp(vec2(0.5) + d * (1.0 + k * warpGreen), 0.0, 1.0));
+    vec4 cb = texture2DCv(inputImg.texture, clamp(vec2(0.5) + d * (1.0 + k * warpBlue), 0.0, 1.0));
+    gl_FragColor = vec4(cr.r, cg.g, cb.b, max(cg.a, max(cr.a, cb.a)));
+}
+  ]]></shader>
+</effect>

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<effect id="editorshub.nova.b95e321aba9bff12f3fd0eee" name="Grow Bounds" desc="Gives the layer extra room so glow and blur from other effects can grow past its box instead of being clipped." category="color" tags="grow bounds,expandir,bordas,folga,margem,glow,brilho,desfoque,recorte,corte,transbordar,color,lighting,editorshub,nova-port">
+  <params>
+    <texture id="inputImg" srcType="content"/>
+    <slider id="margem" label="Slack" default="0.25" min="0.05" max="0.5" step="0.01" type="relative-percent"/>
+  </params>
+  <shader type="fragment" precision="high"><![CDATA[
+void main() {
+    gl_FragColor = texture2DCv(inputImg.texture, acScreenNorm);
+}
+  ]]></shader>
+</effect>

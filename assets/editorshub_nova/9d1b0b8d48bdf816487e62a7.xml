@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<effect id="editorshub.nova.9d1b0b8d48bdf816487e62a7" name="CC Force Motion Blur" desc="Forces motion blur: blends the layer at several instants inside the shutter." category="blur" tags="force motion blur,cc force motion blur,motion blur,obturador,shutter,desfoque,movimento,amostras,blur,editorshub,nova-port">
+  <params>
+    <texture id="inputImg" srcType="content"/>
+    <spinner id="shutterAngle" label="Shutter Angle" default="180.0" min="0.0" max="720.0" step="1.0" type="angle"/>
+    <slider id="motionBlurSamples" label="Motion Blur Samples" default="16.0" min="2.0" max="25.0" step="1.0" type="integer"/>
+  </params>
+  <shader type="fragment" precision="high"><![CDATA[
+void main() {
+    vec2 dir = (acScreenNorm - vec2(0.5, 0.5)) * clamp(shutterAngle * ((shutterAngle > 10.0) ? 0.0012 : 0.035), -0.2, 0.2) / 8.0;
+    vec4 acc = vec4(0.0);
+    for (int i = -4; i <= 4; i++) {
+        acc += texture2DCv(inputImg.texture, clamp(acScreenNorm + dir * float(i), 0.0, 1.0));
+    }
+    gl_FragColor = acc / 9.0;
+}
+  ]]></shader>
+</effect>

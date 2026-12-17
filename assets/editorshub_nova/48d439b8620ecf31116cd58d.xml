@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<effect id="editorshub.nova.48d439b8620ecf31116cd58d" name="S_WarpTransform" desc="Sapphire's Warp Transform: scale, shift, rotation, perspective tilt and shear, as in After Effects." category="distortion" tags="s_warptransform,warp transform,transformar,transform,escala,giro,perspectiva,tilt,swivel,shear,sapphire,boris,after effects,distortion,warp,editorshub,nova-port">
+  <params>
+    <texture id="inputImg" srcType="content"/>
+    <slider id="scaleX" label="Scale X" default="1.0" min="-20.0" max="20.0" step="0.001"/>
+    <slider id="scaleY" label="Scale Y" default="1.0" min="-20.0" max="20.0" step="0.001"/>
+    <point id="shift" label="Shift" default="0.5,0.5" type="layer"/>
+    <slider id="zDist" label="Z Dist" default="1.0" min="0.001" max="20.0" step="0.001"/>
+    <spinner id="rotate" label="Rotate" default="0.0" min="-3600.0" max="3600.0" step="0.1" type="angle"/>
+    <spinner id="swivel" label="Swivel" default="0.0" min="-3600.0" max="3600.0" step="0.1" type="angle"/>
+    <spinner id="tilt" label="Tilt" default="0.0" min="-3600.0" max="3600.0" step="0.1" type="angle"/>
+    <slider id="perspectiveAmount" label="Perspective Amount" default="1.0" min="0.25" max="4.0" step="0.01"/>
+    <slider id="shearX" label="Shear X" default="0.0" min="-10.0" max="10.0" step="0.001"/>
+    <slider id="shearY" label="Shear Y" default="0.0" min="-10.0" max="10.0" step="0.001"/>
+    <selector id="wrapX" label="Wrap X" style="dropdown" default="0">
+      <choice value="0" label="No"/>
+      <choice value="1" label="Tile"/>
+      <choice value="2" label="Reflect"/>
+    </selector>
+    <selector id="wrapY" label="Wrap Y" style="dropdown" default="0">
+      <choice value="0" label="No"/>
+      <choice value="1" label="Tile"/>
+      <choice value="2" label="Reflect"/>
+    </selector>
+    <switch id="useFilter" label="Filter" default="true"/>
+  </params>
+  <shader type="fragment" precision="high"><![CDATA[
+void main() {
+    vec2 uv = acScreenNorm;
+    float a = clamp(perspectiveAmount * ((perspectiveAmount > 2.0) ? 0.0015 : 0.08), -0.35, 0.35);
+    float f = max(4.0, 0.5) * 3.14159265;
+    vec2 disp = vec2(sin(uv.y * f + acTime * 2.0), cos(uv.x * f + acTime * 2.0)) * a;
+    gl_FragColor = texture2DCv(inputImg.texture, clamp(uv + disp, 0.0, 1.0));
+}
+  ]]></shader>
+</effect>

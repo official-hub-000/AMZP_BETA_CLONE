@@ -1,0 +1,487 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<effect id="editorshub.nova.69ca053fb4a8cdfac41212aa" name="CC Smear" desc="After Effects' CC Smear: drags the image from From towards To, like wet paint pulled by a finger, with a soft edge set by Radius." category="distortion" tags="cc smear,smear,arrastar,escorrer,tinta,pintura,dedo,liquify,cycore,after effects,distorcer,distortion,warp,editorshub,nova-port" thumb="editorshub_nova/thumb/prontas_nova.effect.ccsmear.webp">
+  <params>
+    <texture id="inputImg" srcType="content"/>
+    <texture id="constantes" srcType="buffer"/>
+    <point id="from" label="From" default="0.5,0.5" type="layer"/>
+    <point id="to" label="To" default="0.75,0.25" type="layer"/>
+    <slider id="reach" label="Reach" default="100.0" min="-1000.0" max="1000.0" step="0.1"/>
+    <slider id="radius" label="Radius" default="80.0" min="0.0" max="4000.0" step="0.1"/>
+  </params>
+  <passes>
+    <pass target="constantes"/>
+    <pass/>
+  </passes>
+  <shader type="fragment" precision="high"><![CDATA[
+#define NV_LEVE 1
+
+vec4 ehNovaSample(sampler2D s, highp vec2 st) {
+    vec4 c = texture2DCv(s, st);
+    return c.a > 0.00001 ? vec4(c.rgb / c.a, c.a) : vec4(0.0);
+}
+vec4 ehNovaSample(sampler2D s, highp vec3 uvw) {
+    vec3 c = clamp(uvw, 0.0, 1.0) * 15.0;
+    float b0 = floor(c.b);
+    float b1 = min(b0 + 1.0, 15.0);
+    vec2 uv0 = vec2((b0 * 16.0 + c.r + 0.5) / 256.0, (c.g + 0.5) / 16.0);
+    vec2 uv1 = vec2((b1 * 16.0 + c.r + 0.5) / 256.0, (c.g + 0.5) / 16.0);
+    return mix(ehNovaSample(s, uv0), ehNovaSample(s, uv1), c.b - b0);
+}
+
+#define acResolution max(acPreviewSize, vec2(1.0))
+
+#define acEscalaDePixel (acPreviewSize.x / max(acScreenSize.x, 1.0))
+
+#define acIteration acIter
+
+#define acIterationCount 1
+
+#define acCamada clamp(acLayerSize / max(acScreenSize, vec2(1.0)), vec2(0.001), vec2(1.0))
+
+#define acEntradaDePe 0
+
+const mat3 acParaTela = mat3(1.0);
+const mat3 acCamadaParaTela = mat3(1.0);
+const mat3 acPontoParaBuffer = mat3(1.0);
+const mat3 acBufferParaPonto = mat3(1.0);
+vec2 acTela(vec2 uv) { return uv; }
+vec2 acPontoNoBuffer(vec2 p) { return p; }
+vec2 acBufferNoPonto(vec2 uv) { return uv; }
+vec2 acCamadaNaTela(vec2 uv) { return uv; }
+
+int _nv_min(int a, int b) { return a < b ? a : b; }
+ivec2 _nv_min(ivec2 a, ivec2 b) { return ivec2(a.x < b.x ? a.x : b.x, a.y < b.y ? a.y : b.y); }
+ivec2 _nv_min(ivec2 a, int b) { return ivec2(a.x < b ? a.x : b, a.y < b ? a.y : b); }
+ivec3 _nv_min(ivec3 a, ivec3 b) { return ivec3(a.x < b.x ? a.x : b.x, a.y < b.y ? a.y : b.y, a.z < b.z ? a.z : b.z); }
+ivec3 _nv_min(ivec3 a, int b) { return ivec3(a.x < b ? a.x : b, a.y < b ? a.y : b, a.z < b ? a.z : b); }
+ivec4 _nv_min(ivec4 a, ivec4 b) { return ivec4(a.x < b.x ? a.x : b.x, a.y < b.y ? a.y : b.y, a.z < b.z ? a.z : b.z, a.w < b.w ? a.w : b.w); }
+ivec4 _nv_min(ivec4 a, int b) { return ivec4(a.x < b ? a.x : b, a.y < b ? a.y : b, a.z < b ? a.z : b, a.w < b ? a.w : b); }
+float _nv_min(float a, float b) { return min(a, b); }
+vec2 _nv_min(vec2 a, vec2 b) { return min(a, b); }
+vec2 _nv_min(vec2 a, float b) { return min(a, b); }
+vec3 _nv_min(vec3 a, vec3 b) { return min(a, b); }
+vec3 _nv_min(vec3 a, float b) { return min(a, b); }
+vec4 _nv_min(vec4 a, vec4 b) { return min(a, b); }
+vec4 _nv_min(vec4 a, float b) { return min(a, b); }
+
+int _nv_max(int a, int b) { return a > b ? a : b; }
+ivec2 _nv_max(ivec2 a, ivec2 b) { return ivec2(a.x > b.x ? a.x : b.x, a.y > b.y ? a.y : b.y); }
+ivec2 _nv_max(ivec2 a, int b) { return ivec2(a.x > b ? a.x : b, a.y > b ? a.y : b); }
+ivec3 _nv_max(ivec3 a, ivec3 b) { return ivec3(a.x > b.x ? a.x : b.x, a.y > b.y ? a.y : b.y, a.z > b.z ? a.z : b.z); }
+ivec3 _nv_max(ivec3 a, int b) { return ivec3(a.x > b ? a.x : b, a.y > b ? a.y : b, a.z > b ? a.z : b); }
+ivec4 _nv_max(ivec4 a, ivec4 b) { return ivec4(a.x > b.x ? a.x : b.x, a.y > b.y ? a.y : b.y, a.z > b.z ? a.z : b.z, a.w > b.w ? a.w : b.w); }
+ivec4 _nv_max(ivec4 a, int b) { return ivec4(a.x > b ? a.x : b, a.y > b ? a.y : b, a.z > b ? a.z : b, a.w > b ? a.w : b); }
+float _nv_max(float a, float b) { return max(a, b); }
+vec2 _nv_max(vec2 a, vec2 b) { return max(a, b); }
+vec2 _nv_max(vec2 a, float b) { return max(a, b); }
+vec3 _nv_max(vec3 a, vec3 b) { return max(a, b); }
+vec3 _nv_max(vec3 a, float b) { return max(a, b); }
+vec4 _nv_max(vec4 a, vec4 b) { return max(a, b); }
+vec4 _nv_max(vec4 a, float b) { return max(a, b); }
+
+int _nv_clamp(int x, int lo, int hi) { return x < lo ? lo : (x > hi ? hi : x); }
+ivec2 _nv_clamp(ivec2 x, ivec2 lo, ivec2 hi) { return _nv_min(_nv_max(x, lo), hi); }
+ivec2 _nv_clamp(ivec2 x, int lo, int hi) { return _nv_min(_nv_max(x, lo), hi); }
+ivec3 _nv_clamp(ivec3 x, ivec3 lo, ivec3 hi) { return _nv_min(_nv_max(x, lo), hi); }
+ivec3 _nv_clamp(ivec3 x, int lo, int hi) { return _nv_min(_nv_max(x, lo), hi); }
+ivec4 _nv_clamp(ivec4 x, ivec4 lo, ivec4 hi) { return _nv_min(_nv_max(x, lo), hi); }
+ivec4 _nv_clamp(ivec4 x, int lo, int hi) { return _nv_min(_nv_max(x, lo), hi); }
+float _nv_clamp(float x, float lo, float hi) { return clamp(x, lo, hi); }
+vec2 _nv_clamp(vec2 x, vec2 lo, vec2 hi) { return clamp(x, lo, hi); }
+vec2 _nv_clamp(vec2 x, float lo, float hi) { return clamp(x, lo, hi); }
+vec3 _nv_clamp(vec3 x, vec3 lo, vec3 hi) { return clamp(x, lo, hi); }
+vec3 _nv_clamp(vec3 x, float lo, float hi) { return clamp(x, lo, hi); }
+vec4 _nv_clamp(vec4 x, vec4 lo, vec4 hi) { return clamp(x, lo, hi); }
+vec4 _nv_clamp(vec4 x, float lo, float hi) { return clamp(x, lo, hi); }
+
+int _nv_abs(int x) { return x < 0 ? -x : x; }
+ivec2 _nv_abs(ivec2 x) { return ivec2(_nv_abs(x.x), _nv_abs(x.y)); }
+ivec3 _nv_abs(ivec3 x) { return ivec3(_nv_abs(x.x), _nv_abs(x.y), _nv_abs(x.z)); }
+ivec4 _nv_abs(ivec4 x) { return ivec4(_nv_abs(x.x), _nv_abs(x.y), _nv_abs(x.z), _nv_abs(x.w)); }
+float _nv_abs(float x) { return abs(x); }
+vec2 _nv_abs(vec2 x) { return abs(x); }
+vec3 _nv_abs(vec3 x) { return abs(x); }
+vec4 _nv_abs(vec4 x) { return abs(x); }
+
+float _nv_mix(float a, float b, float t) { return mix(a, b, t); }
+float _nv_mix(float a, float b, bool t) { return t ? b : a; }
+int _nv_mix(int a, int b, bool t) { return t ? b : a; }
+bool _nv_mix(bool a, bool b, bool t) { return t ? b : a; }
+vec2 _nv_mix(vec2 a, vec2 b, float t) { return mix(a, b, t); }
+vec2 _nv_mix(vec2 a, vec2 b, vec2 t) { return mix(a, b, t); }
+vec2 _nv_mix(vec2 a, vec2 b, bvec2 t) { return vec2(t.x ? b.x : a.x, t.y ? b.y : a.y); }
+vec2 _nv_mix(vec2 a, vec2 b, bool t) { return t ? b : a; }
+ivec2 _nv_mix(ivec2 a, ivec2 b, bvec2 t) { return ivec2(t.x ? b.x : a.x, t.y ? b.y : a.y); }
+ivec2 _nv_mix(ivec2 a, ivec2 b, bool t) { return t ? b : a; }
+vec3 _nv_mix(vec3 a, vec3 b, float t) { return mix(a, b, t); }
+vec3 _nv_mix(vec3 a, vec3 b, vec3 t) { return mix(a, b, t); }
+vec3 _nv_mix(vec3 a, vec3 b, bvec3 t) { return vec3(t.x ? b.x : a.x, t.y ? b.y : a.y, t.z ? b.z : a.z); }
+vec3 _nv_mix(vec3 a, vec3 b, bool t) { return t ? b : a; }
+ivec3 _nv_mix(ivec3 a, ivec3 b, bvec3 t) { return ivec3(t.x ? b.x : a.x, t.y ? b.y : a.y, t.z ? b.z : a.z); }
+ivec3 _nv_mix(ivec3 a, ivec3 b, bool t) { return t ? b : a; }
+vec4 _nv_mix(vec4 a, vec4 b, float t) { return mix(a, b, t); }
+vec4 _nv_mix(vec4 a, vec4 b, vec4 t) { return mix(a, b, t); }
+vec4 _nv_mix(vec4 a, vec4 b, bvec4 t) { return vec4(t.x ? b.x : a.x, t.y ? b.y : a.y, t.z ? b.z : a.z, t.w ? b.w : a.w); }
+vec4 _nv_mix(vec4 a, vec4 b, bool t) { return t ? b : a; }
+ivec4 _nv_mix(ivec4 a, ivec4 b, bvec4 t) { return ivec4(t.x ? b.x : a.x, t.y ? b.y : a.y, t.z ? b.z : a.z, t.w ? b.w : a.w); }
+ivec4 _nv_mix(ivec4 a, ivec4 b, bool t) { return t ? b : a; }
+
+highp float _nv_u(highp float x) {
+    highp float v = floor(x);
+    v = mod(v, 4294967296.0);
+    return v < 0.0 ? v + 4294967296.0 : v;
+}
+highp float _nv_u(int x) { return _nv_u(float(x)); }
+highp float _nv_u(bool x) { return x ? 1.0 : 0.0; }
+highp vec2 _nv_uv2(highp float x) { return vec2(_nv_u(x)); }
+highp vec2 _nv_uv2(int x) { return vec2(_nv_u(x)); }
+highp vec2 _nv_uv2(bool x) { return vec2(x ? 1.0 : 0.0); }
+highp vec2 _nv_uv2(highp vec2 v) { return vec2(_nv_u(v.x), _nv_u(v.y)); }
+highp vec2 _nv_uv2(ivec2 v) { return vec2(_nv_u(v.x), _nv_u(v.y)); }
+highp vec2 _nv_uv2(bvec2 v) { return vec2(v.x ? 1.0 : 0.0, v.y ? 1.0 : 0.0); }
+highp vec2 _nv_uv2(highp float x, highp float y) { return vec2(_nv_u(x), _nv_u(y)); }
+highp vec2 _nv_uv2(int x, int y) { return vec2(_nv_u(x), _nv_u(y)); }
+highp vec3 _nv_uv3(highp float x) { return vec3(_nv_u(x)); }
+highp vec3 _nv_uv3(int x) { return vec3(_nv_u(x)); }
+highp vec3 _nv_uv3(bool x) { return vec3(x ? 1.0 : 0.0); }
+highp vec3 _nv_uv3(highp vec3 v) { return vec3(_nv_u(v.x), _nv_u(v.y), _nv_u(v.z)); }
+highp vec3 _nv_uv3(ivec3 v) { return vec3(_nv_u(v.x), _nv_u(v.y), _nv_u(v.z)); }
+highp vec3 _nv_uv3(bvec3 v) { return vec3(v.x ? 1.0 : 0.0, v.y ? 1.0 : 0.0, v.z ? 1.0 : 0.0); }
+highp vec3 _nv_uv3(highp vec2 a, highp float b) { return vec3(_nv_u(a.x), _nv_u(a.y), _nv_u(b)); }
+highp vec3 _nv_uv3(highp float a, highp vec2 b) { return vec3(_nv_u(a), _nv_u(b.x), _nv_u(b.y)); }
+highp vec3 _nv_uv3(highp float x, highp float y, highp float z) { return vec3(_nv_u(x), _nv_u(y), _nv_u(z)); }
+highp vec3 _nv_uv3(int x, int y, int z) { return vec3(_nv_u(x), _nv_u(y), _nv_u(z)); }
+highp vec4 _nv_uv4(highp float x) { return vec4(_nv_u(x)); }
+highp vec4 _nv_uv4(int x) { return vec4(_nv_u(x)); }
+highp vec4 _nv_uv4(bool x) { return vec4(x ? 1.0 : 0.0); }
+highp vec4 _nv_uv4(highp vec4 v) { return vec4(_nv_u(v.x), _nv_u(v.y), _nv_u(v.z), _nv_u(v.w)); }
+highp vec4 _nv_uv4(ivec4 v) { return vec4(_nv_u(v.x), _nv_u(v.y), _nv_u(v.z), _nv_u(v.w)); }
+highp vec4 _nv_uv4(bvec4 v) { return vec4(v.x ? 1.0 : 0.0, v.y ? 1.0 : 0.0, v.z ? 1.0 : 0.0, v.w ? 1.0 : 0.0); }
+highp vec4 _nv_uv4(highp vec3 a, highp float b) { return vec4(_nv_u(a.x), _nv_u(a.y), _nv_u(a.z), _nv_u(b)); }
+highp vec4 _nv_uv4(highp vec2 a, highp vec2 b) { return vec4(_nv_u(a.x), _nv_u(a.y), _nv_u(b.x), _nv_u(b.y)); }
+highp vec4 _nv_uv4(highp vec2 a, highp float b, highp float c) { return vec4(_nv_u(a.x), _nv_u(a.y), _nv_u(b), _nv_u(c)); }
+highp vec4 _nv_uv4(highp float a, highp float b, highp float c, highp float d) { return vec4(_nv_u(a), _nv_u(b), _nv_u(c), _nv_u(d)); }
+highp vec4 _nv_uv4(int a, int b, int c, int d) { return vec4(_nv_u(a), _nv_u(b), _nv_u(c), _nv_u(d)); }
+
+int _nv_mod(int a, int b) { return b == 0 ? 0 : a - (a / b) * b; }
+ivec2 _nv_mod(ivec2 a, ivec2 b) { return ivec2(_nv_mod(a.x, b.x), _nv_mod(a.y, b.y)); }
+ivec2 _nv_mod(ivec2 a, int b) { return ivec2(_nv_mod(a.x, b), _nv_mod(a.y, b)); }
+ivec3 _nv_mod(ivec3 a, ivec3 b) { return ivec3(_nv_mod(a.x, b.x), _nv_mod(a.y, b.y), _nv_mod(a.z, b.z)); }
+ivec3 _nv_mod(ivec3 a, int b) { return ivec3(_nv_mod(a.x, b), _nv_mod(a.y, b), _nv_mod(a.z, b)); }
+ivec4 _nv_mod(ivec4 a, ivec4 b) { return ivec4(_nv_mod(a.x, b.x), _nv_mod(a.y, b.y), _nv_mod(a.z, b.z), _nv_mod(a.w, b.w)); }
+ivec4 _nv_mod(ivec4 a, int b) { return ivec4(_nv_mod(a.x, b), _nv_mod(a.y, b), _nv_mod(a.z, b), _nv_mod(a.w, b)); }
+highp float _nv_mod(highp float a, highp float b) { return b == 0.0 ? 0.0 : floor(mod(_nv_u(a), max(_nv_u(b), 1.0))); }
+highp float _nv_mod(highp float a, int b) { return _nv_mod(a, float(b)); }
+highp float _nv_mod(int a, highp float b) { return _nv_mod(float(a), b); }
+highp vec2 _nv_mod(highp vec2 a, highp vec2 b) { return vec2(_nv_mod(a.x, b.x), _nv_mod(a.y, b.y)); }
+highp vec2 _nv_mod(highp vec2 a, highp float b) { return vec2(_nv_mod(a.x, b), _nv_mod(a.y, b)); }
+highp vec2 _nv_mod(highp vec2 a, int b) { return _nv_mod(a, float(b)); }
+highp vec3 _nv_mod(highp vec3 a, highp vec3 b) { return vec3(_nv_mod(a.x, b.x), _nv_mod(a.y, b.y), _nv_mod(a.z, b.z)); }
+highp vec3 _nv_mod(highp vec3 a, highp float b) { return vec3(_nv_mod(a.x, b), _nv_mod(a.y, b), _nv_mod(a.z, b)); }
+highp vec3 _nv_mod(highp vec3 a, int b) { return _nv_mod(a, float(b)); }
+highp vec4 _nv_mod(highp vec4 a, highp vec4 b) { return vec4(_nv_mod(a.x, b.x), _nv_mod(a.y, b.y), _nv_mod(a.z, b.z), _nv_mod(a.w, b.w)); }
+highp vec4 _nv_mod(highp vec4 a, highp float b) { return vec4(_nv_mod(a.x, b), _nv_mod(a.y, b), _nv_mod(a.z, b), _nv_mod(a.w, b)); }
+highp vec4 _nv_mod(highp vec4 a, int b) { return _nv_mod(a, float(b)); }
+
+highp float _nv_shl_f(highp float a, highp float b) {
+    highp float s = clamp(floor(b), 0.0, 31.0);
+    return _nv_u(_nv_u(a) * exp2(s));
+}
+highp float _nv_shr_f(highp float a, highp float b) {
+    highp float s = clamp(floor(b), 0.0, 31.0);
+    return floor(_nv_u(a) / exp2(s));
+}
+int _nv_shl(int a, int b) { return int(_nv_shl_f(float(a), float(b))); }
+int _nv_shr(int a, int b) {
+    int s = b < 0 ? 0 : (b > 30 ? 30 : b);
+    float p = exp2(float(s));
+    return int(floor(float(a) / p));
+}
+highp float _nv_shl(highp float a, highp float b) { return _nv_shl_f(a, b); }
+highp float _nv_shl(highp float a, int b) { return _nv_shl_f(a, float(b)); }
+highp float _nv_shl(int a, highp float b) { return _nv_shl_f(float(a), b); }
+highp float _nv_shr(highp float a, highp float b) { return _nv_shr_f(a, b); }
+highp float _nv_shr(highp float a, int b) { return _nv_shr_f(a, float(b)); }
+highp float _nv_shr(int a, highp float b) { return _nv_shr_f(float(a), b); }
+ivec2 _nv_shl(ivec2 a, int b) { return ivec2(_nv_shl(a.x, b), _nv_shl(a.y, b)); }
+ivec2 _nv_shl(ivec2 a, ivec2 b) { return ivec2(_nv_shl(a.x, b.x), _nv_shl(a.y, b.y)); }
+ivec3 _nv_shl(ivec3 a, int b) { return ivec3(_nv_shl(a.x, b), _nv_shl(a.y, b), _nv_shl(a.z, b)); }
+ivec3 _nv_shl(ivec3 a, ivec3 b) { return ivec3(_nv_shl(a.x, b.x), _nv_shl(a.y, b.y), _nv_shl(a.z, b.z)); }
+ivec4 _nv_shl(ivec4 a, int b) { return ivec4(_nv_shl(a.x, b), _nv_shl(a.y, b), _nv_shl(a.z, b), _nv_shl(a.w, b)); }
+ivec4 _nv_shl(ivec4 a, ivec4 b) { return ivec4(_nv_shl(a.x, b.x), _nv_shl(a.y, b.y), _nv_shl(a.z, b.z), _nv_shl(a.w, b.w)); }
+ivec2 _nv_shr(ivec2 a, int b) { return ivec2(_nv_shr(a.x, b), _nv_shr(a.y, b)); }
+ivec2 _nv_shr(ivec2 a, ivec2 b) { return ivec2(_nv_shr(a.x, b.x), _nv_shr(a.y, b.y)); }
+ivec3 _nv_shr(ivec3 a, int b) { return ivec3(_nv_shr(a.x, b), _nv_shr(a.y, b), _nv_shr(a.z, b)); }
+ivec3 _nv_shr(ivec3 a, ivec3 b) { return ivec3(_nv_shr(a.x, b.x), _nv_shr(a.y, b.y), _nv_shr(a.z, b.z)); }
+ivec4 _nv_shr(ivec4 a, int b) { return ivec4(_nv_shr(a.x, b), _nv_shr(a.y, b), _nv_shr(a.z, b), _nv_shr(a.w, b)); }
+ivec4 _nv_shr(ivec4 a, ivec4 b) { return ivec4(_nv_shr(a.x, b.x), _nv_shr(a.y, b.y), _nv_shr(a.z, b.z), _nv_shr(a.w, b.w)); }
+highp vec2 _nv_shl(highp vec2 a, highp float b) { return vec2(_nv_shl_f(a.x, b), _nv_shl_f(a.y, b)); }
+highp vec2 _nv_shl(highp vec2 a, int b) { return _nv_shl(a, float(b)); }
+highp vec2 _nv_shl(highp vec2 a, highp vec2 b) { return vec2(_nv_shl_f(a.x, b.x), _nv_shl_f(a.y, b.y)); }
+highp vec3 _nv_shl(highp vec3 a, highp float b) { return vec3(_nv_shl_f(a.x, b), _nv_shl_f(a.y, b), _nv_shl_f(a.z, b)); }
+highp vec3 _nv_shl(highp vec3 a, int b) { return _nv_shl(a, float(b)); }
+highp vec3 _nv_shl(highp vec3 a, highp vec3 b) { return vec3(_nv_shl_f(a.x, b.x), _nv_shl_f(a.y, b.y), _nv_shl_f(a.z, b.z)); }
+highp vec4 _nv_shl(highp vec4 a, highp float b) { return vec4(_nv_shl_f(a.x, b), _nv_shl_f(a.y, b), _nv_shl_f(a.z, b), _nv_shl_f(a.w, b)); }
+highp vec4 _nv_shl(highp vec4 a, int b) { return _nv_shl(a, float(b)); }
+highp vec4 _nv_shl(highp vec4 a, highp vec4 b) { return vec4(_nv_shl_f(a.x, b.x), _nv_shl_f(a.y, b.y), _nv_shl_f(a.z, b.z), _nv_shl_f(a.w, b.w)); }
+highp vec2 _nv_shr(highp vec2 a, highp float b) { return vec2(_nv_shr_f(a.x, b), _nv_shr_f(a.y, b)); }
+highp vec2 _nv_shr(highp vec2 a, int b) { return _nv_shr(a, float(b)); }
+highp vec2 _nv_shr(highp vec2 a, highp vec2 b) { return vec2(_nv_shr_f(a.x, b.x), _nv_shr_f(a.y, b.y)); }
+highp vec3 _nv_shr(highp vec3 a, highp float b) { return vec3(_nv_shr_f(a.x, b), _nv_shr_f(a.y, b), _nv_shr_f(a.z, b)); }
+highp vec3 _nv_shr(highp vec3 a, int b) { return _nv_shr(a, float(b)); }
+highp vec3 _nv_shr(highp vec3 a, highp vec3 b) { return vec3(_nv_shr_f(a.x, b.x), _nv_shr_f(a.y, b.y), _nv_shr_f(a.z, b.z)); }
+highp vec4 _nv_shr(highp vec4 a, highp float b) { return vec4(_nv_shr_f(a.x, b), _nv_shr_f(a.y, b), _nv_shr_f(a.z, b), _nv_shr_f(a.w, b)); }
+highp vec4 _nv_shr(highp vec4 a, int b) { return _nv_shr(a, float(b)); }
+highp vec4 _nv_shr(highp vec4 a, highp vec4 b) { return vec4(_nv_shr_f(a.x, b.x), _nv_shr_f(a.y, b.y), _nv_shr_f(a.z, b.z), _nv_shr_f(a.w, b.w)); }
+
+highp float _nv_bitop(highp float a, highp float b, int op) {
+    highp float ua = _nv_u(a);
+    highp float ub = _nv_u(b);
+    highp float res = 0.0;
+    highp float bit = 1.0;
+    for (int i = 0; i < 32; i++) {
+        if (ua == 0.0 && ub == 0.0) break;
+        highp float ba = mod(ua, 2.0) >= 1.0 ? 1.0 : 0.0;
+        highp float bb = mod(ub, 2.0) >= 1.0 ? 1.0 : 0.0;
+        ua = floor(ua * 0.5);
+        ub = floor(ub * 0.5);
+        highp float br = (op == 0) ? (ba * bb) : (op == 1 ? max(ba, bb) : abs(ba - bb));
+        res += br * bit;
+        bit *= 2.0;
+    }
+    return res;
+}
+int _nv_and(int a, int b) { return int(_nv_bitop(float(a), float(b), 0)); }
+int _nv_or(int a, int b) { return int(_nv_bitop(float(a), float(b), 1)); }
+int _nv_xor(int a, int b) { return int(_nv_bitop(float(a), float(b), 2)); }
+int _nv_not(int a) { return -1 - a; }
+highp float _nv_and(highp float a, highp float b) { return _nv_bitop(a, b, 0); }
+highp float _nv_and(highp float a, int b) { return _nv_bitop(a, float(b), 0); }
+highp float _nv_and(int a, highp float b) { return _nv_bitop(float(a), b, 0); }
+highp float _nv_or(highp float a, highp float b) { return _nv_bitop(a, b, 1); }
+highp float _nv_or(highp float a, int b) { return _nv_bitop(a, float(b), 1); }
+highp float _nv_or(int a, highp float b) { return _nv_bitop(float(a), b, 1); }
+highp float _nv_xor(highp float a, highp float b) { return _nv_bitop(a, b, 2); }
+highp float _nv_xor(highp float a, int b) { return _nv_bitop(a, float(b), 2); }
+highp float _nv_xor(int a, highp float b) { return _nv_bitop(float(a), b, 2); }
+highp float _nv_not(highp float a) { return 4294967295.0 - _nv_u(a); }
+ivec2 _nv_and(ivec2 a, ivec2 b) { return ivec2(_nv_and(a.x, b.x), _nv_and(a.y, b.y)); }
+ivec2 _nv_and(ivec2 a, int b) { return ivec2(_nv_and(a.x, b), _nv_and(a.y, b)); }
+ivec3 _nv_and(ivec3 a, ivec3 b) { return ivec3(_nv_and(a.x, b.x), _nv_and(a.y, b.y), _nv_and(a.z, b.z)); }
+ivec3 _nv_and(ivec3 a, int b) { return ivec3(_nv_and(a.x, b), _nv_and(a.y, b), _nv_and(a.z, b)); }
+ivec4 _nv_and(ivec4 a, ivec4 b) { return ivec4(_nv_and(a.x, b.x), _nv_and(a.y, b.y), _nv_and(a.z, b.z), _nv_and(a.w, b.w)); }
+ivec4 _nv_and(ivec4 a, int b) { return ivec4(_nv_and(a.x, b), _nv_and(a.y, b), _nv_and(a.z, b), _nv_and(a.w, b)); }
+ivec2 _nv_or(ivec2 a, ivec2 b) { return ivec2(_nv_or(a.x, b.x), _nv_or(a.y, b.y)); }
+ivec2 _nv_or(ivec2 a, int b) { return ivec2(_nv_or(a.x, b), _nv_or(a.y, b)); }
+ivec3 _nv_or(ivec3 a, ivec3 b) { return ivec3(_nv_or(a.x, b.x), _nv_or(a.y, b.y), _nv_or(a.z, b.z)); }
+ivec3 _nv_or(ivec3 a, int b) { return ivec3(_nv_or(a.x, b), _nv_or(a.y, b), _nv_or(a.z, b)); }
+ivec4 _nv_or(ivec4 a, ivec4 b) { return ivec4(_nv_or(a.x, b.x), _nv_or(a.y, b.y), _nv_or(a.z, b.z), _nv_or(a.w, b.w)); }
+ivec4 _nv_or(ivec4 a, int b) { return ivec4(_nv_or(a.x, b), _nv_or(a.y, b), _nv_or(a.z, b), _nv_or(a.w, b)); }
+ivec2 _nv_xor(ivec2 a, ivec2 b) { return ivec2(_nv_xor(a.x, b.x), _nv_xor(a.y, b.y)); }
+ivec2 _nv_xor(ivec2 a, int b) { return ivec2(_nv_xor(a.x, b), _nv_xor(a.y, b)); }
+ivec3 _nv_xor(ivec3 a, ivec3 b) { return ivec3(_nv_xor(a.x, b.x), _nv_xor(a.y, b.y), _nv_xor(a.z, b.z)); }
+ivec3 _nv_xor(ivec3 a, int b) { return ivec3(_nv_xor(a.x, b), _nv_xor(a.y, b), _nv_xor(a.z, b)); }
+ivec4 _nv_xor(ivec4 a, ivec4 b) { return ivec4(_nv_xor(a.x, b.x), _nv_xor(a.y, b.y), _nv_xor(a.z, b.z), _nv_xor(a.w, b.w)); }
+ivec4 _nv_xor(ivec4 a, int b) { return ivec4(_nv_xor(a.x, b), _nv_xor(a.y, b), _nv_xor(a.z, b), _nv_xor(a.w, b)); }
+highp vec2 _nv_and(highp vec2 a, highp vec2 b) { return vec2(_nv_and(a.x, b.x), _nv_and(a.y, b.y)); }
+highp vec2 _nv_and(highp vec2 a, highp float b) { return vec2(_nv_and(a.x, b), _nv_and(a.y, b)); }
+highp vec2 _nv_and(highp vec2 a, int b) { return _nv_and(a, float(b)); }
+highp vec3 _nv_and(highp vec3 a, highp vec3 b) { return vec3(_nv_and(a.x, b.x), _nv_and(a.y, b.y), _nv_and(a.z, b.z)); }
+highp vec3 _nv_and(highp vec3 a, highp float b) { return vec3(_nv_and(a.x, b), _nv_and(a.y, b), _nv_and(a.z, b)); }
+highp vec3 _nv_and(highp vec3 a, int b) { return _nv_and(a, float(b)); }
+highp vec4 _nv_and(highp vec4 a, highp vec4 b) { return vec4(_nv_and(a.x, b.x), _nv_and(a.y, b.y), _nv_and(a.z, b.z), _nv_and(a.w, b.w)); }
+highp vec4 _nv_and(highp vec4 a, highp float b) { return vec4(_nv_and(a.x, b), _nv_and(a.y, b), _nv_and(a.z, b), _nv_and(a.w, b)); }
+highp vec4 _nv_and(highp vec4 a, int b) { return _nv_and(a, float(b)); }
+highp vec2 _nv_or(highp vec2 a, highp vec2 b) { return vec2(_nv_or(a.x, b.x), _nv_or(a.y, b.y)); }
+highp vec2 _nv_or(highp vec2 a, highp float b) { return vec2(_nv_or(a.x, b), _nv_or(a.y, b)); }
+highp vec2 _nv_or(highp vec2 a, int b) { return _nv_or(a, float(b)); }
+highp vec3 _nv_or(highp vec3 a, highp vec3 b) { return vec3(_nv_or(a.x, b.x), _nv_or(a.y, b.y), _nv_or(a.z, b.z)); }
+highp vec3 _nv_or(highp vec3 a, highp float b) { return vec3(_nv_or(a.x, b), _nv_or(a.y, b), _nv_or(a.z, b)); }
+highp vec3 _nv_or(highp vec3 a, int b) { return _nv_or(a, float(b)); }
+highp vec4 _nv_or(highp vec4 a, highp vec4 b) { return vec4(_nv_or(a.x, b.x), _nv_or(a.y, b.y), _nv_or(a.z, b.z), _nv_or(a.w, b.w)); }
+highp vec4 _nv_or(highp vec4 a, highp float b) { return vec4(_nv_or(a.x, b), _nv_or(a.y, b), _nv_or(a.z, b), _nv_or(a.w, b)); }
+highp vec4 _nv_or(highp vec4 a, int b) { return _nv_or(a, float(b)); }
+highp vec2 _nv_xor(highp vec2 a, highp vec2 b) { return vec2(_nv_xor(a.x, b.x), _nv_xor(a.y, b.y)); }
+highp vec2 _nv_xor(highp vec2 a, highp float b) { return vec2(_nv_xor(a.x, b), _nv_xor(a.y, b)); }
+highp vec2 _nv_xor(highp vec2 a, int b) { return _nv_xor(a, float(b)); }
+highp vec3 _nv_xor(highp vec3 a, highp vec3 b) { return vec3(_nv_xor(a.x, b.x), _nv_xor(a.y, b.y), _nv_xor(a.z, b.z)); }
+highp vec3 _nv_xor(highp vec3 a, highp float b) { return vec3(_nv_xor(a.x, b), _nv_xor(a.y, b), _nv_xor(a.z, b)); }
+highp vec3 _nv_xor(highp vec3 a, int b) { return _nv_xor(a, float(b)); }
+highp vec4 _nv_xor(highp vec4 a, highp vec4 b) { return vec4(_nv_xor(a.x, b.x), _nv_xor(a.y, b.y), _nv_xor(a.z, b.z), _nv_xor(a.w, b.w)); }
+highp vec4 _nv_xor(highp vec4 a, highp float b) { return vec4(_nv_xor(a.x, b), _nv_xor(a.y, b), _nv_xor(a.z, b), _nv_xor(a.w, b)); }
+highp vec4 _nv_xor(highp vec4 a, int b) { return _nv_xor(a, float(b)); }
+highp vec2 _nv_not(highp vec2 a) { return vec2(_nv_not(a.x), _nv_not(a.y)); }
+highp vec3 _nv_not(highp vec3 a) { return vec3(_nv_not(a.x), _nv_not(a.y), _nv_not(a.z)); }
+highp vec4 _nv_not(highp vec4 a) { return vec4(_nv_not(a.x), _nv_not(a.y), _nv_not(a.z), _nv_not(a.w)); }
+ivec2 _nv_not(ivec2 a) { return ivec2(_nv_not(a.x), _nv_not(a.y)); }
+ivec3 _nv_not(ivec3 a) { return ivec3(_nv_not(a.x), _nv_not(a.y), _nv_not(a.z)); }
+ivec4 _nv_not(ivec4 a) { return ivec4(_nv_not(a.x), _nv_not(a.y), _nv_not(a.z), _nv_not(a.w)); }
+
+highp float _nv_floatBitsToUint(highp float x) {
+    if (x == 0.0) return 0.0;
+    highp float s = x < 0.0 ? 2147483648.0 : 0.0;
+    highp float ax = abs(x);
+    highp float e = floor(log2(ax));
+    highp float m = floor((ax / exp2(e) - 1.0) * 8388608.0 + 0.5);
+    highp float be = clamp(e + 127.0, 0.0, 255.0);
+    return s + be * 8388608.0 + clamp(m, 0.0, 8388607.0);
+}
+highp vec2 _nv_floatBitsToUint(highp vec2 v) { return vec2(_nv_floatBitsToUint(v.x), _nv_floatBitsToUint(v.y)); }
+highp vec3 _nv_floatBitsToUint(highp vec3 v) { return vec3(_nv_floatBitsToUint(v.x), _nv_floatBitsToUint(v.y), _nv_floatBitsToUint(v.z)); }
+highp vec4 _nv_floatBitsToUint(highp vec4 v) { return vec4(_nv_floatBitsToUint(v.x), _nv_floatBitsToUint(v.y), _nv_floatBitsToUint(v.z), _nv_floatBitsToUint(v.w)); }
+highp float _nv_uintBitsToFloat(highp float u) {
+    highp float v = _nv_u(u);
+    highp float s = v >= 2147483648.0 ? -1.0 : 1.0;
+    if (v >= 2147483648.0) v -= 2147483648.0;
+    highp float e = floor(v / 8388608.0);
+    highp float m = mod(v, 8388608.0);
+    if (e == 0.0) return s * (m / 8388608.0) * exp2(-126.0);
+    if (e >= 255.0) return s * 3.4028234e38;
+    return s * (1.0 + m / 8388608.0) * exp2(e - 127.0);
+}
+highp float _nv_uintBitsToFloat(int u) { return _nv_uintBitsToFloat(float(u)); }
+highp vec2 _nv_uintBitsToFloat(highp vec2 v) { return vec2(_nv_uintBitsToFloat(v.x), _nv_uintBitsToFloat(v.y)); }
+highp vec3 _nv_uintBitsToFloat(highp vec3 v) { return vec3(_nv_uintBitsToFloat(v.x), _nv_uintBitsToFloat(v.y), _nv_uintBitsToFloat(v.z)); }
+highp vec4 _nv_uintBitsToFloat(highp vec4 v) { return vec4(_nv_uintBitsToFloat(v.x), _nv_uintBitsToFloat(v.y), _nv_uintBitsToFloat(v.z), _nv_uintBitsToFloat(v.w)); }
+int _nv_floatBitsToInt(highp float x) { return int(_nv_floatBitsToUint(x)); }
+ivec2 _nv_floatBitsToInt(highp vec2 x) { return ivec2(_nv_floatBitsToInt(x.x), _nv_floatBitsToInt(x.y)); }
+ivec3 _nv_floatBitsToInt(highp vec3 x) { return ivec3(_nv_floatBitsToInt(x.x), _nv_floatBitsToInt(x.y), _nv_floatBitsToInt(x.z)); }
+ivec4 _nv_floatBitsToInt(highp vec4 x) { return ivec4(_nv_floatBitsToInt(x.x), _nv_floatBitsToInt(x.y), _nv_floatBitsToInt(x.z), _nv_floatBitsToInt(x.w)); }
+highp float _nv_intBitsToFloat(int x) { return _nv_uintBitsToFloat(x < 0 ? float(x) + 4294967296.0 : float(x)); }
+highp float _nv_intBitsToFloat(highp float x) { return _nv_uintBitsToFloat(x); }
+highp vec2 _nv_intBitsToFloat(ivec2 x) { return vec2(_nv_intBitsToFloat(x.x), _nv_intBitsToFloat(x.y)); }
+highp vec3 _nv_intBitsToFloat(ivec3 x) { return vec3(_nv_intBitsToFloat(x.x), _nv_intBitsToFloat(x.y), _nv_intBitsToFloat(x.z)); }
+highp vec4 _nv_intBitsToFloat(ivec4 x) { return vec4(_nv_intBitsToFloat(x.x), _nv_intBitsToFloat(x.y), _nv_intBitsToFloat(x.z), _nv_intBitsToFloat(x.w)); }
+highp float _nv_packUnorm4x8(highp vec4 v) {
+    highp vec4 b = floor(clamp(v, 0.0, 1.0) * 255.0 + 0.5);
+    return b.x + b.y * 256.0 + b.z * 65536.0 + b.w * 16777216.0;
+}
+highp vec4 _nv_unpackUnorm4x8(highp float p) {
+    highp float v = _nv_u(p);
+    return mod(floor(vec4(v, v / 256.0, v / 65536.0, v / 16777216.0)), 256.0) / 255.0;
+}
+highp float _nv_packHalf2x16(highp vec2 v) {
+    highp vec2 b = floor(clamp(v * 0.5 + 0.5, 0.0, 1.0) * 65535.0 + 0.5);
+    return b.x + b.y * 65536.0;
+}
+highp vec2 _nv_unpackHalf2x16(highp float p) {
+    highp float v = _nv_u(p);
+    return (mod(floor(vec2(v, v / 65536.0)), 65536.0) / 65535.0) * 2.0 - 1.0;
+}
+highp float _nv_packUnorm2x16(highp vec2 v) {
+    highp vec2 b = floor(clamp(v, 0.0, 1.0) * 65535.0 + 0.5);
+    return b.x + b.y * 65536.0;
+}
+highp vec2 _nv_unpackUnorm2x16(highp float p) {
+    highp float v = _nv_u(p);
+    return mod(floor(vec2(v, v / 65536.0)), 65536.0) / 65535.0;
+}
+highp float _nv_packSnorm2x16(highp vec2 v) { return _nv_packHalf2x16(v); }
+highp vec2 _nv_unpackSnorm2x16(highp float p) { return _nv_unpackHalf2x16(p); }
+
+vec4 fragColor;
+
+float um;int z0;float fixa(float x) {
+return (x * um);}vec3 fixa3(vec3 x) {
+return (x * um);}vec4 fixa4(vec4 x) {
+return (x * um);}float mul(float a, float b) {
+return (((a * b)) * um);}vec3 mul3(float a, vec3 b) {
+return (((a * b)) * um);}vec4 mul4(vec4 a, float b) {
+return (((a * b)) * um);}vec2 produtoExato(float a, float b) {
+float p = mul(a, b);float t = mul(4097.0, a);float ah = (t - fixa((t - a)));float al = (a - ah);t = mul(4097.0, b);float bh = (t - fixa((t - b)));float bl = (b - bh);float e = (fixa((fixa((fixa((mul(ah, bh) - p)) + mul(ah, bl))) + mul(al, bh))) + mul(al, bl));return vec2(p, e);}float restoDaDivisao(float a, float b, float q) {
+vec2 p = produtoExato(q, b);return (fixa((a - p.x)) - p.y);}float divisao(float a, float b) {
+if ((a == 0.0)) return 0.0;float q = (a / b);float e = restoDaDivisao(a, b, q);for (int i = 0; (i < 4); i++) {
+float q2 = _nv_uintBitsToFloat((_nv_floatBitsToUint(q) + (((e > 0.0) ? 1.0 : 4294967295.0))));float e2 = restoDaDivisao(a, b, q2);if ((_nv_abs(e2) < _nv_abs(e))) {
+q = q2;e = e2;} else break;}return q;}int fixo(float v) {
+float m = (_nv_abs(v) * 65536.0);float i = floor(m);int r = (int(i) + ((((m - i) >= 0.5) ? 1 : 0)));return ((v < 0.0) ? -r : r);}const vec2 D_ZERO = vec2(0.0, 0.0);const vec2 D_UM = vec2(1072693248.0, 0.0);const vec2 D_MEIO = vec2(1071644672.0, 0.0);const vec2 D_TRES = vec2(1074266112.0, 0.0);const vec2 D_64 = vec2(1078984704.0, 0.0);const vec2 D_CENTESIMO = vec2(1065646817.0, 1202590843.0);const vec2 D_MILESIMO = vec2(1062232653.0, 3539053052.0);bool dZero(vec2 a) {
+return (((_nv_and(a.x, 2147483647.0)) == 0.0) && (a.y == 0.0));}float dSinal(vec2 a) {
+return _nv_shr(a.x, 31);}int dExpo(vec2 a) {
+return (int(_nv_and((_nv_shr(a.x, 20)), 2047.0)) - 1023);}vec2 dMant(vec2 a) {
+return _nv_uv2(_nv_or((_nv_and(a.x, 1048575.0)), 1048576.0), a.y);}vec2 dNeg(vec2 a) {
+return (dZero(a) ? a : _nv_uv2(_nv_xor(a.x, 2147483648.0), a.y));}vec2 dAbs(vec2 a) {
+return _nv_uv2(_nv_and(a.x, 2147483647.0), a.y);}vec2 dEscala2(vec2 a, int k) {
+return (dZero(a) ? a : _nv_uv2((a.x + _nv_u(_nv_shl(k, 20))), a.y));}vec2 soma64(vec2 a, vec2 b) {
+float lo = (a.y + b.y);return _nv_uv2(((a.x + b.x) + (((lo < a.y) ? 1.0 : 0.0))), lo);}vec2 sub64(vec2 a, vec2 b) {
+return _nv_uv2(((a.x - b.x) - (((a.y < b.y) ? 1.0 : 0.0))), (a.y - b.y));}bool menor64(vec2 a, vec2 b) {
+return ((a.x < b.x) || (((a.x == b.x) && (a.y < b.y))));}vec2 shl64(vec2 a, int n) {
+if ((n == 0)) return a;if ((n >= 64)) return _nv_uv2(0.0);if ((n >= 32)) return _nv_uv2(_nv_shl(a.y, ((n - 32))), 0.0);return _nv_uv2(_nv_or((_nv_shl(a.x, n)), (_nv_shr(a.y, ((32 - n))))), _nv_shl(a.y, n));}vec2 shr64(vec2 a, int n) {
+if ((n == 0)) return a;if ((n >= 64)) return _nv_uv2(0.0);if ((n >= 32)) return _nv_uv2(0.0, _nv_shr(a.x, ((n - 32))));return _nv_uv2(_nv_shr(a.x, n), _nv_or((_nv_shr(a.y, n)), (_nv_shl(a.x, ((32 - n))))));}vec2 dMontar(float s, int e, vec2 m) {
+return _nv_uv2(_nv_or(_nv_or((_nv_shl(s, 31)), (_nv_shl(_nv_u((e + 1023)), 20))), (_nv_and(m.x, 1048575.0))), m.y);}vec2 dArredondar(float s, int e, vec2 m56) {
+float extra = _nv_and(m56.y, 7.0);vec2 m = shr64(m56, 3);if (((extra > 4.0) || (((extra == 4.0) && ((_nv_and(m.y, 1.0)) == 1.0))))) m = soma64(m, _nv_uv2(0.0, 1.0));if ((m.x >= 2097152.0)) {
+m = shr64(m, 1);e += 1;}return dMontar(s, e, m);}vec2 dMul(vec2 a, vec2 b) {
+if ((dZero(a) || dZero(b))) return _nv_uv2(_nv_shl((_nv_xor(dSinal(a), dSinal(b))), 31), 0.0);vec2 ma = dMant(a), mb = dMant(b);float A[4];float B[4];float P[8];A[0] = _nv_and(ma.y, 65535.0);A[1] = _nv_shr(ma.y, 16);A[2] = _nv_and(ma.x, 65535.0);A[3] = _nv_shr(ma.x, 16);B[0] = _nv_and(mb.y, 65535.0);B[1] = _nv_shr(mb.y, 16);B[2] = _nv_and(mb.x, 65535.0);B[3] = _nv_shr(mb.x, 16);for (int i = 0; (i < 8); i++) {
+if ((int(i) == 0)) P[0] = (0.0); else if ((int(i) == 1)) P[1] = (0.0); else if ((int(i) == 2)) P[2] = (0.0); else if ((int(i) == 3)) P[3] = (0.0); else if ((int(i) == 4)) P[4] = (0.0); else if ((int(i) == 5)) P[5] = (0.0); else if ((int(i) == 6)) P[6] = (0.0); else if ((int(i) == 7)) P[7] = (0.0);}for (int i = 0; (i < 4); i++) {
+float c = 0.0;for (int j = 0; (j < 4); j++) {
+float t = ((((((int(i) == 0) ? A[0] : (((int(i) == 1) ? A[1] : (((int(i) == 2) ? A[2] : A[3])))))) * (((int(j) == 0) ? B[0] : (((int(j) == 1) ? B[1] : (((int(j) == 2) ? B[2] : B[3]))))))) + (((int((i + j)) == 0) ? P[0] : (((int((i + j)) == 1) ? P[1] : (((int((i + j)) == 2) ? P[2] : (((int((i + j)) == 3) ? P[3] : (((int((i + j)) == 4) ? P[4] : (((int((i + j)) == 5) ? P[5] : (((int((i + j)) == 6) ? P[6] : P[7]))))))))))))))) + c);{
+if ((int((i + j)) == 0)) P[0] = (_nv_and(t, 65535.0)); else if ((int((i + j)) == 1)) P[1] = (_nv_and(t, 65535.0)); else if ((int((i + j)) == 2)) P[2] = (_nv_and(t, 65535.0)); else if ((int((i + j)) == 3)) P[3] = (_nv_and(t, 65535.0)); else if ((int((i + j)) == 4)) P[4] = (_nv_and(t, 65535.0)); else if ((int((i + j)) == 5)) P[5] = (_nv_and(t, 65535.0)); else if ((int((i + j)) == 6)) P[6] = (_nv_and(t, 65535.0)); else if ((int((i + j)) == 7)) P[7] = (_nv_and(t, 65535.0));}c = _nv_shr(t, 16);}{
+if ((int((i + 4)) == 0)) P[0] = (c); else if ((int((i + 4)) == 1)) P[1] = (c); else if ((int((i + 4)) == 2)) P[2] = (c); else if ((int((i + 4)) == 3)) P[3] = (c); else if ((int((i + 4)) == 4)) P[4] = (c); else if ((int((i + 4)) == 5)) P[5] = (c); else if ((int((i + 4)) == 6)) P[6] = (c); else if ((int((i + 4)) == 7)) P[7] = (c);}}vec2 alto = _nv_uv2(_nv_or((_nv_shl(P[7], 16)), P[6]), _nv_or((_nv_shl(P[5], 16)), P[4]));vec2 baixo = _nv_uv2(_nv_or((_nv_shl(P[3], 16)), P[2]), _nv_or((_nv_shl(P[1], 16)), P[0]));int e = (dExpo(a) + dExpo(b));int sh = 49;if (((_nv_and(alto.x, 512.0)) != 0.0)) {
+sh = 50;e += 1;}vec2 m = _nv_or(shl64(alto, (64 - sh)), shr64(baixo, sh));if ((shl64(baixo, (64 - sh)) != _nv_uv2(0.0))) m.y = _nv_or(m.y, 1.0);return dArredondar(_nv_xor(dSinal(a), dSinal(b)), e, m);}vec2 dSoma(vec2 a, vec2 b) {
+if (dZero(a)) return (dZero(b) ? _nv_uv2(_nv_shl((_nv_and(dSinal(a), dSinal(b))), 31), 0.0) : b);if (dZero(b)) return a;if (menor64(_nv_uv2(_nv_and(a.x, 2147483647.0), a.y), _nv_uv2(_nv_and(b.x, 2147483647.0), b.y))) {
+vec2 t = a;a = b;b = t;}int e = dExpo(a);int d = (e - dExpo(b));vec2 ma = shl64(dMant(a), 3), mb = shl64(dMant(b), 3);if ((d >= 60)) {
+mb = _nv_uv2(0.0, 1.0);} else if ((d > 0)) {
+vec2 r = shr64(mb, d);if ((shl64(r, d) != mb)) r.y = _nv_or(r.y, 1.0);mb = r;}vec2 m;if ((dSinal(a) == dSinal(b))) {
+m = soma64(ma, mb);if ((m.x >= 16777216.0)) {
+float st = _nv_and(m.y, 1.0);m = shr64(m, 1);m.y = _nv_or(m.y, st);e += 1;}} else {
+m = sub64(ma, mb);if ((m == _nv_uv2(0.0))) return _nv_uv2(0.0);while ((m.x < 8388608.0)) {
+m = shl64(m, 1);e -= 1;}}return dArredondar(dSinal(a), e, m);}vec2 dSub(vec2 a, vec2 b) {
+return dSoma(a, dNeg(b));}vec2 dDiv(vec2 a, vec2 b) {
+float s = _nv_xor(dSinal(a), dSinal(b));if (dZero(a)) return _nv_uv2(_nv_shl(s, 31), 0.0);vec2 ma = dMant(a), mb = dMant(b);int e = (dExpo(a) - dExpo(b));if (menor64(ma, mb)) {
+ma = shl64(ma, 1);e -= 1;}vec2 q = _nv_uv2(0.0), resto = ma;for (int i = 0; (i < (55 + z0)); i++) {
+q = shl64(q, 1);if (!menor64(resto, mb)) {
+resto = sub64(resto, mb);q.y = _nv_or(q.y, 1.0);}resto = shl64(resto, 1);}q = shl64(q, 1);if ((resto != _nv_uv2(0.0))) q.y = _nv_or(q.y, 1.0);return dArredondar(s, e, q);}vec2 dSqrt(vec2 a) {
+if (dZero(a)) return _nv_uv2(0.0);vec2 m = dMant(a);int k = (dExpo(a) - 52);if (((_nv_and(k, 1)) != 0)) {
+m = shl64(m, 1);k -= 1;}vec2 resto = _nv_uv2(0.0), raiz = _nv_uv2(0.0);for (int i = 0; (i < (56 + z0)); i++) {
+float par = ((i < 27) ? (_nv_and(shr64(m, (52 - (2 * i))).y, 3.0)) : 0.0);resto = shl64(resto, 2);resto.y = _nv_or(resto.y, par);vec2 tentativa = shl64(raiz, 2);tentativa.y = _nv_or(tentativa.y, 1.0);raiz = shl64(raiz, 1);if (!menor64(resto, tentativa)) {
+resto = sub64(resto, tentativa);raiz.y = _nv_or(raiz.y, 1.0);}}if ((resto != _nv_uv2(0.0))) raiz.y = _nv_or(raiz.y, 1.0);return dArredondar(0.0, ((k / 2) + 26), raiz);}int dTrunc(vec2 a) {
+if (dZero(a)) return 0;int e = dExpo(a);if ((e < 0)) return 0;if ((e > 30)) return ((dSinal(a) == 1.0) ? -2147483647 : 2147483647);int v = int(shr64(dMant(a), (52 - e)).y);return ((dSinal(a) == 1.0) ? -v : v);}vec2 dDeInt(int i) {
+if ((i == 0)) return _nv_uv2(0.0);float u = _nv_u(_nv_abs(i));int e = 31;while (((_nv_and(u, 2147483648.0)) == 0.0)) {
+u = _nv_shl(u, 1);e--;}return dMontar(((i < 0) ? 1.0 : 0.0), e, shl64(_nv_uv2(0.0, u), 21));}vec2 dDeFloat(float f) {
+float b = _nv_floatBitsToUint(f);float E = _nv_and((_nv_shr(b, 23)), 255.0);if ((E == 0.0)) return _nv_uv2(_nv_and(b, 2147483648.0), 0.0);vec2 m = shl64(_nv_uv2(0.0, _nv_and(b, 8388607.0)), 29);return _nv_uv2(_nv_or(_nv_or((_nv_and(b, 2147483648.0)), (_nv_shl(_nv_u(((int(E) - 127) + 1023)), 20))), m.x), m.y);}bool dMenor(vec2 a, vec2 b) {
+bool za = dZero(a), zb = dZero(b);if ((za && zb)) return false;if (za) return (dSinal(b) == 0.0);if (zb) return (dSinal(a) == 1.0);if ((dSinal(a) != dSinal(b))) return (dSinal(a) == 1.0);vec2 ma = _nv_uv2(_nv_and(a.x, 2147483647.0), a.y), mb = _nv_uv2(_nv_and(b.x, 2147483647.0), b.y);return ((dSinal(a) == 0.0) ? menor64(ma, mb) : menor64(mb, ma));}int W, H;ivec2 inicio;bool dePe;ivec4 daCamada(int x, int y) {
+if (((((x < 0) || (y < 0)) || (x >= W)) || (y >= H))) return ivec4(0);ivec2 b = (inicio + ivec2(x, (dePe ? ((H - 1) - y) : y)));return ivec4(((ehNovaSample(inputImg.texture, ((((vec2(b) + 0.5)) / _nv_max(inputImg.size, vec2(1.0))))) * 255.0) + 0.5));}int indice(int X) {
+return _nv_shr(int(_nv_shl(_nv_u(_nv_shr(X, 16)), 16)), 16);}ivec4 amostraDoAe(int X, int Y) {
+int ix = indice(X), iy = indice(Y);int fx = _nv_and(X, 65535), fy = _nv_and(Y, 65535);ivec4 p0 = daCamada(ix, iy);if (((fx == 0) && (fy == 0))) return p0;ivec4 p1 = daCamada((ix + 1), iy);ivec4 p2 = daCamada(ix, (iy + 1));ivec4 p3 = daCamada((ix + 1), (iy + 1));if ((((p0 == p1) && (p1 == p2)) && (p2 == p3))) return p0;float wx = (float(fx) * ((1.0 / 65536.0)));float wy = (float(fy) * ((1.0 / 65536.0)));float w3 = mul(wy, wx);float w1 = fixa((wx - w3));float w2 = fixa((wy - w3));float w0 = fixa((fixa((fixa((1.0 - w1)) - w2)) - w3));if ((((p0.a == p1.a) && (p2.a == p3.a)) && (p0.a == p2.a))) {
+if ((p0.a == 0)) return ivec4(0);vec4 t = fixa4((mul4(vec4(p3), w3) + mul4(vec4(p2), w2)));vec4 u = fixa4((mul4(vec4(p1), w1) + mul4(vec4(p0), w0)));ivec4 r = ivec4(floor((fixa4((t + u)) + 0.5)));r.a = p0.a;return _nv_clamp(r, 0, 255);}float a0 = mul(float(p0.a), w0), a1 = mul(float(p1.a), w1), a2 = mul(float(p2.a), w2), a3 = mul(float(p3.a), w3);float S = fixa((fixa((a3 + a2)) + fixa((a1 + a0))));if ((S < 0.5)) return ivec4(0);float rcp = divisao(1.0, S);vec3 n = fixa3((fixa3((mul3(a3, vec3(p3.rgb)) + mul3(a2, vec3(p2.rgb)))) + fixa3((mul3(a1, vec3(p1.rgb)) + mul3(a0, vec3(p0.rgb))))));ivec3 c = ivec3(floor((mul3(rcp, n) + 0.5)));return _nv_clamp(ivec4(c, int(floor((S + 0.5)))), 0, 255);}const int CAIXA = 132;const float K32 = 2.3283064365386963e-10;const float K16 = 1.52587890625e-05;float S;vec4 A;void somar(float wa, ivec4 p) {
+S = fixa((S + wa));A = fixa4((A + mul4(vec4(p), wa)));}void tira(bool linha, int X, int Y, int C0, int C1, float o) {
+int c0 = _nv_shr(C0, 16), f0 = _nv_and(C0, 65535);int c1 = _nv_shr(C1, 16), f1 = _nv_and(C1, 65535);if ((f0 != 0)) {
+ivec4 p = (linha ? amostraDoAe(_nv_shl(c0, 16), Y) : amostraDoAe(X, _nv_shl(c0, 16)));somar(mul(mul(mul(float((65536 - f0)), K32), o), float(p.a)), p);}int ini = ((f0 != 0) ? (c0 + 1) : c0);float wm = mul(o, K16);for (int t = 0; (t < CAIXA); t++) {
+int c = (ini + t);if ((c >= c1)) break;ivec4 p = (linha ? amostraDoAe(_nv_shl(c, 16), Y) : amostraDoAe(X, _nv_shl(c, 16)));somar(mul(wm, float(p.a)), p);}if ((f1 != 0)) {
+ivec4 p = (linha ? amostraDoAe(_nv_shl(c1, 16), Y) : amostraDoAe(X, _nv_shl(c1, 16)));somar(mul(mul(mul(float(f1), K32), o), float(p.a)), p);}}ivec4 areaDoAe(int X, int Y, int RX, int RY) {
+S = 0.0;A = vec4(0.0);int L = ((X - RX) + 32768), R = ((X + RX) + 32768);int T = ((Y - RY) + 32768), B = ((Y + RY) + 32768);bool baixoY = (RY <= 32768), baixoX = (RX <= 32768);if ((baixoY && baixoX)) {
+ivec4 p = amostraDoAe(X, Y);somar(mul(mul(mul(float((R - L)), K32), float((B - T))), float(p.a)), p);} else if (baixoY) {
+tira(true, X, Y, L, R, float((2 * RY)));} else if (baixoX) {
+tira(false, X, Y, T, B, float((2 * RX)));} else {
+int Lc = _nv_clamp(L, 0, _nv_shl(W, 16)), Rc = _nv_clamp(R, 0, _nv_shl(W, 16));int Tc = _nv_clamp(T, 0, _nv_shl(H, 16)), Bc = _nv_clamp(B, 0, _nv_shl(H, 16));int fL = _nv_and(Lc, 65535), fR = _nv_and(Rc, 65535), fT = _nv_and(Tc, 65535), fB = _nv_and(Bc, 65535);int x0 = _nv_shr(Lc, 16), y0 = _nv_shr(Tc, 16);int ncol = (((_nv_shr(Rc, 16)) + (((fR != 0) ? 1 : 0))) - x0);int nlin = (((_nv_shr(Bc, 16)) + (((fB != 0) ? 1 : 0))) - y0);for (int j = 0; (j < CAIXA); j++) {
+if ((j >= nlin)) break;bool topo = ((fT != 0) && (j == 0));bool base = (((fB != 0) && (j == (nlin - 1))) && !topo);float ey = (topo ? float((65536 - fT)) : float(fB));for (int i = 0; (i < CAIXA); i++) {
+if ((i >= ncol)) break;bool esq = ((fL != 0) && (i == 0));bool dir = (((fR != 0) && (i == (ncol - 1))) && !esq);float ex = (esq ? float((65536 - fL)) : float(fR));ivec4 p = daCamada((x0 + i), (y0 + j));float a = float(p.a);float wa;if ((((topo || base)) && ((esq || dir)))) wa = mul(mul(mul(ex, K32), ey), a); else if ((topo || base)) wa = mul(mul(ey, K16), a); else if ((esq || dir)) wa = mul(mul(ex, K16), a); else wa = a;somar(wa, p);}}}if ((S == 0.0)) return ivec4(0);float alfa = _nv_min(mul(S, divisao(1073741824.0, mul(float(RX), float(RY)))), 255.0);if ((alfa == 0.0)) return ivec4(0);vec3 c = _nv_min(vec3(divisao(A.r, S), divisao(A.g, S), divisao(A.b, S)), vec3(255.0));return _nv_clamp(ivec4(ivec3(fixa3((c + 0.5))), int(fixa((alfa + 0.5)))), 0, 255);}vec2 cPX, cPY, cDX, cDY, cP4, cP5, cP6, cP7;bool temArrasto;ivec2 buf, tam;int pontoFixo(float fracao, int lado) {
+vec2 v = dEscala2(dMul(dDeFloat(_nv_abs(fracao)), dDeInt(lado)), 16);int r = dTrunc(dSoma(v, D_MEIO));return ((fracao < 0.0) ? -r : r);}ivec2 pontoDaCamada(vec2 ponto) {
+vec2 uv = acPontoNoBuffer(ponto);vec2 simples = (dePe ? vec2(ponto.x, (1.0 - ponto.y)) : ponto);vec2 fr;if (((tam == buf) && all(lessThan(_nv_abs((uv - simples)), vec2(1.0e-6))))) {
+fr = ponto;} else {
+vec2 cb = (vec2(mul(uv.x, float(buf.x)), mul(uv.y, float(buf.y))) - vec2(inicio));if (dePe) cb.y = fixa((float(H) - cb.y));fr = vec2((sign(cb.x) * divisao(_nv_abs(cb.x), float(W))), (sign(cb.y) * divisao(_nv_abs(cb.y), float(H))));}return ivec2(pontoFixo(fr.x, W), pontoFixo(fr.y, H));}void calcularConstantes(int rF, int raF) {
+ivec2 de = pontoDaCamada(from), para = pontoDaCamada(to);vec2 reachD = dMul(dEscala2(dDeInt(rF), -16), D_CENTESIMO);vec2 raio = dEscala2(dDeInt(raF), -16);float esc = ((acEscalaDePixel > 0.0) ? acEscalaDePixel : 1.0);if ((esc != 1.0)) raio = dMul(raio, dDeFloat(esc));vec2 fx = dEscala2(dDeInt(de.x), -16), fy = dEscala2(dDeInt(de.y), -16);cDX = dMul(dSub(fx, dEscala2(dDeInt(para.x), -16)), reachD);cDY = dMul(dSub(fy, dEscala2(dDeInt(para.y), -16)), reachD);cPX = dSub(fx, cDX);cPY = dSub(fy, cDY);vec2 ln = dSqrt(dSoma(dMul(cDY, cDY), dMul(cDX, cDX)));temArrasto = (((rF != 0) && (raF != 0)) && !dMenor(ln, D_MILESIMO));if (!temArrasto) {
+cP4 = D_ZERO;cP5 = D_ZERO;cP6 = D_ZERO;cP7 = D_ZERO;return;}cP4 = dNeg(dDiv(cDY, ln));cP5 = dNeg(dDiv(cDX, ln));cP6 = dDiv(D_UM, dSoma(ln, raio));cP7 = dDiv(D_UM, raio);}vec4 guardar(float b) {
+return (vec4(float(_nv_and(b, 255.0)), float(_nv_and((_nv_shr(b, 8)), 255.0)), float(_nv_and((_nv_shr(b, 16)), 255.0)), float(_nv_shr(b, 24))) / 255.0);}float lerUint(int i) {
+vec4 c = _nv_uv4(((ehNovaSample(constantes.texture, ((((vec2(ivec2(i, 0)) + 0.5)) / _nv_max(constantes.size, vec2(1.0))))) * 255.0) + 0.5));return _nv_or(_nv_or(_nv_or(c.x, (_nv_shl(c.y, 8))), (_nv_shl(c.z, 16))), (_nv_shl(c.w, 24)));}vec2 lerDouble(int k) {
+return _nv_uv2(lerUint((2 * k)), lerUint(((2 * k) + 1)));}bool dPositivo(vec2 a) {
+return (!dZero(a) && (dSinal(a) == 0.0));}vec2 suave(vec2 t) {
+if ((dZero(t) || (dSinal(t) == 1.0))) return D_ZERO;if (!dMenor(t, D_UM)) return D_UM;return dMul(dSub(D_TRES, dEscala2(t, 1)), dMul(t, t));}vec2 aoLongo(vec2 b) {
+return (dMenor(b, D_ZERO) ? dNeg(dMul(b, cP6)) : dMul(cP7, b));}int meiaCaixa(vec2 d, vec2 w, vec2 w1, vec2 w2) {
+vec2 dw = dMul(d, w);vec2 r1 = dAbs(dSub(dMul(d, w1), dw)), r2 = dAbs(dSub(dMul(d, w2), dw));vec2 r = (dMenor(r1, r2) ? r2 : r1);if (dMenor(D_64, r)) r = D_64;return dTrunc(dSoma(dEscala2(r, 16), dEscala2(D_MEIO, 16)));}void ehNovaMain() {
+um = float(_nv_min(acIterationCount, 1));z0 = _nv_min(acIteration, 0);buf = ivec2(_nv_max(inputImg.size, vec2(1.0)));tam = _nv_clamp(ivec2(floor(((acCamada * vec2(buf)) + 0.5))), ivec2(1), buf);inicio = (((buf - tam)) / 2);W = tam.x;H = tam.y;dePe = (acEntradaDePe == 1);int rF = fixo(reach), raF = fixo(radius);if ((acPass == 0)) {
+calcularConstantes(rF, raF);int i = int(gl_FragCoord.x);if ((i >= 16)) {
+fragColor = (temArrasto ? vec4(1.0) : vec4(0.0));return;}vec2 v = ((i < 2) ? cPX : ((i < 4) ? cPY : ((i < 6) ? cDX : ((i < 8) ? cDY : ((i < 10) ? cP4 : ((i < 12) ? cP5 : ((i < 14) ? cP6 : cP7)))))));fragColor = guardar((((_nv_and(i, 1)) == 0) ? v.x : v.y));return;}ivec2 aqui = ivec2(floor((acScreenNorm * acResolution)));ivec2 local = (aqui - inicio);int x = local.x, y = (dePe ? ((H - 1) - local.y) : local.y);ivec4 fonte = daCamada(x, y);if ((((((x < 0) || (y < 0)) || (x >= W)) || (y >= H)) || (ehNovaSample(constantes.texture, ((((vec2(ivec2(16, 0)) + 0.5)) / _nv_max(constantes.size, vec2(1.0))))).r < 0.5))) {
+fragColor = (vec4(fonte) / 255.0);return;}cPX = lerDouble(0);cPY = lerDouble(1);cDX = lerDouble(2);cDY = lerDouble(3);cP4 = lerDouble(4);cP5 = lerDouble(5);cP6 = lerDouble(6);cP7 = lerDouble(7);vec2 X = dDeInt(x), Y = dDeInt(y);vec2 u = dSub(X, cPX), v = dSub(Y, cPY);vec2 a = dSub(dMul(cP4, u), dMul(cP5, v));vec2 b = dSoma(dMul(cP5, u), dMul(cP4, v));vec2 lado1 = dSub(D_UM, suave(dAbs(dMul(cP7, a))));vec2 longo1 = dSub(D_UM, suave(aoLongo(b)));if ((!dPositivo(lado1) || !dPositivo(longo1))) {
+fragColor = (vec4(fonte) / 255.0);return;}vec2 w = dMul(longo1, lado1);vec2 e15 = dSub(D_UM, suave(dAbs(dMul(dSoma(cP4, a), cP7))));vec2 s1 = dSub(D_UM, suave(aoLongo(dSoma(cP5, b))));bool cl = (dPositivo(e15) && dPositivo(s1));vec2 e17 = dSub(D_UM, suave(dAbs(dMul(dSub(a, cP5), cP7))));bool al = dPositivo(e17);vec2 w1 = D_ZERO, w2 = D_ZERO;if (cl) {
+vec2 s2 = dSub(D_UM, suave(aoLongo(dSoma(cP4, b))));w1 = dMul(s1, e15);w2 = dMul(s2, e17);al = (al && dPositivo(s2));}int RX = 32768, RY = 32768;if ((al || cl)) {
+RX = meiaCaixa(cDX, w, w1, w2);RY = meiaCaixa(cDY, w, w1, w2);}int SX = dTrunc(dEscala2(dSoma(dMul(w, cDX), X), 16));int SY = dTrunc(dEscala2(dSoma(dMul(w, cDY), Y), 16));fragColor = (vec4(areaDoAe(SX, SY, RX, RY)) / 255.0);}
+void main() {
+    
+    fragColor = vec4(0.0);
+    
+    ehNovaMain();
+    vec4 c = fragColor;
+    gl_FragColor = vec4(c.rgb * c.a, c.a);
+}
+
+  ]]></shader>
+</effect>

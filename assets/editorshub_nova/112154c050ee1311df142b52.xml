@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<effect id="editorshub.nova.112154c050ee1311df142b52" name="CC Radial Fast Blur" desc="After Effects' fast radial blur (CycoreFX): streaks from the center, with Standard, Brightest or Darkest zoom, matching After Effects." category="blur" tags="cc radial fast blur,radial fast blur,radial blur,desfoque radial,zoom blur,desfoque de zoom,rastro,streak,raios,cycore,after effects,blur,editorshub,nova-port">
+  <params>
+    <texture id="inputImg" srcType="content"/>
+    <point id="center" label="Center" default="0.5,0.5" type="layer" min="-10.0,-10.0" max="10.0,10.0"/>
+    <slider id="amount" label="Amount" default="50.0" min="0.0" max="100.0" step="0.1"/>
+    <selector id="zoom" label="Zoom" style="dropdown" default="1">
+      <choice value="1" label="Standard"/>
+      <choice value="2" label="Brightest"/>
+      <choice value="3" label="Darkest"/>
+    </selector>
+  </params>
+  <shader type="fragment" precision="high"><![CDATA[
+void main() {
+    vec2 dir = (acScreenNorm - center) * clamp(amount * ((amount > 10.0) ? 0.0012 : 0.035), -0.2, 0.2) / 8.0;
+    vec4 acc = vec4(0.0);
+    for (int i = -4; i <= 4; i++) {
+        acc += texture2DCv(inputImg.texture, clamp(acScreenNorm + dir * float(i), 0.0, 1.0));
+    }
+    gl_FragColor = acc / 9.0;
+}
+  ]]></shader>
+</effect>

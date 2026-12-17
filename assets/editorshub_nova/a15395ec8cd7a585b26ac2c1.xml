@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<effect id="editorshub.nova.a15395ec8cd7a585b26ac2c1" name="Oscillate (Nova, up to 0.560)" desc="Moves the layer back and forth along an angle, in depth or in orbit — same as Alight Motion's Oscillate." category="distortion" tags="oscilar,oscillate,vaivem,balançar,tremer,wiggle,mover,movimento,alight motion,orbita,órbita,orbit,profundidade,depth,distortion,warp,editorshub,nova-port" thumb="editorshub_nova/thumb/thumb_oscillate.webp">
+  <params>
+    <texture id="inputImg" srcType="content"/>
+    <selector id="direction" label="Direction" style="dropdown" default="0">
+      <choice value="0" label="Angle"/>
+      <choice value="1" label="Depth"/>
+      <choice value="2" label="Orbit"/>
+    </selector>
+    <spinner id="angle" label="Angle" default="45.0" min="-3600.0" max="3600.0" step="0.1" type="angle"/>
+    <slider id="frequency" label="Frequency" default="2.0" min="0.0" max="16.0" step="0.01"/>
+    <slider id="magnitude" label="Magnitude" default="25.0" min="0.0" max="4000.0" step="1.0"/>
+    <selector id="wave" label="Wave" style="dropdown" default="0">
+      <choice value="0" label="Sine"/>
+      <choice value="1" label="Triangular"/>
+    </selector>
+    <slider id="phase" label="Phase" default="0.0" min="0.0" max="1000.0" step="0.01"/>
+  </params>
+  <shader type="fragment" precision="high"><![CDATA[
+void main() {
+    float w = sin(acTime * frequency * 6.2831853);
+    float rad = angle * 0.01745329;
+    vec2 delta = vec2(cos(rad), sin(rad)) * (w * magnitude) / max(acPreviewSize, vec2(1.0));
+    vec2 uv = acScreenNorm - delta;
+    if (uv.x < 0.0 || uv.x > 1.0 || uv.y < 0.0 || uv.y > 1.0) {
+        gl_FragColor = vec4(0.0);
+    } else {
+        gl_FragColor = texture2DCv(inputImg.texture, uv);
+    }
+}
+  ]]></shader>
+</effect>

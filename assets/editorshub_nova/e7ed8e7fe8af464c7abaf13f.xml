@@ -1,0 +1,168 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<effect id="editorshub.nova.e7ed8e7fe8af464c7abaf13f" name="Warp Waves 2" desc="Warps an image using two independent sine wave displacements, matching Sapphire S_WarpWaves2." category="distortion" tags="warp,waves,distortion,sine,sapphire,distortion,warp,editorshub,nova-port" thumb="editorshub_nova/thumb/thumb_warpwaves.webp">
+  <params>
+    <texture id="inputImg" srcType="content"/>
+    <section text="Wave A"/>
+    <spinner id="aAmplitude" label="A Amplitude" default="0.08" min="0.0" max="1.0" step="0.001"/>
+    <spinner id="aFrequency" label="A Frequency" default="16.0" min="0.0" max="100.0" step="0.1"/>
+    <spinner id="aAngle" label="A Angle" default="45.0" min="-180.0" max="180.0" step="0.1"/>
+    <spinner id="aDisplaceAngle" label="A Displace Angle" default="90.0" min="-180.0" max="180.0" step="0.1"/>
+    <spinner id="aPhaseStart" label="A Phase Start" default="0.0" min="-10.0" max="10.0" step="0.01"/>
+    <spinner id="aPhaseSpeed" label="A Phase Speed" default="0.5" min="-10.0" max="10.0" step="0.01"/>
+    <section text="Wave B"/>
+    <spinner id="bAmplitude" label="B Amplitude" default="0.12" min="0.0" max="1.0" step="0.001"/>
+    <spinner id="bFrequency" label="B Frequency" default="3.0" min="0.0" max="100.0" step="0.1"/>
+    <spinner id="bAngle" label="B Angle" default="15.0" min="-180.0" max="180.0" step="0.1"/>
+    <spinner id="bDisplaceAngle" label="B Displace Angle" default="-45.0" min="-180.0" max="180.0" step="0.1"/>
+    <spinner id="bPhaseStart" label="B Phase Start" default="0.0" min="-10.0" max="10.0" step="0.01"/>
+    <spinner id="bPhaseSpeed" label="B Phase Speed" default="-0.8" min="-10.0" max="10.0" step="0.01"/>
+    <section text="Rendering"/>
+    <spinner id="zDist" label="Z Dist (Zoom)" default="1.05" min="0.1" max="10.0" step="0.01"/>
+    <spinner id="wrapMode" label="Wrap Mode (0:No, 1:Tile, 2:Reflect)" default="2.0" min="0.0" max="2.0" step="1.0"/>
+    <switch id="followLayer" label="Follow Layer" default="true"/>
+    <slider id="blend" label="Blend" default="1.0" min="0.0" max="1.0" step="0.01" type="percent"/>
+  </params>
+  <passes>
+    <pass/>
+  </passes>
+  <shader type="fragment" precision="high"><![CDATA[
+#define NV_LEVE 1
+
+int _nv_min(int a, int b) { return a < b ? a : b; }
+ivec2 _nv_min(ivec2 a, ivec2 b) { return ivec2(a.x < b.x ? a.x : b.x, a.y < b.y ? a.y : b.y); }
+ivec2 _nv_min(ivec2 a, int b) { return ivec2(a.x < b ? a.x : b, a.y < b ? a.y : b); }
+ivec3 _nv_min(ivec3 a, ivec3 b) { return ivec3(a.x < b.x ? a.x : b.x, a.y < b.y ? a.y : b.y, a.z < b.z ? a.z : b.z); }
+ivec3 _nv_min(ivec3 a, int b) { return ivec3(a.x < b ? a.x : b, a.y < b ? a.y : b, a.z < b ? a.z : b); }
+ivec4 _nv_min(ivec4 a, ivec4 b) { return ivec4(a.x < b.x ? a.x : b.x, a.y < b.y ? a.y : b.y, a.z < b.z ? a.z : b.z, a.w < b.w ? a.w : b.w); }
+ivec4 _nv_min(ivec4 a, int b) { return ivec4(a.x < b ? a.x : b, a.y < b ? a.y : b, a.z < b ? a.z : b, a.w < b ? a.w : b); }
+float _nv_min(float a, float b) { return min(a, b); }
+vec2 _nv_min(vec2 a, vec2 b) { return min(a, b); }
+vec2 _nv_min(vec2 a, float b) { return min(a, b); }
+vec3 _nv_min(vec3 a, vec3 b) { return min(a, b); }
+vec3 _nv_min(vec3 a, float b) { return min(a, b); }
+vec4 _nv_min(vec4 a, vec4 b) { return min(a, b); }
+vec4 _nv_min(vec4 a, float b) { return min(a, b); }
+
+int _nv_max(int a, int b) { return a > b ? a : b; }
+ivec2 _nv_max(ivec2 a, ivec2 b) { return ivec2(a.x > b.x ? a.x : b.x, a.y > b.y ? a.y : b.y); }
+ivec2 _nv_max(ivec2 a, int b) { return ivec2(a.x > b ? a.x : b, a.y > b ? a.y : b); }
+ivec3 _nv_max(ivec3 a, ivec3 b) { return ivec3(a.x > b.x ? a.x : b.x, a.y > b.y ? a.y : b.y, a.z > b.z ? a.z : b.z); }
+ivec3 _nv_max(ivec3 a, int b) { return ivec3(a.x > b ? a.x : b, a.y > b ? a.y : b, a.z > b ? a.z : b); }
+ivec4 _nv_max(ivec4 a, ivec4 b) { return ivec4(a.x > b.x ? a.x : b.x, a.y > b.y ? a.y : b.y, a.z > b.z ? a.z : b.z, a.w > b.w ? a.w : b.w); }
+ivec4 _nv_max(ivec4 a, int b) { return ivec4(a.x > b ? a.x : b, a.y > b ? a.y : b, a.z > b ? a.z : b, a.w > b ? a.w : b); }
+float _nv_max(float a, float b) { return max(a, b); }
+vec2 _nv_max(vec2 a, vec2 b) { return max(a, b); }
+vec2 _nv_max(vec2 a, float b) { return max(a, b); }
+vec3 _nv_max(vec3 a, vec3 b) { return max(a, b); }
+vec3 _nv_max(vec3 a, float b) { return max(a, b); }
+vec4 _nv_max(vec4 a, vec4 b) { return max(a, b); }
+vec4 _nv_max(vec4 a, float b) { return max(a, b); }
+
+int _nv_clamp(int x, int lo, int hi) { return x < lo ? lo : (x > hi ? hi : x); }
+ivec2 _nv_clamp(ivec2 x, ivec2 lo, ivec2 hi) { return _nv_min(_nv_max(x, lo), hi); }
+ivec2 _nv_clamp(ivec2 x, int lo, int hi) { return _nv_min(_nv_max(x, lo), hi); }
+ivec3 _nv_clamp(ivec3 x, ivec3 lo, ivec3 hi) { return _nv_min(_nv_max(x, lo), hi); }
+ivec3 _nv_clamp(ivec3 x, int lo, int hi) { return _nv_min(_nv_max(x, lo), hi); }
+ivec4 _nv_clamp(ivec4 x, ivec4 lo, ivec4 hi) { return _nv_min(_nv_max(x, lo), hi); }
+ivec4 _nv_clamp(ivec4 x, int lo, int hi) { return _nv_min(_nv_max(x, lo), hi); }
+float _nv_clamp(float x, float lo, float hi) { return clamp(x, lo, hi); }
+vec2 _nv_clamp(vec2 x, vec2 lo, vec2 hi) { return clamp(x, lo, hi); }
+vec2 _nv_clamp(vec2 x, float lo, float hi) { return clamp(x, lo, hi); }
+vec3 _nv_clamp(vec3 x, vec3 lo, vec3 hi) { return clamp(x, lo, hi); }
+vec3 _nv_clamp(vec3 x, float lo, float hi) { return clamp(x, lo, hi); }
+vec4 _nv_clamp(vec4 x, vec4 lo, vec4 hi) { return clamp(x, lo, hi); }
+vec4 _nv_clamp(vec4 x, float lo, float hi) { return clamp(x, lo, hi); }
+
+int _nv_abs(int x) { return x < 0 ? -x : x; }
+ivec2 _nv_abs(ivec2 x) { return ivec2(_nv_abs(x.x), _nv_abs(x.y)); }
+ivec3 _nv_abs(ivec3 x) { return ivec3(_nv_abs(x.x), _nv_abs(x.y), _nv_abs(x.z)); }
+ivec4 _nv_abs(ivec4 x) { return ivec4(_nv_abs(x.x), _nv_abs(x.y), _nv_abs(x.z), _nv_abs(x.w)); }
+float _nv_abs(float x) { return abs(x); }
+vec2 _nv_abs(vec2 x) { return abs(x); }
+vec3 _nv_abs(vec3 x) { return abs(x); }
+vec4 _nv_abs(vec4 x) { return abs(x); }
+
+float _nv_mix(float a, float b, float t) { return mix(a, b, t); }
+float _nv_mix(float a, float b, bool t) { return t ? b : a; }
+int _nv_mix(int a, int b, bool t) { return t ? b : a; }
+bool _nv_mix(bool a, bool b, bool t) { return t ? b : a; }
+vec2 _nv_mix(vec2 a, vec2 b, float t) { return mix(a, b, t); }
+vec2 _nv_mix(vec2 a, vec2 b, vec2 t) { return mix(a, b, t); }
+vec2 _nv_mix(vec2 a, vec2 b, bvec2 t) { return vec2(t.x ? b.x : a.x, t.y ? b.y : a.y); }
+vec2 _nv_mix(vec2 a, vec2 b, bool t) { return t ? b : a; }
+ivec2 _nv_mix(ivec2 a, ivec2 b, bvec2 t) { return ivec2(t.x ? b.x : a.x, t.y ? b.y : a.y); }
+ivec2 _nv_mix(ivec2 a, ivec2 b, bool t) { return t ? b : a; }
+vec3 _nv_mix(vec3 a, vec3 b, float t) { return mix(a, b, t); }
+vec3 _nv_mix(vec3 a, vec3 b, vec3 t) { return mix(a, b, t); }
+vec3 _nv_mix(vec3 a, vec3 b, bvec3 t) { return vec3(t.x ? b.x : a.x, t.y ? b.y : a.y, t.z ? b.z : a.z); }
+vec3 _nv_mix(vec3 a, vec3 b, bool t) { return t ? b : a; }
+ivec3 _nv_mix(ivec3 a, ivec3 b, bvec3 t) { return ivec3(t.x ? b.x : a.x, t.y ? b.y : a.y, t.z ? b.z : a.z); }
+ivec3 _nv_mix(ivec3 a, ivec3 b, bool t) { return t ? b : a; }
+vec4 _nv_mix(vec4 a, vec4 b, float t) { return mix(a, b, t); }
+vec4 _nv_mix(vec4 a, vec4 b, vec4 t) { return mix(a, b, t); }
+vec4 _nv_mix(vec4 a, vec4 b, bvec4 t) { return vec4(t.x ? b.x : a.x, t.y ? b.y : a.y, t.z ? b.z : a.z, t.w ? b.w : a.w); }
+vec4 _nv_mix(vec4 a, vec4 b, bool t) { return t ? b : a; }
+ivec4 _nv_mix(ivec4 a, ivec4 b, bvec4 t) { return ivec4(t.x ? b.x : a.x, t.y ? b.y : a.y, t.z ? b.z : a.z, t.w ? b.w : a.w); }
+ivec4 _nv_mix(ivec4 a, ivec4 b, bool t) { return t ? b : a; }
+
+#define PI 3.14159265359
+
+        vec2 applyWrap(vec2 uv, int mode) {
+            if (mode == 1) return fract(uv); 
+            if (mode == 2) return _nv_abs(mod(uv - 1.0, 2.0) - 1.0); 
+            return uv;
+        }
+
+        vec2 getWaveOffset(vec2 p, float amp, float freq, float angle, float dispAngle, float pStart, float pSpeed, float time, float aspect) {
+            float rad = angle * (PI / 180.0);
+            float dispRad = dispAngle * (PI / 180.0);
+            
+            vec2 waveDir = vec2(cos(rad), sin(rad));
+            vec2 dispDir = vec2(cos(rad + dispRad), sin(rad + dispRad));
+            
+            vec2 pCorrected = p;
+            pCorrected.x *= aspect;
+            
+            float phase = dot(pCorrected, waveDir) * freq + pStart + time * pSpeed;
+            
+            return dispDir * sin(phase) * amp;
+        }
+
+        void main() {
+            vec2 luv = acLayerNorm.xy;
+            vec2 suv = acScreenNorm.xy;
+            
+            vec2 uv;
+            vec2 aspect;
+            if(followLayer) {
+                uv = luv;
+                aspect = vec2(acLayerSize.x / acLayerSize.y, 1.0);
+            } else {
+                uv = suv;
+                aspect = vec2(acScreenSize.x / acScreenSize.y, 1.0);
+            }
+            
+             
+            vec2 p = (uv - 0.5) * zDist + 0.5;
+            
+             
+            vec2 offsetA = getWaveOffset(p, aAmplitude, aFrequency, aAngle, aDisplaceAngle, aPhaseStart, aPhaseSpeed, acTime, aspect.x);
+            vec2 offsetB = getWaveOffset(p, bAmplitude, bFrequency, bAngle, bDisplaceAngle, bPhaseStart, bPhaseSpeed, acTime, aspect.x);
+            
+             
+             
+            vec2 totalOffset = offsetA + offsetB;
+            totalOffset.x /= aspect.x;
+            
+            vec2 warpedUV = p + totalOffset;
+            
+             
+            warpedUV = applyWrap(warpedUV, int(wrapMode));
+            vec4 color = texture2DCv(inputImg.texture, warpedUV);
+            
+            vec4 base = texture2DCv(inputImg.texture, suv);
+            gl_FragColor = _nv_mix(base, color, blend);
+        }
+
+  ]]></shader>
+</effect>

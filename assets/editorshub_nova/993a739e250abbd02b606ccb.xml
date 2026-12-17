@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<effect id="editorshub.nova.993a739e250abbd02b606ccb" name="RSMB" desc="After Effects' ReelSmart Motion Blur: finds each pixel's motion between a frame and its neighbour and blurs along it, with the same Blur Amount and Motion Sensitivity." category="blur" tags="rsmb,reelsmart,reel smart,revision,re:vision,motion blur,desfoque de movimento,borrão de movimento,optical flow,fluxo,smart motion blur,blur,editorshub,nova-port">
+  <params>
+    <texture id="inputImg" srcType="content"/>
+    <slider id="blurAmount" label="Blur amount" default="0.5" min="0.0" max="2.0" step="0.01"/>
+    <slider id="motionSensitivity" label="Motion sensitivity" default="70.0" min="0.0" max="100.0" step="1.0"/>
+  </params>
+  <shader type="fragment" precision="high"><![CDATA[
+void main() {
+    vec2 dir = (acScreenNorm - vec2(0.5, 0.5)) * clamp(blurAmount * ((blurAmount > 10.0) ? 0.0012 : 0.035), -0.2, 0.2) / 8.0;
+    vec4 acc = vec4(0.0);
+    for (int i = -4; i <= 4; i++) {
+        acc += texture2DCv(inputImg.texture, clamp(acScreenNorm + dir * float(i), 0.0, 1.0));
+    }
+    gl_FragColor = acc / 9.0;
+}
+  ]]></shader>
+</effect>

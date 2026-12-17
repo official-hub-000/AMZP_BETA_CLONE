@@ -1,0 +1,364 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<effect id="editorshub.nova.ccc0e3d578df1d50e3740cf9" name="deep glow (new)" desc="Downsampled, multi-radius separable Gaussian soft glow with additive composite" category="color" tags="glow,bloom,soft,gaussian,additive,multipass,color,lighting,editorshub,nova-port" thumb="editorshub_nova/thumb/thumb_glowmulti.webp">
+  <params>
+    <texture id="inputImg" srcType="content"/>
+    <texture id="downImg" srcType="buffer"/>
+    <texture id="h1" srcType="buffer"/>
+    <texture id="v1" srcType="buffer"/>
+    <texture id="h2" srcType="buffer"/>
+    <texture id="v2" srcType="buffer"/>
+    <texture id="h3" srcType="buffer"/>
+    <texture id="v3" srcType="buffer"/>
+    <section text="Glow"/>
+    <spinner id="radius" label="Radius (px)" default="50.0" min="0.5" max="200.0" step="0.1"/>
+    <spinner id="exposure" label="Exposure" default="0.3" min="0.0" max="10.0" step="0.01"/>
+    <spinner id="softClipKnee" label="Soft Clip Knee" default="5.0" min="0.1" max="100.0" step="0.01"/>
+    <spinner id="spread" label="Spread" default="1.2" min="0.5" max="100.0" step="0.05"/>
+    <spinner id="glowTail" label="Tail Weight" default="1.1" min="0.0" max="100.0" step="0.01"/>
+    <spinner id="glowOcclusion" label="Glow Coverage" default="3.0" min="0.0" max="100.0" step="0.01"/>
+    <section text="Input"/>
+    <spinner id="threshold" label="Threshold" default="0.0" min="0.0" max="1.0" step="0.001"/>
+    <spinner id="thresholdSmooth" label="Threshold Smooth" default="0.15" min="0.0" max="1.0" step="0.001"/>
+    <spinner id="thresholdGamma" label="Threshold Gamma" default="1.0" min="0.2" max="3.0" step="0.01"/>
+    <section text="Style"/>
+    <selector id="blendMode" label="Blend Mode" style="dropdown" default="1">
+      <choice value="1" label="Add"/>
+      <choice value="2" label="Screen"/>
+      <choice value="3" label="Lighten"/>
+    </selector>
+    <section text="Tint"/>
+    <color id="tint" label="Tint" default="#FFFFFFFF" alpha="false"/>
+    <spinner id="tintStrength" label="Tint Strength" default="0.5" min="0.0" max="1.0" step="0.01"/>
+    <section text="Shadow"/>
+    <switch id="sshadow" label="Shadow" default="false"/>
+    <spinner id="alphaa" label="Shadow Strength" default="1.25" min="0.0" max="2.0" step="0.01" type="percent"/>
+    <color id="shadowColor" label="Shadow Color" default="#FF000000" alpha="false"/>
+    <spinner id="shadowAlpha" label="Opacity" default="1.0" min="0.0" max="1.0" step="0.01"/>
+    <spinner id="direction" label="Direction" default="135.0" min="-3600.0" max="3600.0" step="0.5" type="angle"/>
+    <spinner id="distance" label="Distance" default="5.0" min="0.0" max="300.0" step="0.1"/>
+    <spinner id="softness" label="Softness" default="8.0" min="0.0" max="300.0" step="0.1"/>
+    <switch id="shadowOnly" label="Shadow Only" default="false"/>
+    <section text="Quality"/>
+    <selector id="quality" label="Quality" style="radio" default="2">
+      <choice value="1" label="Low"/>
+      <choice value="2" label="Medium"/>
+      <choice value="3" label="High"/>
+    </selector>
+    <section text="Output"/>
+    <switch id="glowOnly" label="Glow Only" default="false"/>
+    <spinner id="ditherAmount" label="Dither" default="0.015" min="0.0" max="0.05" step="0.001"/>
+  </params>
+  <passes>
+    <pass target="downImg"/>
+    <pass target="h1"/>
+    <pass target="v1"/>
+    <pass target="h2"/>
+    <pass target="v2"/>
+    <pass target="h3"/>
+    <pass target="v3"/>
+    <pass/>
+  </passes>
+  <shader type="fragment" precision="high"><![CDATA[
+#define NV_LEVE 1
+
+int _nv_min(int a, int b) { return a < b ? a : b; }
+ivec2 _nv_min(ivec2 a, ivec2 b) { return ivec2(a.x < b.x ? a.x : b.x, a.y < b.y ? a.y : b.y); }
+ivec2 _nv_min(ivec2 a, int b) { return ivec2(a.x < b ? a.x : b, a.y < b ? a.y : b); }
+ivec3 _nv_min(ivec3 a, ivec3 b) { return ivec3(a.x < b.x ? a.x : b.x, a.y < b.y ? a.y : b.y, a.z < b.z ? a.z : b.z); }
+ivec3 _nv_min(ivec3 a, int b) { return ivec3(a.x < b ? a.x : b, a.y < b ? a.y : b, a.z < b ? a.z : b); }
+ivec4 _nv_min(ivec4 a, ivec4 b) { return ivec4(a.x < b.x ? a.x : b.x, a.y < b.y ? a.y : b.y, a.z < b.z ? a.z : b.z, a.w < b.w ? a.w : b.w); }
+ivec4 _nv_min(ivec4 a, int b) { return ivec4(a.x < b ? a.x : b, a.y < b ? a.y : b, a.z < b ? a.z : b, a.w < b ? a.w : b); }
+float _nv_min(float a, float b) { return min(a, b); }
+vec2 _nv_min(vec2 a, vec2 b) { return min(a, b); }
+vec2 _nv_min(vec2 a, float b) { return min(a, b); }
+vec3 _nv_min(vec3 a, vec3 b) { return min(a, b); }
+vec3 _nv_min(vec3 a, float b) { return min(a, b); }
+vec4 _nv_min(vec4 a, vec4 b) { return min(a, b); }
+vec4 _nv_min(vec4 a, float b) { return min(a, b); }
+
+int _nv_max(int a, int b) { return a > b ? a : b; }
+ivec2 _nv_max(ivec2 a, ivec2 b) { return ivec2(a.x > b.x ? a.x : b.x, a.y > b.y ? a.y : b.y); }
+ivec2 _nv_max(ivec2 a, int b) { return ivec2(a.x > b ? a.x : b, a.y > b ? a.y : b); }
+ivec3 _nv_max(ivec3 a, ivec3 b) { return ivec3(a.x > b.x ? a.x : b.x, a.y > b.y ? a.y : b.y, a.z > b.z ? a.z : b.z); }
+ivec3 _nv_max(ivec3 a, int b) { return ivec3(a.x > b ? a.x : b, a.y > b ? a.y : b, a.z > b ? a.z : b); }
+ivec4 _nv_max(ivec4 a, ivec4 b) { return ivec4(a.x > b.x ? a.x : b.x, a.y > b.y ? a.y : b.y, a.z > b.z ? a.z : b.z, a.w > b.w ? a.w : b.w); }
+ivec4 _nv_max(ivec4 a, int b) { return ivec4(a.x > b ? a.x : b, a.y > b ? a.y : b, a.z > b ? a.z : b, a.w > b ? a.w : b); }
+float _nv_max(float a, float b) { return max(a, b); }
+vec2 _nv_max(vec2 a, vec2 b) { return max(a, b); }
+vec2 _nv_max(vec2 a, float b) { return max(a, b); }
+vec3 _nv_max(vec3 a, vec3 b) { return max(a, b); }
+vec3 _nv_max(vec3 a, float b) { return max(a, b); }
+vec4 _nv_max(vec4 a, vec4 b) { return max(a, b); }
+vec4 _nv_max(vec4 a, float b) { return max(a, b); }
+
+int _nv_clamp(int x, int lo, int hi) { return x < lo ? lo : (x > hi ? hi : x); }
+ivec2 _nv_clamp(ivec2 x, ivec2 lo, ivec2 hi) { return _nv_min(_nv_max(x, lo), hi); }
+ivec2 _nv_clamp(ivec2 x, int lo, int hi) { return _nv_min(_nv_max(x, lo), hi); }
+ivec3 _nv_clamp(ivec3 x, ivec3 lo, ivec3 hi) { return _nv_min(_nv_max(x, lo), hi); }
+ivec3 _nv_clamp(ivec3 x, int lo, int hi) { return _nv_min(_nv_max(x, lo), hi); }
+ivec4 _nv_clamp(ivec4 x, ivec4 lo, ivec4 hi) { return _nv_min(_nv_max(x, lo), hi); }
+ivec4 _nv_clamp(ivec4 x, int lo, int hi) { return _nv_min(_nv_max(x, lo), hi); }
+float _nv_clamp(float x, float lo, float hi) { return clamp(x, lo, hi); }
+vec2 _nv_clamp(vec2 x, vec2 lo, vec2 hi) { return clamp(x, lo, hi); }
+vec2 _nv_clamp(vec2 x, float lo, float hi) { return clamp(x, lo, hi); }
+vec3 _nv_clamp(vec3 x, vec3 lo, vec3 hi) { return clamp(x, lo, hi); }
+vec3 _nv_clamp(vec3 x, float lo, float hi) { return clamp(x, lo, hi); }
+vec4 _nv_clamp(vec4 x, vec4 lo, vec4 hi) { return clamp(x, lo, hi); }
+vec4 _nv_clamp(vec4 x, float lo, float hi) { return clamp(x, lo, hi); }
+
+int _nv_abs(int x) { return x < 0 ? -x : x; }
+ivec2 _nv_abs(ivec2 x) { return ivec2(_nv_abs(x.x), _nv_abs(x.y)); }
+ivec3 _nv_abs(ivec3 x) { return ivec3(_nv_abs(x.x), _nv_abs(x.y), _nv_abs(x.z)); }
+ivec4 _nv_abs(ivec4 x) { return ivec4(_nv_abs(x.x), _nv_abs(x.y), _nv_abs(x.z), _nv_abs(x.w)); }
+float _nv_abs(float x) { return abs(x); }
+vec2 _nv_abs(vec2 x) { return abs(x); }
+vec3 _nv_abs(vec3 x) { return abs(x); }
+vec4 _nv_abs(vec4 x) { return abs(x); }
+
+float _nv_mix(float a, float b, float t) { return mix(a, b, t); }
+float _nv_mix(float a, float b, bool t) { return t ? b : a; }
+int _nv_mix(int a, int b, bool t) { return t ? b : a; }
+bool _nv_mix(bool a, bool b, bool t) { return t ? b : a; }
+vec2 _nv_mix(vec2 a, vec2 b, float t) { return mix(a, b, t); }
+vec2 _nv_mix(vec2 a, vec2 b, vec2 t) { return mix(a, b, t); }
+vec2 _nv_mix(vec2 a, vec2 b, bvec2 t) { return vec2(t.x ? b.x : a.x, t.y ? b.y : a.y); }
+vec2 _nv_mix(vec2 a, vec2 b, bool t) { return t ? b : a; }
+ivec2 _nv_mix(ivec2 a, ivec2 b, bvec2 t) { return ivec2(t.x ? b.x : a.x, t.y ? b.y : a.y); }
+ivec2 _nv_mix(ivec2 a, ivec2 b, bool t) { return t ? b : a; }
+vec3 _nv_mix(vec3 a, vec3 b, float t) { return mix(a, b, t); }
+vec3 _nv_mix(vec3 a, vec3 b, vec3 t) { return mix(a, b, t); }
+vec3 _nv_mix(vec3 a, vec3 b, bvec3 t) { return vec3(t.x ? b.x : a.x, t.y ? b.y : a.y, t.z ? b.z : a.z); }
+vec3 _nv_mix(vec3 a, vec3 b, bool t) { return t ? b : a; }
+ivec3 _nv_mix(ivec3 a, ivec3 b, bvec3 t) { return ivec3(t.x ? b.x : a.x, t.y ? b.y : a.y, t.z ? b.z : a.z); }
+ivec3 _nv_mix(ivec3 a, ivec3 b, bool t) { return t ? b : a; }
+vec4 _nv_mix(vec4 a, vec4 b, float t) { return mix(a, b, t); }
+vec4 _nv_mix(vec4 a, vec4 b, vec4 t) { return mix(a, b, t); }
+vec4 _nv_mix(vec4 a, vec4 b, bvec4 t) { return vec4(t.x ? b.x : a.x, t.y ? b.y : a.y, t.z ? b.z : a.z, t.w ? b.w : a.w); }
+vec4 _nv_mix(vec4 a, vec4 b, bool t) { return t ? b : a; }
+ivec4 _nv_mix(ivec4 a, ivec4 b, bvec4 t) { return ivec4(t.x ? b.x : a.x, t.y ? b.y : a.y, t.z ? b.z : a.z, t.w ? b.w : a.w); }
+ivec4 _nv_mix(ivec4 a, ivec4 b, bool t) { return t ? b : a; }
+
+const float PI = 3.14159265358979323846;
+
+     
+    vec3 srgbToLinear(vec3 srgb){
+      vec3 cut = step(vec3(0.04045), srgb);
+      vec3 low = srgb / 12.92;
+      vec3 high = pow((srgb + 0.055) / 1.055, vec3(2.4));
+      return _nv_mix(low, high, cut);
+    }
+    vec3 linearToSrgb(vec3 lin){
+      vec3 cut = step(vec3(0.0031308), lin);
+      vec3 low = lin * 12.92;
+      vec3 high = 1.055 * pow(lin, vec3(1.0/2.4)) - 0.055;
+      return _nv_mix(low, high, cut);
+    }
+
+     
+    vec4 blurInternal(sampler2D tex, vec2 texOffset, vec2 st, float numBlurPixelsPerSide)
+    {
+      if(numBlurPixelsPerSide <= 0.0) return texture2DCv(tex, st);
+
+      highp vec3 incrementalGaussian;
+      float adjSigma = numBlurPixelsPerSide / 2.14596602;  
+      incrementalGaussian.x = 1.0 / (sqrt(2.0 * PI) * _nv_max(adjSigma, 1e-4));
+      incrementalGaussian.y = exp(-0.5 / (_nv_max(adjSigma, 1e-4) * _nv_max(adjSigma, 1e-4)));
+      incrementalGaussian.z = incrementalGaussian.y * incrementalGaussian.y;
+
+      vec4 avgValue = texture2DCv(tex, st).rgba * incrementalGaussian.x;
+      highp float coefficientSum = incrementalGaussian.x;
+
+       
+      for (float i = 1.0; i <= 256.0; i += 2.0) {
+        if (i > numBlurPixelsPerSide) break;
+        float offset0 = i;
+        float offset1 = i + 1.0;
+
+        incrementalGaussian.xy *= incrementalGaussian.yz;
+        coefficientSum += (2.0 * incrementalGaussian.x);
+        float weight0 = incrementalGaussian.x;
+        incrementalGaussian.xy *= incrementalGaussian.yz;
+        coefficientSum += (2.0 * incrementalGaussian.x);
+        float weight1 = incrementalGaussian.x;
+        float weightL = weight0 + weight1;
+        float offsetL = (offset0*weight0 + offset1*weight1) / _nv_max(weightL, 1e-6);
+        vec2 stL = st - offsetL * texOffset;
+        vec2 stR = st + offsetL * texOffset;
+        avgValue += texture2DCv(tex, stL) * weightL;
+        avgValue += texture2DCv(tex, stR) * weightL;
+      }
+      return avgValue / _nv_max(coefficientSum, 1e-6);
+    }
+
+    float tapsForQualityF(float q){
+      return (q < 1.5) ? 8.0 : ((q < 2.5) ? 14.0 : 20.0);
+    }
+
+     
+    float luminance(vec3 c){ return dot(c, vec3(0.2126, 0.7152, 0.0722)); }
+
+    void main(){
+      float taps = tapsForQualityF(float(quality));
+
+       
+      float r1 = radius;
+      float r2 = radius * (1.8 + spread);
+      float r3 = radius * (3.5 + 2.0*spread);
+
+       
+      vec2 uv = acScreenNorm;
+
+      if (acPass == 0) {
+         
+        vec4 src4 = texture2DCv(inputImg.texture, uv);
+        vec3 srcRGB = src4.rgb;
+         
+        float lum = luminance(srgbToLinear(srcRGB));
+        lum = pow(_nv_max(lum, 0.0), thresholdGamma);
+        float t = (thresholdSmooth <= 0.0) ? step(threshold, lum)
+                                          : smoothstep(threshold - thresholdSmooth, threshold + thresholdSmooth, lum);
+         
+        vec3 glowSrc = srcRGB * t;
+         
+        glowSrc *= 1.0;
+         
+        gl_FragColor = vec4(glowSrc, src4.a);
+        return;
+      }
+
+       
+      if (acPass == 1) {
+         
+        vec2 to = vec2(1.0 / getTexSize(downImg.size).x, 0.0);
+        float kernelSize = r1 * 0.5 * (taps/10.0);  
+        gl_FragColor = blurInternal(downImg.texture, to, uv, kernelSize);
+        return;
+      }
+      if (acPass == 2) {
+         
+        vec2 to = vec2(0.0, 1.0 / getTexSize(h1.size).y);
+        float kernelSize = r1 * 0.5 * (taps/10.0);
+        gl_FragColor = blurInternal(h1.texture, to, uv, kernelSize);
+        return;
+      }
+      if (acPass == 3) {
+         
+        vec2 to = vec2(1.0 / getTexSize(downImg.size).x, 0.0);
+        float kernelSize = r2 * 0.5 * (taps/10.0);
+        gl_FragColor = blurInternal(downImg.texture, to, uv, kernelSize);
+        return;
+      }
+      if (acPass == 4) {
+         
+        vec2 to = vec2(0.0, 1.0 / getTexSize(h2.size).y);
+        float kernelSize = r2 * 0.5 * (taps/10.0);
+        gl_FragColor = blurInternal(h2.texture, to, uv, kernelSize);
+        return;
+      }
+      if (acPass == 5) {
+         
+        vec2 to = vec2(1.0 / getTexSize(downImg.size).x, 0.0);
+        float kernelSize = r3 * 0.5 * (taps/10.0);
+        gl_FragColor = blurInternal(downImg.texture, to, uv, kernelSize);
+        return;
+      }
+      if (acPass == 6) {
+         
+        vec2 to = vec2(0.0, 1.0 / getTexSize(h3.size).y);
+        float kernelSize = r3 * 0.5 * (taps/10.0);
+        gl_FragColor = blurInternal(h3.texture, to, uv, kernelSize);
+        return;
+      }
+
+       
+
+       
+      vec4 src = texture2DCv(inputImg.texture, uv);
+      vec3 b1 = texture2DCv(v1.texture, uv).rgb;
+      vec3 b2 = texture2DCv(v2.texture, uv).rgb;
+      vec4 b3s = texture2DCv(v3.texture, uv);
+      vec3 b3 = b3s.rgb;
+
+       
+      float w2 = 0.6 * glowTail;
+      float w3 = 0.3 * glowTail;
+      vec3 glowLin = srgbToLinear(b1) + srgbToLinear(b2) * w2 + srgbToLinear(b3) * w3;
+      glowLin *= _nv_max(exposure, 0.0);
+      glowLin = 1.0 - exp(-glowLin * softClipKnee);
+      vec3 glowBase = linearToSrgb(glowLin);
+      vec3 glow = _nv_mix(glowBase, glowBase * tint.rgb, _nv_clamp(tintStrength, 0.0, 1.0));
+      float glowA = _nv_clamp(b3s.a * glowOcclusion, 0.0, 1.0);
+
+       
+      vec4 base = src;
+
+       
+      if (sshadow) {
+        vec2 imgSize = getTexSize(inputImg.size);
+        float px = (1.0/imgSize.x);
+        float py = (1.0/imgSize.y);
+        float ang = radians(direction);
+        vec2 offs = vec2(cos(ang), sin(ang)) * distance;
+        vec2 shadowUV = uv + offs * vec2(px, py);
+
+        float sscale = _nv_max(softness, 1.0);
+        vec2 spread = vec2(px, py) * sscale * 0.5;
+
+        float a0 = texture2DCv(v3.texture, shadowUV).a;
+        float a1 = texture2DCv(v3.texture, shadowUV + vec2(spread.x, 0.0)).a;
+        float a2 = texture2DCv(v3.texture, shadowUV - vec2(spread.x, 0.0)).a;
+        float a3 = texture2DCv(v3.texture, shadowUV + vec2(0.0, spread.y)).a;
+        float a4 = texture2DCv(v3.texture, shadowUV - vec2(0.0, spread.y)).a;
+        float a5 = texture2DCv(v3.texture, shadowUV + vec2(spread.x, spread.y)).a;
+        float a6 = texture2DCv(v3.texture, shadowUV + vec2(-spread.x, spread.y)).a;
+        float a7 = texture2DCv(v3.texture, shadowUV + vec2(spread.x, -spread.y)).a;
+        float a8 = texture2DCv(v3.texture, shadowUV + vec2(-spread.x, -spread.y)).a;
+        float shadowA = (a0 + a1 + a2 + a3 + a4 + a5 + a6 + a7 + a8) / 9.0;
+        shadowA = _nv_clamp(shadowA * 1.8, 0.0, 1.0);
+        shadowA = 1.0 - pow(_nv_max(0.0, 1.0 - shadowA), 0.45);
+
+        float alphaEff = _nv_clamp(shadowAlpha * alphaa, 0.0, 1.0);
+        vec4 outColor = vec4(shadowColor.rgb, _nv_clamp(shadowA * alphaEff, 0.0, 1.0));
+
+        if (shadowOnly) {
+          gl_FragColor = outColor;
+          return;
+        }
+
+        float behindMask = 1.0 - step(0.001, base.a);
+        base = base + outColor * behindMask;
+      }
+
+       
+      vec3 srcLin = srgbToLinear(base.rgb);
+      vec3 compLin;
+      float bmf = float(blendMode);
+      if (bmf < 1.5) {
+        compLin = srcLin + srgbToLinear(glow);
+      } else if (bmf < 2.5) {
+        vec3 compS = 1.0 - (1.0 - base.rgb) * (1.0 - _nv_clamp(glow, 0.0, 100.0));
+        compLin = srgbToLinear(compS);
+      } else {
+        compLin = _nv_max(srcLin, srgbToLinear(glow));
+      }
+      vec3 finalColor = linearToSrgb(compLin);
+      vec2 imgPx = getTexSize(inputImg.size) * uv;
+      vec2 ip = floor(imgPx);
+      float n1 = fract(sin(dot(ip, vec2(12.9898,78.233))) * 43758.5453);
+      float n2 = fract(sin(dot(ip, vec2(24.1230,17.3210))) * 12345.6789);
+      float n3 = fract(sin(dot(ip, vec2(93.9890,67.3450))) * 98765.4321);
+      vec3 dn = vec3(n1, n2, n3) - 0.5;
+      finalColor = _nv_clamp(finalColor + dn * ditherAmount, 0.0, 1.0);
+
+      if (glowOnly) {
+        finalColor = glow;
+        gl_FragColor = vec4(finalColor, glowA);
+        return;
+      }
+
+      float finalAlpha = _nv_clamp(base.a + glowA, 0.0, 1.0);
+      gl_FragColor = vec4(finalColor, finalAlpha);
+    }
+
+  ]]></shader>
+</effect>

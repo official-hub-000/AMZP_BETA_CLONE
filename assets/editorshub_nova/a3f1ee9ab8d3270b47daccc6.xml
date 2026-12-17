@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<effect id="editorshub.nova.a3f1ee9ab8d3270b47daccc6" name="Sharpen" desc="Enhances details in the layer by increasing the contrast wherever there are abrupt differences in the luminance of nearby pixels in the layer." category="blur" tags="blur,raster,blur,editorshub,nova-port" thumb="editorshub_nova/thumb/thumb_sharpen2.webp">
+  <params>
+    <texture id="inputImg" srcType="content"/>
+    <spinner id="strength" label="Strength" default="1.0" min="0.0" max="20.0" step="0.01"/>
+    <spinner id="radius" label="Radius" default="1.0" min="1.0" max="10.0" step="0.1"/>
+  </params>
+  <shader type="fragment" precision="high"><![CDATA[
+#define NV_LEVE 1
+
+void main() {
+
+            vec2 st = acScreenNorm;
+            vec2 fragSize = vec2(1.)/getTexSize(inputImg.size) * radius;
+            vec4 w  = texture2DCv(inputImg.texture, vec2(acScreenNorm.x - fragSize.x, acScreenNorm.y) );
+            vec4 e  = texture2DCv(inputImg.texture, vec2(acScreenNorm.x + fragSize.x, acScreenNorm.y) );
+            vec4 n  = texture2DCv(inputImg.texture, vec2(acScreenNorm.x, acScreenNorm.y + fragSize.y) );
+            vec4 s  = texture2DCv(inputImg.texture, vec2(acScreenNorm.x, acScreenNorm.y - fragSize.y) );
+            vec4 texColor = texture2DCv(inputImg.texture, acScreenNorm);
+
+            float centerWeight = 1. + strength*4.;
+            float sideWeight = -strength;
+
+            gl_FragColor = n*sideWeight + s*sideWeight + e*sideWeight + w*sideWeight + texColor*centerWeight;
+
+        }
+
+  ]]></shader>
+</effect>

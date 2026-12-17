@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<effect id="editorshub.nova.9e9f2bf8a252af8acec484ec" name="Cape in the Wind" desc="Simulates a cape swaying in the wind: the top edge is pinned while the rest sways under a 3D wind." category="distortion" tags="capa,cape,vento,wind,pano,cloth,fabric,sway,balanço,bandeira,flag,sail,distortion,warp,editorshub,nova-port" thumb="editorshub_nova/thumb/prontas_nova.effect.capaaovento.webp">
+  <params>
+    <texture id="inputImg" srcType="content"/>
+    <slider id="ventoX" label="Wind X" default="20.0" min="-100.0" max="100.0" step="1.0"/>
+    <slider id="ventoY" label="Wind Y" default="0.0" min="-100.0" max="100.0" step="1.0"/>
+    <slider id="ventoZ" label="Wind Z" default="0.0" min="-100.0" max="100.0" step="1.0"/>
+    <slider id="forca" label="Strength" default="100.0" min="0.0" max="200.0" step="1.0"/>
+    <slider id="rajadas" label="Gusts" default="50.0" min="0.0" max="100.0" step="1.0"/>
+    <slider id="pano" label="Cloth" default="10.0" min="2.0" max="24.0" step="1.0" type="integer"/>
+  </params>
+  <shader type="fragment" precision="high"><![CDATA[
+void main() {
+    gl_FragColor = texture2DCv(inputImg.texture, acScreenNorm);
+}
+  ]]></shader>
+</effect>

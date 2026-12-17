@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<effect id="editorshub.nova.c3e8efa6d7e89058a7afd0e0" name="Fuzzy (CapCut)" desc="Diffuse fuzzy blur with mild chromatism." category="other" tags="capcut,vfx,fuzzy,borrão,blur,difuso,sonho,utility,editorshub,nova-port" thumb="editorshub_nova/thumb/prontas_nova.effect.capcut.fuzzy.webp">
+  <params>
+    <texture id="inputImg" srcType="content"/>
+    <slider id="amount" label="Intensity" default="0.6" min="0.0" max="2.0" step="0.01"/>
+  </params>
+  <shader type="fragment" precision="high"><![CDATA[
+#define NV_LEVE 1
+
+vec4 ehNovaSample(sampler2D s, highp vec2 st) {
+    vec4 c = texture2DCv(s, st);
+    return c.a > 0.00001 ? vec4(c.rgb / c.a, c.a) : vec4(0.0);
+}
+vec4 ehNovaSample(sampler2D s, highp vec3 uvw) {
+    vec3 c = clamp(uvw, 0.0, 1.0) * 15.0;
+    float b0 = floor(c.b);
+    float b1 = min(b0 + 1.0, 15.0);
+    vec2 uv0 = vec2((b0 * 16.0 + c.r + 0.5) / 256.0, (c.g + 0.5) / 16.0);
+    vec2 uv1 = vec2((b1 * 16.0 + c.r + 0.5) / 256.0, (c.g + 0.5) / 16.0);
+    return mix(ehNovaSample(s, uv0), ehNovaSample(s, uv1), c.b - b0);
+}
+
+#define acResolution max(acPreviewSize, vec2(1.0))
+
+#define acTexelSize (1.0 / max(acPreviewSize, vec2(1.0)))
+
+vec4 fragColor;
+
+void ehNovaMain() {
+    vec2 uv = acScreenNorm;
+    vec2 ts = acTexelSize * (amount * 6.0);
+
+    vec4 acc = vec4(0.0);
+    acc += ehNovaSample(inputImg.texture, uv);
+    acc += ehNovaSample(inputImg.texture, uv + vec2(ts.x, 0.0));
+    acc += ehNovaSample(inputImg.texture, uv + vec2(-ts.x, 0.0));
+    acc += ehNovaSample(inputImg.texture, uv + vec2(0.0, ts.y));
+    acc += ehNovaSample(inputImg.texture, uv + vec2(0.0, -ts.y));
+    acc += ehNovaSample(inputImg.texture, uv + ts);
+    acc += ehNovaSample(inputImg.texture, uv - ts);
+    acc += ehNovaSample(inputImg.texture, uv + vec2(ts.x, -ts.y));
+    acc += ehNovaSample(inputImg.texture, uv + vec2(-ts.x, ts.y));
+    acc /= 9.0;
+
+    float cs = amount * 0.004;
+    acc.r = ehNovaSample(inputImg.texture, uv + vec2(cs, 0.0)).r * 0.4 + acc.r * 0.6;
+    acc.b = ehNovaSample(inputImg.texture, uv - vec2(cs, 0.0)).b * 0.4 + acc.b * 0.6;
+
+    fragColor = acc;
+}
+
+    
+void main() {
+    
+    fragColor = vec4(0.0);
+    
+    ehNovaMain();
+    vec4 c = fragColor;
+    gl_FragColor = vec4(c.rgb * c.a, c.a);
+}
+
+  ]]></shader>
+</effect>

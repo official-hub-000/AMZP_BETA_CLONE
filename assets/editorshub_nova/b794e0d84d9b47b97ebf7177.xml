@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<effect id="editorshub.nova.b794e0d84d9b47b97ebf7177" name="Advanced Shake (Ultra Motion)" desc="Two-frequency shake plus rotation — stylized impact." category="transform" tags="ultramotion,shake,tremor,impact,motion,transform,editorshub,nova-port" thumb="editorshub_nova/thumb/prontas_nova.effect.ultramotion.advancedshake.webp">
+  <params>
+    <texture id="inputImg" srcType="content"/>
+    <slider id="amount" label="Intensity" default="0.02" min="0.0" max="0.2" step="0.001"/>
+    <slider id="rate1" label="Freq. 1" default="6.0" min="0.5" max="30.0" step="0.5"/>
+    <slider id="rate2" label="Freq. 2" default="17.0" min="0.5" max="40.0" step="0.5"/>
+    <slider id="rot" label="Max Rotation" default="2.0" min="0.0" max="20.0" step="0.1"/>
+    <slider id="seed" label="Seed" default="1.0" min="0.0" max="20.0" step="0.5"/>
+  </params>
+  <passes>
+    <pass/>
+  </passes>
+  <shader type="fragment" precision="high"><![CDATA[
+#define NV_LEVE 1
+
+vec4 ehNovaSample(sampler2D s, highp vec2 st) {
+    vec4 c = texture2DCv(s, st);
+    return c.a > 0.00001 ? vec4(c.rgb / c.a, c.a) : vec4(0.0);
+}
+vec4 ehNovaSample(sampler2D s, highp vec3 uvw) {
+    vec3 c = clamp(uvw, 0.0, 1.0) * 15.0;
+    float b0 = floor(c.b);
+    float b1 = min(b0 + 1.0, 15.0);
+    vec2 uv0 = vec2((b0 * 16.0 + c.r + 0.5) / 256.0, (c.g + 0.5) / 16.0);
+    vec2 uv1 = vec2((b1 * 16.0 + c.r + 0.5) / 256.0, (c.g + 0.5) / 16.0);
+    return mix(ehNovaSample(s, uv0), ehNovaSample(s, uv1), c.b - b0);
+}
+
+#define acResolution max(acPreviewSize, vec2(1.0))
+
+#define acAspect (acPreviewSize.x / max(acPreviewSize.y, 1.0))
+
+vec4 fragColor;
+
+float hash11(float x) { return fract(sin(x * 127.1) * 43758.5453); }
+
+void ehNovaMain() {
+    float t = acTime + seed * 11.0;
+    float a1 = hash11(floor(t * rate1)) * 2.0 - 1.0;
+    float b1 = hash11(floor(t * rate1) + 7.3) * 2.0 - 1.0;
+    float a2 = hash11(floor(t * rate2) + 3.1) * 2.0 - 1.0;
+    float b2 = hash11(floor(t * rate2) + 9.7) * 2.0 - 1.0;
+
+    vec2 shift = vec2(a1 + 0.4 * a2, b1 + 0.4 * b2) * amount;
+    float ang = radians((a1 - b2) * rot);
+
+    vec2 p = acScreenNorm - vec2(0.5);
+    p.x *= acAspect;
+    float c = cos(ang), s = sin(ang);
+    p = vec2(p.x * c - p.y * s, p.x * s + p.y * c);
+    p.x /= acAspect;
+    fragColor = ehNovaSample(inputImg.texture, p + vec2(0.5) + shift);
+}
+    
+void main() {
+    
+    fragColor = vec4(0.0);
+    
+    ehNovaMain();
+    vec4 c = fragColor;
+    gl_FragColor = vec4(c.rgb * c.a, c.a);
+}
+
+  ]]></shader>
+</effect>

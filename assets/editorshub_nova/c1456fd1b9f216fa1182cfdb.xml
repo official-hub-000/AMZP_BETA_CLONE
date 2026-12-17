@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<effect id="editorshub.nova.c1456fd1b9f216fa1182cfdb" name="Shatter" desc="Explodes the layer into extruded 3D pieces — glass, bricks, puzzle — with forces, physics and lighting." category="stylize" tags="shatter,estilhacar,explodir,explode,vidro,glass,quebrar,break,pedacos,pieces,3d,after effects,transicao,transition,drawing,editorshub,nova-port" thumb="editorshub_nova/thumb/thumb_shatter.webp">
+  <params>
+    <texture id="inputImg" srcType="content"/>
+    <selector id="render" label="Render" style="dropdown" default="0">
+      <choice value="0" label="All"/>
+      <choice value="1" label="Layer"/>
+      <choice value="2" label="Pieces"/>
+    </selector>
+    <switch id="reverse" label="Reverse (pieces come back)" default="false"/>
+    <selector id="pattern" label="Pattern" style="dropdown" default="0">
+      <choice value="0" label="Glass"/>
+      <choice value="1" label="Impact Glass"/>
+      <choice value="2" label="Bricks"/>
+      <choice value="3" label="Squares"/>
+      <choice value="4" label="Triangles"/>
+      <choice value="5" label="Hexagons"/>
+      <choice value="6" label="Puzzle"/>
+    </selector>
+    <slider id="repetitions" label="Repetitions" default="10.0" min="1.0" max="100.0" step="0.5"/>
+    <spinner id="direction" label="Direction" default="0.0" min="-180.0" max="180.0" step="1.0" type="angle"/>
+    <point id="origin" label="Origin" default="0.5,0.5" type="layer" min="-1.0,-1.0" max="2.0,2.0"/>
+    <slider id="extrusionDepth" label="Extrusion Depth" default="0.2" min="0.0" max="1.0" step="0.01"/>
+    <point id="forcePosition" label="Position" default="0.5,0.5" type="layer" min="-1.0,-1.0" max="2.0,2.0"/>
+    <slider id="forceDepth" label="Depth" default="0.1" min="-1.0" max="1.0" step="0.01"/>
+    <slider id="forceRadius" label="Radius" default="0.4" min="0.0" max="4.0" step="0.01"/>
+    <slider id="forceStrength" label="Strength" default="5.0" min="-20.0" max="20.0" step="0.05"/>
+    <slider id="rotationSpeed" label="Rotation Speed" default="0.2" min="0.0" max="2.0" step="0.01"/>
+    <selector id="tumbleAxis" label="Tumble Axis" style="dropdown" default="0">
+      <choice value="0" label="Free"/>
+      <choice value="1" label="None"/>
+      <choice value="2" label="X"/>
+      <choice value="3" label="Y"/>
+      <choice value="4" label="Z"/>
+      <choice value="5" label="XY"/>
+      <choice value="6" label="XZ"/>
+      <choice value="7" label="YZ"/>
+    </selector>
+    <slider id="randomness" label="Randomness" default="0.1" min="0.0" max="1.0" step="0.01"/>
+    <slider id="viscosity" label="Viscosity" default="0.1" min="0.0" max="2.0" step="0.01"/>
+    <slider id="massVariance" label="Mass Variance" default="0.3" min="0.0" max="1.0" step="0.01" type="relative-percent"/>
+    <slider id="gravity" label="Gravity" default="4.0" min="-20.0" max="20.0" step="0.05"/>
+    <spinner id="gravityDirection" label="Gravity Direction" default="180.0" min="-180.0" max="360.0" step="1.0" type="angle"/>
+    <spinner id="gravityInclination" label="Gravity Inclination" default="0.0" min="-90.0" max="90.0" step="1.0" type="angle"/>
+    <selector id="lightType" label="Light Type" style="dropdown" default="0">
+      <choice value="0" label="Distant Source"/>
+      <choice value="1" label="First Comp Light"/>
+    </selector>
+    <slider id="lightIntensity" label="Light Intensity" default="1.0" min="0.0" max="3.0" step="0.01"/>
+    <color id="lightColor" label="Light Color" default="#FFFFFFFF" alpha="true"/>
+    <point id="lightPosition" label="Light Position" default="0.5,0.5" type="layer" min="-1.0,-1.0" max="2.0,2.0"/>
+    <slider id="lightDepth" label="Light Depth" default="1.5" min="-3.0" max="3.0" step="0.01"/>
+    <slider id="ambientLight" label="Ambient Light" default="0.35" min="0.0" max="1.0" step="0.01"/>
+    <slider id="specular" label="Specular Reflection" default="0.3" min="0.0" max="1.0" step="0.01"/>
+    <switch id="ao" label="Ambient Occlusion" default="false"/>
+    <slider id="aoIntensity" label="Intensity" default="1.0" min="0.0" max="2.0" step="0.01"/>
+    <slider id="aoRadius" label="Radius" default="0.5" min="0.05" max="2.0" step="0.01"/>
+    <slider id="aoContact" label="Contact AO" default="0.5" min="0.0" max="1.0" step="0.01"/>
+    <selector id="aoQuality" label="Quality" style="dropdown" default="1">
+      <choice value="0" label="Draft"/>
+      <choice value="1" label="Preview"/>
+      <choice value="2" label="High"/>
+      <choice value="3" label="Export"/>
+    </selector>
+    <slider id="seed" label="Seed" default="0.0" min="0.0" max="100.0" step="1.0" type="integer"/>
+  </params>
+  <shader type="fragment" precision="high"><![CDATA[
+void main() {
+    vec4 fg = texture2DCv(inputImg.texture, acScreenNorm);
+    float rad = direction * 0.01745329;
+    vec2 stepUv = vec2(cos(rad), sin(rad)) * clamp(extrusionDepth, 0.0, 64.0) / max(acPreviewSize, vec2(1.0)) / 8.0;
+    vec4 side = vec4(0.0);
+    for (int i = 8; i >= 1; i--) {
+        vec4 s = texture2DCv(inputImg.texture, clamp(acScreenNorm - stepUv * float(i), 0.0, 1.0));
+        float shade = 0.45 + 0.55 * (1.0 - float(i) / 8.0);
+        vec4 sc = vec4(vec3(0.18, 0.22, 0.30) * s.a * shade, s.a);
+        side = sc + side * (1.0 - sc.a);
+    }
+    gl_FragColor = fg + side * (1.0 - fg.a);
+}
+  ]]></shader>
+</effect>

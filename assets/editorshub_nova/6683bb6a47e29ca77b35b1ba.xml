@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<effect id="editorshub.nova.6683bb6a47e29ca77b35b1ba" name="Venetian Blinds (Blurrr)" desc="Blind-style bands revealing the layer." category="blur" tags="blurr,blinds,reveal,transition,bars,blur,editorshub,nova-port" thumb="editorshub_nova/thumb/prontas_nova.effect.blurr.venetian_blinds.webp">
+  <params>
+    <texture id="inputImg" srcType="content"/>
+    <slider id="progress" label="Progress" default="0.5" min="0.0" max="1.0" step="0.005"/>
+    <slider id="count" label="Blades" default="12.0" min="2.0" max="40.0" step="1.0"/>
+    <slider id="feather" label="Feather" default="0.1" min="0.0" max="0.5" step="0.01"/>
+    <selector id="axis" label="Direction" style="dropdown" default="0">
+      <choice value="0" label="Horizontal"/>
+      <choice value="1" label="Vertical"/>
+    </selector>
+  </params>
+  <shader type="fragment" precision="high"><![CDATA[
+#define NV_LEVE 1
+
+vec4 ehNovaSample(sampler2D s, highp vec2 st) {
+    vec4 c = texture2DCv(s, st);
+    return c.a > 0.00001 ? vec4(c.rgb / c.a, c.a) : vec4(0.0);
+}
+vec4 ehNovaSample(sampler2D s, highp vec3 uvw) {
+    vec3 c = clamp(uvw, 0.0, 1.0) * 15.0;
+    float b0 = floor(c.b);
+    float b1 = min(b0 + 1.0, 15.0);
+    vec2 uv0 = vec2((b0 * 16.0 + c.r + 0.5) / 256.0, (c.g + 0.5) / 16.0);
+    vec2 uv1 = vec2((b1 * 16.0 + c.r + 0.5) / 256.0, (c.g + 0.5) / 16.0);
+    return mix(ehNovaSample(s, uv0), ehNovaSample(s, uv1), c.b - b0);
+}
+
+vec4 fragColor;
+
+void ehNovaMain() {
+    vec2 uv = acScreenNorm;
+    float t = (axis == 0) ? uv.y : uv.x;
+    float f = fract(t * count);
+    float keep = step(1.0 - progress, f) + step(f, progress) - 1.0;
+    float mask = smoothstep(1.0 - progress - feather, 1.0 - progress + feather, f);
+    vec4 src = ehNovaSample(inputImg.texture, uv);
+    fragColor = vec4(src.rgb * mask, src.a * mask);
+}
+    
+void main() {
+    
+    fragColor = vec4(0.0);
+    
+    ehNovaMain();
+    vec4 c = fragColor;
+    gl_FragColor = vec4(c.rgb * c.a, c.a);
+}
+
+  ]]></shader>
+</effect>

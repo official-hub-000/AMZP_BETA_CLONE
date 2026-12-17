@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<effect id="editorshub.nova.87c994018520f8ce2ee0ca99" name="Scanline Glitch" desc="Horizontally displaced bands, signal-glitch style." category="distortion" tags="glitch,scanline,bad signal,ultra motion,blurrr,linear glitch,distortion,warp,editorshub,nova-port" thumb="editorshub_nova/thumb/prontas_nova.effect.um-scanline-glitch.webp">
+  <params>
+    <texture id="inputImg" srcType="content"/>
+    <spinner id="intensity" label="Intensity" default="0.4" min="0.0" max="1.0" step="0.01" type="relative-percent"/>
+    <spinner id="bandCount" label="Bands" default="60.0" min="10.0" max="300.0" step="1.0"/>
+    <spinner id="speed" label="Speed" default="1.0" min="0.0" max="10.0" step="0.1"/>
+    <spinner id="rgbShift" label="RGB Separation" default="4.0" min="0.0" max="40.0" step="0.5"/>
+  </params>
+  <shader type="fragment" precision="high"><![CDATA[
+#define NV_LEVE 1
+
+vec4 ehNovaSample(sampler2D s, highp vec2 st) {
+    vec4 c = texture2DCv(s, st);
+    return c.a > 0.00001 ? vec4(c.rgb / c.a, c.a) : vec4(0.0);
+}
+vec4 ehNovaSample(sampler2D s, highp vec3 uvw) {
+    vec3 c = clamp(uvw, 0.0, 1.0) * 15.0;
+    float b0 = floor(c.b);
+    float b1 = min(b0 + 1.0, 15.0);
+    vec2 uv0 = vec2((b0 * 16.0 + c.r + 0.5) / 256.0, (c.g + 0.5) / 16.0);
+    vec2 uv1 = vec2((b1 * 16.0 + c.r + 0.5) / 256.0, (c.g + 0.5) / 16.0);
+    return mix(ehNovaSample(s, uv0), ehNovaSample(s, uv1), c.b - b0);
+}
+
+#define acResolution max(acPreviewSize, vec2(1.0))
+
+vec4 fragColor;
+
+float hash(float x) { return fract(sin(x * 91.3458) * 47453.5453); }
+
+void ehNovaMain() {
+    vec2 uv = acScreenNorm;
+    float band = floor(uv.y * bandCount);
+    float seed = band + floor(acTime * speed * bandCount * 0.1);
+    float r = hash(seed);
+    float ativo = step(1.0 - intensity, r);
+    float shift = (hash(seed + 7.0) - 0.5) * intensity * 0.2 * ativo;
+
+    vec2 uvS = vec2(uv.x + shift, uv.y);
+    float rshift = rgbShift * ativo / acResolution.x;
+
+    float cr = ehNovaSample(inputImg.texture, uvS + vec2(rshift, 0.0)).r;
+    vec4 cg = ehNovaSample(inputImg.texture, uvS);
+    float cb = ehNovaSample(inputImg.texture, uvS - vec2(rshift, 0.0)).b;
+
+    fragColor = vec4(cr, cg.g, cb, cg.a);
+}
+    
+void main() {
+    
+    fragColor = vec4(0.0);
+    
+    ehNovaMain();
+    vec4 c = fragColor;
+    gl_FragColor = vec4(c.rgb * c.a, c.a);
+}
+
+  ]]></shader>
+</effect>

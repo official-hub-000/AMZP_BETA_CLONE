@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<effect id="editorshub.nova.36b52e2d46eabe23666c197b" name="Flicker" desc="Randomly flickers the layer by automatically adjusting the opacity over time." category="opacity" tags="opacity,visibility,auto,glitch,propAdjust,opacity,editorshub,nova-port" thumb="editorshub_nova/thumb/thumb_flicker.webp">
+  <params>
+    <spinner id="freq" label="Frequency" default="7.0" min="0.05" max="1000.0" step="0.01" type="hz"/>
+    <spinner id="mag" label="Strength" default="0.75" min="0.0" max="1.0" step="0.01"/>
+    <spinner id="seed" label="Seed" default="0.0" min="0.0" max="10.0" step="0.01"/>
+    <selector id="basis" label="Basis" style="radio" default="0">
+      <choice value="0" label="Time"/>
+      <choice value="1" label="Position"/>
+    </selector>
+  </params>
+  <script><![CDATA[
+
+
+        function animate(env,el,p) {
+            let t = p.freq / 4.0;
+            let da, db, dc;
+            if( p.basis==0 ) {
+                da = AM.simplexNoise(t,0,p.seed);
+                db = AM.simplexNoise(0,t*2,p.seed);
+                dc = AM.simplexNoise(t*4+234.34,t*4+547.931,p.seed);
+            } else {
+                da = AM.simplexNoise(el.transform.location.x * p.freq / 500.0, el.transform.location.y * p.freq / 500.0, p.seed);
+                db = AM.simplexNoise(el.transform.location.x * p.freq * 2.0 / 500.0, el.transform.location.y * p.freq * 2.0 / 500.0, p.seed+7468.329);
+                dc = AM.simplexNoise(el.transform.location.x * p.freq * 4.0 / 500.0, el.transform.location.y * p.freq * 4.0 / 500.0, p.seed+3668.789);
+            }
+            let magSum = 1.0;
+            let mag = p.mag / 2.0;
+            magSum *= (1-mag) + (mag*da/2.0);
+            p.mag /= 2.0;
+            magSum *= (1-mag) + (mag*db);
+            p.mag /= 2.0;
+            magSum *= (1-mag) + (mag*dc);
+            el.alpha *= magSum;
+            return el;
+        }
+
+    
+  ]]></script>
+</effect>

@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<effect id="editorshub.nova.cbd18a65ec36f19ca50842c0" name="Dust (CapCut)" desc="Floating lit dust particles." category="other" tags="capcut,vfx,dust,poeira,particula,atmosfera,utility,editorshub,nova-port">
+  <params>
+    <texture id="inputImg" srcType="content"/>
+    <slider id="density" label="Density" default="0.5" min="0.0" max="1.0" step="0.01"/>
+    <slider id="speed" label="Speed" default="0.3" min="0.0" max="2.0" step="0.01"/>
+  </params>
+  <shader type="fragment" precision="high"><![CDATA[
+#define NV_LEVE 1
+
+vec4 ehNovaSample(sampler2D s, highp vec2 st) {
+    vec4 c = texture2DCv(s, st);
+    return c.a > 0.00001 ? vec4(c.rgb / c.a, c.a) : vec4(0.0);
+}
+vec4 ehNovaSample(sampler2D s, highp vec3 uvw) {
+    vec3 c = clamp(uvw, 0.0, 1.0) * 15.0;
+    float b0 = floor(c.b);
+    float b1 = min(b0 + 1.0, 15.0);
+    vec2 uv0 = vec2((b0 * 16.0 + c.r + 0.5) / 256.0, (c.g + 0.5) / 16.0);
+    vec2 uv1 = vec2((b1 * 16.0 + c.r + 0.5) / 256.0, (c.g + 0.5) / 16.0);
+    return mix(ehNovaSample(s, uv0), ehNovaSample(s, uv1), c.b - b0);
+}
+
+#define acResolution max(acPreviewSize, vec2(1.0))
+
+#define acAspect (acPreviewSize.x / max(acPreviewSize.y, 1.0))
+
+vec4 fragColor;
+
+float hash(vec2 p) { return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453); }
+
+void ehNovaMain() {
+    vec4 src = ehNovaSample(inputImg.texture, acScreenNorm);
+    vec2 uv = acScreenNorm * vec2(acAspect, 1.0);
+
+    float t = acTime * speed;
+    float dust = 0.0;
+    for (int i = 0; i < 4; i++) {
+        float fi = float(i);
+        vec2 pos = vec2(hash(vec2(fi, 1.0)), hash(vec2(fi, 2.0)) + t * 0.05 * (0.6 + fi * 0.2));
+        pos = fract(pos) * vec2(acAspect, 1.0);
+        float d = distance(uv, pos);
+        dust += exp(-d * 180.0) * (0.6 + 0.4 * sin(t * 2.0 + fi));
+    }
+    dust *= density * 1.2;
+
+    vec3 col = src.rgb + vec3(1.0, 0.95, 0.85) * dust;
+    fragColor = vec4(col, src.a);
+}
+
+    
+void main() {
+    
+    fragColor = vec4(0.0);
+    
+    ehNovaMain();
+    vec4 c = fragColor;
+    gl_FragColor = vec4(c.rgb * c.a, c.a);
+}
+
+  ]]></shader>
+</effect>

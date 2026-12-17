@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<effect id="editorshub.nova.1b6e7a98486a309f29d1fb5b" name="Effect Layer Mask (NV)" desc="NodeVideo effect 'NodeVideo/Effect_layer_mask', decompiled do bundle .unity3d." category="other" tags="nodevideo,nv,unity,asset-store,utility,editorshub,nova-port">
+  <params>
+    <texture id="inputImg" srcType="content"/>
+    <texture id="source" srcType="content"/>
+    <slider id="_channel" label="Channel" default="0.0" min="0.0" max="4.0" step="1.0" type="integer"/>
+    <slider id="_invert" label="Invert" default="0.0" min="0.0" max="10.0" step="1.0" type="integer"/>
+    <slider id="_show_mask" label="Show Mask" default="0.0" min="0.0" max="1.0" step="1.0" type="integer"/>
+  </params>
+  <shader type="fragment" precision="high"><![CDATA[
+#define NV_LEVE 1
+
+vec4 ehNovaSample(sampler2D s, highp vec2 st) {
+    vec4 c = texture2DCv(s, st);
+    return c.a > 0.00001 ? vec4(c.rgb / c.a, c.a) : vec4(0.0);
+}
+vec4 ehNovaSample(sampler2D s, highp vec3 uvw) {
+    vec3 c = clamp(uvw, 0.0, 1.0) * 15.0;
+    float b0 = floor(c.b);
+    float b1 = min(b0 + 1.0, 15.0);
+    vec2 uv0 = vec2((b0 * 16.0 + c.r + 0.5) / 256.0, (c.g + 0.5) / 16.0);
+    vec2 uv1 = vec2((b1 * 16.0 + c.r + 0.5) / 256.0, (c.g + 0.5) / 16.0);
+    return mix(ehNovaSample(s, uv0), ehNovaSample(s, uv1), c.b - b0);
+}
+
+vec4 fragColor;
+
+vec4 u_xlat0;
+vec4 u_xlat1;
+bvec4 u_xlatb2;
+float u_xlat3;
+bool u_xlatb3;
+float u_xlat6;
+float u_xlat9;
+void ehNovaMain()
+{
+    u_xlat0 = ehNovaSample(source.texture, acScreenNorm.xy);
+    u_xlat1.x = dot(u_xlat0.xyz, vec3(0.300000012, 0.589999974, 0.109999999));
+    u_xlatb2 = equal(ivec4(int(int(floor(_channel + 0.5))), int(int(floor(_channel + 0.5))), int(int(floor(_channel + 0.5))), int(_invert)), ivec4(1, 2, 3, 1));
+    u_xlat9 = (u_xlatb2.z) ? u_xlat0.w : u_xlat1.x;
+    u_xlat6 = (u_xlatb2.y) ? u_xlat0.z : u_xlat9;
+    u_xlat3 = (u_xlatb2.x) ? u_xlat0.y : u_xlat6;
+    u_xlat0.x = (int(int(floor(_channel + 0.5))) != 0) ? u_xlat3 : u_xlat0.x;
+    u_xlat3 = (-u_xlat0.x) + 1.0;
+    u_xlat0.x = (u_xlatb2.w) ? u_xlat3 : u_xlat0.x;
+    u_xlat1 = ehNovaSample(inputImg.texture, acScreenNorm.xy);
+    u_xlatb3 = int(_show_mask)==1;
+    u_xlat1 = (bool(u_xlatb3)) ? vec4(1.0, 0.0, 1.0, 1.0) : u_xlat1;
+    u_xlat0.x = u_xlat0.x * u_xlat1.w;
+    fragColor.xyz = u_xlat0.xxx * u_xlat1.xyz;
+    fragColor.w = u_xlat0.x;
+    return;
+}
+    
+void main() {
+    
+    fragColor = vec4(0.0);
+    
+    ehNovaMain();
+    vec4 c = fragColor;
+    gl_FragColor = vec4(c.rgb * c.a, c.a);
+}
+
+  ]]></shader>
+</effect>

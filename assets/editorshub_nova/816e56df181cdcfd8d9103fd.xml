@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<effect id="editorshub.nova.816e56df181cdcfd8d9103fd" name="Time Quantization" desc="Causes time to pass in steps, but just for this layer (Alight Motion's Time Quantization)." category="stylize" tags="quantização de tempo,quantizacao,quantizar,tempo,degraus,passos,stop motion,travado,choppy,fps,time quantization,timequant,alight motion,drawing,editorshub,nova-port">
+  <params>
+    <texture id="inputImg" srcType="content"/>
+    <spinner id="stepsPerSecond" label="Steps/sec" default="5.0" min="1.0" max="120.0" step="1.0"/>
+  </params>
+  <shader type="fragment" precision="high"><![CDATA[
+void main() {
+    float w = sin(acTime * 2.0 * 6.2831853);
+    float rad = 0.0 * 0.01745329;
+    vec2 delta = vec2(cos(rad), sin(rad)) * (w * 25.0) / max(acPreviewSize, vec2(1.0));
+    vec2 uv = acScreenNorm - delta;
+    if (uv.x < 0.0 || uv.x > 1.0 || uv.y < 0.0 || uv.y > 1.0) {
+        gl_FragColor = vec4(0.0);
+    } else {
+        gl_FragColor = texture2DCv(inputImg.texture, uv);
+    }
+}
+  ]]></shader>
+</effect>

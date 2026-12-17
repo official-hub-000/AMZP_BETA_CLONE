@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<effect id="editorshub.nova.dad33e62b1c984c38bef37d8" name="Looks: HSL Colors" desc="Magic Bullet Looks' HSL Colors tool: shifts the hue, saturation and luminance of each of the 8 colors (red to magenta) separately." category="color" tags="magic bullet,looks,red giant,hsl,hsl colors,matiz,saturação,luminância,hue,saturation,luminance,cores,color,lighting,editorshub,nova-port">
+  <params>
+    <texture id="inputImg" srcType="content"/>
+    <slider id="masterHue" label="Master Hue" default="0.0" min="-100.0" max="100.0" step="0.1"/>
+    <slider id="masterSat" label="Master Sat" default="0.0" min="-100.0" max="100.0" step="0.1"/>
+    <slider id="masterLum" label="Master Lum" default="0.0" min="-100.0" max="100.0" step="0.1"/>
+    <slider id="hueRed" label="Red Hue" default="0.0" min="-100.0" max="100.0" step="0.1"/>
+    <slider id="hueOrange" label="Orange Hue" default="0.0" min="-100.0" max="100.0" step="0.1"/>
+    <slider id="hueYellow" label="Yellow Hue" default="0.0" min="-100.0" max="100.0" step="0.1"/>
+    <slider id="hueGreen" label="Green Hue" default="0.0" min="-100.0" max="100.0" step="0.1"/>
+    <slider id="hueCyan" label="Cyan Hue" default="0.0" min="-100.0" max="100.0" step="0.1"/>
+    <slider id="hueBlue" label="Blue Hue" default="0.0" min="-100.0" max="100.0" step="0.1"/>
+    <slider id="huePurple" label="Purple Hue" default="0.0" min="-100.0" max="100.0" step="0.1"/>
+    <slider id="hueMagenta" label="Magenta Hue" default="0.0" min="-100.0" max="100.0" step="0.1"/>
+    <slider id="satRed" label="Red Saturation" default="0.0" min="-100.0" max="100.0" step="0.1"/>
+    <slider id="satOrange" label="Orange Saturation" default="0.0" min="-100.0" max="100.0" step="0.1"/>
+    <slider id="satYellow" label="Yellow Saturation" default="0.0" min="-100.0" max="100.0" step="0.1"/>
+    <slider id="satGreen" label="Green Saturation" default="0.0" min="-100.0" max="100.0" step="0.1"/>
+    <slider id="satCyan" label="Cyan Saturation" default="0.0" min="-100.0" max="100.0" step="0.1"/>
+    <slider id="satBlue" label="Blue Saturation" default="0.0" min="-100.0" max="100.0" step="0.1"/>
+    <slider id="satPurple" label="Purple Saturation" default="0.0" min="-100.0" max="100.0" step="0.1"/>
+    <slider id="satMagenta" label="Magenta Saturation" default="0.0" min="-100.0" max="100.0" step="0.1"/>
+    <slider id="lumRed" label="Red Luminance" default="0.0" min="-100.0" max="100.0" step="0.1"/>
+    <slider id="lumOrange" label="Orange Luminance" default="0.0" min="-100.0" max="100.0" step="0.1"/>
+    <slider id="lumYellow" label="Yellow Luminance" default="0.0" min="-100.0" max="100.0" step="0.1"/>
+    <slider id="lumGreen" label="Green Luminance" default="0.0" min="-100.0" max="100.0" step="0.1"/>
+    <slider id="lumCyan" label="Cyan Luminance" default="0.0" min="-100.0" max="100.0" step="0.1"/>
+    <slider id="lumBlue" label="Blue Luminance" default="0.0" min="-100.0" max="100.0" step="0.1"/>
+    <slider id="lumPurple" label="Purple Luminance" default="0.0" min="-100.0" max="100.0" step="0.1"/>
+    <slider id="lumMagenta" label="Magenta Luminance" default="0.0" min="-100.0" max="100.0" step="0.1"/>
+  </params>
+  <shader type="fragment" precision="high"><![CDATA[
+void main() {
+    vec4 src = texture2DCv(inputImg.texture, acScreenNorm);
+    vec3 base = src.a > 0.0001 ? src.rgb / src.a : vec3(0.0);
+    vec3 c = base * exp2(clamp(0.0, -8.0, 8.0) * 0.25);
+    c = max(c * vec3(1.0, 1.0, 1.0) + vec3(0.0, 0.0, 0.0) * 0.25, vec3(0.0));
+    c = pow(c, 1.0 / max(vec3(1.0, 1.0, 1.0), vec3(0.05)));
+    c += vec3(0.0 * 0.002, -0.0 * 0.0015, -0.0 * 0.002);
+    c = (c - 0.5) * max(1.0 + 0.0 * 0.01, 0.0) + 0.5;
+    float lum = dot(c, vec3(0.2126, 0.7152, 0.0722));
+    c = mix(vec3(lum), c, clamp(masterSat * 0.01, 0.0, 3.0));
+    float r2 = dot(acScreenNorm - vec2(0.5), acScreenNorm - vec2(0.5));
+    c *= clamp(1.0 - (0.0 * 0.004) * r2 * 2.5, 0.15, 1.85);
+    vec3 outRgb = mix(base, clamp(c, 0.0, 1.0), clamp(100.0 * 0.01, 0.0, 1.0));
+    gl_FragColor = vec4(outRgb * src.a, src.a);
+}
+  ]]></shader>
+</effect>

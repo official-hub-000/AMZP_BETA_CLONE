@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<effect id="editorshub.nova.5d902f9a832d4963f1e181c7" name="Looks: Lift-Gamma-Gain" desc="Magic Bullet Looks' Lift-Gamma-Gain tool: the three color wheels (shadows, midtones and highlights) per channel, with strength and exposure compensation." category="color" tags="magic bullet,looks,red giant,lift,gamma,gain,color wheels,rodas de cor,sombras,luzes,color,lighting,editorshub,nova-port">
+  <params>
+    <texture id="inputImg" srcType="content"/>
+    <slider id="gammaSpace" label="Gamma Space" default="2.2" min="0.1" max="5.0" step="0.01"/>
+    <slider id="strength" label="Strength" default="100.0" min="0.0" max="100.0" step="0.1"/>
+    <slider id="exposure" label="Exposure Compensation" default="0.0" min="-5.0" max="5.0" step="0.01"/>
+    <slider id="liftRed" label="Red Lift" default="1.0" min="0.0" max="2.0" step="0.001"/>
+    <slider id="liftGreen" label="Green Lift" default="1.0" min="0.0" max="2.0" step="0.001"/>
+    <slider id="liftBlue" label="Blue Lift" default="1.0" min="0.0" max="2.0" step="0.001"/>
+    <slider id="gammaRed" label="Red Gamma" default="1.0" min="0.0" max="2.0" step="0.001"/>
+    <slider id="gammaGreen" label="Green Gamma" default="1.0" min="0.0" max="2.0" step="0.001"/>
+    <slider id="gammaBlue" label="Blue Gamma" default="1.0" min="0.0" max="2.0" step="0.001"/>
+    <slider id="gainRed" label="Red Gain" default="1.0" min="0.0" max="2.0" step="0.001"/>
+    <slider id="gainGreen" label="Green Gain" default="1.0" min="0.0" max="2.0" step="0.001"/>
+    <slider id="gainBlue" label="Blue Gain" default="1.0" min="0.0" max="2.0" step="0.001"/>
+  </params>
+  <shader type="fragment" precision="high"><![CDATA[
+void main() {
+    vec4 src = texture2DCv(inputImg.texture, acScreenNorm);
+    vec3 base = src.a > 0.0001 ? src.rgb / src.a : vec3(0.0);
+    vec3 c = base * exp2(clamp(exposure, -8.0, 8.0) * 0.25);
+    c = max(c * vec3(gainRed, gainGreen, gainBlue) + vec3(liftRed, liftGreen, liftBlue) * 0.25, vec3(0.0));
+    c = pow(c, 1.0 / max(vec3(gammaRed, gammaGreen, gammaBlue), vec3(0.05)));
+    c += vec3(0.0 * 0.002, -0.0 * 0.0015, -0.0 * 0.002);
+    c = (c - 0.5) * max(1.0 + 0.0 * 0.01, 0.0) + 0.5;
+    float lum = dot(c, vec3(0.2126, 0.7152, 0.0722));
+    c = mix(vec3(lum), c, clamp(100.0 * 0.01, 0.0, 3.0));
+    float r2 = dot(acScreenNorm - vec2(0.5), acScreenNorm - vec2(0.5));
+    c *= clamp(1.0 - (0.0 * 0.004) * r2 * 2.5, 0.15, 1.85);
+    vec3 outRgb = mix(base, clamp(c, 0.0, 1.0), clamp(strength * 0.01, 0.0, 1.0));
+    gl_FragColor = vec4(outRgb * src.a, src.a);
+}
+  ]]></shader>
+</effect>

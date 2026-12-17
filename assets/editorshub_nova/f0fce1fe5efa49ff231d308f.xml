@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<effect id="editorshub.nova.f0fce1fe5efa49ff231d308f" name="Name" desc="@string/desc" category="other" tags="utility,editorshub,nova-port">
+  <params>
+    <texture id="inputImg" srcType="content"/>
+  </params>
+  <shader type="fragment" precision="high"><![CDATA[
+#define NV_LEVE 1
+
+void main() {
+            gl_FragColor = texture2DCv(inputImg.texture,acScreenNorm)*((sin(acTime)+1.0)/2.0);
+        }
+
+  ]]></shader>
+</effect>

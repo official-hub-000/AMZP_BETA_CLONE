@@ -1,0 +1,229 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<effect id="editorshub.nova.1882e96cffbd001221e05f7b" name="Motion Blur ae" desc="Amazing New Extra FX from the Modder" category="blur" tags="blur,blur,editorshub,nova-port" thumb="editorshub_nova/thumb/thumb_SKEXNXX_moblur.webp">
+  <params>
+    <texture id="inputImg" srcType="content"/>
+    <slider id="tune" label="Tune" default="1.0" min="0.0" max="4.0" step="0.1"/>
+    <point id="PANGLE" label="Pivot Angle" default="0.5,0.5" type="layer" min="0.01,0.01" max="2.0,2.0" step="0.01,0.01"/>
+    <point id="PSCALE" label="Pivot Scale" default="0.5,0.5" type="layer" min="0.01,0.01" max="2.0,2.0" step="0.01,0.01"/>
+    <slider id="samples" label="Samples" default="128.0" min="4.0" max="2048.0" step="1.0"/>
+    <slider id="shutter" label="Shutter Angle" default="180.0" min="0.0" max="720.0" step="1.0"/>
+    <slider id="phase" label="Shutter Phase" default="0.0" min="-0.5" max="0.5" step="0.01"/>
+    <slider id="shutterSamples" label="Shutter Samples Cap" default="128.0" min="1.0" max="4096.0" step="1.0"/>
+    <slider id="shutterBias" label="Shutter Bias" default="0.0" min="-1.0" max="1.0" step="0.01"/>
+    <slider id="shutterCurve" label="Shutter Curve" default="1.0" min="0.25" max="4.0" step="0.05"/>
+    <slider id="shutterShape" label="Shutter Shape (0 Box, 1 Tri, 2 Cos, 3 Gauss)" default="2.0" min="0.0" max="3.0" step="1.0"/>
+    <slider id="gaussSigma" label="Gaussian Sigma" default="0.35" min="0.1" max="1.0" step="0.01"/>
+    <slider id="exposureComp" label="Exposure Compensation" default="1.0" min="0.5" max="2.0" step="0.01"/>
+    <slider id="softenHi" label="High-speed Softening" default="0.5" min="0.0" max="1.0" step="0.01"/>
+    <slider id="blueNoiseSeed" label="Noise Seed" default="0.0" min="0.0" max="1000.0" step="0.1"/>
+    <switch id="useHybrid" label="Hybrid (Spin+Move+Zoom)" default="false"/>
+    <slider id="hybridMix" label="Spin Weight" default="0.6" min="0.0" max="1.0" step="0.01"/>
+    <slider id="zoomMix" label="Zoom Weight" default="0.5" min="0.0" max="1.0" step="0.01"/>
+    <switch id="usePos" label="Position" default="true"/>
+    <switch id="useScale" label="Scale" default="true"/>
+    <switch id="useAngle" label="Angle" default="true"/>
+    <slider id="swirlStrength" label="Swirl Strength" default="1.5" min="0.0" max="5.0" step="0.05"/>
+    <slider id="quality" label="Quality (0 Low, 1 Med, 2 High)" default="1.0" min="0.0" max="2.0" step="1.0"/>
+  </params>
+  <script><![CDATA[
+
+
+        function animate(env,el,p) {
+            let groups = [];
+            if( p.usePos && (Math.abs(env.velocity.x) > 0.0001 || Math.abs(env.velocity.y) > 0.0001) ) {
+                groups.push(2);
+            }
+            if( p.useScale && Math.abs(env.scaleVelocity) > 0.0001 ) {
+                groups.push(1);
+            }
+            if( p.useAngle && Math.abs(env.angularVelocity) > 0.0001 ) {
+                groups.push(0);
+            }
+            if( p.useHybrid && (Math.abs(env.angularVelocity) > 0.0001 || Math.abs(env.scaleVelocity) > 0.0001 || Math.abs(env.velocity.x) > 0.0001 || Math.abs(env.velocity.y) > 0.0001) ) {
+                groups.push(3);
+            }
+            //AM.log(`motionblur f=${env.frame} v=${env.velocity.x},${env.velocity.y} av=${env.angularVelocity} sv=${env.scaleVelocity} groups=${groups}`);
+            el.shaderGroups = groups;
+            return el;
+        }
+
+    
+  ]]></script>
+  <shader type="fragment" precision="high"><![CDATA[
+#define NV_LEVE 1
+
+int _nv_min(int a, int b) { return a < b ? a : b; }
+ivec2 _nv_min(ivec2 a, ivec2 b) { return ivec2(a.x < b.x ? a.x : b.x, a.y < b.y ? a.y : b.y); }
+ivec2 _nv_min(ivec2 a, int b) { return ivec2(a.x < b ? a.x : b, a.y < b ? a.y : b); }
+ivec3 _nv_min(ivec3 a, ivec3 b) { return ivec3(a.x < b.x ? a.x : b.x, a.y < b.y ? a.y : b.y, a.z < b.z ? a.z : b.z); }
+ivec3 _nv_min(ivec3 a, int b) { return ivec3(a.x < b ? a.x : b, a.y < b ? a.y : b, a.z < b ? a.z : b); }
+ivec4 _nv_min(ivec4 a, ivec4 b) { return ivec4(a.x < b.x ? a.x : b.x, a.y < b.y ? a.y : b.y, a.z < b.z ? a.z : b.z, a.w < b.w ? a.w : b.w); }
+ivec4 _nv_min(ivec4 a, int b) { return ivec4(a.x < b ? a.x : b, a.y < b ? a.y : b, a.z < b ? a.z : b, a.w < b ? a.w : b); }
+float _nv_min(float a, float b) { return min(a, b); }
+vec2 _nv_min(vec2 a, vec2 b) { return min(a, b); }
+vec2 _nv_min(vec2 a, float b) { return min(a, b); }
+vec3 _nv_min(vec3 a, vec3 b) { return min(a, b); }
+vec3 _nv_min(vec3 a, float b) { return min(a, b); }
+vec4 _nv_min(vec4 a, vec4 b) { return min(a, b); }
+vec4 _nv_min(vec4 a, float b) { return min(a, b); }
+
+int _nv_max(int a, int b) { return a > b ? a : b; }
+ivec2 _nv_max(ivec2 a, ivec2 b) { return ivec2(a.x > b.x ? a.x : b.x, a.y > b.y ? a.y : b.y); }
+ivec2 _nv_max(ivec2 a, int b) { return ivec2(a.x > b ? a.x : b, a.y > b ? a.y : b); }
+ivec3 _nv_max(ivec3 a, ivec3 b) { return ivec3(a.x > b.x ? a.x : b.x, a.y > b.y ? a.y : b.y, a.z > b.z ? a.z : b.z); }
+ivec3 _nv_max(ivec3 a, int b) { return ivec3(a.x > b ? a.x : b, a.y > b ? a.y : b, a.z > b ? a.z : b); }
+ivec4 _nv_max(ivec4 a, ivec4 b) { return ivec4(a.x > b.x ? a.x : b.x, a.y > b.y ? a.y : b.y, a.z > b.z ? a.z : b.z, a.w > b.w ? a.w : b.w); }
+ivec4 _nv_max(ivec4 a, int b) { return ivec4(a.x > b ? a.x : b, a.y > b ? a.y : b, a.z > b ? a.z : b, a.w > b ? a.w : b); }
+float _nv_max(float a, float b) { return max(a, b); }
+vec2 _nv_max(vec2 a, vec2 b) { return max(a, b); }
+vec2 _nv_max(vec2 a, float b) { return max(a, b); }
+vec3 _nv_max(vec3 a, vec3 b) { return max(a, b); }
+vec3 _nv_max(vec3 a, float b) { return max(a, b); }
+vec4 _nv_max(vec4 a, vec4 b) { return max(a, b); }
+vec4 _nv_max(vec4 a, float b) { return max(a, b); }
+
+int _nv_clamp(int x, int lo, int hi) { return x < lo ? lo : (x > hi ? hi : x); }
+ivec2 _nv_clamp(ivec2 x, ivec2 lo, ivec2 hi) { return _nv_min(_nv_max(x, lo), hi); }
+ivec2 _nv_clamp(ivec2 x, int lo, int hi) { return _nv_min(_nv_max(x, lo), hi); }
+ivec3 _nv_clamp(ivec3 x, ivec3 lo, ivec3 hi) { return _nv_min(_nv_max(x, lo), hi); }
+ivec3 _nv_clamp(ivec3 x, int lo, int hi) { return _nv_min(_nv_max(x, lo), hi); }
+ivec4 _nv_clamp(ivec4 x, ivec4 lo, ivec4 hi) { return _nv_min(_nv_max(x, lo), hi); }
+ivec4 _nv_clamp(ivec4 x, int lo, int hi) { return _nv_min(_nv_max(x, lo), hi); }
+float _nv_clamp(float x, float lo, float hi) { return clamp(x, lo, hi); }
+vec2 _nv_clamp(vec2 x, vec2 lo, vec2 hi) { return clamp(x, lo, hi); }
+vec2 _nv_clamp(vec2 x, float lo, float hi) { return clamp(x, lo, hi); }
+vec3 _nv_clamp(vec3 x, vec3 lo, vec3 hi) { return clamp(x, lo, hi); }
+vec3 _nv_clamp(vec3 x, float lo, float hi) { return clamp(x, lo, hi); }
+vec4 _nv_clamp(vec4 x, vec4 lo, vec4 hi) { return clamp(x, lo, hi); }
+vec4 _nv_clamp(vec4 x, float lo, float hi) { return clamp(x, lo, hi); }
+
+int _nv_abs(int x) { return x < 0 ? -x : x; }
+ivec2 _nv_abs(ivec2 x) { return ivec2(_nv_abs(x.x), _nv_abs(x.y)); }
+ivec3 _nv_abs(ivec3 x) { return ivec3(_nv_abs(x.x), _nv_abs(x.y), _nv_abs(x.z)); }
+ivec4 _nv_abs(ivec4 x) { return ivec4(_nv_abs(x.x), _nv_abs(x.y), _nv_abs(x.z), _nv_abs(x.w)); }
+float _nv_abs(float x) { return abs(x); }
+vec2 _nv_abs(vec2 x) { return abs(x); }
+vec3 _nv_abs(vec3 x) { return abs(x); }
+vec4 _nv_abs(vec4 x) { return abs(x); }
+
+float _nv_mix(float a, float b, float t) { return mix(a, b, t); }
+float _nv_mix(float a, float b, bool t) { return t ? b : a; }
+int _nv_mix(int a, int b, bool t) { return t ? b : a; }
+bool _nv_mix(bool a, bool b, bool t) { return t ? b : a; }
+vec2 _nv_mix(vec2 a, vec2 b, float t) { return mix(a, b, t); }
+vec2 _nv_mix(vec2 a, vec2 b, vec2 t) { return mix(a, b, t); }
+vec2 _nv_mix(vec2 a, vec2 b, bvec2 t) { return vec2(t.x ? b.x : a.x, t.y ? b.y : a.y); }
+vec2 _nv_mix(vec2 a, vec2 b, bool t) { return t ? b : a; }
+ivec2 _nv_mix(ivec2 a, ivec2 b, bvec2 t) { return ivec2(t.x ? b.x : a.x, t.y ? b.y : a.y); }
+ivec2 _nv_mix(ivec2 a, ivec2 b, bool t) { return t ? b : a; }
+vec3 _nv_mix(vec3 a, vec3 b, float t) { return mix(a, b, t); }
+vec3 _nv_mix(vec3 a, vec3 b, vec3 t) { return mix(a, b, t); }
+vec3 _nv_mix(vec3 a, vec3 b, bvec3 t) { return vec3(t.x ? b.x : a.x, t.y ? b.y : a.y, t.z ? b.z : a.z); }
+vec3 _nv_mix(vec3 a, vec3 b, bool t) { return t ? b : a; }
+ivec3 _nv_mix(ivec3 a, ivec3 b, bvec3 t) { return ivec3(t.x ? b.x : a.x, t.y ? b.y : a.y, t.z ? b.z : a.z); }
+ivec3 _nv_mix(ivec3 a, ivec3 b, bool t) { return t ? b : a; }
+vec4 _nv_mix(vec4 a, vec4 b, float t) { return mix(a, b, t); }
+vec4 _nv_mix(vec4 a, vec4 b, vec4 t) { return mix(a, b, t); }
+vec4 _nv_mix(vec4 a, vec4 b, bvec4 t) { return vec4(t.x ? b.x : a.x, t.y ? b.y : a.y, t.z ? b.z : a.z, t.w ? b.w : a.w); }
+vec4 _nv_mix(vec4 a, vec4 b, bool t) { return t ? b : a; }
+ivec4 _nv_mix(ivec4 a, ivec4 b, bvec4 t) { return ivec4(t.x ? b.x : a.x, t.y ? b.y : a.y, t.z ? b.z : a.z, t.w ? b.w : a.w); }
+ivec4 _nv_mix(ivec4 a, ivec4 b, bool t) { return t ? b : a; }
+
+vec3 toLinear(vec3 c){ return pow(_nv_max(c, 0.0), vec3(2.2)); }
+        vec3 toSRGB(vec3 c){ return pow(_nv_max(c, 0.0), vec3(1.0/2.2)); }
+        float halton(int i, int b){
+             
+             
+            float f = 1.0; 
+            float r = 0.0; 
+            int n = i;
+            for(int j=0; j<20; j++){
+                if(n <= 0) break; 
+                f /= float(b);
+                float digit = mod(float(n), float(b));
+                r += f * digit; 
+                n = n / b; 
+            }
+            return r;
+        }
+        float shutterWeight(float t, int shape, float curve, float sigma){
+            t = _nv_clamp(t, -0.5, 0.5);
+            float x = _nv_abs(t*2.0);
+            if(shape==0) return 1.0;                           
+            if(shape==1) return pow(_nv_max(0.0, 1.0-x), curve);    
+            if(shape==2) return _nv_max(0.0, cos(3.14159265*t));    
+            float g = exp(-(t*t)/(2.0*sigma*sigma));            
+            return pow(g, curve);
+        }
+
+        void main() {
+             
+            float angle = _nv_abs(acAngularVelocity) * (shutter/360.0) * tune;  
+            float cx = PANGLE.x + acLayerPivot.x/acLayerSize.x;
+            float cy = PANGLE.y - acLayerPivot.y/acLayerSize.y;
+            vec2 image_size = getTexSize(inputImg.size);
+            float maxF = _nv_max(acScreenSize.x, acScreenSize.y);
+            vec2 texelSize = 1.0 / vec2(maxF, maxF);
+            vec2 center = (vec4(cx,cy,0.0,1.0) * acLayerToScreen).xy;
+            vec2 v = acScreenNorm.st - center;
+            v.y *= image_size.y / image_size.x;
+            float r = length(v);
+            float rN = _nv_clamp(r, 0.0, 1.0);
+            float swirl = 1.0 + swirlStrength * rN;
+            float d = 6.283185*r;
+            float l = d*angle/360.0;
+            float a = angle * 0.0174533;  
+            float speed = l/texelSize.x;
+            int q = int(quality + 0.5);
+            float samplesQ = float(samples);
+            float capQ = float(shutterSamples);
+            float curveQ = shutterCurve;
+            if (q == 0) { samplesQ = _nv_max(4.0, samplesQ * 0.5); capQ = _nv_max(4.0, capQ * 0.5); curveQ = _nv_max(0.25, curveQ * 0.8); }
+            else if (q == 2) { samplesQ = samplesQ * 1.5; capQ = capQ * 2.0; curveQ = curveQ * 1.5; }
+            int nMax = int(samplesQ + 0.5);
+            int nSamples = int(_nv_clamp(speed, 1.01, float(nMax)+0.01));
+            int nCap = int(capQ + 0.5);
+            nSamples = _nv_min(nSamples, nCap);
+            vec4 accum = vec4(0.0);
+            float wsum = 0.0;
+            int shape = int(shutterShape + 0.5);
+             
+            for (int i = 0; i < nSamples; i++) {
+                float u = halton(i, 2);
+                float k = _nv_mix(0.5, 2.0, (shutterBias + 1.0) * 0.5);
+                u = pow(u, k);
+                float jitter = (fract(sin(dot(gl_FragCoord.xy+float(i)+blueNoiseSeed, vec2(12.9898,78.233))) * 43758.5453) - 0.5) / float(nSamples);
+                float t = _nv_clamp(u - 0.5 + phase + jitter, -0.5, 0.5);
+                float sampleAngle = t * a * swirl;
+                float s = sin(sampleAngle);
+                float c = cos(sampleAngle);
+                mat2 rot = mat2(c, -s, s, c);
+                vec2 temp = v*rot;
+                temp.y = temp.y * image_size.x / image_size.y;
+                vec2 sampleUV = center + temp;
+                float w = shutterWeight(t, shape, curveQ, gaussSigma);
+                 
+                float lod = _nv_clamp(speed/150.0, 0.0, 1.0) * softenHi;
+                vec2 px = vec2(1.0) / _nv_max(vec2(image_size.x, image_size.y), 1.0);
+                vec4 raw = texture2DCv(inputImg.texture, sampleUV);
+                vec4 soft = (raw + texture2DCv(inputImg.texture, sampleUV + px) + texture2DCv(inputImg.texture, sampleUV - px)) / 3.0;
+                vec4 col = _nv_mix(raw, soft, lod);
+                 
+                accum.rgb += toLinear(col.rgb) * col.a * w;
+                accum.a   += col.a * w;
+                wsum += w;
+            }
+             
+            vec4 base = texture2DCv(inputImg.texture, acScreenNorm.st);
+            accum.rgb += toLinear(base.rgb) * base.a;
+            accum.a   += base.a;
+            wsum += 1.0;
+            vec3 outPremultLin = accum.rgb / _nv_max(wsum, 1e-6);
+            float outA = accum.a / _nv_max(wsum, 1e-6);
+            vec3 outLin = outPremultLin / _nv_max(outA, 1e-6);
+            vec3 outSRGB = toSRGB(outLin) * exposureComp;
+            gl_FragColor = vec4(outSRGB, outA);
+        }
+
+  ]]></shader>
+</effect>

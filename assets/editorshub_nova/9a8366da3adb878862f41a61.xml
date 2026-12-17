@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<effect id="editorshub.nova.9a8366da3adb878862f41a61" name="Optical Flares" desc="Video Copilot's Optical Flares: the whole flare (glows, streaks, irises, rings…) at the light position, matching After Effects." category="procedural" tags="optical flares,lens flare,flare,video copilot,luz,light,brilho,glow,streak,iris,anamórfico,anamorphic,after effects,procedural,editorshub,nova-port" thumb="editorshub_nova/thumb/prontas_nova.effect.aeopticalflares.webp">
+  <params>
+    <texture id="inputImg" srcType="content"/>
+    <point id="positionXY" label="Position XY" default="0.35,0.35" type="layer"/>
+    <point id="centerPosition" label="Center Position" default="0.5,0.5" type="layer"/>
+    <slider id="brightness" label="Brightness" default="100.0" min="0.0" max="1000.0" step="0.1"/>
+    <slider id="scale" label="Scale" default="100.0" min="0.0" max="1000.0" step="0.1"/>
+    <spinner id="rotationOffset" label="Rotation Offset" default="0.0" min="-3600.0" max="3600.0" step="1.0" type="angle"/>
+    <color id="color" label="Color" default="#FFFFFFFF" alpha="true"/>
+    <selector id="colorMode" label="Color Mode" style="dropdown" default="0">
+      <choice value="0" label="Tint"/>
+      <choice value="1" label="Multiply"/>
+    </selector>
+    <spinner id="animationEvolution" label="Animation Evolution" default="0.0" min="-36000.0" max="36000.0" step="1.0" type="angle"/>
+    <selector id="renderMode" label="Render Mode" style="dropdown" default="0">
+      <choice value="0" label="On Black"/>
+      <choice value="1" label="On Transparent"/>
+      <choice value="2" label="Over Original"/>
+    </selector>
+    <texture id="flare" srcType="image" src="editorshub_nova/tex/_optical_flare.png"/>
+  </params>
+  <shader type="fragment" precision="high"><![CDATA[
+void main() {
+    vec4 src = texture2DCv(inputImg.texture, acScreenNorm);
+    vec2 uv = acScreenNorm;
+    float asp = acPreviewSize.x / max(acPreviewSize.y, 1.0);
+    float s = max(scale * 0.01, 0.05);
+    vec2 d = (uv - positionXY) * vec2(asp, 1.0) / s;
+    float ang = rotationOffset * 0.01745329;
+    float ca = cos(ang), sa = sin(ang);
+    vec2 dr = vec2(d.x * ca - d.y * sa, d.x * sa + d.y * ca);
+    float dist = length(dr);
+    float core = 0.018 / (dist * dist + 0.004) + exp(-dist * 7.0) * 0.85;
+    float streak = exp(-abs(dr.y) * 55.0) * exp(-abs(dr.x) * 2.2) * 1.15;
+    vec2 ghostAxis = centerPosition - positionXY;
+    float ghost = 0.0;
+    for (int i = 1; i <= 4; i++) {
+        float fi = float(i) * 0.45;
+        vec2 gp = positionXY + ghostAxis * fi;
+        float gd = length((uv - gp) * vec2(asp, 1.0)) / (0.06 * float(i) * s);
+        ghost += smoothstep(1.0, 0.72, gd) * smoothstep(0.35, 0.9, gd) * 0.22;
+    }
+    vec3 flareRgb = color.rgb * (core + streak + ghost) * (brightness * 0.01);
+    flareRgb = 1.0 - exp(-max(flareRgb, vec3(0.0)));
+    if (float(renderMode) < 0.5) {
+        gl_FragColor = vec4(flareRgb, 1.0);
+    } else if (float(renderMode) < 1.5) {
+        float a = clamp(max(flareRgb.r, max(flareRgb.g, flareRgb.b)), 0.0, 1.0);
+        gl_FragColor = vec4(flareRgb, a);
+    } else {
+        vec3 scr = 1.0 - (1.0 - src.rgb) * (1.0 - flareRgb);
+        gl_FragColor = vec4(scr, clamp(src.a + dot(flareRgb, vec3(0.333)), 0.0, 1.0));
+    }
+}
+  ]]></shader>
+</effect>

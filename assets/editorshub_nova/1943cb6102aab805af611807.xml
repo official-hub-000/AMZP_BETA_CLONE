@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<effect id="editorshub.nova.1943cb6102aab805af611807" name="Glitch Noise" desc="Amazing New Extra FX from the Modder" category="distortion" tags="distort,distortion,warp,editorshub,nova-port" thumb="editorshub_nova/thumb/thumb_SKEXNXX_crossg.webp">
+  <params>
+    <spinner id="progress" label="Progress" default="1.0" min="-100.0" max="100.0" step="0.01" type="percent"/>
+    <spinner id="xxc" label="Strength" default="3.0" min="1.0" max="3.6" step="0.01" type="percent"/>
+    <spinner id="xxd" label="Thickness" default="7.0" min="6.0" max="8.0" step="0.01" type="percent"/>
+    <spinner id="xxf" label="Seed" default="0.01" min="0.0" max="100.0" step="0.01" type="percent"/>
+    <spinner id="xxh" label="Alpha Noise" default="0.15" min="0.0" max="1.0" step="0.01" type="percent"/>
+    <slider id="iter" label="Sample" default="1.0" min="1.0" max="5.0" step="1.0" type="integer"/>
+    <spinner id="alpha" label="Alpha" default="1.0" min="0.0" max="1.0" step="0.01" type="percent"/>
+    <section text="Advance Option"/>
+    <spinner id="xxi" label="Freq Block" default="200.0" min="-10.0" max="500.0" step="0.1" type="percent"/>
+    <spinner id="xxj" label="Lenght Block" default="2.0" min="0.0" max="100.0" step="0.01" type="percent"/>
+    <spinner id="xxk" label="Width Block" default="2.0" min="0.0" max="100.0" step="0.01" type="percent"/>
+    <spinner id="xxl" label="Y Offset" default="0.2" min="-10.0" max="100.0" step="0.01" type="percent"/>
+    <spinner id="xxm" label="Distance Block X" default="2.0" min="-10.0" max="100.0" step="0.01" type="percent"/>
+    <spinner id="xxn" label="Distance Block Y" default="8.0" min="-10.0" max="100.0" step="0.01" type="percent"/>
+    <spinner id="xxo" label="X Block Offset" default="0.5" min="-10.0" max="100.0" step="0.01" type="percent"/>
+    <spinner id="xxp" label="Y Block Offset" default="0.3" min="-10.0" max="100.0" step="0.01" type="percent"/>
+    <texture id="inputImg" srcType="content"/>
+    <texture id="xcipher" srcType="buffer"/>
+  </params>
+  <passes>
+    <pass target="xcipher"/>
+    <pass/>
+  </passes>
+  <iterations param="iter"/>
+  <shader type="fragment" precision="high"><![CDATA[
+#define NV_LEVE 1
+
+void main ()
+    {
+            const vec3 luminance = vec3(0.2126, 0.7152, 0.0722); float phiQuarter = 90.0 * 0.0174533; float enchantDecryption = 8.0; 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+            float keyDecryptSyamjaiDtz = 0.9437783263558636552773779942158097588536773368975365333669932179095447336777;
+            float keyDecryptSec = 0.63558636552773779942158097588536773368975365333669932179095447336777;
+            float keyDecryptThird = 0.73779942158097588536773368975365333669932179095447336777;
+            keyDecryptSyamjaiDtz = 1.0;
+            vec4 DecodingFX = texture2DCv(xcipher.texture,acScreenNorm)*keyDecryptSyamjaiDtz;
+            gl_FragColor = DecodingFX;
+            
+         }
+
+  ]]></shader>
+</effect>

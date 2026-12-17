@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<effect id="editorshub.nova.c4a6f77ac602b2fb71815e0e" name="Glitch Slice (CapCut)" desc="Shuffled slices with random inversion." category="other" tags="capcut,vfx,glitch,slice,fatia,invert,falha,utility,editorshub,nova-port" thumb="editorshub_nova/thumb/prontas_nova.effect.capcut.glitch.slice.webp">
+  <params>
+    <texture id="inputImg" srcType="content"/>
+    <slider id="slices" label="Slices" default="30.0" min="4.0" max="100.0" step="1.0"/>
+    <slider id="shuffle" label="Troca" default="0.15" min="0.0" max="0.5" step="0.005"/>
+    <slider id="invertChance" label="Inversão" default="0.3" min="0.0" max="1.0" step="0.01"/>
+    <slider id="rate" label="Speed" default="8.0" min="0.5" max="30.0" step="0.1"/>
+  </params>
+  <shader type="fragment" precision="high"><![CDATA[
+#define NV_LEVE 1
+
+vec4 ehNovaSample(sampler2D s, highp vec2 st) {
+    vec4 c = texture2DCv(s, st);
+    return c.a > 0.00001 ? vec4(c.rgb / c.a, c.a) : vec4(0.0);
+}
+vec4 ehNovaSample(sampler2D s, highp vec3 uvw) {
+    vec3 c = clamp(uvw, 0.0, 1.0) * 15.0;
+    float b0 = floor(c.b);
+    float b1 = min(b0 + 1.0, 15.0);
+    vec2 uv0 = vec2((b0 * 16.0 + c.r + 0.5) / 256.0, (c.g + 0.5) / 16.0);
+    vec2 uv1 = vec2((b1 * 16.0 + c.r + 0.5) / 256.0, (c.g + 0.5) / 16.0);
+    return mix(ehNovaSample(s, uv0), ehNovaSample(s, uv1), c.b - b0);
+}
+
+vec4 fragColor;
+
+float hash(float n) { return fract(sin(n * 12.9898) * 43758.5453); }
+
+void ehNovaMain() {
+    vec2 uv = acScreenNorm;
+    float tick = floor(acTime * rate);
+    float row = floor(uv.y * slices);
+    float r = hash(row * 1.7 + tick * 13.3);
+    uv.x = fract(uv.x + (r - 0.5) * shuffle);
+    vec4 col = ehNovaSample(inputImg.texture, uv);
+    if (hash(row * 7.3 + tick * 2.1) < invertChance) {
+        col.rgb = 1.0 - col.rgb;
+    }
+    fragColor = col;
+}
+
+    
+void main() {
+    
+    fragColor = vec4(0.0);
+    
+    ehNovaMain();
+    vec4 c = fragColor;
+    gl_FragColor = vec4(c.rgb * c.a, c.a);
+}
+
+  ]]></shader>
+</effect>

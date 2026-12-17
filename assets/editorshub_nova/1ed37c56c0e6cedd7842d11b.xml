@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<effect id="editorshub.nova.1ed37c56c0e6cedd7842d11b" name="Morph Path" desc="@am:string/effect_morphpath_desc" category="transform" tags="transform,editorshub,nova-port" thumb="editorshub_nova/thumb/thumb_SKEXNXX_efek.webp">
+  <params>
+    <spinner id="progress" label="Progress" default="0.0" min="0.0" max="1.0" step="0.001" type="percent"/>
+  </params>
+  <script external="com.alightcreative.script.morphpath"/>
+</effect>

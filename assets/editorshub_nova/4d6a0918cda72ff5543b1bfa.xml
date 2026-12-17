@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<effect id="editorshub.nova.4d6a0918cda72ff5543b1bfa" name="Exposure / Gamma" desc="Adjusts the exposure, gamma curve, and luminance offset of photo and video layers." category="color" tags="color,colorGrading,essentials,raster,color,lighting,editorshub,nova-port">
+  <params>
+    <texture id="inputImg" srcType="content"/>
+    <spinner id="exposure" label="Exposure" default="0.0" min="-2.0" max="2.0" step="0.01"/>
+    <spinner id="gamma" label="Gamma" default="1.0" min="0.01" max="9.99" step="0.005"/>
+    <spinner id="offset" label="Offset" default="0.0" min="-0.9" max="0.9" step="0.01"/>
+  </params>
+  <shader type="fragment" precision="high"><![CDATA[
+#define NV_LEVE 1
+
+void main() {
+            highp mat3 rgb2yuv = mat3(
+                 0.299,     0.587,    0.114,
+                -0.14713,  -0.28886,  0.436,
+                 0.615,    -0.51499, -0.10001
+            );
+            highp mat3 yuv2rgb = mat3(
+                1.0,  0.0,      1.13983,
+                1.0, -0.39465, -0.58060,
+                1.0,  2.03211,  0.0
+            );
+            vec4 texColor = texture2DCv(inputImg.texture,acScreenNorm);
+            highp vec3 rgb = texColor.rgb;
+            lowp float a = texColor.a;
+
+             
+             
+             
+             
+            rgb = rgb + vec3(offset)*a;
+            rgb = pow(rgb,vec3(1.0/gamma));
+            rgb = rgb * pow(2.0,exposure);
+            gl_FragColor = vec4(rgb,a);
+        }
+
+  ]]></shader>
+</effect>

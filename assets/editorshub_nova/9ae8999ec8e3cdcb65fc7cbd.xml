@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<effect id="editorshub.nova.9ae8999ec8e3cdcb65fc7cbd" name="Looks: Film Negative" desc="Magic Bullet Looks' Film Negative tool: the color of a motion-picture negative (22 stocks), with temperature, tint, exposure, contrast, saturation, Vintage/Modern and the stock's grain." category="color" tags="magic bullet,looks,red giant,film,filme,negativo,negative,emulsão,stock,kodak,fuji,grão,grain,vintage,cinema,color,lighting,editorshub,nova-port">
+  <params>
+    <texture id="inputImg" srcType="content"/>
+    <selector id="filmStock" label="Film Stock" style="dropdown" default="0">
+      <choice value="0" label="Kodak 5201 Vision 50D"/>
+      <choice value="1" label="Kodak 5205 Vision2 250D"/>
+      <choice value="2" label="Kodak 5207 Vision3 250D"/>
+      <choice value="3" label="Kodak 5218 Vision2 500T"/>
+      <choice value="4" label="Kodak 5219 Vision3 500T"/>
+      <choice value="5" label="Kodak 5229 Vision2 500T"/>
+      <choice value="6" label="Kodak 5222 Double-X Push 3"/>
+      <choice value="7" label="Kodak 5231 Plus-X Push 2"/>
+      <choice value="8" label="Fujifilm 8543 Eterna Vivid 160"/>
+      <choice value="9" label="Fujifilm 8546 Eterna Vivid 250D"/>
+      <choice value="10" label="Fujifilm 8553 Eterna 250"/>
+      <choice value="11" label="Fujifilm Eterna 500T"/>
+      <choice value="12" label="Fujifilm Reala 500D"/>
+      <choice value="13" label="Fujifilm F64D"/>
+      <choice value="14" label="Fujifilm F125"/>
+      <choice value="15" label="Prolochrome P4300"/>
+      <choice value="16" label="Prolochrome P4350"/>
+      <choice value="17" label="Prolochrome P4400"/>
+      <choice value="18" label="Prolochrome P4450"/>
+      <choice value="19" label="Prolostia P2000"/>
+      <choice value="20" label="Prolostia P2050"/>
+      <choice value="21" label="Prolostia P2100"/>
+    </selector>
+    <slider id="temperature" label="Color Temperature" default="0.0" min="-100.0" max="100.0" step="0.1"/>
+    <slider id="tint" label="Tint" default="0.0" min="-100.0" max="100.0" step="0.1"/>
+    <slider id="exposure" label="Exposure" default="0.0" min="-2.0" max="2.0" step="0.01"/>
+    <slider id="contrast" label="Contrast" default="0.0" min="-100.0" max="200.0" step="0.1"/>
+    <slider id="saturation" label="Saturation" default="100.0" min="0.0" max="200.0" step="0.1"/>
+    <slider id="vintage" label="Vintage/Modern" default="0.0" min="-100.0" max="100.0" step="0.1"/>
+    <slider id="grain" label="Grain" default="50.0" min="0.0" max="100.0" step="0.1"/>
+    <slider id="strength" label="Strength" default="100.0" min="0.0" max="100.0" step="0.1"/>
+  </params>
+  <shader type="fragment" precision="high"><![CDATA[
+void main() {
+    vec4 src = texture2DCv(inputImg.texture, acScreenNorm);
+    vec3 base = src.a > 0.0001 ? src.rgb / src.a : vec3(0.0);
+    vec3 c = base * exp2(clamp(exposure, -8.0, 8.0) * 0.25);
+    c = max(c * vec3(1.0, 1.0, 1.0) + vec3(0.0, 0.0, 0.0) * 0.25, vec3(0.0));
+    c = pow(c, 1.0 / max(vec3(1.0, 1.0, 1.0), vec3(0.05)));
+    c += vec3(temperature * 0.002, -tint * 0.0015, -temperature * 0.002);
+    c = (c - 0.5) * max(1.0 + contrast * 0.01, 0.0) + 0.5;
+    float lum = dot(c, vec3(0.2126, 0.7152, 0.0722));
+    c = mix(vec3(lum), c, clamp(saturation * 0.01, 0.0, 3.0));
+    float r2 = dot(acScreenNorm - vec2(0.5), acScreenNorm - vec2(0.5));
+    c *= clamp(1.0 - (0.0 * 0.004) * r2 * 2.5, 0.15, 1.85);
+    vec3 outRgb = mix(base, clamp(c, 0.0, 1.0), clamp(strength * 0.01, 0.0, 1.0));
+    gl_FragColor = vec4(outRgb * src.a, src.a);
+}
+  ]]></shader>
+</effect>

@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<effect id="editorshub.nova.1f9135df9a9476b0134c7452" name="Looks: 4-Way Color" desc="Magic Bullet Looks' 4-Way Color tool: a color and a saturation for the highlights, midtones and shadows, a Global for all of them, with exposure, contrast and the split between the ranges." category="color" tags="magic bullet,looks,red giant,4-way,4 way,four way,color wheels,rodas de cor,cor,sombras,meios-tons,realces,shadows,midtones,highlights,color,lighting,editorshub,nova-port">
+  <params>
+    <texture id="inputImg" srcType="content"/>
+    <slider id="exposure" label="Exposure" default="0.0" min="-10.0" max="10.0" step="0.01"/>
+    <slider id="contrast" label="Contrast" default="0.0" min="-100.0" max="100.0" step="0.1"/>
+    <slider id="strength" label="Strength" default="100.0" min="0.0" max="100.0" step="0.1"/>
+    <slider id="highlightRed" label="Red" default="0.5" min="0.0" max="1.0" step="0.001"/>
+    <slider id="highlightGreen" label="Green" default="0.5" min="0.0" max="1.0" step="0.001"/>
+    <slider id="highlightBlue" label="Blue" default="0.5" min="0.0" max="1.0" step="0.001"/>
+    <slider id="highlightSat" label="Saturation" default="100.0" min="0.0" max="200.0" step="0.1"/>
+    <slider id="midtoneRed" label="Red" default="0.5" min="0.0" max="1.0" step="0.001"/>
+    <slider id="midtoneGreen" label="Green" default="0.5" min="0.0" max="1.0" step="0.001"/>
+    <slider id="midtoneBlue" label="Blue" default="0.5" min="0.0" max="1.0" step="0.001"/>
+    <slider id="midtoneSat" label="Saturation" default="100.0" min="0.0" max="200.0" step="0.1"/>
+    <slider id="shadowRed" label="Red" default="0.5" min="0.0" max="1.0" step="0.001"/>
+    <slider id="shadowGreen" label="Green" default="0.5" min="0.0" max="1.0" step="0.001"/>
+    <slider id="shadowBlue" label="Blue" default="0.5" min="0.0" max="1.0" step="0.001"/>
+    <slider id="shadowSat" label="Saturation" default="100.0" min="0.0" max="200.0" step="0.1"/>
+    <slider id="globalRed" label="Red" default="0.5" min="0.0" max="1.0" step="0.001"/>
+    <slider id="globalGreen" label="Green" default="0.5" min="0.0" max="1.0" step="0.001"/>
+    <slider id="globalBlue" label="Blue" default="0.5" min="0.0" max="1.0" step="0.001"/>
+    <slider id="globalSat" label="Saturation" default="100.0" min="0.0" max="200.0" step="0.1"/>
+    <slider id="midpoint" label="Midpoint" default="50.0" min="0.0" max="100.0" step="0.01"/>
+    <slider id="width" label="Width" default="50.0" min="0.0" max="100.0" step="0.01"/>
+    <slider id="parameter22" label="Parameter 22" default="0.0" min="-1000.0" max="1000.0" step="0.001"/>
+    <switch id="preview" label="Preview" default="false"/>
+    <slider id="showRanges" label="ShowRangesIndex" default="1.0" min="0.0" max="10.0" step="1.0"/>
+  </params>
+  <shader type="fragment" precision="high"><![CDATA[
+void main() {
+    vec4 src = texture2DCv(inputImg.texture, acScreenNorm);
+    vec3 base = src.a > 0.0001 ? src.rgb / src.a : vec3(0.0);
+    vec3 c = base * exp2(clamp(exposure, -8.0, 8.0) * 0.25);
+    c = max(c * vec3(1.0, 1.0, 1.0) + vec3(0.0, 0.0, 0.0) * 0.25, vec3(0.0));
+    c = pow(c, 1.0 / max(vec3(1.0, 1.0, 1.0), vec3(0.05)));
+    c += vec3(0.0 * 0.002, -0.0 * 0.0015, -0.0 * 0.002);
+    c = (c - 0.5) * max(1.0 + contrast * 0.01, 0.0) + 0.5;
+    float lum = dot(c, vec3(0.2126, 0.7152, 0.0722));
+    c = mix(vec3(lum), c, clamp(100.0 * 0.01, 0.0, 3.0));
+    float r2 = dot(acScreenNorm - vec2(0.5), acScreenNorm - vec2(0.5));
+    c *= clamp(1.0 - (0.0 * 0.004) * r2 * 2.5, 0.15, 1.85);
+    vec3 outRgb = mix(base, clamp(c, 0.0, 1.0), clamp(strength * 0.01, 0.0, 1.0));
+    gl_FragColor = vec4(outRgb * src.a, src.a);
+}
+  ]]></shader>
+</effect>

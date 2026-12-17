@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<effect id="editorshub.nova.77c8354a66447343d12453fa" name="Name" desc="@string/desc" category="distortion" tags="distortion,warp,editorshub,nova-port" thumb="editorshub_nova/thumb/prontas_com.alightcreative.effects.wavewarp.webp">
+  <params>
+    <texture id="inputImg" srcType="content"/>
+    <slider id="yspace" label="Y Spacing" default="20.0" min="1.0" max="100.0" step="0.01"/>
+    <slider id="yamp" label="Y Amplitude" default="10.0" min="0.0" max="100.0" step="0.01"/>
+    <slider id="xspace" label="X Spacing" default="20.0" min="1.0" max="100.0" step="0.01"/>
+    <slider id="xamp" label="X Amplitude" default="10.0" min="0.0" max="100.0" step="0.01"/>
+    <slider id="phase" label="Phase" default="0.0" min="0.0" max="1000.0" step="0.01"/>
+  </params>
+  <shader type="fragment" precision="high"><![CDATA[
+#define NV_LEVE 1
+
+void main() {
+
+            vec2 st = acScreenNorm.xy*acScreenSize;
+            vec2 offs = vec2(
+                sin((st.y+phase)/yspace)*yamp,
+                sin((st.x+phase)/xspace)*xamp
+            );
+            gl_FragColor = texture2DCv(inputImg.texture,(st+offs)/acScreenSize);
+
+        }
+
+  ]]></shader>
+</effect>

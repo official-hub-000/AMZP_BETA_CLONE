@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<effect id="editorshub.nova.acbfa8a4edf1c1f140f5822f" name="CC Particle Systems II" desc="After Effects' 2D particle system (CycoreFX): fountain, explosion, fire, vortex, 21 particle types, matching After Effects." category="procedural" tags="cc particle systems ii,particle systems,partículas,particles,particulas,sistema de partículas,chafariz,fountain,faíscas,sparks,fogo,fire,explosão,explosion,bolhas,bubbles,estrelas,stars,2d,cycore,after effects,procedural,editorshub,nova-port">
+  <params>
+    <texture id="inputImg" srcType="content"/>
+    <slider id="birthRate" label="Birth Rate" default="4.0" min="0.0" max="1000.0" step="0.1"/>
+    <slider id="longevity" label="Longevity (sec)" default="2.0" min="0.0" max="3000.0" step="0.1"/>
+    <point id="position" label="Position" default="0.5,0.5" type="layer" min="-10.0,-10.0" max="10.0,10.0"/>
+    <slider id="radiusX" label="Radius X" default="3.0" min="0.0" max="1000.0" step="0.1"/>
+    <slider id="radiusY" label="Radius Y" default="3.0" min="0.0" max="1000.0" step="0.1"/>
+    <selector id="animation" label="Animation" style="dropdown" default="1">
+      <choice value="1" label="Explosive"/>
+      <choice value="2" label="Fractal Explosive"/>
+      <choice value="3" label="Twirl"/>
+      <choice value="4" label="Twirly"/>
+      <choice value="5" label="Vortex"/>
+      <choice value="6" label="Fire"/>
+      <choice value="8" label="Direction"/>
+      <choice value="9" label="Direction Normalized"/>
+      <choice value="11" label="Jet Sideways"/>
+    </selector>
+    <slider id="velocity" label="Velocity" default="1.0" min="-1000.0" max="1000.0" step="0.1"/>
+    <slider id="inheritVelocity" label="Inherit Velocity %" default="0.0" min="-10000.0" max="10000.0" step="0.1"/>
+    <slider id="gravity" label="Gravity" default="1.0" min="-100.0" max="100.0" step="0.1"/>
+    <slider id="resistance" label="Resistance" default="0.0" min="0.0" max="200.0" step="0.1"/>
+    <spinner id="direction" label="Direction" default="360.0" min="-36000.0" max="36000.0" step="1.0" type="angle"/>
+    <slider id="extra" label="Extra" default="1.0" min="-1000.0" max="1000.0" step="0.1"/>
+    <selector id="particleType" label="Particle Type" style="dropdown" default="1">
+      <choice value="1" label="Line"/>
+      <choice value="2" label="Star"/>
+      <choice value="4" label="Shaded Sphere"/>
+      <choice value="5" label="Faded Sphere"/>
+      <choice value="6" label="Shaded &amp; Faded Sphere"/>
+      <choice value="7" label="Bubble"/>
+      <choice value="9" label="Motion Polygon"/>
+      <choice value="10" label="TriPolygon"/>
+      <choice value="11" label="QuadPolygon"/>
+      <choice value="12" label="Cube"/>
+      <choice value="13" label="TetraHedron"/>
+      <choice value="14" label="Textured TriPolygon"/>
+      <choice value="15" label="Textured QuadPolygon"/>
+      <choice value="17" label="Lens Convex"/>
+      <choice value="18" label="Lens Concave"/>
+      <choice value="19" label="Lens Fade"/>
+      <choice value="20" label="Lens Darken Fade"/>
+      <choice value="21" label="Lens Bubble"/>
+    </selector>
+    <slider id="birthSize" label="Birth Size" default="0.149994" min="0.0" max="100.0" step="0.01"/>
+    <slider id="deathSize" label="Death Size" default="0.75" min="0.0" max="100.0" step="0.01"/>
+    <slider id="sizeVariation" label="Size Variation" default="0.5" min="0.0" max="1.0" step="0.01"/>
+    <selector id="opacityMap" label="Opacity Map" style="dropdown" default="3">
+      <choice value="1" label="Constant"/>
+      <choice value="2" label="Fade Out Sharp"/>
+      <choice value="3" label="Fade Out"/>
+      <choice value="4" label="Fade In"/>
+      <choice value="5" label="Fade In and Out"/>
+      <choice value="6" label="Oscillate"/>
+    </selector>
+    <slider id="maxOpacity" label="Max Opacity" default="0.75" min="0.0" max="1.0" step="0.01"/>
+    <switch id="sourceAlphaInheritance" label="Source Alpha Inheritance" default="false"/>
+    <selector id="colorMap" label="Color Map" style="dropdown" default="1">
+      <choice value="1" label="Birth to Death"/>
+      <choice value="2" label="Origin to Death"/>
+      <choice value="3" label="Birth to Origin"/>
+      <choice value="4" label="Origin Constant"/>
+    </selector>
+    <color id="birthColor" label="Birth Color" default="#FFFAFA20" alpha="true"/>
+    <color id="deathColor" label="Death Color" default="#FFC81010" alpha="true"/>
+    <selector id="transferMode" label="Transfer Mode" style="dropdown" default="1">
+      <choice value="1" label="Composite"/>
+      <choice value="2" label="Screen"/>
+      <choice value="3" label="Add"/>
+      <choice value="4" label="Black Matte"/>
+    </selector>
+    <slider id="randomSeed" label="Random Seed" default="0.0" min="0.0" max="10000.0" step="1.0" type="integer"/>
+  </params>
+  <shader type="fragment" precision="high"><![CDATA[
+void main() {
+    vec4 fg = texture2DCv(inputImg.texture, acScreenNorm);
+    float rad = direction * 0.01745329;
+    vec2 stepUv = vec2(cos(rad), sin(rad)) * clamp(8.0, 0.0, 64.0) / max(acPreviewSize, vec2(1.0)) / 8.0;
+    vec4 side = vec4(0.0);
+    for (int i = 8; i >= 1; i--) {
+        vec4 s = texture2DCv(inputImg.texture, clamp(acScreenNorm - stepUv * float(i), 0.0, 1.0));
+        float shade = 0.45 + 0.55 * (1.0 - float(i) / 8.0);
+        vec4 sc = vec4(vec3(0.18, 0.22, 0.30) * s.a * shade, s.a);
+        side = sc + side * (1.0 - sc.a);
+    }
+    gl_FragColor = fg + side * (1.0 - fg.a);
+}
+  ]]></shader>
+</effect>

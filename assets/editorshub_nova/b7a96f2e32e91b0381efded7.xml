@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<effect id="editorshub.nova.b7a96f2e32e91b0381efded7" name="Blend/Overlay" desc="" category="other" tags="utility,editorshub,nova-port" thumb="editorshub_nova/thumb/vitrine_overlay.webp">
+  <params>
+    <texture id="inputImg" srcType="content"/>
+    <texture id="comp" srcType="comp"/>
+  </params>
+  <shader type="fragment" precision="high"><![CDATA[
+#define NV_LEVE 1
+
+void main() {
+             
+            vec4 texColor = texture2DCv(inputImg.texture,acScreenNorm);
+            vec4 compColor = texture2DCv(comp.texture,acScreenNorm);
+            vec3 top = texColor.rgb;
+            vec3 bot = compColor.rgb * texColor.a;
+
+             
+            vec3 t = step(0.5,bot);
+            vec3 result =
+                    t * (1. - (1.-2.*(bot-0.5)) * (1.-top)) +
+                    (1.-t) * ((2.*bot) * top);
+
+             
+            gl_FragColor = vec4(result,texColor.a);
+        }
+
+  ]]></shader>
+</effect>

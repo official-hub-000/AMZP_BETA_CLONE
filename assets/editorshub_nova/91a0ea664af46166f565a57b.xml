@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<effect id="editorshub.nova.91a0ea664af46166f565a57b" name="Radial Chromatic Aberration (Ultra Motion)" desc="Chromatic shift that grows from the center — broken edges." category="color" tags="ultramotion,chromatic,aberration,radial,color,color,lighting,editorshub,nova-port" thumb="editorshub_nova/thumb/prontas_nova.effect.ultramotion.chromaticabradial.webp">
+  <params>
+    <texture id="inputImg" srcType="content"/>
+    <slider id="amount" label="Intensity" default="0.02" min="0.0" max="0.1" step="0.001"/>
+    <slider id="power" label="Exponent" default="2.0" min="1.0" max="4.0" step="0.1"/>
+    <point id="center" label="Center" default="0.5,0.5" type="layer"/>
+  </params>
+  <passes>
+    <pass/>
+  </passes>
+  <shader type="fragment" precision="high"><![CDATA[
+#define NV_LEVE 1
+
+vec4 ehNovaSample(sampler2D s, highp vec2 st) {
+    vec4 c = texture2DCv(s, st);
+    return c.a > 0.00001 ? vec4(c.rgb / c.a, c.a) : vec4(0.0);
+}
+vec4 ehNovaSample(sampler2D s, highp vec3 uvw) {
+    vec3 c = clamp(uvw, 0.0, 1.0) * 15.0;
+    float b0 = floor(c.b);
+    float b1 = min(b0 + 1.0, 15.0);
+    vec2 uv0 = vec2((b0 * 16.0 + c.r + 0.5) / 256.0, (c.g + 0.5) / 16.0);
+    vec2 uv1 = vec2((b1 * 16.0 + c.r + 0.5) / 256.0, (c.g + 0.5) / 16.0);
+    return mix(ehNovaSample(s, uv0), ehNovaSample(s, uv1), c.b - b0);
+}
+
+#define acResolution max(acPreviewSize, vec2(1.0))
+
+#define acAspect (acPreviewSize.x / max(acPreviewSize.y, 1.0))
+
+vec4 fragColor;
+
+void ehNovaMain() {
+    vec2 p = acScreenNorm - center;
+    p.x *= acAspect;
+    float r = pow(length(p) / 0.7071, power);
+    vec2 dir = normalize(p + vec2(1e-6));
+    dir.x /= acAspect;
+    vec2 off = dir * amount * r;
+
+    float rr = ehNovaSample(inputImg.texture, acScreenNorm + off).r;
+    float gg = ehNovaSample(inputImg.texture, acScreenNorm).g;
+    float bb = ehNovaSample(inputImg.texture, acScreenNorm - off).b;
+    float aa = ehNovaSample(inputImg.texture, acScreenNorm).a;
+    fragColor = vec4(rr, gg, bb, aa);
+}
+    
+void main() {
+    
+    fragColor = vec4(0.0);
+    
+    ehNovaMain();
+    vec4 c = fragColor;
+    gl_FragColor = vec4(c.rgb * c.a, c.a);
+}
+
+  ]]></shader>
+</effect>

@@ -1,0 +1,139 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<effect id="editorshub.nova.f8385b1c3872c551f1e356f4" name="Black Hole circle" desc="Circular black hole with event horizon distortion" category="distortion" tags="distort,blackhole,warp,circle,mask,distortion,warp,editorshub,nova-port" thumb="editorshub_nova/thumb/thumb_blackhole.webp">
+  <params>
+    <texture id="inputImg" srcType="content"/>
+    <spinner id="size" label="Size" default="0.25" min="0.0" max="10.5" step="0.01"/>
+    <spinner id="distortion" label="Warp Strength" default="0.15" min="0.0" max="10.0" step="0.01"/>
+    <spinner id="feather" label="Feather" default="0.01" min="0.0" max="10.5" step="0.001"/>
+    <spinner id="centerX" label="Center X" default="0.5" min="0.0" max="10.0" step="0.01"/>
+    <spinner id="centerY" label="Center Y" default="0.5" min="0.0" max="10.0" step="0.01"/>
+    <switch id="invert" label="Invert Mask" default="false"/>
+  </params>
+  <shader type="fragment" precision="high"><![CDATA[
+#define NV_LEVE 1
+
+void main() {
+            vec2 uv = acScreenNorm;
+            vec2 center = vec2(centerX, centerY);
+            
+             
+            vec2 p = uv - center;
+            
+             
+            float aspect = acScreenSize.x / acScreenSize.y;
+            p.x *= aspect;
+            
+            float dist = length(p);
+            
+             
+             
+             
+             
+            
+            vec2 warpedUV = uv;
+            
+             
+            if (dist > size) {
+                 
+                float pull = size / dist;
+                
+                 
+                float offsetAmount = pow(pull, 2.0) * distortion;
+                
+                 
+                 
+                 
+                 
+                 
+                 
+                 
+                 
+                 
+                 
+                 
+                 
+                 
+                 
+                
+                 
+                 
+                 
+                 
+                 
+                 
+                 
+                 
+                 
+                
+                 
+                 
+                 
+                 
+                 
+                 
+                 
+                
+                vec2 shift = normalize(p) * offsetAmount;
+                shift.x /= aspect;  
+                
+                 
+                 
+                 
+                 
+                 
+                
+                vec2 dir = normalize(p);  
+                
+                 
+                vec2 shiftVector = dir * offsetAmount;
+                
+                 
+                 
+                 
+                 
+                 
+                 
+                 
+                 
+                
+                 
+                 
+                 
+                 
+                 
+                 
+                 
+                 
+                 
+                 
+                
+                 
+                 shiftVector.x /= aspect;
+                 warpedUV -= shiftVector;
+            }
+            
+             
+            vec4 tex = texture2DCv(inputImg.texture, warpedUV);
+            
+             
+             
+             
+            float mask = smoothstep(size - feather, size + feather, dist);
+            
+            if (invert) mask = 1.0 - mask;
+            
+             
+             
+             
+             
+             
+             
+             
+             
+             
+            
+            gl_FragColor = tex * mask;
+        }
+
+  ]]></shader>
+</effect>

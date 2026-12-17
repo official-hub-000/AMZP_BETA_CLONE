@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<effect id="editorshub.nova.d7509199ce4c94043605ddfb" name="Light Leak (CapCut)" desc="Colored light leak bleed from an edge." category="other" tags="capcut,vfx,light-leak,leak,vazamento,filme,utility,editorshub,nova-port">
+  <params>
+    <texture id="inputImg" srcType="content"/>
+    <slider id="posX" label="Position X" default="0.1" min="0.0" max="1.0" step="0.01"/>
+    <slider id="posY" label="Position Y" default="0.9" min="0.0" max="1.0" step="0.01"/>
+    <color id="leakColor" label="Color" default="#FFFFB070" alpha="true"/>
+    <slider id="intensity" label="Intensity" default="0.7" min="0.0" max="2.0" step="0.01"/>
+    <slider id="radius" label="Radius" default="0.55" min="0.1" max="1.5" step="0.01"/>
+  </params>
+  <shader type="fragment" precision="high"><![CDATA[
+#define NV_LEVE 1
+
+vec4 ehNovaSample(sampler2D s, highp vec2 st) {
+    vec4 c = texture2DCv(s, st);
+    return c.a > 0.00001 ? vec4(c.rgb / c.a, c.a) : vec4(0.0);
+}
+vec4 ehNovaSample(sampler2D s, highp vec3 uvw) {
+    vec3 c = clamp(uvw, 0.0, 1.0) * 15.0;
+    float b0 = floor(c.b);
+    float b1 = min(b0 + 1.0, 15.0);
+    vec2 uv0 = vec2((b0 * 16.0 + c.r + 0.5) / 256.0, (c.g + 0.5) / 16.0);
+    vec2 uv1 = vec2((b1 * 16.0 + c.r + 0.5) / 256.0, (c.g + 0.5) / 16.0);
+    return mix(ehNovaSample(s, uv0), ehNovaSample(s, uv1), c.b - b0);
+}
+
+vec4 fragColor;
+
+void ehNovaMain() {
+    vec2 uv = acScreenNorm;
+    vec4 c = ehNovaSample(inputImg.texture, uv);
+    float d = distance(uv, vec2(posX, posY));
+    float falloff = exp(-(d * d) / (radius * radius * 0.5));
+    vec3 leak = leakColor.rgb * falloff * intensity;
+    vec3 outc = 1.0 - (1.0 - c.rgb) * (1.0 - leak);
+    fragColor = vec4(outc, c.a);
+}
+    
+void main() {
+    
+    fragColor = vec4(0.0);
+    
+    ehNovaMain();
+    vec4 c = fragColor;
+    gl_FragColor = vec4(c.rgb * c.a, c.a);
+}
+
+  ]]></shader>
+</effect>

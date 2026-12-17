@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<effect id="editorshub.nova.618c2a615136a36ab7712204" name="Prism Refraction (CapCut)" desc="Gradient-driven RGB refraction." category="other" tags="capcut,vfx,prism,refraction,rgb,chromatic,utility,editorshub,nova-port" thumb="editorshub_nova/thumb/prontas_nova.effect.capcut.prism.refraction.webp">
+  <params>
+    <texture id="inputImg" srcType="content"/>
+    <slider id="strength" label="Strength" default="0.015" min="0.0" max="0.08" step="0.0005"/>
+  </params>
+  <shader type="fragment" precision="high"><![CDATA[
+#define NV_LEVE 1
+
+vec4 ehNovaSample(sampler2D s, highp vec2 st) {
+    vec4 c = texture2DCv(s, st);
+    return c.a > 0.00001 ? vec4(c.rgb / c.a, c.a) : vec4(0.0);
+}
+vec4 ehNovaSample(sampler2D s, highp vec3 uvw) {
+    vec3 c = clamp(uvw, 0.0, 1.0) * 15.0;
+    float b0 = floor(c.b);
+    float b1 = min(b0 + 1.0, 15.0);
+    vec2 uv0 = vec2((b0 * 16.0 + c.r + 0.5) / 256.0, (c.g + 0.5) / 16.0);
+    vec2 uv1 = vec2((b1 * 16.0 + c.r + 0.5) / 256.0, (c.g + 0.5) / 16.0);
+    return mix(ehNovaSample(s, uv0), ehNovaSample(s, uv1), c.b - b0);
+}
+
+#define acResolution max(acPreviewSize, vec2(1.0))
+
+#define acTexelSize (1.0 / max(acPreviewSize, vec2(1.0)))
+
+vec4 fragColor;
+
+float luma(vec3 c) { return dot(c, vec3(0.299, 0.587, 0.114)); }
+
+void ehNovaMain() {
+    vec2 uv = acScreenNorm;
+    vec2 ts = acTexelSize;
+    float dx = luma(ehNovaSample(inputImg.texture, uv + vec2(ts.x, 0.0)).rgb) - luma(ehNovaSample(inputImg.texture, uv - vec2(ts.x, 0.0)).rgb);
+    float dy = luma(ehNovaSample(inputImg.texture, uv + vec2(0.0, ts.y)).rgb) - luma(ehNovaSample(inputImg.texture, uv - vec2(0.0, ts.y)).rgb);
+    vec2 grad = vec2(dx, dy) * 40.0;
+    vec4 col;
+    col.r = ehNovaSample(inputImg.texture, uv + grad * strength).r;
+    col.g = ehNovaSample(inputImg.texture, uv).g;
+    col.b = ehNovaSample(inputImg.texture, uv - grad * strength).b;
+    col.a = ehNovaSample(inputImg.texture, uv).a;
+    fragColor = col;
+}
+
+    
+void main() {
+    
+    fragColor = vec4(0.0);
+    
+    ehNovaMain();
+    vec4 c = fragColor;
+    gl_FragColor = vec4(c.rgb * c.a, c.a);
+}
+
+  ]]></shader>
+</effect>

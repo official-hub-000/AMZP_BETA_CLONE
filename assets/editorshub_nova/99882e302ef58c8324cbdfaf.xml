@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<effect id="editorshub.nova.99882e302ef58c8324cbdfaf" name="Text Transform" desc="Transforms individual letters, words, lines, or pieces of letters within a specified range of a text layer." category="text" tags="text,kinetic,membersOnly,text,editorshub,nova-port" thumb="editorshub_nova/thumb/thumb_texttransform.webp">
+  <params>
+    <texture id="inputImg" srcType="content"/>
+    <section text="Range"/>
+    <spinner id="start" label="Start" default="0.0" min="0.0" max="1.0" step="0.001" type="percent"/>
+    <spinner id="end" label="End" default="1.0" min="0.0" max="1.0" step="0.001" type="percent"/>
+    <spinner id="phase" label="Phase" default="0.0" min="-1.0" max="2.0" step="0.001" type="percent"/>
+    <section text="Transform"/>
+    <selector id="component" label="Component" style="dropdown" default="1">
+      <choice value="0" label="Contour"/>
+      <choice value="1" label="Letter"/>
+      <choice value="2" label="Word"/>
+      <choice value="3" label="Line"/>
+    </selector>
+    <selector id="anchor" label="Anchor" style="radio" default="0">
+      <choice value="0" label="Layer"/>
+      <choice value="1" label="Component"/>
+    </selector>
+    <point id="offset" label="Offset" default="0.0,0.0" type="layer" min="-9999,-9999" max="9999,9999" step="1,1"/>
+    <spinner id="angle" label="Angle" default="0.0" min="-1800.0" max="1800.0" step="0.1" type="angle"/>
+    <spinner id="scale" label="Scale" default="0.0" min="-1.0" max="10.0" step="0.01"/>
+    <spinner id="stretch" label="Stretch" default="0.0" min="-1.0" max="10.0" step="0.01"/>
+    <spinner id="alpha" label="Alpha" default="0.0" min="-1.0" max="1.0" step="0.001"/>
+    <section text="Visual Attributes"/>
+    <switch id="useFillColor" label="Override Fill Color" default="false"/>
+    <color id="fillColor" label="Fill Color" default="#FF00FF00" alpha="true"/>
+    <section text="Interpolation &amp; Easing"/>
+    <slider id="easeIn" label="Ease In" default="0.0" min="-1.0" max="1.0" step="0.01" type="percent"/>
+    <slider id="easeOut" label="Ease Out" default="0.0" min="-1.0" max="1.0" step="0.01" type="percent"/>
+    <spinner id="overlap" label="Overlap" default="0.0" min="0.0" max="10.0" step="0.01" type="percent"/>
+    <selector id="shape" label="Shape" style="radio" default="0">
+      <choice value="0" label="Square"/>
+      <choice value="1" label="Smooth"/>
+      <choice value="2" label="Triangle"/>
+    </selector>
+    <section text="Random Order"/>
+    <switch id="randomOrder" label="Random Order" default="false"/>
+    <spinner id="seed" label="Seed" default="0.0" min="0.0" max="5.0" step="0.01"/>
+  </params>
+  <shader type="fragment" precision="high"><![CDATA[
+void main() {
+    gl_FragColor = texture2DCv(inputImg.texture, acScreenNorm);
+}
+  ]]></shader>
+</effect>

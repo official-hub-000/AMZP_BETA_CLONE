@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<effect id="editorshub.nova.272d4d8904823bfd8067b1e2" name="Luma Key" desc="Keys out all pixels lighter than or darker than a given threshold, making those parts of the layer transparent." category="matte" tags="matte,editorshub,nova-port">
+  <params>
+    <texture id="inputImg" srcType="content"/>
+    <texture id="hblur" srcType="buffer"/>
+    <slider id="threshold" label="Threshold" default="0.5" min="0.0" max="1.0" step="0.01"/>
+    <slider id="feather" label="Feather" default="0.05" min="0.01" max="0.75" step="0.01"/>
+    <switch id="invert" label="Invert" default="false"/>
+  </params>
+  <passes>
+    <pass target="hblur"/>
+    <pass/>
+  </passes>
+  <shader type="fragment" precision="high"><![CDATA[
+#define NV_LEVE 1
+
+void main() {
+            vec4 texColor = texture2DCv(inputImg.texture,acScreenNorm);
+            float alpha = smoothstep( threshold-feather/2., threshold+feather/2., length(texColor.rgb) );
+            if(invert) alpha = 1.-alpha;
+            gl_FragColor = vec4(texColor.rgb*alpha,alpha);
+        }
+
+  ]]></shader>
+</effect>
