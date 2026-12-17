@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<effect id="editorshub.nova.94ebf1439dd4c477aa7b8a42" name="About the Toji pack" desc="Does not change the image." category="other" tags="other,utility,editorshub,nova-port">
+  <params>
+    <texture id="inputImg" srcType="content"/>
+  </params>
+  <shader type="fragment" precision="high"><![CDATA[
+void main() {
+    gl_FragColor = texture2DCv(inputImg.texture, acScreenNorm);
+}
+  ]]></shader>
+</effect>

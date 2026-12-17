@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<effect id="editorshub.nova.fd62a5a1452b492f3fa9fc1b" name="Rainy Dew" desc="Amazing New Extra FX from the Modder" category="procedural" tags="procedural,procedural,editorshub,nova-port" thumb="editorshub_nova/thumb/thumb_SKEXNXX_rainy.webp">
+  <params>
+    <switch id="xnxx" label="New Pattern" default="false"/>
+    <spinner id="progress" label="Evolution" default="5.0" min="5.0" max="1000.0" step="0.01" type="percent"/>
+    <spinner id="scaleuv" label="Scale Comp" default="1.5" min="0.1" max="5.0" step="0.01" type="percent"/>
+    <spinner id="alpha" label="Alpha Comp" default="1.0" min="0.0" max="1.0" step="0.01" type="percent"/>
+    <spinner id="angle" label="Rotate" default="0.0" min="-3600.0" max="3600.0" step="0.5" type="angle"/>
+    <point id="position" label="Position" default="0.5,0.5" type="layer"/>
+    <point id="space" label="Distance" default="6.0,10.0" type="layer" min="0.01,0.01" max="50,50" step="0.025,0.025"/>
+    <section text="Scale Option"/>
+    <spinner id="scalex" label="Scale Static" default="1.0" min="-10.0" max="10.0" step="0.01" type="percent"/>
+    <spinner id="scaley" label="Scale Mid" default="1.0" min="-10.0" max="10.0" step="0.01" type="percent"/>
+    <spinner id="scalez" label="Scale Base" default="1.85" min="-10.0" max="10.0" step="0.01" type="percent"/>
+    <section text="Alpha Option"/>
+    <spinner id="alpx" label="Alpha Static" default="1.0" min="0.0" max="1.0" step="0.01" type="percent"/>
+    <spinner id="alpy" label="Alpha Base" default="1.0" min="0.0" max="1.0" step="0.01" type="percent"/>
+    <switch id="xxx" label="Specularity" default="false"/>
+    <switch id="lightfx" label="Lighting" default="false"/>
+    <spinner id="aai" label="Lighting Temp" default="0.5" min="-10.0" max="100.0" step="0.01" type="percent"/>
+    <texture id="inputImg" srcType="content"/>
+    <texture id="xcipher" srcType="buffer"/>
+  </params>
+  <passes>
+    <pass target="xcipher"/>
+    <pass/>
+  </passes>
+  <shader type="fragment" precision="high"><![CDATA[
+#define NV_LEVE 1
+
+void main ()
+    {
+            const vec3 luminance = vec3(0.2126, 0.7152, 0.0722); float phiQuarter = 90.0 * 0.0174533; float enchantDecryption = 8.0; 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+            float keyDecryptSyamjaiDtz = 0.9437783263558636552773779942158097588536773368975365333669932179095447336777;
+            float keyDecryptSec = 0.63558636552773779942158097588536773368975365333669932179095447336777;
+            float keyDecryptThird = 0.73779942158097588536773368975365333669932179095447336777;
+            keyDecryptSyamjaiDtz = 1.0;
+            vec4 DecodingFX = texture2DCv(xcipher.texture,acScreenNorm)*keyDecryptSyamjaiDtz;
+            gl_FragColor = DecodingFX;
+            
+         }
+
+  ]]></shader>
+</effect>

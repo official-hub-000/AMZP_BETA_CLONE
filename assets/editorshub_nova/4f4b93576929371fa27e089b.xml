@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<effect id="editorshub.nova.4f4b93576929371fa27e089b" name="Repeat Along Path" desc="Dynamically generates multiple copies of the layer along the outline path of the layer immediately beneath." category="repeat" tags="repeat,path,membersOnly,procedural,editorshub,nova-port">
+  <params>
+    <texture id="inputImg" srcType="content"/>
+    <spinner id="count" label="Count" default="25.0" min="0.0" max="150.0" step="1.0"/>
+    <spinner id="startPos" label="Start" default="0.0" min="0.0" max="1.0" step="0.001" type="percent"/>
+    <spinner id="endPos" label="End" default="1.0" min="0.0" max="1.0" step="0.001" type="percent"/>
+    <spinner id="pathPhase" label="Phase" default="0.0" min="-999.0" max="999.0" step="0.001" type="percent"/>
+    <switch id="tangent" label="Tangent" default="false"/>
+    <section text="Range Transform"/>
+    <point id="offset" label="Offset" default="0.0,0.0" type="layer"/>
+    <spinner id="angle" label="Angle" default="0.0" min="-1800.0" max="1800.0" step="1.0" type="angle"/>
+    <spinner id="scale" label="Scale" default="1.0" min="0.0" max="10.0" step="0.01"/>
+    <spinner id="alpha" label="Alpha" default="1.0" min="0.0" max="1.0" step="0.001"/>
+    <section text="Fill Color"/>
+    <color id="fillColor" label="Color" default="#FF2D1EF6" alpha="false"/>
+    <slider id="blend" label="Blend" default="0.0" min="0.0" max="2.0" step="0.01"/>
+    <switch id="colorAltCopies" label="Alternate Copies" default="false"/>
+    <section text="Range"/>
+    <spinner id="start" label="Start" default="0.0" min="0.0" max="1.0" step="0.001" type="percent"/>
+    <spinner id="end" label="End" default="1.0" min="0.0" max="1.0" step="0.001" type="percent"/>
+    <spinner id="phase" label="Phase" default="0.0" min="-1.0" max="2.0" step="0.001" type="percent"/>
+    <section text="Interpolation &amp; Easing"/>
+    <slider id="easeIn" label="Ease In" default="0.0" min="-1.0" max="1.0" step="0.01" type="percent"/>
+    <slider id="easeOut" label="Ease Out" default="0.0" min="-1.0" max="1.0" step="0.01" type="percent"/>
+    <spinner id="overlap" label="Overlap" default="0.0" min="0.0" max="10.0" step="0.01" type="percent"/>
+    <selector id="shape" label="Shape" style="radio" default="0">
+      <choice value="0" label="Ramp"/>
+      <choice value="1" label="Square"/>
+      <choice value="2" label="Smooth"/>
+      <choice value="3" label="Triangle"/>
+    </selector>
+    <switch id="invert" label="Invert" default="false"/>
+    <section text="Random Order"/>
+    <switch id="randomOrder" label="Random Order" default="false"/>
+    <spinner id="seed" label="Seed" default="0.0" min="0.0" max="5.0" step="0.01"/>
+  </params>
+  <shader type="fragment" precision="high"><![CDATA[
+void main() {
+    vec4 acc = texture2DCv(inputImg.texture, acScreenNorm);
+    float n = clamp(count, 1.0, 12.0);
+    float rad = angle * 0.01745329;
+    vec2 stepUv = (offset / max(acPreviewSize, vec2(1.0))) + vec2(cos(rad), sin(rad)) * 0.02;
+    float s = max(scale, 0.1);
+    for (int i = 1; i < 8; i++) {
+        if (float(i) >= n) break;
+        float fi = float(i);
+        vec2 uv = (acScreenNorm - 0.5) / max(pow(s, fi * 0.15), 0.1) + 0.5 - stepUv * fi;
+        if (uv.x >= 0.0 && uv.x <= 1.0 && uv.y >= 0.0 && uv.y <= 1.0) {
+            vec4 ci = texture2DCv(inputImg.texture, uv) * pow(clamp(alpha, 0.0, 1.0), fi);
+            ci.rgb = mix(ci.rgb, fillColor.rgb * ci.a, clamp(blend, 0.0, 1.0));
+            acc = ci + acc * (1.0 - ci.a);
+        }
+    }
+    gl_FragColor = acc;
+}
+  ]]></shader>
+</effect>

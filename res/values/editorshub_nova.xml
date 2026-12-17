@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="eh_cat_stylize">Stylize &amp; Glitch</string>
+    <string name="eh_cat_transition">Transitions</string>
+    <string name="eh_cat_motion">Motion &amp; Time</string>
+    <string name="eh_cat_looks">Magic Bullet Looks</string>
+    <string name="eh_cat_cutout">Cutout &amp; Matte</string>
+    <string name="eh_cat_capcut">CapCut</string>
+    <string name="eh_cat_nodevideo">Node Video</string>
+    <string name="eh_cat_generate">Generate</string>
+    <string name="eh_cat_light">Light &amp; Flare</string>
+    <string name="eh_cat_noise">Noise &amp; Grain</string>
+    <string name="eh_cat_utility">Utility &amp; Expr</string>
+    <string name="eh_prerender_layer">Pre-render</string>
+    <string name="eh_prerender_comp">Pre-render the composition</string>
+    <string name="eh_import_presets">Import presets</string>
+    <string name="eh_your_presets">Your presets</string>
+    <string name="eh_add_3d_model">3D model</string>
+    <string name="eh_add_light">Light</string>
+</resources>

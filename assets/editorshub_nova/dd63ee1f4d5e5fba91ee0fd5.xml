@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<effect id="editorshub.nova.dd63ee1f4d5e5fba91ee0fd5" name="Oscillate" desc="Moves the layer back and forth repeatedly." category="transform" tags="transform,auto,essentials,shake,propAdjust,parenting,camera,transform,editorshub,nova-port" thumb="editorshub_nova/thumb/thumb_oscillate.webp" auto-transform="true">
+  <params>
+    <selector id="direction" label="Direction" style="radio" default="0">
+      <choice value="0" label="Angle" enableTargets="angle"/>
+      <choice value="1" label="Depth"/>
+      <choice value="2" label="Orbit" enableTargets="angle"/>
+    </selector>
+    <spinner id="angle" label="Angle" default="45.0" min="-3600.0" max="3600.0" step="0.1" type="angle"/>
+    <spinner id="freq" label="Frequency" default="2.0" min="0.0" max="16.0" step="0.01" type="hz"/>
+    <spinner id="mag" label="Magnitude" default="25.0" min="0.0" max="4000.0" step="1.0"/>
+    <selector id="type" label="Wave" style="radio" default="0">
+      <choice value="0" label="Sine"/>
+      <choice value="1" label="Triangle"/>
+    </selector>
+    <spinner id="phase" label="Phase" default="0.0" min="0.0" max="1000.0" step="0.01"/>
+  </params>
+  <script><![CDATA[
+
+
+        function animate(env,el,p) {
+            let t = env.time;
+            var a = (90. - p.angle) * (Math.PI / 180);
+            var dx = Math.sin(a);
+            var dy = Math.cos(a);
+            let m;
+            if( p.type == 0 ) {
+                m = Math.sin((p.freq * 2.0 + p.phase*2.0) * 3.14159)
+            } else {
+                m = AM.triangle((p.freq * 2.0 + p.phase*2.0) / 2.0 + p.phase)
+            }
+            if( p.direction == 1 ) {
+                el.transform.location.z += p.mag * m;
+            } else if( p.direction == 2 ) {
+                dx *= p.mag * m;
+                dy *= p.mag * m;
+                el.transform.location.x += dx;
+                el.transform.location.y += dy;
+                let m2;
+                if( p.type == 0 ) {
+                    m2 = Math.sin((p.freq * 2.0 + (p.phase+0.25)*2.0) * 3.14159)
+                } else {
+                    m2 = AM.triangle((p.freq * 2.0 + (p.phase+0.125)*2.0) / 2.0 + p.phase+0.125)
+                }
+                el.transform.location.z += p.mag * m2;
+            } else {
+                dx *= p.mag * m;
+                dy *= p.mag * m;
+                el.transform.location.x += dx;
+                el.transform.location.y += dy;
+            }
+            return el;
+        }
+
+    
+  ]]></script>
+</effect>

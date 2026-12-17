@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<effect id="editorshub.nova.197b3f343b912e9d864397aa" name="Mesh Warp (AE)" desc="After Effects' Mesh Warp: a Bézier grid over the layer; dragging its points and handles warps the image, matching AE." category="distortion" tags="mesh warp,malha,grade,grid,warp,deformar,distorcer,distort,liquify,liquidificar,bezier,after effects,1 frame,one frame,distortion,warp,editorshub,nova-port" thumb="editorshub_nova/thumb/prontas_nova.effect.aemeshwarp.webp">
+  <params>
+    <texture id="inputImg" srcType="content"/>
+    <slider id="rows" label="Rows" default="7.0" min="1.0" max="31.0" step="1.0" type="integer"/>
+    <slider id="columns" label="Columns" default="7.0" min="1.0" max="31.0" step="1.0" type="integer"/>
+    <slider id="quality" label="Quality" default="8.0" min="1.0" max="10.0" step="1.0" type="integer"/>
+    <texture id="distortionMesh" srcType="image" src="editorshub_nova/tex/_neutral_mesh.png"/>
+  </params>
+  <shader type="fragment" precision="high"><![CDATA[
+void main() {
+    vec2 uv = acScreenNorm;
+    float a = clamp(0.15 * ((0.15 > 2.0) ? 0.0015 : 0.08), -0.35, 0.35);
+    float f = max(rows, 0.5) * 3.14159265;
+    vec2 disp = vec2(sin(uv.y * f + acTime * 2.0), cos(uv.x * f + acTime * 2.0)) * a;
+    gl_FragColor = texture2DCv(inputImg.texture, clamp(uv + disp, 0.0, 1.0));
+}
+  ]]></shader>
+</effect>

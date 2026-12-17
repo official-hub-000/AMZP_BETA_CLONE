@@ -1,0 +1,256 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<effect id="editorshub.nova.6e4642c4279fa2ade940ec02" name="TV Damage + Scanlines" desc="Simulates bad digital TV transmission with many options, Turning this up will damage more frames with each damage type." category="procedural" tags="other,procedural,editorshub,nova-port" thumb="editorshub_nova/thumb/thumb_SKEXNXX_tvdamage.webp">
+  <params>
+    <texture id="inputImg" srcType="content"/>
+    <spinner id="alpha" label="Alpha" default="1.0" min="0.0" max="1.0" step="0.01" type="percent"/>
+    <spinner id="scalinesOpt" label="ScanLines" default="1.0" min="0.0" max="1.0" step="0.01" type="percent"/>
+    <spinner id="scalinesOpta" label="Width" default="0.35" min="0.0" max="2.0" step="0.01" type="percent"/>
+    <spinner id="scalinesOptb" label="Amount" default="800.0" min="500.0" max="1500.0" step="1.0"/>
+    <spinner id="bottomStaticOpt" label="Bottom Error" default="0.0" min="0.0" max="1.0" step="0.01" type="percent"/>
+    <spinner id="rgbOffsetOpt" label="RGB Offset" default="0.0" min="0.0" max="1.0" step="0.01" type="percent"/>
+    <section text="STRETCH"/>
+    <spinner id="horzFuzzOpt" label="Magnitude" default="0.0" min="0.0" max="3.0" step="0.01" type="percent"/>
+    <spinner id="seed" label="Seed" default="0.0" min="0.0" max="2.0" step="0.01" type="percent"/>
+    <spinner id="ggg" label="Wave" default="0.1" min="0.1" max="2.0" step="0.01" type="percent"/>
+    <spinner id="wave" label="Evolution" default="0.0" min="0.0" max="10.0" step="0.01" type="percent"/>
+    <spinner id="hardoff" label="Hard Offset" default="1.0" min="0.1" max="1.0" step="0.01" type="percent"/>
+  </params>
+  <shader type="fragment" precision="high"><![CDATA[
+#define NV_LEVE 1
+
+int _nv_min(int a, int b) { return a < b ? a : b; }
+ivec2 _nv_min(ivec2 a, ivec2 b) { return ivec2(a.x < b.x ? a.x : b.x, a.y < b.y ? a.y : b.y); }
+ivec2 _nv_min(ivec2 a, int b) { return ivec2(a.x < b ? a.x : b, a.y < b ? a.y : b); }
+ivec3 _nv_min(ivec3 a, ivec3 b) { return ivec3(a.x < b.x ? a.x : b.x, a.y < b.y ? a.y : b.y, a.z < b.z ? a.z : b.z); }
+ivec3 _nv_min(ivec3 a, int b) { return ivec3(a.x < b ? a.x : b, a.y < b ? a.y : b, a.z < b ? a.z : b); }
+ivec4 _nv_min(ivec4 a, ivec4 b) { return ivec4(a.x < b.x ? a.x : b.x, a.y < b.y ? a.y : b.y, a.z < b.z ? a.z : b.z, a.w < b.w ? a.w : b.w); }
+ivec4 _nv_min(ivec4 a, int b) { return ivec4(a.x < b ? a.x : b, a.y < b ? a.y : b, a.z < b ? a.z : b, a.w < b ? a.w : b); }
+float _nv_min(float a, float b) { return min(a, b); }
+vec2 _nv_min(vec2 a, vec2 b) { return min(a, b); }
+vec2 _nv_min(vec2 a, float b) { return min(a, b); }
+vec3 _nv_min(vec3 a, vec3 b) { return min(a, b); }
+vec3 _nv_min(vec3 a, float b) { return min(a, b); }
+vec4 _nv_min(vec4 a, vec4 b) { return min(a, b); }
+vec4 _nv_min(vec4 a, float b) { return min(a, b); }
+
+int _nv_max(int a, int b) { return a > b ? a : b; }
+ivec2 _nv_max(ivec2 a, ivec2 b) { return ivec2(a.x > b.x ? a.x : b.x, a.y > b.y ? a.y : b.y); }
+ivec2 _nv_max(ivec2 a, int b) { return ivec2(a.x > b ? a.x : b, a.y > b ? a.y : b); }
+ivec3 _nv_max(ivec3 a, ivec3 b) { return ivec3(a.x > b.x ? a.x : b.x, a.y > b.y ? a.y : b.y, a.z > b.z ? a.z : b.z); }
+ivec3 _nv_max(ivec3 a, int b) { return ivec3(a.x > b ? a.x : b, a.y > b ? a.y : b, a.z > b ? a.z : b); }
+ivec4 _nv_max(ivec4 a, ivec4 b) { return ivec4(a.x > b.x ? a.x : b.x, a.y > b.y ? a.y : b.y, a.z > b.z ? a.z : b.z, a.w > b.w ? a.w : b.w); }
+ivec4 _nv_max(ivec4 a, int b) { return ivec4(a.x > b ? a.x : b, a.y > b ? a.y : b, a.z > b ? a.z : b, a.w > b ? a.w : b); }
+float _nv_max(float a, float b) { return max(a, b); }
+vec2 _nv_max(vec2 a, vec2 b) { return max(a, b); }
+vec2 _nv_max(vec2 a, float b) { return max(a, b); }
+vec3 _nv_max(vec3 a, vec3 b) { return max(a, b); }
+vec3 _nv_max(vec3 a, float b) { return max(a, b); }
+vec4 _nv_max(vec4 a, vec4 b) { return max(a, b); }
+vec4 _nv_max(vec4 a, float b) { return max(a, b); }
+
+int _nv_clamp(int x, int lo, int hi) { return x < lo ? lo : (x > hi ? hi : x); }
+ivec2 _nv_clamp(ivec2 x, ivec2 lo, ivec2 hi) { return _nv_min(_nv_max(x, lo), hi); }
+ivec2 _nv_clamp(ivec2 x, int lo, int hi) { return _nv_min(_nv_max(x, lo), hi); }
+ivec3 _nv_clamp(ivec3 x, ivec3 lo, ivec3 hi) { return _nv_min(_nv_max(x, lo), hi); }
+ivec3 _nv_clamp(ivec3 x, int lo, int hi) { return _nv_min(_nv_max(x, lo), hi); }
+ivec4 _nv_clamp(ivec4 x, ivec4 lo, ivec4 hi) { return _nv_min(_nv_max(x, lo), hi); }
+ivec4 _nv_clamp(ivec4 x, int lo, int hi) { return _nv_min(_nv_max(x, lo), hi); }
+float _nv_clamp(float x, float lo, float hi) { return clamp(x, lo, hi); }
+vec2 _nv_clamp(vec2 x, vec2 lo, vec2 hi) { return clamp(x, lo, hi); }
+vec2 _nv_clamp(vec2 x, float lo, float hi) { return clamp(x, lo, hi); }
+vec3 _nv_clamp(vec3 x, vec3 lo, vec3 hi) { return clamp(x, lo, hi); }
+vec3 _nv_clamp(vec3 x, float lo, float hi) { return clamp(x, lo, hi); }
+vec4 _nv_clamp(vec4 x, vec4 lo, vec4 hi) { return clamp(x, lo, hi); }
+vec4 _nv_clamp(vec4 x, float lo, float hi) { return clamp(x, lo, hi); }
+
+int _nv_abs(int x) { return x < 0 ? -x : x; }
+ivec2 _nv_abs(ivec2 x) { return ivec2(_nv_abs(x.x), _nv_abs(x.y)); }
+ivec3 _nv_abs(ivec3 x) { return ivec3(_nv_abs(x.x), _nv_abs(x.y), _nv_abs(x.z)); }
+ivec4 _nv_abs(ivec4 x) { return ivec4(_nv_abs(x.x), _nv_abs(x.y), _nv_abs(x.z), _nv_abs(x.w)); }
+float _nv_abs(float x) { return abs(x); }
+vec2 _nv_abs(vec2 x) { return abs(x); }
+vec3 _nv_abs(vec3 x) { return abs(x); }
+vec4 _nv_abs(vec4 x) { return abs(x); }
+
+float _nv_mix(float a, float b, float t) { return mix(a, b, t); }
+float _nv_mix(float a, float b, bool t) { return t ? b : a; }
+int _nv_mix(int a, int b, bool t) { return t ? b : a; }
+bool _nv_mix(bool a, bool b, bool t) { return t ? b : a; }
+vec2 _nv_mix(vec2 a, vec2 b, float t) { return mix(a, b, t); }
+vec2 _nv_mix(vec2 a, vec2 b, vec2 t) { return mix(a, b, t); }
+vec2 _nv_mix(vec2 a, vec2 b, bvec2 t) { return vec2(t.x ? b.x : a.x, t.y ? b.y : a.y); }
+vec2 _nv_mix(vec2 a, vec2 b, bool t) { return t ? b : a; }
+ivec2 _nv_mix(ivec2 a, ivec2 b, bvec2 t) { return ivec2(t.x ? b.x : a.x, t.y ? b.y : a.y); }
+ivec2 _nv_mix(ivec2 a, ivec2 b, bool t) { return t ? b : a; }
+vec3 _nv_mix(vec3 a, vec3 b, float t) { return mix(a, b, t); }
+vec3 _nv_mix(vec3 a, vec3 b, vec3 t) { return mix(a, b, t); }
+vec3 _nv_mix(vec3 a, vec3 b, bvec3 t) { return vec3(t.x ? b.x : a.x, t.y ? b.y : a.y, t.z ? b.z : a.z); }
+vec3 _nv_mix(vec3 a, vec3 b, bool t) { return t ? b : a; }
+ivec3 _nv_mix(ivec3 a, ivec3 b, bvec3 t) { return ivec3(t.x ? b.x : a.x, t.y ? b.y : a.y, t.z ? b.z : a.z); }
+ivec3 _nv_mix(ivec3 a, ivec3 b, bool t) { return t ? b : a; }
+vec4 _nv_mix(vec4 a, vec4 b, float t) { return mix(a, b, t); }
+vec4 _nv_mix(vec4 a, vec4 b, vec4 t) { return mix(a, b, t); }
+vec4 _nv_mix(vec4 a, vec4 b, bvec4 t) { return vec4(t.x ? b.x : a.x, t.y ? b.y : a.y, t.z ? b.z : a.z, t.w ? b.w : a.w); }
+vec4 _nv_mix(vec4 a, vec4 b, bool t) { return t ? b : a; }
+ivec4 _nv_mix(ivec4 a, ivec4 b, bvec4 t) { return ivec4(t.x ? b.x : a.x, t.y ? b.y : a.y, t.z ? b.z : a.z, t.w ? b.w : a.w); }
+ivec4 _nv_mix(ivec4 a, ivec4 b, bool t) { return t ? b : a; }
+
+mat2 rot2m(float a){
+        
+	float s = sin(a);
+	float c = cos(a);
+	
+	return mat2(c, -s, s, c);
+    }
+
+    vec2 l2s( vec2 v ) {
+        return (vec4(v,0.,1.)*acLayerToScreen).xy;
+    }
+    
+    
+   
+    
+     
+     
+    
+    vec3 mod289(vec3 x) {
+      return x - floor(x * (1.0 / 289.0)) * 289.0;
+    }
+    
+    vec2 mod289(vec2 x) {
+      return x - floor(x * (1.0 / 289.0)) * 289.0;
+    }
+    
+    vec3 permute(vec3 x) {
+      return mod289(((x*34.0)+1.0)*x);
+    }
+    
+    float snoise(vec2 v)
+      {
+      const vec4 C = vec4(0.211324865405187,   
+                          0.366025403784439,   
+                         -0.577350269189626,   
+                          0.024390243902439);  
+     
+      vec2 i  = floor(v + dot(v, C.yy) );
+      vec2 x0 = v -   i + dot(i, C.xx);
+    
+     
+      vec2 i1;
+       
+       
+      i1 = (x0.x > x0.y) ? vec2(1.0, 0.0) : vec2(0.0, 1.0);
+       
+       
+       
+      vec4 x12 = x0.xyxy + C.xxzz;
+      x12.xy -= i1;
+    
+     
+      i = mod289(i);  
+      vec3 p = permute( permute( i.y + vec3(0.0, i1.y, 1.0 ))
+    		+ i.x + vec3(0.0, i1.x, 1.0 ));
+    
+      vec3 m = _nv_max(0.5 - vec3(dot(x0,x0), dot(x12.xy,x12.xy), dot(x12.zw,x12.zw)), 0.0);
+      m = m*m ;
+      m = m*m ;
+    
+     
+     
+    
+      vec3 x = 2.0 * fract(p * C.www) - 1.0;
+      vec3 h = _nv_abs(x) - 0.5;
+      vec3 ox = floor(x + 0.5);
+      vec3 a0 = x - ox;
+    
+     
+     
+      m *= 1.79284291400159 - 0.85373472095314 * ( a0*a0 + h*h );
+    
+     
+      vec3 g;
+      g.x  = a0.x  * x0.x  + h.x  * x0.y;
+      g.yz = a0.yz * x12.xz + h.yz * x12.yw;
+      return 130.0 * dot(m, g);
+    }
+    
+    float staticV(vec2 syamjaidtz) {
+        float staticHeight = snoise(vec2(9.0,1.0*1.2+3.0))*0.3+5.0;
+        float staticAmount = snoise(vec2(1.0,1.0*1.2-6.0))*0.1+0.3;
+        float staticStrength = snoise(vec2(-9.75,1.0*0.6-3.0))*2.0+2.0;
+    	return (1.0-step(snoise(vec2(5.0*pow(1.0,2.0)+pow(syamjaidtz.x*7.0,1.2),pow((mod(1.0,100.0)+100.0)*syamjaidtz.y*0.3+3.0,staticHeight))),staticAmount))*staticStrength;
+    }
+    
+    void main ()
+    {
+        
+        vec4 texColor = texture2DCv(inputImg.texture,acScreenNorm);
+        
+        vec2 syamjaidtz = acScreenNorm;
+        syamjaidtz -= 0.5;
+        syamjaidtz.x *= acScreenSize.x/acScreenSize.y;
+        syamjaidtz /= 1.0;
+        syamjaidtz.x /= acScreenSize.x/acScreenSize.y;
+        syamjaidtz += 0.5;
+         
+                
+         
+            
+        float rad = 0.0 * 0.0174533;
+        vec2 v = normalize(vec2(cos(rad),-sin(rad)));
+        
+         
+        
+    	vec4 result;
+    	
+    	 
+    	
+    	float jerkOffset = (1.0-step(snoise(vec2(1.0*1.3,5.0)),0.8))*0.05;
+    	
+    	 
+    	float fuzzOffset = snoise(vec2(seed*15.0,syamjaidtz.y*80.0))*0.1;
+    	
+    	 
+    	float largeFuzzOffset = snoise(vec2(wave*1.0,syamjaidtz.y*25.0))*ggg;
+        
+         
+        float vertMovementOn = (1.0-step(snoise(vec2(1.0*0.2,8.0)),0.4))*1.0;
+        float vertJerk = (1.0-step(snoise(vec2(1.0*1.5,5.0)),0.6))*1.0;
+        float vertJerk2 = (1.0-step(snoise(vec2(1.0*5.5,5.0)),0.2))*1.0;
+        float yOffset = _nv_abs(sin(1.0)*4.0)*vertMovementOn+vertJerk*vertJerk2*0.3;
+        float y = mod(syamjaidtz.y+yOffset,hardoff);
+         
+    	
+    	float xOffset = (fuzzOffset + largeFuzzOffset) * horzFuzzOpt;
+        
+        float staticVal = 0.0;
+       
+        for (float y = -1.0; y <= 1.0; y += 1.0) {
+            float maxDist = 5.0/200.0;
+            float dist = y/200.0;
+        	staticVal += staticV(vec2(syamjaidtz.x,syamjaidtz.y+dist))*(maxDist-_nv_abs(dist))*1.7;
+        }
+            
+        staticVal *= bottomStaticOpt;
+    	
+    	float red 	=   texture2DCv(	inputImg.texture, 	vec2(syamjaidtz.x + xOffset -0.01*rgbOffsetOpt,y)).r+staticVal;
+    	float green = 	texture2DCv(	inputImg.texture, 	vec2(syamjaidtz.x + xOffset,	  y)).g+staticVal;
+    	float blue 	=	texture2DCv(	inputImg.texture, 	vec2(syamjaidtz.x + xOffset +0.01*rgbOffsetOpt,y)).b+staticVal;
+    	
+    	vec3 color = vec3(red,green,blue);
+    	 
+    	float scanline = sin(syamjaidtz.y*scalinesOptb)*scalinesOpta*scalinesOpt;
+    	color -= scanline;
+    	 
+    	result = vec4(color,1.0);
+    	 
+    	vec4 texColorOri = texture2DCv(inputImg.texture,acScreenNorm);
+    	 
+
+    	vec4 final = result * texColor.a;
+    	    	
+    	gl_FragColor = _nv_mix(texColor,final,alpha);
+    }
+
+  ]]></shader>
+</effect>

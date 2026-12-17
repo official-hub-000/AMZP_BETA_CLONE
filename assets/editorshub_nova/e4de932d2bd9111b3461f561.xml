@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<effect id="editorshub.nova.e4de932d2bd9111b3461f561" name="3D Sphere (Ultra Motion)" desc="Wraps the layer around a sphere — spherical map." category="distortion" tags="ultramotion,sphere,3d,ball,wrap,distortion,warp,editorshub,nova-port" thumb="editorshub_nova/thumb/prontas_nova.effect.ultramotion.sphere_3d.webp">
+  <params>
+    <texture id="inputImg" srcType="content"/>
+    <slider id="radius" label="Radius" default="0.4" min="0.1" max="0.7" step="0.01"/>
+    <slider id="spin" label="Spin" default="0.3" min="-4.0" max="4.0" step="0.05"/>
+    <point id="center" label="Center" default="0.5,0.5" type="layer" min="0,0" max="1,1" step="0.001,0.001"/>
+  </params>
+  <shader type="fragment" precision="high"><![CDATA[
+#define NV_LEVE 1
+
+vec4 ehNovaSample(sampler2D s, highp vec2 st) {
+    vec4 c = texture2DCv(s, st);
+    return c.a > 0.00001 ? vec4(c.rgb / c.a, c.a) : vec4(0.0);
+}
+vec4 ehNovaSample(sampler2D s, highp vec3 uvw) {
+    vec3 c = clamp(uvw, 0.0, 1.0) * 15.0;
+    float b0 = floor(c.b);
+    float b1 = min(b0 + 1.0, 15.0);
+    vec2 uv0 = vec2((b0 * 16.0 + c.r + 0.5) / 256.0, (c.g + 0.5) / 16.0);
+    vec2 uv1 = vec2((b1 * 16.0 + c.r + 0.5) / 256.0, (c.g + 0.5) / 16.0);
+    return mix(ehNovaSample(s, uv0), ehNovaSample(s, uv1), c.b - b0);
+}
+
+vec4 fragColor;
+
+void ehNovaMain() {
+    vec2 uv = acScreenNorm;
+    vec2 p = uv - center;
+    float d = length(p);
+    if (d > radius) { fragColor = vec4(0.0); return; }
+    float z = sqrt(radius * radius - d * d);
+    vec3 n = vec3(p / radius, z / radius);
+    float theta = atan(n.x, n.z) + acTime * spin;
+    float phi = asin(n.y);
+    vec2 amostra = vec2(fract(theta / 6.28318530718 + 0.5), 0.5 + phi / 3.14159);
+    vec4 c = ehNovaSample(inputImg.texture, amostra);
+    float shade = n.z * 0.5 + 0.5;
+    fragColor = vec4(c.rgb * shade, c.a);
+}
+    
+void main() {
+    
+    fragColor = vec4(0.0);
+    
+    ehNovaMain();
+    vec4 c = fragColor;
+    gl_FragColor = vec4(c.rgb * c.a, c.a);
+}
+
+  ]]></shader>
+</effect>

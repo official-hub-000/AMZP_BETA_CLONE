@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<effect id="editorshub.nova.3cbb484640efa5f0ad144f27" name="Explosion (Blurrr)" desc="Radial zoom with flash and shake — cinematic impact." category="blur" tags="blurr,explosion,impact,zoom,shake,flash,blur,editorshub,nova-port" thumb="editorshub_nova/thumb/prontas_nova.effect.blurr.explosion.webp">
+  <params>
+    <texture id="inputImg" srcType="content"/>
+    <slider id="power" label="Strength" default="0.25" min="0.0" max="1.0" step="0.005"/>
+    <slider id="shake" label="Jitter" default="0.02" min="0.0" max="0.1" step="0.001"/>
+    <slider id="flash" label="Flash" default="0.5" min="0.0" max="2.0" step="0.01"/>
+    <point id="center" label="Center" default="0.5,0.5" type="layer" min="0,0" max="1,1" step="0.001,0.001"/>
+  </params>
+  <shader type="fragment" precision="high"><![CDATA[
+#define NV_LEVE 1
+
+vec4 ehNovaSample(sampler2D s, highp vec2 st) {
+    vec4 c = texture2DCv(s, st);
+    return c.a > 0.00001 ? vec4(c.rgb / c.a, c.a) : vec4(0.0);
+}
+vec4 ehNovaSample(sampler2D s, highp vec3 uvw) {
+    vec3 c = clamp(uvw, 0.0, 1.0) * 15.0;
+    float b0 = floor(c.b);
+    float b1 = min(b0 + 1.0, 15.0);
+    vec2 uv0 = vec2((b0 * 16.0 + c.r + 0.5) / 256.0, (c.g + 0.5) / 16.0);
+    vec2 uv1 = vec2((b1 * 16.0 + c.r + 0.5) / 256.0, (c.g + 0.5) / 16.0);
+    return mix(ehNovaSample(s, uv0), ehNovaSample(s, uv1), c.b - b0);
+}
+
+vec4 fragColor;
+
+float h12(vec2 p) { return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453); }
+
+void ehNovaMain() {
+    vec2 uv = acScreenNorm;
+    vec2 jitter = (vec2(h12(vec2(acTime, 1.1)), h12(vec2(acTime, 2.3))) - 0.5) * shake;
+    vec2 dir = uv - center;
+    const int N = 8;
+    vec3 acc = vec3(0.0);
+    for (int i = 0; i < N; i++) {
+        float t = float(i) / float(N - 1);
+        vec2 s = center + dir * (1.0 - t * power);
+        acc += ehNovaSample(inputImg.texture, s + jitter).rgb;
+    }
+    acc /= float(N);
+    acc += flash * (1.0 - length(dir)) * vec3(1.0, 0.9, 0.7);
+    fragColor = vec4(acc, ehNovaSample(inputImg.texture, uv).a);
+}
+    
+void main() {
+    
+    fragColor = vec4(0.0);
+    
+    ehNovaMain();
+    vec4 c = fragColor;
+    gl_FragColor = vec4(c.rgb * c.a, c.a);
+}
+
+  ]]></shader>
+</effect>

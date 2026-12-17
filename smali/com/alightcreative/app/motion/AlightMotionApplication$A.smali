@@ -77,6 +77,8 @@
 
     invoke-direct {p0, p1}, Lcom/alightcreative/app/motion/AlightMotionApplication$A;->hUw(Landroid/app/Activity;)V
 
+    invoke-static {p1}, Lcom/nextmotion/EditorsHubIntro;->pause(Landroid/app/Activity;)V
+
     return-void
 .end method
 
@@ -88,6 +90,8 @@
     invoke-static {p1, v0}, Lkotlin/jvm/internal/Intrinsics;->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
 
     invoke-direct {p0, p1}, Lcom/alightcreative/app/motion/AlightMotionApplication$A;->hUw(Landroid/app/Activity;)V
+
+    invoke-static {p1}, Lcom/nextmotion/EditorsHubIntro;->pause(Landroid/app/Activity;)V
 
     return-void
 .end method
@@ -102,6 +106,8 @@
     iget-object v0, p0, Lcom/alightcreative/app/motion/AlightMotionApplication$A;->j:Lcom/alightcreative/app/motion/AlightMotionApplication;
 
     invoke-static {v0, p1}, Lcom/alightcreative/app/motion/AlightMotionApplication;->cD(Lcom/alightcreative/app/motion/AlightMotionApplication;Landroid/app/Activity;)V
+
+    invoke-static {p1}, Lcom/nextmotion/EditorsHubIntro;->show(Landroid/app/Activity;)V
 
     return-void
 .end method

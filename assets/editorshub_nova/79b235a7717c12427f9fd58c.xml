@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<effect id="editorshub.nova.79b235a7717c12427f9fd58c" name="Rays Gradient (Ultra Motion)" desc="Fan of rays from a point — window light." category="stylize" tags="ultramotion,rays,fan,light,window,drawing,editorshub,nova-port" thumb="editorshub_nova/thumb/prontas_nova.effect.ultramotion.raysgrad.webp">
+  <params>
+    <texture id="inputImg" srcType="content"/>
+    <slider id="count" label="Rays" default="18.0" min="2.0" max="60.0" step="1.0" type="integer"/>
+    <slider id="spin" label="Spin" default="0.3" min="0.0" max="4.0" step="0.05"/>
+    <slider id="intensity" label="Intensity" default="0.5" min="0.0" max="2.0" step="0.02"/>
+    <slider id="falloff" label="Falloff" default="1.4" min="0.3" max="4.0" step="0.05"/>
+    <color id="tint" label="Color" default="#FFFFF0B8" alpha="true"/>
+    <point id="source" label="Font" default="0.5,0.2" type="layer"/>
+  </params>
+  <passes>
+    <pass/>
+  </passes>
+  <shader type="fragment" precision="high"><![CDATA[
+#define NV_LEVE 1
+
+vec4 ehNovaSample(sampler2D s, highp vec2 st) {
+    vec4 c = texture2DCv(s, st);
+    return c.a > 0.00001 ? vec4(c.rgb / c.a, c.a) : vec4(0.0);
+}
+vec4 ehNovaSample(sampler2D s, highp vec3 uvw) {
+    vec3 c = clamp(uvw, 0.0, 1.0) * 15.0;
+    float b0 = floor(c.b);
+    float b1 = min(b0 + 1.0, 15.0);
+    vec2 uv0 = vec2((b0 * 16.0 + c.r + 0.5) / 256.0, (c.g + 0.5) / 16.0);
+    vec2 uv1 = vec2((b1 * 16.0 + c.r + 0.5) / 256.0, (c.g + 0.5) / 16.0);
+    return mix(ehNovaSample(s, uv0), ehNovaSample(s, uv1), c.b - b0);
+}
+
+#define acResolution max(acPreviewSize, vec2(1.0))
+
+#define acAspect (acPreviewSize.x / max(acPreviewSize.y, 1.0))
+
+vec4 fragColor;
+
+void ehNovaMain() {
+    vec4 orig = ehNovaSample(inputImg.texture, acScreenNorm);
+    vec2 p = acScreenNorm - source;
+    p.x *= acAspect;
+    float r = length(p);
+    float ang = atan(p.y, p.x) + acTime * spin;
+    float faixa = 0.5 + 0.5 * cos(ang * float(int(count)));
+    float queda = exp(-r * falloff * 2.0);
+    float raio = faixa * queda;
+    vec3 cor = orig.rgb + tint.rgb * tint.a * raio * intensity;
+    fragColor = vec4(cor, orig.a);
+}
+    
+void main() {
+    
+    fragColor = vec4(0.0);
+    
+    ehNovaMain();
+    vec4 c = fragColor;
+    gl_FragColor = vec4(c.rgb * c.a, c.a);
+}
+
+  ]]></shader>
+</effect>

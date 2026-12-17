@@ -1,0 +1,1 @@
+package com.alightcreative.app.motion.scene; public final class SolidColor { public SolidColor(float r, float g, float b, float a) {} public float getR() { return 0; } public float getG() { return 0; } public float getB() { return 0; } public float getA() { return 1; } }

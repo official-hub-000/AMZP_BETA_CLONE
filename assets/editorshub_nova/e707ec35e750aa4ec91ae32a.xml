@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<effect id="editorshub.nova.e707ec35e750aa4ec91ae32a" name="Effect Blur Spin Blur (NV)" desc="NodeVideo effect 'NodeVideo/Effect_Blur_spin_blur', decompiled do bundle .unity3d." category="blur" tags="nodevideo,nv,unity,asset-store,blur,editorshub,nova-port" thumb="editorshub_nova/thumb/prontas_nv.effect.nodevideo-effect-blur-spin-blur.webp">
+  <params>
+    <texture id="inputImg" srcType="content"/>
+    <texture id="Mask" srcType="content"/>
+    <slider id="_use_inner_mask" label="Use Inner Mask" default="0.0" min="0.0" max="1.0" step="1.0" type="integer"/>
+    <slider id="_b_clip_mask" label="B Clip Mask" default="0.0" min="0.0" max="1.0" step="1.0" type="integer"/>
+    <slider id="_show_inner_mask" label="Show Inner Mask" default="0.0" min="0.0" max="1.0" step="1.0" type="integer"/>
+    <point id="_center" label="Center" default="0.5,0.5" type="layer"/>
+    <slider id="_angle" label="Angle" default="40.0" min="0.0" max="360.0" step="1.0"/>
+    <slider id="_samples" label="Samples" default="100.0" min="1.0" max="128.0" step="1.0" type="integer"/>
+  </params>
+  <shader type="fragment" precision="high"><![CDATA[
+#define NV_LEVE 1
+
+vec4 ehNovaSample(sampler2D s, highp vec2 st) {
+    vec4 c = texture2DCv(s, st);
+    return c.a > 0.00001 ? vec4(c.rgb / c.a, c.a) : vec4(0.0);
+}
+vec4 ehNovaSample(sampler2D s, highp vec3 uvw) {
+    vec3 c = clamp(uvw, 0.0, 1.0) * 15.0;
+    float b0 = floor(c.b);
+    float b1 = min(b0 + 1.0, 15.0);
+    vec2 uv0 = vec2((b0 * 16.0 + c.r + 0.5) / 256.0, (c.g + 0.5) / 16.0);
+    vec2 uv1 = vec2((b1 * 16.0 + c.r + 0.5) / 256.0, (c.g + 0.5) / 16.0);
+    return mix(ehNovaSample(s, uv0), ehNovaSample(s, uv1), c.b - b0);
+}
+
+#define acTamanhoDaTela max(acScreenSize, vec2(1.0))
+
+vec4 fragColor;
+
+#define _resolution acTamanhoDaTela
+vec4 u_xlat0;
+vec4 u_xlat1;
+vec4 u_xlat2;
+bvec2 u_xlatb2;
+vec4 u_xlat3;
+int u_xlati3;
+vec4 u_xlat4;
+vec4 u_xlat5;
+vec3 u_xlat6;
+float u_xlat7;
+vec2 u_xlat10;
+bool u_xlatb10;
+float u_xlat21;
+void ehNovaMain()
+{
+    u_xlat0.xy = acScreenNorm.xy + (-_center.xy);
+    u_xlat21 = _resolution.y / _resolution.x;
+    u_xlat0.z = u_xlat21 * u_xlat0.y;
+    u_xlat7 = _angle * 0.0174532998;
+    u_xlat1 = ehNovaSample(inputImg.texture, acScreenNorm.xy);
+    u_xlat21 = float(int(_samples));
+    u_xlat2 = u_xlat1;
+    for(int u_xlati_loop_1 = 1 ; u_xlati_loop_1<int(_samples) ; u_xlati_loop_1++)
+    {
+        u_xlat10.x = float(u_xlati_loop_1);
+        u_xlat10.x = u_xlat7 * u_xlat10.x;
+        u_xlat10.x = u_xlat10.x / u_xlat21;
+        u_xlat10.x = (-_angle) * 0.00872664992 + u_xlat10.x;
+        u_xlat4.x = sin(u_xlat10.x);
+        u_xlat5.x = cos(u_xlat10.x);
+        u_xlat6.x = (-u_xlat4.x);
+        u_xlat6.y = u_xlat5.x;
+        u_xlat5.x = dot(u_xlat6.yx, u_xlat0.xz);
+        u_xlat6.z = u_xlat4.x;
+        u_xlat10.x = dot(u_xlat6.zy, u_xlat0.xz);
+        u_xlat10.x = u_xlat10.x * _resolution.x;
+        u_xlat5.y = u_xlat10.x / _resolution.y;
+        u_xlat10.xy = u_xlat5.xy + _center.xy;
+        u_xlat4 = ehNovaSample(inputImg.texture, u_xlat10.xy);
+        u_xlat2 = u_xlat2 + u_xlat4;
+    }
+    u_xlat0 = u_xlat2 / vec4(u_xlat21);
+    if(int(_use_inner_mask) != 0) {
+        u_xlatb2.xy = equal(ivec4(int(int(floor(_show_inner_mask + 0.5))), int(_b_clip_mask), int(int(floor(_show_inner_mask + 0.5))), int(int(floor(_show_inner_mask + 0.5)))), ivec4(1, 1, 0, 0)).xy;
+        u_xlat3 = (u_xlatb2.x) ? vec4(1.0, 0.0, 1.0, 1.0) : u_xlat0;
+        u_xlat4 = ehNovaSample(Mask.texture, acScreenNorm.xy);
+        u_xlat5 = (-u_xlat4) + vec4(1.0, 1.0, 1.0, 1.0);
+        u_xlat1 = u_xlat1 * u_xlat5;
+        u_xlat1 = u_xlat3 * u_xlat4 + u_xlat1;
+        u_xlat2.x = u_xlat4.x * u_xlat1.w;
+        fragColor.w = (u_xlatb2.y) ? u_xlat2.x : u_xlat1.w;
+        fragColor.xyz = u_xlat1.xyz;
+    } else {
+        fragColor = u_xlat0;
+    }
+    return;
+}
+    
+void main() {
+    
+    fragColor = vec4(0.0);
+    
+    ehNovaMain();
+    vec4 c = fragColor;
+    gl_FragColor = vec4(c.rgb * c.a, c.a);
+}
+
+  ]]></shader>
+</effect>

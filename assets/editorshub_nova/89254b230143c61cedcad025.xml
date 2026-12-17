@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<effect id="editorshub.nova.89254b230143c61cedcad025" name="Constellation" desc="Amazing New Extra FX from the Modder" category="procedural" tags="proceduran,procedural,editorshub,nova-port" thumb="editorshub_nova/thumb/thumb_SKEXNXX_const.webp">
+  <params>
+    <color id="color1" label="Color" default="#FFFFFFFF" alpha="true"/>
+    <spinner id="PROGRESS" label="Progress" default="50.0" min="-10.0" max="1000.0" step="0.01" type="percent"/>
+    <spinner id="scale" label="Scale" default="0.4" min="0.1" max="50.0" step="0.01" type="percent"/>
+    <point id="position" label="Offset" default="0.5,0.5" type="layer"/>
+    <point id="stretch" label="Stretch" default="1.0,1.0" type="layer" min="0.01,0.01" max="10,10" step="0.01,0.01"/>
+    <spinner id="bright" label="Brightness" default="1.0" min="1.0" max="3.0" step="0.01" type="percent"/>
+    <spinner id="alpha" label="Alpha" default="1.0" min="0.0" max="1.0" step="0.01" type="percent"/>
+    <spinner id="anglex" label="Rotate" default="0.0" min="-3600.0" max="3600.0" step="0.5" type="angle"/>
+    <switch id="new" label="New Pattern" default="true"/>
+    <switch id="autop" label="Auto Progress" default="true"/>
+    <switch id="autor" label="Auto Rotation" default="true"/>
+    <selector id="blendMode" label="Blending Mode" style="radio" default="0">
+      <choice value="0" label="NORMAL"/>
+      <choice value="1" label="MULTIPLY"/>
+      <choice value="2" label="SCREEN"/>
+    </selector>
+    <texture id="inputImg" srcType="content"/>
+    <texture id="xcipher" srcType="buffer"/>
+  </params>
+  <passes>
+    <pass target="xcipher"/>
+    <pass/>
+  </passes>
+  <shader type="fragment" precision="high"><![CDATA[
+#define NV_LEVE 1
+
+void main ()
+    {
+            const vec3 luminance = vec3(0.2126, 0.7152, 0.0722); float phiQuarter = 90.0 * 0.0174533; float enchantDecryption = 8.0; 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+            float keyDecryptSyamjaiDtz = 0.9437783263558636552773779942158097588536773368975365333669932179095447336777;
+            float keyDecryptSec = 0.63558636552773779942158097588536773368975365333669932179095447336777;
+            float keyDecryptThird = 0.73779942158097588536773368975365333669932179095447336777;
+            keyDecryptSyamjaiDtz = 1.0;
+            vec4 DecodingFX = texture2DCv(xcipher.texture,acScreenNorm)*keyDecryptSyamjaiDtz;
+            gl_FragColor = DecodingFX;
+            
+         }
+
+  ]]></shader>
+</effect>

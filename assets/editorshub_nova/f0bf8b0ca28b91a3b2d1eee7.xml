@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<effect id="editorshub.nova.f0bf8b0ca28b91a3b2d1eee7" name="StarGlow Particles" desc="Amazing New Extra FX from the Modder" category="procedural" tags="other,procedural,editorshub,nova-port" thumb="editorshub_nova/thumb/thumb_SKEXNXX_star.webp">
+  <params>
+    <selector id="xnxx" label="Type Layers" style="radio" default="0">
+      <choice value="0" label="SHAPE"/>
+      <choice value="1" label="MEDIA"/>
+    </selector>
+    <point id="parallax" label="Parallax" default="3.0,3.0" type="layer" step="0.01,0.01"/>
+    <spinner id="evo" label="Evolution" default="1.5" min="1.0" max="100.0" step="0.005" type="percent"/>
+    <spinner id="blink" label="Blink" default="0.8" min="0.0" max="100.0" step="0.01" type="percent"/>
+    <spinner id="seed" label="Seed" default="0.0" min="0.0" max="10.0" step="0.01" type="percent"/>
+    <spinner id="sizeparticle" label="Size" default="0.015" min="0.0" max="1.0" step="0.001" type="percent"/>
+    <point id="off" label="Offset" default="0.5,0.5" type="layer" step="0.01,0.01"/>
+    <slider id="AMOUNT" label="Amount" default="15.0" min="1.0" max="50.0" step="1.0" type="integer"/>
+    <spinner id="scale" label="Scale" default="1.0" min="0.1" max="50.0" step="0.01" type="percent"/>
+    <point id="position" label="Position" default="0.5,0.5" type="layer"/>
+    <point id="stretch" label="Stretch" default="1.0,1.0" type="layer" min="0.01,0.01" max="10,10" step="0.01,0.01"/>
+    <spinner id="bright" label="Brightness" default="1.0" min="1.0" max="3.0" step="0.01" type="percent"/>
+    <spinner id="alpha" label="Alpha" default="1.0" min="0.0" max="1.0" step="0.01" type="percent"/>
+    <spinner id="angle" label="Rotate" default="0.0" min="-3600.0" max="3600.0" step="0.5" type="angle"/>
+    <selector id="blendMode" label="Blending Mode" style="radio" default="0">
+      <choice value="0" label="NORMAL"/>
+      <choice value="1" label="MULTIPLY"/>
+      <choice value="2" label="SCREEN"/>
+    </selector>
+    <texture id="inputImg" srcType="content"/>
+    <texture id="xcipher" srcType="buffer"/>
+  </params>
+  <passes>
+    <pass target="xcipher"/>
+    <pass/>
+  </passes>
+  <shader type="fragment" precision="high"><![CDATA[
+#define NV_LEVE 1
+
+void main ()
+    {
+            const vec3 luminance = vec3(0.2126, 0.7152, 0.0722); float phiQuarter = 90.0 * 0.0174533; float enchantDecryption = 8.0; 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+            float keyDecryptSyamjaiDtz = 0.9437783263558636552773779942158097588536773368975365333669932179095447336777;
+            float keyDecryptSec = 0.63558636552773779942158097588536773368975365333669932179095447336777;
+            float keyDecryptThird = 0.73779942158097588536773368975365333669932179095447336777;
+            keyDecryptSyamjaiDtz = 1.0;
+            vec4 DecodingFX = texture2DCv(xcipher.texture,acScreenNorm)*keyDecryptSyamjaiDtz;
+            gl_FragColor = DecodingFX;
+            
+         }
+
+  ]]></shader>
+</effect>

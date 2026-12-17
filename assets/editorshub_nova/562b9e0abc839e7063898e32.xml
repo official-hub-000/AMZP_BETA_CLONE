@@ -1,0 +1,274 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<effect id="editorshub.nova.562b9e0abc839e7063898e32" name="Card Dance" desc="Splits the layer into 3D cards that move, rotate and scale driven by gradient layers, matching After Effects." category="stylize" tags="card dance,cartões,cards,cartas,grade,grid,mosaico,tiles,3d,gradiente,gradient,after effects,drawing,editorshub,nova-port">
+  <params>
+    <texture id="inputImg" srcType="content"/>
+    <selector id="rowsColumns" label="Rows &amp; Columns" style="dropdown" default="1">
+      <choice value="1" label="Independent"/>
+      <choice value="2" label="Columns Follows Rows"/>
+    </selector>
+    <slider id="rows" label="Rows" default="9.0" min="1.0" max="1000.0" step="1.0" type="integer"/>
+    <slider id="columns" label="Columns" default="12.0" min="1.0" max="1000.0" step="1.0" type="integer"/>
+    <texture id="backLayer" srcType="image" src="editorshub_nova/tex/_empty_transparent.png"/>
+    <texture id="gradientLayer1" srcType="image" src="editorshub_nova/tex/_empty_transparent.png"/>
+    <texture id="gradientLayer2" srcType="image" src="editorshub_nova/tex/_empty_transparent.png"/>
+    <selector id="rotationOrder" label="Rotation Order" style="dropdown" default="1">
+      <choice value="1" label="XYZ"/>
+      <choice value="2" label="XZY"/>
+      <choice value="3" label="YXZ"/>
+      <choice value="4" label="YZX"/>
+      <choice value="5" label="ZXY"/>
+      <choice value="6" label="ZYX"/>
+    </selector>
+    <selector id="transformationOrder" label="Transformation Order" style="dropdown" default="6">
+      <choice value="1" label="Position, Rotate, Scale"/>
+      <choice value="2" label="Position, Scale, Rotate"/>
+      <choice value="3" label="Rotate, Position, Scale"/>
+      <choice value="4" label="Rotate, Scale, Position"/>
+      <choice value="5" label="Scale, Position, Rotate"/>
+      <choice value="6" label="Scale, Rotate, Position"/>
+    </selector>
+    <selector id="xPosSource" label="Source" style="dropdown" default="1">
+      <choice value="1" label="None"/>
+      <choice value="2" label="Intensity 1"/>
+      <choice value="3" label="Red 1"/>
+      <choice value="4" label="Green 1"/>
+      <choice value="5" label="Blue 1"/>
+      <choice value="6" label="Alpha 1"/>
+      <choice value="7" label="Intensity H Slope 1"/>
+      <choice value="8" label="Intensity V Slope 1"/>
+      <choice value="9" label="Red H Slope 1"/>
+      <choice value="10" label="Red V Slope 1"/>
+      <choice value="11" label="Intensity 2"/>
+      <choice value="12" label="Red 2"/>
+      <choice value="13" label="Green 2"/>
+      <choice value="14" label="Blue 2"/>
+      <choice value="15" label="Alpha 2"/>
+      <choice value="16" label="Intensity H Slope 2"/>
+      <choice value="17" label="Intensity V Slope 2"/>
+      <choice value="18" label="Red H Slope 2"/>
+      <choice value="19" label="Red V Slope 2"/>
+    </selector>
+    <slider id="xPosMultiplier" label="Multiplier" default="1.0" min="-100.0" max="100.0" step="0.01"/>
+    <slider id="xPosOffset" label="Offset" default="0.0" min="-100.0" max="100.0" step="0.01"/>
+    <selector id="yPosSource" label="Source" style="dropdown" default="1">
+      <choice value="1" label="None"/>
+      <choice value="2" label="Intensity 1"/>
+      <choice value="3" label="Red 1"/>
+      <choice value="4" label="Green 1"/>
+      <choice value="5" label="Blue 1"/>
+      <choice value="6" label="Alpha 1"/>
+      <choice value="7" label="Intensity H Slope 1"/>
+      <choice value="8" label="Intensity V Slope 1"/>
+      <choice value="9" label="Red H Slope 1"/>
+      <choice value="10" label="Red V Slope 1"/>
+      <choice value="11" label="Intensity 2"/>
+      <choice value="12" label="Red 2"/>
+      <choice value="13" label="Green 2"/>
+      <choice value="14" label="Blue 2"/>
+      <choice value="15" label="Alpha 2"/>
+      <choice value="16" label="Intensity H Slope 2"/>
+      <choice value="17" label="Intensity V Slope 2"/>
+      <choice value="18" label="Red H Slope 2"/>
+      <choice value="19" label="Red V Slope 2"/>
+    </selector>
+    <slider id="yPosMultiplier" label="Multiplier" default="1.0" min="-100.0" max="100.0" step="0.01"/>
+    <slider id="yPosOffset" label="Offset" default="0.0" min="-100.0" max="100.0" step="0.01"/>
+    <selector id="zPosSource" label="Source" style="dropdown" default="1">
+      <choice value="1" label="None"/>
+      <choice value="2" label="Intensity 1"/>
+      <choice value="3" label="Red 1"/>
+      <choice value="4" label="Green 1"/>
+      <choice value="5" label="Blue 1"/>
+      <choice value="6" label="Alpha 1"/>
+      <choice value="7" label="Intensity H Slope 1"/>
+      <choice value="8" label="Intensity V Slope 1"/>
+      <choice value="9" label="Red H Slope 1"/>
+      <choice value="10" label="Red V Slope 1"/>
+      <choice value="11" label="Intensity 2"/>
+      <choice value="12" label="Red 2"/>
+      <choice value="13" label="Green 2"/>
+      <choice value="14" label="Blue 2"/>
+      <choice value="15" label="Alpha 2"/>
+      <choice value="16" label="Intensity H Slope 2"/>
+      <choice value="17" label="Intensity V Slope 2"/>
+      <choice value="18" label="Red H Slope 2"/>
+      <choice value="19" label="Red V Slope 2"/>
+    </selector>
+    <slider id="zPosMultiplier" label="Multiplier" default="1.0" min="-100.0" max="100.0" step="0.01"/>
+    <slider id="zPosOffset" label="Offset" default="0.0" min="-100.0" max="100.0" step="0.01"/>
+    <selector id="xRotSource" label="Source" style="dropdown" default="1">
+      <choice value="1" label="None"/>
+      <choice value="2" label="Intensity 1"/>
+      <choice value="3" label="Red 1"/>
+      <choice value="4" label="Green 1"/>
+      <choice value="5" label="Blue 1"/>
+      <choice value="6" label="Alpha 1"/>
+      <choice value="7" label="Intensity H Slope 1"/>
+      <choice value="8" label="Intensity V Slope 1"/>
+      <choice value="9" label="Red H Slope 1"/>
+      <choice value="10" label="Red V Slope 1"/>
+      <choice value="11" label="Intensity 2"/>
+      <choice value="12" label="Red 2"/>
+      <choice value="13" label="Green 2"/>
+      <choice value="14" label="Blue 2"/>
+      <choice value="15" label="Alpha 2"/>
+      <choice value="16" label="Intensity H Slope 2"/>
+      <choice value="17" label="Intensity V Slope 2"/>
+      <choice value="18" label="Red H Slope 2"/>
+      <choice value="19" label="Red V Slope 2"/>
+    </selector>
+    <slider id="xRotMultiplier" label="Multiplier" default="90.0" min="-3600.0" max="3600.0" step="0.01"/>
+    <slider id="xRotOffset" label="Offset" default="0.0" min="-3600.0" max="3600.0" step="0.01"/>
+    <selector id="yRotSource" label="Source" style="dropdown" default="1">
+      <choice value="1" label="None"/>
+      <choice value="2" label="Intensity 1"/>
+      <choice value="3" label="Red 1"/>
+      <choice value="4" label="Green 1"/>
+      <choice value="5" label="Blue 1"/>
+      <choice value="6" label="Alpha 1"/>
+      <choice value="7" label="Intensity H Slope 1"/>
+      <choice value="8" label="Intensity V Slope 1"/>
+      <choice value="9" label="Red H Slope 1"/>
+      <choice value="10" label="Red V Slope 1"/>
+      <choice value="11" label="Intensity 2"/>
+      <choice value="12" label="Red 2"/>
+      <choice value="13" label="Green 2"/>
+      <choice value="14" label="Blue 2"/>
+      <choice value="15" label="Alpha 2"/>
+      <choice value="16" label="Intensity H Slope 2"/>
+      <choice value="17" label="Intensity V Slope 2"/>
+      <choice value="18" label="Red H Slope 2"/>
+      <choice value="19" label="Red V Slope 2"/>
+    </selector>
+    <slider id="yRotMultiplier" label="Multiplier" default="90.0" min="-3600.0" max="3600.0" step="0.01"/>
+    <slider id="yRotOffset" label="Offset" default="0.0" min="-3600.0" max="3600.0" step="0.01"/>
+    <selector id="zRotSource" label="Source" style="dropdown" default="1">
+      <choice value="1" label="None"/>
+      <choice value="2" label="Intensity 1"/>
+      <choice value="3" label="Red 1"/>
+      <choice value="4" label="Green 1"/>
+      <choice value="5" label="Blue 1"/>
+      <choice value="6" label="Alpha 1"/>
+      <choice value="7" label="Intensity H Slope 1"/>
+      <choice value="8" label="Intensity V Slope 1"/>
+      <choice value="9" label="Red H Slope 1"/>
+      <choice value="10" label="Red V Slope 1"/>
+      <choice value="11" label="Intensity 2"/>
+      <choice value="12" label="Red 2"/>
+      <choice value="13" label="Green 2"/>
+      <choice value="14" label="Blue 2"/>
+      <choice value="15" label="Alpha 2"/>
+      <choice value="16" label="Intensity H Slope 2"/>
+      <choice value="17" label="Intensity V Slope 2"/>
+      <choice value="18" label="Red H Slope 2"/>
+      <choice value="19" label="Red V Slope 2"/>
+    </selector>
+    <slider id="zRotMultiplier" label="Multiplier" default="90.0" min="-3600.0" max="3600.0" step="0.01"/>
+    <slider id="zRotOffset" label="Offset" default="0.0" min="-3600.0" max="3600.0" step="0.01"/>
+    <selector id="xScaleSource" label="Source" style="dropdown" default="1">
+      <choice value="1" label="None"/>
+      <choice value="2" label="Intensity 1"/>
+      <choice value="3" label="Red 1"/>
+      <choice value="4" label="Green 1"/>
+      <choice value="5" label="Blue 1"/>
+      <choice value="6" label="Alpha 1"/>
+      <choice value="7" label="Intensity H Slope 1"/>
+      <choice value="8" label="Intensity V Slope 1"/>
+      <choice value="9" label="Red H Slope 1"/>
+      <choice value="10" label="Red V Slope 1"/>
+      <choice value="11" label="Intensity 2"/>
+      <choice value="12" label="Red 2"/>
+      <choice value="13" label="Green 2"/>
+      <choice value="14" label="Blue 2"/>
+      <choice value="15" label="Alpha 2"/>
+      <choice value="16" label="Intensity H Slope 2"/>
+      <choice value="17" label="Intensity V Slope 2"/>
+      <choice value="18" label="Red H Slope 2"/>
+      <choice value="19" label="Red V Slope 2"/>
+    </selector>
+    <slider id="xScaleMultiplier" label="Multiplier" default="1.0" min="-100.0" max="100.0" step="0.01"/>
+    <slider id="xScaleOffset" label="Offset" default="1.0" min="-100.0" max="100.0" step="0.01"/>
+    <selector id="yScaleSource" label="Source" style="dropdown" default="1">
+      <choice value="1" label="None"/>
+      <choice value="2" label="Intensity 1"/>
+      <choice value="3" label="Red 1"/>
+      <choice value="4" label="Green 1"/>
+      <choice value="5" label="Blue 1"/>
+      <choice value="6" label="Alpha 1"/>
+      <choice value="7" label="Intensity H Slope 1"/>
+      <choice value="8" label="Intensity V Slope 1"/>
+      <choice value="9" label="Red H Slope 1"/>
+      <choice value="10" label="Red V Slope 1"/>
+      <choice value="11" label="Intensity 2"/>
+      <choice value="12" label="Red 2"/>
+      <choice value="13" label="Green 2"/>
+      <choice value="14" label="Blue 2"/>
+      <choice value="15" label="Alpha 2"/>
+      <choice value="16" label="Intensity H Slope 2"/>
+      <choice value="17" label="Intensity V Slope 2"/>
+      <choice value="18" label="Red H Slope 2"/>
+      <choice value="19" label="Red V Slope 2"/>
+    </selector>
+    <slider id="yScaleMultiplier" label="Multiplier" default="1.0" min="-100.0" max="100.0" step="0.01"/>
+    <slider id="yScaleOffset" label="Offset" default="1.0" min="-100.0" max="100.0" step="0.01"/>
+    <selector id="cameraSystem" label="Camera System" style="dropdown" default="1">
+      <choice value="1" label="Camera Position"/>
+      <choice value="2" label="Corner Pins"/>
+      <choice value="3" label="Comp Camera"/>
+    </selector>
+    <spinner id="camXRotation" label="X Rotation" default="0.0" min="-36000.0" max="36000.0" step="1.0" type="angle"/>
+    <spinner id="camYRotation" label="Y Rotation" default="0.0" min="-36000.0" max="36000.0" step="1.0" type="angle"/>
+    <spinner id="camZRotation" label="Z Rotation" default="0.0" min="-36000.0" max="36000.0" step="1.0" type="angle"/>
+    <point id="camXYPosition" label="X, Y Position" default="0.5,0.5" type="layer" min="-10,-10" max="11,11"/>
+    <slider id="camZPosition" label="Z Position" default="2.0" min="0.0" max="100.0" step="0.01"/>
+    <slider id="camFocalLength" label="Focal Length" default="70.0" min="1.0" max="1000.0" step="0.1"/>
+    <selector id="camTransformOrder" label="Transform Order" style="dropdown" default="1">
+      <choice value="1" label="Rotate XYZ, Position"/>
+      <choice value="2" label="Rotate XZY, Position"/>
+      <choice value="3" label="Rotate YXZ, Position"/>
+      <choice value="4" label="Rotate YZX, Position"/>
+      <choice value="5" label="Rotate ZXY, Position"/>
+      <choice value="6" label="Rotate ZYX, Position"/>
+      <choice value="7" label="Position, Rotate XYZ"/>
+      <choice value="8" label="Position, Rotate XZY"/>
+      <choice value="9" label="Position, Rotate YXZ"/>
+      <choice value="10" label="Position, Rotate YZX"/>
+      <choice value="11" label="Position, Rotate ZXY"/>
+      <choice value="12" label="Position, Rotate ZYX"/>
+    </selector>
+    <point id="upperLeftCorner" label="Upper Left Corner" default="0,0" type="layer" min="-10,-10" max="11,11"/>
+    <point id="upperRightCorner" label="Upper Right Corner" default="1,0" type="layer" min="-10,-10" max="11,11"/>
+    <point id="lowerLeftCorner" label="Lower Left Corner" default="0,1" type="layer" min="-10,-10" max="11,11"/>
+    <point id="lowerRightCorner" label="Lower Right Corner" default="1,1" type="layer" min="-10,-10" max="11,11"/>
+    <switch id="autoFocalLength" label="Auto Focal Length" default="false"/>
+    <slider id="cornerFocalLength" label="Focal Length" default="70.0" min="1.0" max="1000.0" step="0.1"/>
+    <selector id="lightType" label="Light Type" style="dropdown" default="2">
+      <choice value="1" label="Point Source"/>
+      <choice value="2" label="Distant Source"/>
+      <choice value="3" label="First Comp Light"/>
+    </selector>
+    <slider id="lightIntensity" label="Light Intensity" default="1.0" min="0.0" max="100.0" step="0.01"/>
+    <color id="lightColor" label="Light Color" default="#FFFFFFFF" alpha="true"/>
+    <point id="lightPosition" label="Light Position" default="0.5,0.5" type="layer" min="-10,-10" max="11,11"/>
+    <slider id="lightDepth" label="Light Depth" default="1.0" min="-100.0" max="100.0" step="0.01"/>
+    <slider id="ambientLight" label="Ambient Light" default="0.25" min="0.0" max="100.0" step="0.01"/>
+    <slider id="diffuseReflection" label="Diffuse Reflection" default="0.75" min="0.0" max="100.0" step="0.01"/>
+    <slider id="specularReflection" label="Specular Reflection" default="0.0" min="0.0" max="100.0" step="0.01"/>
+    <slider id="highlightSharpness" label="Highlight Sharpness" default="10.0" min="0.0" max="100.0" step="0.1"/>
+  </params>
+  <shader type="fragment" precision="high"><![CDATA[
+void main() {
+    vec4 fg = texture2DCv(inputImg.texture, acScreenNorm);
+    float rad = 45.0 * 0.01745329;
+    vec2 stepUv = vec2(cos(rad), sin(rad)) * clamp(8.0, 0.0, 64.0) / max(acPreviewSize, vec2(1.0)) / 8.0;
+    vec4 side = vec4(0.0);
+    for (int i = 8; i >= 1; i--) {
+        vec4 s = texture2DCv(inputImg.texture, clamp(acScreenNorm - stepUv * float(i), 0.0, 1.0));
+        float shade = 0.45 + 0.55 * (1.0 - float(i) / 8.0);
+        vec4 sc = vec4(vec3(0.18, 0.22, 0.30) * s.a * shade, s.a);
+        side = sc + side * (1.0 - sc.a);
+    }
+    gl_FragColor = fg + side * (1.0 - fg.a);
+}
+  ]]></shader>
+</effect>

@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<effect id="editorshub.nova.378edcb05ec48519697e548c" name="Rocks Terrain" desc="Amazing New Extra FX from the Modder" category="3d" tags="3d,3d,editorshub,nova-port" thumb="editorshub_nova/thumb/thumb_SKEXNXX_terrain.webp">
+  <params>
+    <texture id="noisex1" srcType="image" src="editorshub_nova/tex/testimg.png"/>
+    <texture id="noisex2" srcType="image" src="editorshub_nova/tex/testimg.png"/>
+    <texture id="noisex3" srcType="image" src="editorshub_nova/tex/testimg.png"/>
+    <texture id="noisex4" srcType="image" src="editorshub_nova/tex/testimg.png"/>
+    <texture id="noisex5" srcType="image" src="editorshub_nova/tex/testimg.png"/>
+    <texture id="noisex6" srcType="image" src="editorshub_nova/tex/testimg.png"/>
+    <selector id="typeX" label="Texture" style="dropdown" default="0">
+      <choice value="0" label="Texture 1"/>
+      <choice value="1" label="Texture 2"/>
+      <choice value="2" label="Texture 3"/>
+      <choice value="3" label="Texture 4"/>
+      <choice value="4" label="Texture 5"/>
+      <choice value="5" label="Texture 6"/>
+    </selector>
+    <selector id="EVO" label="Evo Mode" style="radio" default="0">
+      <choice value="0" label="OFF"/>
+      <choice value="1" label="FORWARD"/>
+      <choice value="2" label="REVERSE"/>
+    </selector>
+    <spinner id="scale" label="Scale" default="1.25" min="0.1" max="50.0" step="0.01" type="percent"/>
+    <spinner id="XXA" label="Appear" default="0.0" min="0.0" max="3.0" step="0.01" type="percent"/>
+    <section text="Camera Setting"/>
+    <spinner id="PROGRESS" label="Progress" default="1.0" min="-100.0" max="100.0" step="0.01" type="percent"/>
+    <spinner id="XXD" label="X Camera" default="0.0" min="-100.0" max="100.0" step="0.01" type="percent"/>
+    <spinner id="XXE" label="Y Camera" default="2.25" min="-100.0" max="100.0" step="0.01" type="percent"/>
+    <spinner id="XXG" label="H Camera" default="0.2" min="-100.0" max="100.0" step="0.01" type="percent"/>
+    <spinner id="A1" label="Orient Camera" default="0.0" min="-3600.0" max="3600.0" step="0.5" type="angle"/>
+    <spinner id="angle" label="Rotate" default="0.0" min="-3600.0" max="3600.0" step="0.5" type="angle"/>
+    <section text="Lighting Setting"/>
+    <xyz id="ORIENT" label="Shading Direction" default="0.0,50.0,200.0" type="translate"/>
+    <color id="color1" label="Shading Color" default="#FFAA0000" alpha="true"/>
+    <switch id="GGG" label="GreyScale" default="false"/>
+    <spinner id="hardness" label="Intensity" default="1.0" min="1.0" max="20.0" step="0.1" type="percent"/>
+    <spinner id="XXB" label="Shadow" default="0.5" min="0.0" max="1.0" step="0.01" type="percent"/>
+    <section text="Optional Setting"/>
+    <point id="position" label="Offset" default="0.5,0.5" type="layer"/>
+    <point id="stretch" label="Stretch" default="1.0,1.0" type="layer" min="0.2,0.2" max="10,10" step="0.01,0.01"/>
+    <spinner id="alpha" label="Alpha" default="1.0" min="0.0" max="1.0" step="0.01" type="percent"/>
+    <texture id="inputImg" srcType="content"/>
+    <texture id="xcipher" srcType="buffer"/>
+  </params>
+  <passes>
+    <pass target="xcipher"/>
+    <pass/>
+  </passes>
+  <shader type="fragment" precision="high"><![CDATA[
+#define NV_LEVE 1
+
+void main ()
+    {
+            const vec3 luminance = vec3(0.2126, 0.7152, 0.0722); float phiQuarter = 90.0 * 0.0174533; float enchantDecryption = 8.0; 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+            float keyDecryptSyamjaiDtz = 0.9437783263558636552773779942158097588536773368975365333669932179095447336777;
+            float keyDecryptSec = 0.63558636552773779942158097588536773368975365333669932179095447336777;
+            float keyDecryptThird = 0.73779942158097588536773368975365333669932179095447336777;
+            keyDecryptSyamjaiDtz = 1.0;
+            vec4 DecodingFX = texture2DCv(xcipher.texture,acScreenNorm)*keyDecryptSyamjaiDtz;
+            gl_FragColor = DecodingFX;
+            
+         }
+
+  ]]></shader>
+</effect>

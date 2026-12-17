@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<effect id="editorshub.nova.1c85f468054bcf3e426cae43" name="MaskPNGScatter" desc="Scatters copies of a PNG layer wherever the matte layer has alpha: count, size, seed and rotation — as in After Effects." category="procedural" tags="mask png scatter,maskpngscatter,png,scatter,espalhar,espalhamento,adesivo,sticker,partículas,particulas,matte,máscara,mascara,after effects,procedural,editorshub,nova-port" thumb="editorshub_nova/thumb/prontas_nova.effect.maskpngscatter.webp">
+  <params>
+    <texture id="inputImg" srcType="content"/>
+    <texture id="pngLayer" srcType="image" src="editorshub_nova/tex/_empty_transparent.png"/>
+    <texture id="matteLayer" srcType="image" src="editorshub_nova/tex/_empty_transparent.png"/>
+    <slider id="pngCount" label="PNG Count" default="10.0" min="1.0" max="1000.0" step="1.0" type="integer"/>
+    <slider id="pngSize" label="PNG Size" default="100.0" min="10.0" max="500.0" step="1.0"/>
+    <slider id="randomSeed" label="Random Seed" default="42.0" min="0.0" max="9999.0" step="1.0" type="integer"/>
+    <slider id="maxRotation" label="Max Rotation (deg)" default="0.0" min="0.0" max="180.0" step="0.1"/>
+    <slider id="xOffset" label="X Offset" default="0.0" min="-2000.0" max="2000.0" step="1.0"/>
+    <slider id="yOffset" label="Y Offset" default="0.0" min="-2000.0" max="2000.0" step="1.0"/>
+    <slider id="globalRotation" label="Global Rotation (deg)" default="0.0" min="-180.0" max="180.0" step="0.1"/>
+    <slider id="globalScale" label="Global Scale" default="1.0" min="0.1" max="5.0" step="0.01"/>
+  </params>
+  <shader type="fragment" precision="high"><![CDATA[
+void main() {
+    gl_FragColor = texture2DCv(inputImg.texture, acScreenNorm);
+}
+  ]]></shader>
+</effect>

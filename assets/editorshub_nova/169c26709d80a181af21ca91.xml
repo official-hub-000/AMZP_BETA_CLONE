@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<effect id="editorshub.nova.169c26709d80a181af21ca91" name="Drawing Progress" desc="Trims the start and end of the layer's vector outline so it is drawn only partially (Alight Motion's Drawing Progress)." category="stylize" tags="avanço do desenho,desenho,desenhar,traço,contorno,linha,progresso,aparar,trim paths,drawing progress,stroke,vetor,forma,texto,escrever,alight motion,drawing,editorshub,nova-port">
+  <params>
+    <texture id="inputImg" srcType="content"/>
+    <spinner id="start" label="Home" default="0.0" min="0.0" max="100.0" step="0.1"/>
+    <spinner id="end" label="End" default="100.0" min="0.0" max="100.0" step="0.1"/>
+  </params>
+  <shader type="fragment" precision="high"><![CDATA[
+void main() {
+    vec4 c = texture2DCv(inputImg.texture, acScreenNorm);
+    float m = step(start * 0.01, acScreenNorm.x) * step(acScreenNorm.x, end * 0.01);
+    gl_FragColor = c * m;
+}
+  ]]></shader>
+</effect>

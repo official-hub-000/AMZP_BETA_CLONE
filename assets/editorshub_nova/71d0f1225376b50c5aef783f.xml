@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<effect id="editorshub.nova.71d0f1225376b50c5aef783f" name="Rays (CapCut)" desc="Radial light rays over the image." category="other" tags="capcut,vfx,god rays,raios,luz,divino,utility,editorshub,nova-port" thumb="editorshub_nova/thumb/prontas_nova.effect.capcut.rays.webp">
+  <params>
+    <texture id="inputImg" srcType="content"/>
+    <point id="origin" label="Origin" default="0.5,0.3" type="layer"/>
+    <slider id="strength" label="Strength" default="0.8" min="0.0" max="2.0" step="0.01"/>
+    <slider id="decay" label="Decay" default="0.95" min="0.6" max="1.0" step="0.005"/>
+    <color id="rayColor" label="Color" default="#FFFFEEBB" alpha="true"/>
+  </params>
+  <shader type="fragment" precision="high"><![CDATA[
+#define NV_LEVE 1
+
+vec4 ehNovaSample(sampler2D s, highp vec2 st) {
+    vec4 c = texture2DCv(s, st);
+    return c.a > 0.00001 ? vec4(c.rgb / c.a, c.a) : vec4(0.0);
+}
+vec4 ehNovaSample(sampler2D s, highp vec3 uvw) {
+    vec3 c = clamp(uvw, 0.0, 1.0) * 15.0;
+    float b0 = floor(c.b);
+    float b1 = min(b0 + 1.0, 15.0);
+    vec2 uv0 = vec2((b0 * 16.0 + c.r + 0.5) / 256.0, (c.g + 0.5) / 16.0);
+    vec2 uv1 = vec2((b1 * 16.0 + c.r + 0.5) / 256.0, (c.g + 0.5) / 16.0);
+    return mix(ehNovaSample(s, uv0), ehNovaSample(s, uv1), c.b - b0);
+}
+
+vec4 fragColor;
+
+void ehNovaMain() {
+    vec2 uv = acScreenNorm;
+    vec4 src = ehNovaSample(inputImg.texture, uv);
+
+    vec2 delta = (uv - origin) / 32.0;
+    vec2 samp = uv;
+    float illum = 1.0;
+    vec3 acc = vec3(0.0);
+    for (int i = 0; i < 32; i++) {
+        samp -= delta;
+        vec4 s = ehNovaSample(inputImg.texture, samp);
+        float y = dot(s.rgb, vec3(0.299, 0.587, 0.114));
+        float thresh = smoothstep(0.65, 1.0, y);
+        acc += thresh * illum * rayColor.rgb;
+        illum *= decay;
+    }
+    acc /= 32.0;
+    acc *= strength;
+
+    vec3 col = src.rgb + acc;
+    fragColor = vec4(col, src.a);
+}
+
+    
+void main() {
+    
+    fragColor = vec4(0.0);
+    
+    ehNovaMain();
+    vec4 c = fragColor;
+    gl_FragColor = vec4(c.rgb * c.a, c.a);
+}
+
+  ]]></shader>
+</effect>

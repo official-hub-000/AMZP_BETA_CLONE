@@ -1,0 +1,626 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<effect id="editorshub.nova.708e2d0779dc0563ac857768_449850c12e715c4b" name="Starfield · 🌌 Warm Nebula" desc="Parallax stars, twinkling, drifting or flying past." category="procedural" tags="estrelas,espaço,céu,paralaxe,gerador,noite,nebulosa,galáxia,procedural,editorshub,nova-port" thumb="editorshub_nova/thumb/prontas_nova.effect.starfield.webp">
+  <params>
+    <texture id="inputImg" srcType="content"/>
+    <texture id="particulas3d" srcType="buffer"/>
+    <slider id="density" label="Amount" default="0.9" min="0.05" max="1.0" step="0.01"/>
+    <slider id="speed" label="Speed" default="0.05" min="0.0" max="3.0" step="0.01"/>
+    <selector id="mode" label="Motion" style="dropdown" default="0">
+      <choice value="0" label="Slide"/>
+      <choice value="1" label="Pass through"/>
+      <choice value="2" label="Pass through 3D"/>
+    </selector>
+    <slider id="starSize" label="Size" default="0.5" min="0.05" max="2.0" step="0.01"/>
+    <slider id="twinkle" label="Flicker" default="0.25" min="0.0" max="1.0" step="0.01"/>
+    <slider id="colorVariety" label="Color variety" default="0.85" min="0.0" max="1.0" step="0.01"/>
+    <slider id="depthLayers" label="Depth layers" default="5.0" min="2.0" max="5.0" step="1.0" type="integer"/>
+    <color id="starColor" label="Base color" default="#FFFFFFFF" alpha="true"/>
+    <slider id="heroDensity" label="Amount" default="0.05" min="0.0" max="1.0" step="0.005"/>
+    <slider id="heroSize" label="Size" default="1.3" min="0.2" max="3.0" step="0.01"/>
+    <slider id="heroGlow" label="Halo brightness" default="1.4" min="0.0" max="3.0" step="0.01"/>
+    <slider id="heroSpikes" label="Spikes" default="0.0" min="0.0" max="1.0" step="0.01"/>
+    <slider id="nebula" label="Amount" default="2.2" min="0.0" max="3.0" step="0.01"/>
+    <slider id="nebulaScale" label="Size" default="1.4" min="0.3" max="3.0" step="0.01"/>
+    <color id="nebulaWarm" label="Warm color" default="#FF9A5A3A" alpha="true"/>
+    <color id="nebulaCool" label="Cool color" default="#FF3E6A86" alpha="true"/>
+    <slider id="clusters" label="Clusters" default="1.0" min="0.0" max="3.0" step="0.01"/>
+    <color id="skyColor" label="Sky color" default="#FF15100F" alpha="true"/>
+    <spinner id="angle" label="Direction (slide)" default="27.0" min="0.0" max="360.0" step="1.0" type="angle"/>
+    <slider id="starCount3D" label="Particle count" default="220.0" min="20.0" max="600.0" step="10.0" type="integer"/>
+  </params>
+  <passes>
+    <pass target="particulas3d"/>
+    <pass/>
+  </passes>
+  <presets>
+    <preset id="warmNebula" label="🌌 Warm Nebula">
+      <property name="density" type="float" value="0.9"/>
+      <property name="speed" type="float" value="0.05"/>
+      <property name="starSize" type="float" value="0.5"/>
+      <property name="twinkle" type="float" value="0.25"/>
+      <property name="colorVariety" type="float" value="0.85"/>
+      <property name="depthLayers" type="float" value="5"/>
+      <property name="heroDensity" type="float" value="0.05"/>
+      <property name="heroSize" type="float" value="1.3"/>
+      <property name="heroGlow" type="float" value="1.4"/>
+      <property name="nebula" type="float" value="2.2"/>
+      <property name="nebulaScale" type="float" value="1.4"/>
+    </preset>
+  </presets>
+  <shader type="fragment" precision="high"><![CDATA[
+#define NV_LEVE 1
+
+vec4 ehNovaSample(sampler2D s, highp vec2 st) {
+    vec4 c = texture2DCv(s, st);
+    return c.a > 0.00001 ? vec4(c.rgb / c.a, c.a) : vec4(0.0);
+}
+vec4 ehNovaSample(sampler2D s, highp vec3 uvw) {
+    vec3 c = clamp(uvw, 0.0, 1.0) * 15.0;
+    float b0 = floor(c.b);
+    float b1 = min(b0 + 1.0, 15.0);
+    vec2 uv0 = vec2((b0 * 16.0 + c.r + 0.5) / 256.0, (c.g + 0.5) / 16.0);
+    vec2 uv1 = vec2((b1 * 16.0 + c.r + 0.5) / 256.0, (c.g + 0.5) / 16.0);
+    return mix(ehNovaSample(s, uv0), ehNovaSample(s, uv1), c.b - b0);
+}
+
+#define acResolution max(acPreviewSize, vec2(1.0))
+
+#define acAspect (acPreviewSize.x / max(acPreviewSize.y, 1.0))
+
+int _nv_min(int a, int b) { return a < b ? a : b; }
+ivec2 _nv_min(ivec2 a, ivec2 b) { return ivec2(a.x < b.x ? a.x : b.x, a.y < b.y ? a.y : b.y); }
+ivec2 _nv_min(ivec2 a, int b) { return ivec2(a.x < b ? a.x : b, a.y < b ? a.y : b); }
+ivec3 _nv_min(ivec3 a, ivec3 b) { return ivec3(a.x < b.x ? a.x : b.x, a.y < b.y ? a.y : b.y, a.z < b.z ? a.z : b.z); }
+ivec3 _nv_min(ivec3 a, int b) { return ivec3(a.x < b ? a.x : b, a.y < b ? a.y : b, a.z < b ? a.z : b); }
+ivec4 _nv_min(ivec4 a, ivec4 b) { return ivec4(a.x < b.x ? a.x : b.x, a.y < b.y ? a.y : b.y, a.z < b.z ? a.z : b.z, a.w < b.w ? a.w : b.w); }
+ivec4 _nv_min(ivec4 a, int b) { return ivec4(a.x < b ? a.x : b, a.y < b ? a.y : b, a.z < b ? a.z : b, a.w < b ? a.w : b); }
+float _nv_min(float a, float b) { return min(a, b); }
+vec2 _nv_min(vec2 a, vec2 b) { return min(a, b); }
+vec2 _nv_min(vec2 a, float b) { return min(a, b); }
+vec3 _nv_min(vec3 a, vec3 b) { return min(a, b); }
+vec3 _nv_min(vec3 a, float b) { return min(a, b); }
+vec4 _nv_min(vec4 a, vec4 b) { return min(a, b); }
+vec4 _nv_min(vec4 a, float b) { return min(a, b); }
+
+int _nv_max(int a, int b) { return a > b ? a : b; }
+ivec2 _nv_max(ivec2 a, ivec2 b) { return ivec2(a.x > b.x ? a.x : b.x, a.y > b.y ? a.y : b.y); }
+ivec2 _nv_max(ivec2 a, int b) { return ivec2(a.x > b ? a.x : b, a.y > b ? a.y : b); }
+ivec3 _nv_max(ivec3 a, ivec3 b) { return ivec3(a.x > b.x ? a.x : b.x, a.y > b.y ? a.y : b.y, a.z > b.z ? a.z : b.z); }
+ivec3 _nv_max(ivec3 a, int b) { return ivec3(a.x > b ? a.x : b, a.y > b ? a.y : b, a.z > b ? a.z : b); }
+ivec4 _nv_max(ivec4 a, ivec4 b) { return ivec4(a.x > b.x ? a.x : b.x, a.y > b.y ? a.y : b.y, a.z > b.z ? a.z : b.z, a.w > b.w ? a.w : b.w); }
+ivec4 _nv_max(ivec4 a, int b) { return ivec4(a.x > b ? a.x : b, a.y > b ? a.y : b, a.z > b ? a.z : b, a.w > b ? a.w : b); }
+float _nv_max(float a, float b) { return max(a, b); }
+vec2 _nv_max(vec2 a, vec2 b) { return max(a, b); }
+vec2 _nv_max(vec2 a, float b) { return max(a, b); }
+vec3 _nv_max(vec3 a, vec3 b) { return max(a, b); }
+vec3 _nv_max(vec3 a, float b) { return max(a, b); }
+vec4 _nv_max(vec4 a, vec4 b) { return max(a, b); }
+vec4 _nv_max(vec4 a, float b) { return max(a, b); }
+
+int _nv_clamp(int x, int lo, int hi) { return x < lo ? lo : (x > hi ? hi : x); }
+ivec2 _nv_clamp(ivec2 x, ivec2 lo, ivec2 hi) { return _nv_min(_nv_max(x, lo), hi); }
+ivec2 _nv_clamp(ivec2 x, int lo, int hi) { return _nv_min(_nv_max(x, lo), hi); }
+ivec3 _nv_clamp(ivec3 x, ivec3 lo, ivec3 hi) { return _nv_min(_nv_max(x, lo), hi); }
+ivec3 _nv_clamp(ivec3 x, int lo, int hi) { return _nv_min(_nv_max(x, lo), hi); }
+ivec4 _nv_clamp(ivec4 x, ivec4 lo, ivec4 hi) { return _nv_min(_nv_max(x, lo), hi); }
+ivec4 _nv_clamp(ivec4 x, int lo, int hi) { return _nv_min(_nv_max(x, lo), hi); }
+float _nv_clamp(float x, float lo, float hi) { return clamp(x, lo, hi); }
+vec2 _nv_clamp(vec2 x, vec2 lo, vec2 hi) { return clamp(x, lo, hi); }
+vec2 _nv_clamp(vec2 x, float lo, float hi) { return clamp(x, lo, hi); }
+vec3 _nv_clamp(vec3 x, vec3 lo, vec3 hi) { return clamp(x, lo, hi); }
+vec3 _nv_clamp(vec3 x, float lo, float hi) { return clamp(x, lo, hi); }
+vec4 _nv_clamp(vec4 x, vec4 lo, vec4 hi) { return clamp(x, lo, hi); }
+vec4 _nv_clamp(vec4 x, float lo, float hi) { return clamp(x, lo, hi); }
+
+int _nv_abs(int x) { return x < 0 ? -x : x; }
+ivec2 _nv_abs(ivec2 x) { return ivec2(_nv_abs(x.x), _nv_abs(x.y)); }
+ivec3 _nv_abs(ivec3 x) { return ivec3(_nv_abs(x.x), _nv_abs(x.y), _nv_abs(x.z)); }
+ivec4 _nv_abs(ivec4 x) { return ivec4(_nv_abs(x.x), _nv_abs(x.y), _nv_abs(x.z), _nv_abs(x.w)); }
+float _nv_abs(float x) { return abs(x); }
+vec2 _nv_abs(vec2 x) { return abs(x); }
+vec3 _nv_abs(vec3 x) { return abs(x); }
+vec4 _nv_abs(vec4 x) { return abs(x); }
+
+float _nv_mix(float a, float b, float t) { return mix(a, b, t); }
+float _nv_mix(float a, float b, bool t) { return t ? b : a; }
+int _nv_mix(int a, int b, bool t) { return t ? b : a; }
+bool _nv_mix(bool a, bool b, bool t) { return t ? b : a; }
+vec2 _nv_mix(vec2 a, vec2 b, float t) { return mix(a, b, t); }
+vec2 _nv_mix(vec2 a, vec2 b, vec2 t) { return mix(a, b, t); }
+vec2 _nv_mix(vec2 a, vec2 b, bvec2 t) { return vec2(t.x ? b.x : a.x, t.y ? b.y : a.y); }
+vec2 _nv_mix(vec2 a, vec2 b, bool t) { return t ? b : a; }
+ivec2 _nv_mix(ivec2 a, ivec2 b, bvec2 t) { return ivec2(t.x ? b.x : a.x, t.y ? b.y : a.y); }
+ivec2 _nv_mix(ivec2 a, ivec2 b, bool t) { return t ? b : a; }
+vec3 _nv_mix(vec3 a, vec3 b, float t) { return mix(a, b, t); }
+vec3 _nv_mix(vec3 a, vec3 b, vec3 t) { return mix(a, b, t); }
+vec3 _nv_mix(vec3 a, vec3 b, bvec3 t) { return vec3(t.x ? b.x : a.x, t.y ? b.y : a.y, t.z ? b.z : a.z); }
+vec3 _nv_mix(vec3 a, vec3 b, bool t) { return t ? b : a; }
+ivec3 _nv_mix(ivec3 a, ivec3 b, bvec3 t) { return ivec3(t.x ? b.x : a.x, t.y ? b.y : a.y, t.z ? b.z : a.z); }
+ivec3 _nv_mix(ivec3 a, ivec3 b, bool t) { return t ? b : a; }
+vec4 _nv_mix(vec4 a, vec4 b, float t) { return mix(a, b, t); }
+vec4 _nv_mix(vec4 a, vec4 b, vec4 t) { return mix(a, b, t); }
+vec4 _nv_mix(vec4 a, vec4 b, bvec4 t) { return vec4(t.x ? b.x : a.x, t.y ? b.y : a.y, t.z ? b.z : a.z, t.w ? b.w : a.w); }
+vec4 _nv_mix(vec4 a, vec4 b, bool t) { return t ? b : a; }
+ivec4 _nv_mix(ivec4 a, ivec4 b, bvec4 t) { return ivec4(t.x ? b.x : a.x, t.y ? b.y : a.y, t.z ? b.z : a.z, t.w ? b.w : a.w); }
+ivec4 _nv_mix(ivec4 a, ivec4 b, bool t) { return t ? b : a; }
+
+vec4 fragColor;
+
+const float PI = 3.14159265;
+
+vec3 hash3(vec2 c) {
+     
+     
+    vec3 p = fract(vec3(c.xyx) * vec3(443.897, 441.423, 437.195));
+    p += dot(p, p.yzx + 19.19);
+    return fract((p.xxy + p.yzz) * p.zyx);
+}
+
+ 
+
+
+
+
+
+
+vec3 corDaEstrela(float t) {
+    vec3 azul     = vec3(0.66, 0.78, 1.00);
+    vec3 branca   = vec3(1.00, 1.00, 1.00);
+    vec3 amarela  = vec3(1.00, 0.92, 0.70);
+    vec3 laranja  = vec3(1.00, 0.68, 0.40);
+    vec3 vermelha = vec3(1.00, 0.42, 0.32);
+
+    if (t < 0.10) return azul;
+    if (t < 0.65) return branca;
+    if (t < 0.85) return amarela;
+    if (t < 0.95) return laranja;
+    return vermelha;
+}
+
+ 
+
+
+
+
+
+
+
+
+
+
+float camadaDeEstrelas(
+    vec2 p, float escala, float brilhoMin, float tempo, float peso, inout vec3 corAcc,
+     
+     
+     
+     
+     
+     
+     
+     
+     
+     
+     
+    float perspectiva,
+     
+     
+     
+     
+     
+    float esticar
+) {
+    vec2 posicao = p * escala;
+    vec2 celula = floor(posicao);
+    vec2 dentro = fract(posicao);
+
+    float soma = 0.0;
+
+    for (int y = -1; y <= 1; y++) {
+        for (int x = -1; x <= 1; x++) {
+            vec2 vizinha = vec2(float(x), float(y));
+            vec3 sorte = hash3(celula + vizinha);
+
+             
+            if (sorte.z > density) continue;
+
+            vec2 centro = vizinha + sorte.xy;
+            vec2 diferenca = vec2(dentro.x - centro.x, (dentro.y - centro.y) / esticar);
+            float d = length(diferenca);
+
+             
+             
+            float raio = (0.02 + 0.05 * sorte.z) * starSize * perspectiva;
+            float ponto = exp(-pow(d / _nv_max(raio, 1e-4), 1.6));
+
+             
+             
+            float ritmo = 2.0 + sorte.x * 6.0;
+            float pisca = 1.0 - twinkle * 0.5 * (0.5 + 0.5 * sin(tempo * ritmo + sorte.y * 6.28));
+
+            float intensidade = ponto * pisca * _nv_mix(brilhoMin, 1.0, sorte.z) * peso
+                * _nv_clamp(perspectiva, 0.5, 2.0);
+            soma += intensidade;
+
+            float semente = hash3(celula + vizinha + vec2(7.0, 3.0)).x;
+            corAcc += corDaEstrela(semente) * intensidade;
+        }
+    }
+
+    return soma;
+}
+
+ 
+
+
+
+
+
+
+
+float estrelasBrilhantes(
+    vec2 p, float escala, float tempo, inout vec3 corAcc, float perspectiva, float esticar
+) {
+    if (heroDensity <= 0.0) return 0.0;
+
+    vec2 posicao = p * escala;
+    vec2 celula = floor(posicao);
+    vec2 dentro = fract(posicao);
+
+    float soma = 0.0;
+
+    for (int y = -1; y <= 1; y++) {
+        for (int x = -1; x <= 1; x++) {
+            vec2 vizinha = vec2(float(x), float(y));
+            vec3 sorte = hash3(celula + vizinha + vec2(31.0, 17.0));
+
+             
+             
+            if (sorte.z > heroDensity * 0.1) continue;
+
+            vec2 centro = vizinha + sorte.xy;
+            vec2 diferenca = vec2(dentro.x - centro.x, (dentro.y - centro.y) / esticar);
+            float d = length(diferenca);
+            float tamanho = heroSize * perspectiva;
+
+            float nucleo = exp(-pow(d / _nv_max(0.012 * tamanho, 1e-4), 1.6));
+            float halo = exp(-d / _nv_max(0.25 * tamanho, 1e-4));
+
+             
+
+
+
+
+
+
+
+
+
+            float ex = _nv_abs(diferenca.x);
+            float ey = _nv_abs(diferenca.y) * esticar;  
+            float diag1 = _nv_abs(diferenca.x - diferenca.y) * 0.70710678;
+            float diag2 = _nv_abs(diferenca.x + diferenca.y) * 0.70710678;
+            float larguraDaEspiga = _nv_max(0.0035 * tamanho, 1e-4);
+            float espigasRetas = exp(-ex / larguraDaEspiga) + exp(-ey / larguraDaEspiga);
+            float espigasDiagonais = exp(-diag1 / larguraDaEspiga) + exp(-diag2 / larguraDaEspiga);
+            float alcanceDaEspiga = exp(-d / _nv_max(0.9 * tamanho, 1e-4));
+            float espigas = (espigasRetas + espigasDiagonais * 0.6) * alcanceDaEspiga * heroSpikes;
+
+            float ritmo = 1.0 + sorte.x * 2.0;
+            float pisca = 1.0 - twinkle * 0.3 * (0.5 + 0.5 * sin(tempo * ritmo + sorte.y * 6.28));
+
+            float intensidade = (nucleo + halo * 0.6 + espigas * 0.5) * heroGlow
+                * _nv_mix(0.6, 1.0, sorte.z) * pisca * _nv_clamp(perspectiva, 0.5, 2.2);
+            soma += intensidade;
+
+            float semente = hash3(celula + vizinha + vec2(53.0, 29.0)).x;
+            corAcc += corDaEstrela(semente) * intensidade;
+        }
+    }
+
+    return soma;
+}
+
+
+ 
+ 
+ 
+
+float ruidoDeValor(vec2 p) {
+    vec2 i = floor(p);
+    vec2 f = fract(p);
+    vec2 u = f * f * (3.0 - 2.0 * f);
+    float a = hash3(i).x;
+    float b = hash3(i + vec2(1.0, 0.0)).x;
+    float c = hash3(i + vec2(0.0, 1.0)).x;
+    float d = hash3(i + vec2(1.0, 1.0)).x;
+    return _nv_mix(_nv_mix(a, b, u.x), _nv_mix(c, d, u.x), u.y);
+}
+
+ 
+float fbm(vec2 p) {
+    float soma = 0.0;
+    float amp = 0.5;
+    for (int i = 0; i < 5; i++) {
+        soma += amp * ruidoDeValor(p);
+        p = mat2(1.6, 1.2, -1.2, 1.6) * p + vec2(5.3, 1.7);
+        amp *= 0.5;
+    }
+    return soma;
+}
+
+ 
+
+
+
+
+vec3 nebulosa(vec2 p) {
+    if (nebula <= 0.0) return vec3(0.0);
+    vec2 q = p * 5.0 / nebulaScale;
+     
+    float base = fbm(q);
+    float grao = fbm(q * 2.5 + vec2(3.0, 9.0));
+    float poeira = smoothstep(0.32, 0.78, base * 0.55 + grao * 0.55);
+     
+     
+    float regiao = smoothstep(0.38, 0.62, fbm(q * 0.35 + vec2(13.1, 7.7)));
+    vec3 cor = _nv_mix(nebulaCool.rgb, nebulaWarm.rgb, regiao);
+    return cor * poeira * 0.125 * nebula;
+}
+
+ 
+vec3 corDoPontinho(float t, float forca) {
+    vec3 tom = corDaEstrela(t);
+    return _nv_mix(vec3(1.0), tom, (0.25 + 0.75 * colorVariety) * forca);
+}
+
+ 
+
+
+
+
+
+
+vec3 camadaDePontinhos(vec2 p, float celulas, float prob, float brilho, float tam, float px, float semente) {
+    vec2 q = p * celulas;
+    vec2 c = floor(q);
+    vec3 s = hash3(c + semente);
+    if (s.z > prob) return vec3(0.0);
+    vec3 s2 = hash3(c + semente + vec2(17.0, 41.0));
+    vec2 centro = 0.18 + 0.64 * s.xy;
+    vec2 d = (fract(q) - centro) / celulas;
+    float b = pow(s2.x, 5.0);
+    float r = (0.0006 + 0.0012 * b) * starSize * tam;
+    float sigma = _nv_max(r, 0.55 * px);
+    float energia = (r * r) / (sigma * sigma);
+    float ponto = exp(-dot(d, d) / (2.0 * sigma * sigma)) * energia;
+    float pisca = 1.0 - twinkle * 0.7 * (0.5 + 0.5 * sin(acTime * (1.5 + s2.y * 5.0) + s2.z * 6.2831));
+    float forca = s2.z < 0.12 ? 1.0 : 0.15;
+    return corDoPontinho(s2.y, forca) * ponto * _nv_mix(0.13, 1.9, b) * brilho * pisca;
+}
+
+ 
+vec3 estrelasFortes(vec2 p, float px) {
+    if (heroDensity <= 0.0) return vec3(0.0);
+    float celulas = 5.0;
+    vec2 q = p * celulas;
+    vec2 c = floor(q);
+    vec3 soma = vec3(0.0);
+    for (int y = -1; y <= 1; y++) {
+        for (int x = -1; x <= 1; x++) {
+            vec2 v = c + vec2(float(x), float(y));
+            vec3 s = hash3(v + vec2(31.0, 17.0));
+            if (s.z > heroDensity) continue;
+            vec3 s2 = hash3(v + vec2(53.0, 29.0));
+            vec2 d = (q - v - s.xy) / celulas;
+            float l2 = dot(d, d);
+            float r = (0.0019 + 0.0018 * s2.x) * heroSize;
+            float sigma = _nv_max(r, 0.6 * px);
+            float miolo = exp(-l2 / (2.0 * sigma * sigma)) * (r * r) / (sigma * sigma);
+            float rh = 0.008 * heroSize;
+            float halo = exp(-l2 / (2.0 * rh * rh)) * 0.28 * heroGlow;
+            float espigas = 0.0;
+            if (heroSpikes > 0.0) {
+                float l = sqrt(l2);
+                float w = _nv_max(0.0007 * heroSize, 0.5 * px);
+                espigas = (exp(-_nv_abs(d.x) / w) + exp(-_nv_abs(d.y) / w)) * exp(-l / (0.02 * heroSize)) * heroSpikes * 0.6;
+            }
+             
+            float t = s2.y;
+            vec3 cor = t < 0.35 ? vec3(1.0, 0.72, 0.36)
+                     : t < 0.55 ? vec3(1.0, 0.36, 0.28)
+                     : t < 0.75 ? vec3(0.72, 0.82, 1.0)
+                     : vec3(1.0, 0.95, 0.88);
+            cor = _nv_mix(vec3(1.0), cor, 0.3 + 0.7 * colorVariety);
+            float pisca = 1.0 - twinkle * 0.3 * (0.5 + 0.5 * sin(acTime * (1.0 + s2.z * 2.0) + s.y * 6.28));
+            soma += (cor * miolo * 2.6 + cor * halo + cor * espigas) * _nv_mix(0.6, 1.0, s2.z) * pisca;
+        }
+    }
+    return soma;
+}
+
+ 
+vec3 aglomerados(vec2 p) {
+    if (clusters <= 0.0) return vec3(0.0);
+    float celulas = 9.0;
+    vec2 q = p * celulas;
+    vec2 c = floor(q);
+    vec3 soma = vec3(0.0);
+    for (int y = -1; y <= 1; y++) {
+        for (int x = -1; x <= 1; x++) {
+            vec2 v = c + vec2(float(x), float(y));
+            vec3 s = hash3(v + vec2(71.0, 3.0));
+            if (s.z > 0.10) continue;
+            vec3 s2 = hash3(v + vec2(5.0, 93.0));
+            vec2 d = (q - v - s.xy) / celulas;
+            float r = 0.006 + 0.008 * s2.x;
+            float m = exp(-dot(d, d) / (2.0 * r * r));
+            vec3 cor = _nv_mix(vec3(0.75, 0.75, 0.78), vec3(0.9, 0.7, 0.45), step(0.6, s2.y));
+            soma += cor * m * (0.035 + 0.04 * s2.z);
+        }
+    }
+    return soma * clusters;
+}
+
+ 
+
+
+
+vec3 ceuProfundo(vec2 centrado, vec2 deriva, float px) {
+    int camadas = _nv_clamp(int(depthLayers + 0.5), 2, 5);
+    float prob = _nv_clamp(density * 0.95, 0.0, 1.0);
+    vec3 cor = vec3(0.0);
+    for (int i = 0; i < 5; i++) {
+        if (i >= camadas) break;
+        float fi = float(i);
+        float vel = pow(0.62, fi);
+        vec2 p = centrado + deriva * vel;
+        float celulas = 26.0 * pow(1.32, fi);
+        float brilho = _nv_mix(1.0, 0.55, fi / 4.0);
+        float tam = _nv_mix(1.35, 0.8, fi / 4.0);
+        cor += camadaDePontinhos(p, celulas, prob, brilho, tam, px, fi * 11.0);
+         
+        cor += camadaDePontinhos(p + vec2(0.37, 0.71) / celulas, celulas * 1.17, prob * 0.6, brilho * 0.8, tam * 0.85, px, fi * 11.0 + 5.0);
+    }
+    cor += estrelasFortes(centrado + deriva * 0.8, px);
+    vec2 longe = centrado + deriva * 0.22;
+    cor += aglomerados(longe);
+    return cor;
+}
+
+void ehNovaMain() {
+    vec4 original = ehNovaSample(inputImg.texture, acScreenNorm);
+
+    vec3 cor;
+    float alfa;
+
+    if (mode == 2) {
+         
+
+
+
+
+
+
+        vec4 estrelas = ehNovaSample(particulas3d.texture, acScreenNorm);
+        vec3 neb = nebulosa((acScreenNorm - 0.5) * vec2(acAspect, 1.0));
+        cor = skyColor.rgb + neb + estrelas.rgb;
+        alfa = _nv_clamp(skyColor.a + estrelas.a + dot(neb, vec3(6.0)), 0.0, 1.0);
+    } else if (mode == 0) {
+        vec2 centrado = (acScreenNorm - 0.5) * vec2(acAspect, 1.0);
+        float a = angle * PI / 180.0;
+         
+        vec2 deriva = vec2(cos(a), sin(a)) * acTime * speed * 0.9;
+        float px = 1.0 / _nv_max(acResolution.y, 1.0);
+        vec3 neb = nebulosa(centrado + deriva * 0.18);
+        vec3 estrelas = ceuProfundo(centrado, deriva, px) * starColor.rgb * starColor.a;
+        cor = skyColor.rgb + neb + estrelas;
+        alfa = _nv_clamp(skyColor.a + dot(neb, vec3(6.0)) + _nv_max(estrelas.r, _nv_max(estrelas.g, estrelas.b)), 0.0, 1.0);
+    } else {
+        vec2 centrado = (acScreenNorm - 0.5) * vec2(acAspect, 1.0);
+        int camadas = _nv_clamp(int(depthLayers + 0.5), 2, 5);
+
+        float total = 0.0;
+        vec3 corAcc = vec3(0.0);
+        float escala = 8.0;
+        float peso = 1.0;
+
+        for (int i = 0; i < 5; i++) {
+            if (i >= camadas) break;
+
+             
+             
+            float distancia = 1.0 / (1.0 + float(i) * 0.9);
+            vec2 p;
+            float perspectiva = 1.0;
+            float esticar = 1.0;
+
+            if (mode == 1) {
+                 
+                 
+                float raio = length(centrado) + 1e-4;
+                float ang = atan(centrado.y, centrado.x);
+                float avanco = acTime * speed * distancia;
+                p = vec2(ang * 1.2, log(raio) * 1.5 - avanco);
+
+                 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                perspectiva = _nv_clamp(0.35 + raio * 1.4, 0.35, 3.0);
+                esticar = _nv_clamp(1.0 + speed * distancia * raio * 2.2, 1.0, 7.0);
+            } else {
+                float a = angle * PI / 180.0;
+                p = centrado + vec2(cos(a), sin(a)) * acTime * speed * distancia * 0.35;
+            }
+
+            total += camadaDeEstrelas(p, escala, 0.35, acTime, peso, corAcc, perspectiva, esticar);
+
+             
+             
+             
+            if (i == 0) {
+                total += estrelasBrilhantes(p, escala * 0.35, acTime, corAcc, perspectiva, esticar);
+            }
+
+            escala *= 1.9;
+            peso *= 0.75;
+        }
+
+         
+         
+         
+         
+         
+        vec3 quente = vec3(1.0, 0.78, 0.62);
+        vec3 fria = vec3(0.72, 0.84, 1.0);
+        vec3 tomAntigo = _nv_mix(quente, fria, _nv_clamp(total * 0.8, 0.0, 1.0));
+        vec3 tomRico = corAcc / _nv_max(total, 1e-4);
+        vec3 tom = _nv_mix(tomAntigo, tomRico, colorVariety);
+        vec3 corEstrela = starColor.rgb * _nv_mix(vec3(1.0), tom, 0.35 + 0.5 * colorVariety);
+
+        float brilho = _nv_clamp(total, 0.0, 1.0) * starColor.a;
+        vec3 neb = nebulosa(centrado);
+        cor = _nv_mix(skyColor.rgb + neb, corEstrela, brilho);
+        alfa = _nv_max(brilho, _nv_clamp(skyColor.a + dot(neb, vec3(6.0)), 0.0, 1.0));
+    }
+
+    vec4 desenhado = vec4(cor, alfa);
+    float saidaAlfa = desenhado.a + original.a * (1.0 - desenhado.a);
+    vec3 saidaCor = saidaAlfa > 0.0
+        ? (desenhado.rgb * desenhado.a + original.rgb * original.a * (1.0 - desenhado.a)) / saidaAlfa
+        : vec3(0.0);
+
+    fragColor = vec4(saidaCor, saidaAlfa);
+}
+
+    
+void main() {
+    
+    fragColor = vec4(0.0);
+    
+    ehNovaMain();
+    vec4 c = fragColor;
+    gl_FragColor = vec4(c.rgb * c.a, c.a);
+}
+
+  ]]></shader>
+</effect>

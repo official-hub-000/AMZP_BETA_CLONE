@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<effect id="editorshub.nova.bd3a07e424b4f469e9e602c6" name="Prism (NV)" desc="NodeVideo Asset Store effect 'prism', decompiled do bundle .unity3d." category="other" tags="nodevideo,nv,unity,asset-store,utility,editorshub,nova-port" thumb="editorshub_nova/thumb/prontas_nv.effect.nodevideo-assetstore-prism.webp">
+  <params>
+    <texture id="inputImg" srcType="content"/>
+    <texture id="Mask" srcType="content"/>
+    <slider id="_use_inner_mask" label="Use Inner Mask" default="0.0" min="0.0" max="1.0" step="1.0" type="integer"/>
+    <slider id="_b_clip_mask" label="B Clip Mask" default="0.0" min="0.0" max="1.0" step="1.0" type="integer"/>
+    <slider id="_show_inner_mask" label="Show Inner Mask" default="0.0" min="0.0" max="1.0" step="1.0" type="integer"/>
+    <slider id="_samples" label="Samples" default="50.0" min="1.0" max="256.0" step="1.0" type="integer"/>
+    <slider id="_blur" label="Blur" default="0.25" min="0.0" max="1.0" step="0.01"/>
+    <slider id="_falloff" label="Falloff" default="3.0" min="0.0" max="10.0" step="0.01"/>
+    <point id="_center" label="Center" default="0.5,0.5" type="layer" min="0,0" max="64,64"/>
+    <xyz id="_rgb_shift" label="Rgb Shift" default="1,2,3" type="translate"/>
+  </params>
+  <shader type="fragment" precision="high"><![CDATA[
+#define NV_LEVE 1
+
+vec4 ehNovaSample(sampler2D s, highp vec2 st) {
+    vec4 c = texture2DCv(s, st);
+    return c.a > 0.00001 ? vec4(c.rgb / c.a, c.a) : vec4(0.0);
+}
+vec4 ehNovaSample(sampler2D s, highp vec3 uvw) {
+    vec3 c = clamp(uvw, 0.0, 1.0) * 15.0;
+    float b0 = floor(c.b);
+    float b1 = min(b0 + 1.0, 15.0);
+    vec2 uv0 = vec2((b0 * 16.0 + c.r + 0.5) / 256.0, (c.g + 0.5) / 16.0);
+    vec2 uv1 = vec2((b1 * 16.0 + c.r + 0.5) / 256.0, (c.g + 0.5) / 16.0);
+    return mix(ehNovaSample(s, uv0), ehNovaSample(s, uv1), c.b - b0);
+}
+
+vec4 fragColor;
+
+vec4 u_xlat0;
+vec4 u_xlat1;
+vec4 u_xlat2;
+bvec2 u_xlatb2;
+vec4 u_xlat3;
+vec4 u_xlat4;
+vec4 u_xlat5;
+vec4 u_xlat6;
+vec2 u_xlat14;
+int u_xlati15;
+vec2 u_xlat19;
+float u_xlat21;
+float u_xlat22;
+bool u_xlatb22;
+void ehNovaMain()
+{
+    u_xlat0.xy = acScreenNorm.xy + (-_center.xy);
+    u_xlat14.x = dot(u_xlat0.xy, u_xlat0.xy);
+    u_xlat14.x = inversesqrt(u_xlat14.x);
+    u_xlat0.xy = u_xlat14.xx * u_xlat0.xy;
+    u_xlat0.xy = u_xlat0.xy * vec2(vec2(_blur, _blur));
+    u_xlat14.xy = acScreenNorm.xy + vec2(-0.5, -0.5);
+    u_xlat14.x = dot(u_xlat14.xy, u_xlat14.xy);
+    u_xlat14.x = sqrt(u_xlat14.x);
+    u_xlat14.x = log2(u_xlat14.x);
+    u_xlat14.x = u_xlat14.x * _falloff;
+    u_xlat14.x = exp2(u_xlat14.x);
+    u_xlat0.xy = u_xlat14.xx * u_xlat0.xy;
+    u_xlat14.x = float(int(_samples));
+    u_xlat21 = float(1.0) / u_xlat14.x;
+    u_xlat1 = u_xlat0.xyxy * _rgb_shift.xxyy;
+    u_xlat2.xy = vec2(u_xlat21) * u_xlat1.zw;
+    u_xlat0.xy = u_xlat0.xy * _rgb_shift.zz;
+    u_xlat2.zw = vec2(u_xlat21) * u_xlat0.xy;
+    u_xlat3.x = float(0.0);
+    u_xlat3.y = float(0.0);
+    u_xlat3.z = float(0.0);
+    u_xlat3.w = float(0.0);
+    u_xlat0.x = float(0.0);
+    u_xlat0.y = float(0.0);
+    u_xlat4.x = float(0.0);
+    u_xlat4.y = float(0.0);
+    u_xlat4.z = float(0.0);
+    u_xlat4.w = float(0.0);
+    for(int u_xlati_loop_1 = 0 ; u_xlati_loop_1<int(_samples) ; u_xlati_loop_1++)
+    {
+        u_xlat5.xy = u_xlat0.xy + acScreenNorm.xy;
+        u_xlat5.xy = ehNovaSample(inputImg.texture, u_xlat5.xy).xw;
+        u_xlat19.xy = u_xlat4.xy + acScreenNorm.xy;
+        u_xlat5.zw = ehNovaSample(inputImg.texture, u_xlat19.xy).yw;
+        u_xlat6.xy = u_xlat4.zw + acScreenNorm.xy;
+        u_xlat6.zw = ehNovaSample(inputImg.texture, u_xlat6.xy).zw;
+        u_xlat22 = u_xlat5.w + u_xlat5.y;
+        u_xlat22 = u_xlat6.w + u_xlat22;
+        u_xlat6.w = u_xlat22 * 0.333333343;
+        u_xlat6.xy = u_xlat5.xz;
+        u_xlat3 = u_xlat3 + u_xlat6;
+        u_xlat0.xy = (-u_xlat1.xy) * vec2(u_xlat21) + u_xlat0.xy;
+        u_xlat4 = (-u_xlat2) + u_xlat4;
+    }
+    u_xlat0 = u_xlat3 / u_xlat14.xxxx;
+    if(int(_use_inner_mask) != 0) {
+        u_xlat1 = ehNovaSample(inputImg.texture, acScreenNorm.xy);
+        u_xlatb2.xy = equal(ivec4(int(int(floor(_show_inner_mask + 0.5))), int(_b_clip_mask), int(int(floor(_show_inner_mask + 0.5))), int(int(floor(_show_inner_mask + 0.5)))), ivec4(1, 1, 0, 0)).xy;
+        u_xlat3 = (u_xlatb2.x) ? vec4(1.0, 0.0, 1.0, 1.0) : u_xlat0;
+        u_xlat4 = ehNovaSample(Mask.texture, acScreenNorm.xy);
+        u_xlat5 = (-u_xlat4) + vec4(1.0, 1.0, 1.0, 1.0);
+        u_xlat1 = u_xlat1 * u_xlat5;
+        u_xlat1 = u_xlat3 * u_xlat4 + u_xlat1;
+        u_xlat2.x = u_xlat4.x * u_xlat1.w;
+        fragColor.w = (u_xlatb2.y) ? u_xlat2.x : u_xlat1.w;
+        fragColor.xyz = u_xlat1.xyz;
+    } else {
+        fragColor = u_xlat0;
+    }
+    return;
+}
+    
+void main() {
+    
+    fragColor = vec4(0.0);
+    
+    ehNovaMain();
+    vec4 c = fragColor;
+    gl_FragColor = vec4(c.rgb * c.a, c.a);
+}
+
+  ]]></shader>
+</effect>

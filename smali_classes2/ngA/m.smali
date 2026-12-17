@@ -2570,6 +2570,62 @@
     if-ne v3, v15, :cond_71
 
     :cond_70
+    # [TEMPLATE OPTION] Make sure the Templates scene-type page is present in
+    # the ProjectListTab pager even if the native scene-type list omits it.
+    # Uses only v14/v15/v3: v2 and v7 stay untouched (they feed the m$A
+    # argument shuffle - clobbering v2 caused a VerifyError in v9).
+    new-instance v14, Ljava/util/ArrayList;
+
+    invoke-direct {v14, v1}, Ljava/util/ArrayList;-><init>(Ljava/util/Collection;)V
+
+    sget-object v15, LQB/cY;->cD:LQB/cY;
+
+    invoke-virtual {v14, v15}, Ljava/util/ArrayList;->contains(Ljava/lang/Object;)Z
+
+    move-result v3
+
+    if-nez v3, :ensure_tpl
+
+    const/4 v3, 0x0
+
+    invoke-virtual {v14, v3, v15}, Ljava/util/ArrayList;->add(ILjava/lang/Object;)V
+
+    :ensure_tpl
+
+    sget-object v15, LQB/cY;->x:LQB/cY;
+
+    invoke-virtual {v14, v15}, Ljava/util/ArrayList;->contains(Ljava/lang/Object;)Z
+
+    move-result v3
+
+    if-nez v3, :done_tpl
+
+    invoke-virtual {v14}, Ljava/util/ArrayList;->size()I
+
+    move-result v3
+
+    const/4 v15, 0x1
+
+    if-le v3, v15, :ins_tpl
+
+    const/4 v3, 0x1
+
+    sget-object v15, LQB/cY;->x:LQB/cY;
+
+    invoke-virtual {v14, v3, v15}, Ljava/util/ArrayList;->add(ILjava/lang/Object;)V
+
+    goto :done_tpl
+
+    :ins_tpl
+
+    sget-object v15, LQB/cY;->x:LQB/cY;
+
+    invoke-virtual {v14, v15}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
+
+    :done_tpl
+
+    move-object v1, v14
+
     new-instance v3, LngA/qfV;
 
     invoke-direct {v3, v0, v1, v6, v4}, LngA/qfV;-><init>(Lkotlin/jvm/functions/Function1;Ljava/util/List;LQdR/d;LPfX/Gc;)V

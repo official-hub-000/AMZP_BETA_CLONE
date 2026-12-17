@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<effect id="editorshub.nova.af114ca97b74da6cb63d42ce" name="Name" desc="@string/desc" category="other" tags="utility,editorshub,nova-port">
+  <params>
+    <texture id="content" srcType="content"/>
+    <texture id="inputImg" srcType="image" src="editorshub_nova/tex/testimg.png"/>
+  </params>
+  <shader type="fragment" precision="high"><![CDATA[
+#define NV_LEVE 1
+
+void main() {
+             
+            vec2 st = ((vec2(acScreenNorm.x,1.0-acScreenNorm.y)*acScreenSize)-acLayerCenter)/acLayerSize;
+            gl_FragColor = texture2DCv(inputImg.texture,st) * texture2DCv(content.texture,acScreenNorm);
+        }
+
+  ]]></shader>
+</effect>

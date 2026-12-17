@@ -2375,6 +2375,16 @@
     return-object p0
 .end method
 
+.method public static final gmFixTags(Lcom/alightcreative/app/motion/scene/visualeffect/VisualEffect;)Lcom/alightcreative/app/motion/scene/visualeffect/VisualEffect;
+    .locals 0
+
+    invoke-static {p0}, Lcom/alightcreative/app/motion/scene/visualeffect/VisualEffectKt;->loadVisualEffects$fixTags(Lcom/alightcreative/app/motion/scene/visualeffect/VisualEffect;)Lcom/alightcreative/app/motion/scene/visualeffect/VisualEffect;
+
+    move-result-object p0
+
+    return-object p0
+.end method
+
 .method public static final initVisualEffects(Landroid/content/Context;Ljava/lang/String;LVbv/c;)V
     .locals 9
 
@@ -2418,7 +2428,7 @@
 .end method
 
 .method private static final initVisualEffects$lambda$37(Landroid/content/Context;Ljava/lang/String;LVbv/c;Landroid/content/Context;)Lkotlin/Unit;
-    .locals 3
+    .locals 4
 
     sget-object p3, Lcom/alightcreative/app/motion/scene/visualeffect/VisualEffectKt;->visualEffectsInitState:Ljava/util/concurrent/atomic/AtomicBoolean;
 
@@ -2443,7 +2453,28 @@
 
     invoke-static {v0, p3}, Lfx/Enc;->X(Ljava/lang/String;Lkotlin/jvm/functions/Function0;)V
 
+    :try_start_pre
+
+    new-instance v1, Lcom/alightcreative/app/motion/scene/visualeffect/GmPar;
+
+    const-string v2, "effects_custom"
+
+    const/4 p3, 0x4
+
+    invoke-direct {v1, p0, v2, p2, p3}, Lcom/alightcreative/app/motion/scene/visualeffect/GmPar;-><init>(Landroid/content/Context;Ljava/lang/String;LVbv/c;I)V
+
+    invoke-virtual {v1}, Lcom/alightcreative/app/motion/scene/visualeffect/GmPar;->run()V
+    :try_end_pre
+    .catch Ljava/lang/Throwable; {:try_start_pre .. :try_end_pre} :catch_pre
+
+    goto :pre_after
+
+    :catch_pre
+    :pre_after
     invoke-static {p0}, Lkotlin/jvm/internal/Intrinsics;->checkNotNull(Ljava/lang/Object;)V
+
+    # Keep the caller-supplied IAP/parser context for bundled effects.
+    move-object v3, p2
 
     invoke-static {p0, p1, p2}, Lcom/alightcreative/app/motion/scene/visualeffect/VisualEffectKt;->loadVisualEffects(Landroid/content/Context;Ljava/lang/String;LVbv/c;)Ljava/util/List;
 
@@ -2477,6 +2508,24 @@
     goto :goto_0
 
     :cond_1
+    :try_start_gm
+    sget-object p2, Lcom/alightcreative/app/motion/scene/visualeffect/VisualEffectKt;->loadedVisualEffects:Ljava/util/Map;
+
+    sget-object v1, Lcom/alightcreative/app/motion/scene/visualeffect/GmPar;->r4:Ljava/util/List;
+
+    invoke-static {p2, v1}, Lcom/alightcreative/app/motion/scene/visualeffect/GmPar;->addAll(Ljava/util/Map;Ljava/util/List;)V
+    :try_end_gm
+    .catch Ljava/lang/Throwable; {:try_start_gm .. :try_end_gm} :catch_gm
+
+    goto :gm_after
+
+    :catch_gm
+    :gm_after
+    # v179: populate the same registry used by native categories/search before releasing readers.
+    sget-object p2, Lcom/alightcreative/app/motion/scene/visualeffect/VisualEffectKt;->loadedVisualEffects:Ljava/util/Map;
+
+    invoke-static {p0, p2, v3}, Lcom/nextmotion/EditorsHubNativeCatalog;->install(Landroid/content/Context;Ljava/util/Map;LVbv/c;)V
+
     sget-object p2, Lcom/alightcreative/app/motion/scene/visualeffect/VisualEffectKt;->visualEffectsLoaded:Ljava/util/concurrent/CountDownLatch;
 
     invoke-virtual {p2}, Ljava/util/concurrent/CountDownLatch;->countDown()V
@@ -7085,12 +7134,37 @@
     return-object v0
 .end method
 
+.method public static final amzpRegister(Lcom/alightcreative/app/motion/scene/visualeffect/VisualEffect;)V
+    .locals 2
+
+    if-eqz p0, :done
+
+    sget-object v0, Lcom/alightcreative/app/motion/scene/visualeffect/VisualEffectKt;->visualEffectsLoaded:Ljava/util/concurrent/CountDownLatch;
+
+    invoke-virtual {v0}, Ljava/util/concurrent/CountDownLatch;->await()V
+
+    invoke-virtual {p0}, Lcom/alightcreative/app/motion/scene/visualeffect/VisualEffect;->getId()Ljava/lang/String;
+
+    move-result-object v1
+
+    if-eqz v1, :done
+
+    sget-object v0, Lcom/alightcreative/app/motion/scene/visualeffect/VisualEffectKt;->loadedVisualEffects:Ljava/util/Map;
+
+    invoke-interface {v0, v1, p0}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+
+    :done
+    return-void
+.end method
+
 .method public static final visualEffectById(Ljava/lang/String;)Lcom/alightcreative/app/motion/scene/visualeffect/VisualEffect;
-    .locals 1
+    .locals 2
 
     const-string v0, "id"
 
     invoke-static {p0, v0}, Lkotlin/jvm/internal/Intrinsics;->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
+
+    move-object v1, p0
 
     sget-object v0, Lcom/alightcreative/app/motion/scene/visualeffect/VisualEffectKt;->visualEffectsLoaded:Ljava/util/concurrent/CountDownLatch;
 
@@ -7104,6 +7178,20 @@
 
     check-cast p0, Lcom/alightcreative/app/motion/scene/visualeffect/VisualEffect;
 
+    if-nez p0, :gmcond
+
+    invoke-static {v1}, Lcom/goldmotion/custom/GmCustomRegistry;->legacy(Ljava/lang/String;)Lcom/alightcreative/app/motion/scene/visualeffect/VisualEffect;
+
+    move-result-object p0
+
+    :gmcond
+    if-nez p0, :eh_nova_done
+
+    invoke-static {v1}, Lcom/nextmotion/EditorsHubNovaEffects;->resolve(Ljava/lang/String;)Lcom/alightcreative/app/motion/scene/visualeffect/VisualEffect;
+
+    move-result-object p0
+
+    :eh_nova_done
     return-object p0
 .end method
 

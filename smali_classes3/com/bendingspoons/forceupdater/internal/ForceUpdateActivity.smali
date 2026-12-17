@@ -73,6 +73,11 @@
 
     invoke-super {p0, p1}, Landroidx/fragment/app/MY;->onCreate(Landroid/os/Bundle;)V
 
+    # [AMZP v124] Handle recreation without displaying update content.
+    invoke-virtual {p0}, Landroid/app/Activity;->finish()V
+
+    return-void
+
     invoke-virtual {p0}, Landroid/app/Activity;->getIntent()Landroid/content/Intent;
 
     move-result-object p1

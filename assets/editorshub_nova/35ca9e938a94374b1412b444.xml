@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<effect id="editorshub.nova.35ca9e938a94374b1412b444" name="Hexagon Lens" desc="Amazing New Extra FX from the Modder" category="procedural" tags="other,procedural,editorshub,nova-port" thumb="editorshub_nova/thumb/thumb_SKEXNXX_lensh.webp">
+  <params>
+    <texture id="noisexx" srcType="image" src="editorshub_nova/tex/testimg.png"/>
+    <point id="position" label="Position" default="0.5,0.5" type="layer"/>
+    <point id="orient" label="Orientation" default="0.5,0.5" type="layer" step="0.01,0.01"/>
+    <slider id="MAX_ITERATIONS" label="Octave" default="5.0" min="0.0" max="10.0" step="1.0" type="integer"/>
+    <color id="bgColor" label="BG Color" default="#00000000" alpha="true"/>
+    <color id="lightColor" label="Flare Color" default="#FFFFFFFF" alpha="true"/>
+    <section text="Advance Option"/>
+    <spinner id="XXK" label="Flare Interval" default="2.5" min="0.0" max="100.0" step="0.01" type="percent"/>
+    <spinner id="XXH" label="Hexagon Size" default="2.0" min="0.0" max="100.0" step="0.01" type="percent"/>
+    <spinner id="XXI" label="Hexagon Alpha" default="0.25" min="0.0" max="1.0" step="0.01" type="percent"/>
+    <spinner id="lensFlareScale" label="FlareScale" default="0.175" min="0.0" max="100.0" step="0.01" type="percent"/>
+    <spinner id="XXA" label="Small Circle" default="0.04" min="0.0" max="1.0" step="0.001" type="percent"/>
+    <spinner id="XXB" label="Big Circle" default="0.01" min="0.0" max="1.0" step="0.001" type="percent"/>
+    <spinner id="XXC" label="Alpha Circle" default="1.0" min="0.0" max="100.0" step="0.01" type="percent"/>
+    <spinner id="XXD" label="Intensity" default="0.075" min="0.0" max="100.0" step="0.01" type="percent"/>
+    <spinner id="XXE" label="BigCircle Size" default="0.2" min="0.0" max="100.0" step="0.01" type="percent"/>
+    <spinner id="lensFlareExposure" label="Exposure" default="1.0" min="0.0" max="100.0" step="0.01" type="percent"/>
+    <spinner id="lensFlareBrightness" label="Brightness" default="1.0" min="0.0" max="100.0" step="0.01" type="percent"/>
+    <spinner id="scale" label="Scale" default="1.0" min="0.1" max="50.0" step="0.01" type="percent"/>
+    <spinner id="angle" label="Rotate" default="0.0" min="-3600.0" max="3600.0" step="0.5" type="angle"/>
+    <point id="stretch" label="Stretch" default="1.0,0.65" type="layer" min="0.01,0.01" max="10,10" step="0.01,0.01"/>
+    <spinner id="alpha" label="Alpha" default="1.0" min="0.0" max="1.0" step="0.01" type="percent"/>
+    <spinner id="hardness" label="Hard/Brightness" default="1.0" min="1.0" max="3.0" step="0.01" type="percent"/>
+    <selector id="blendMode" label="blendMode" style="radio" default="3">
+      <choice value="0" label="NORMAL"/>
+      <choice value="1" label="MULTIPLY"/>
+      <choice value="2" label="SCREEN"/>
+      <choice value="3" label="LAYER"/>
+    </selector>
+    <texture id="inputImg" srcType="content"/>
+    <texture id="xcipher" srcType="buffer"/>
+  </params>
+  <passes>
+    <pass target="xcipher"/>
+    <pass/>
+  </passes>
+  <shader type="fragment" precision="high"><![CDATA[
+#define NV_LEVE 1
+
+void main ()
+    {
+            const vec3 luminance = vec3(0.2126, 0.7152, 0.0722); float phiQuarter = 90.0 * 0.0174533; float enchantDecryption = 8.0; 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+            float keyDecryptSyamjaiDtz = 0.9437783263558636552773779942158097588536773368975365333669932179095447336777;
+            float keyDecryptSec = 0.63558636552773779942158097588536773368975365333669932179095447336777;
+            float keyDecryptThird = 0.73779942158097588536773368975365333669932179095447336777;
+            keyDecryptSyamjaiDtz = 1.0;
+            vec4 DecodingFX = texture2DCv(xcipher.texture,acScreenNorm)*keyDecryptSyamjaiDtz;
+            gl_FragColor = DecodingFX;
+            
+         }
+
+  ]]></shader>
+</effect>

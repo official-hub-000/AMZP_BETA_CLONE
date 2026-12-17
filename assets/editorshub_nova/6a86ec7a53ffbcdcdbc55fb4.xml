@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<effect id="editorshub.nova.6a86ec7a53ffbcdcdbc55fb4" name="Model Page Back (NV)" desc="NodeVideo effect 'NodeVideo/Model_page_back', decompiled do bundle .unity3d." category="other" tags="nodevideo,nv,unity,asset-store,utility,editorshub,nova-port">
+  <params>
+    <texture id="inputImg" srcType="content"/>
+    <texture id="page_back1" srcType="content"/>
+    <texture id="page_back2" srcType="content"/>
+    <texture id="page_back3" srcType="content"/>
+    <texture id="page_back4" srcType="content"/>
+    <texture id="page_back5" srcType="content"/>
+    <texture id="page_back6" srcType="content"/>
+    <slider id="_my_page" label="My Page" default="0.0" min="0.0" max="10.0" step="1.0" type="integer"/>
+  </params>
+  <shader type="fragment" precision="high"><![CDATA[
+#define NV_LEVE 1
+
+vec4 ehNovaSample(sampler2D s, highp vec2 st) {
+    vec4 c = texture2DCv(s, st);
+    return c.a > 0.00001 ? vec4(c.rgb / c.a, c.a) : vec4(0.0);
+}
+vec4 ehNovaSample(sampler2D s, highp vec3 uvw) {
+    vec3 c = clamp(uvw, 0.0, 1.0) * 15.0;
+    float b0 = floor(c.b);
+    float b1 = min(b0 + 1.0, 15.0);
+    vec2 uv0 = vec2((b0 * 16.0 + c.r + 0.5) / 256.0, (c.g + 0.5) / 16.0);
+    vec2 uv1 = vec2((b1 * 16.0 + c.r + 0.5) / 256.0, (c.g + 0.5) / 16.0);
+    return mix(ehNovaSample(s, uv0), ehNovaSample(s, uv1), c.b - b0);
+}
+
+vec4 fragColor;
+
+bool u_xlatb0;
+void ehNovaMain()
+{
+    if(int(_my_page) == 0) {
+        fragColor = ehNovaSample(inputImg.texture, acScreenNorm.xy);
+    } else {
+        u_xlatb0 = int(_my_page)==1;
+        if(u_xlatb0){
+            fragColor = ehNovaSample(page_back1.texture, acScreenNorm.xy);
+        } else {
+            u_xlatb0 = int(_my_page)==2;
+            if(u_xlatb0){
+                fragColor = ehNovaSample(page_back2.texture, acScreenNorm.xy);
+            } else {
+                u_xlatb0 = int(_my_page)==3;
+                if(u_xlatb0){
+                    fragColor = ehNovaSample(page_back3.texture, acScreenNorm.xy);
+                } else {
+                    u_xlatb0 = int(_my_page)==4;
+                    if(u_xlatb0){
+                        fragColor = ehNovaSample(page_back4.texture, acScreenNorm.xy);
+                    } else {
+                        u_xlatb0 = int(_my_page)==5;
+                        if(u_xlatb0){
+                            fragColor = ehNovaSample(page_back5.texture, acScreenNorm.xy);
+                        } else {
+                            u_xlatb0 = int(_my_page)==6;
+                            if(u_xlatb0){
+                                fragColor = ehNovaSample(page_back6.texture, acScreenNorm.xy);
+                            } else {
+                                fragColor = vec4(0.0, 0.0, 0.0, 0.0);
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+    return;
+}
+    
+void main() {
+    
+    fragColor = vec4(0.0);
+    
+    ehNovaMain();
+    vec4 c = fragColor;
+    gl_FragColor = vec4(c.rgb * c.a, c.a);
+}
+
+  ]]></shader>
+</effect>

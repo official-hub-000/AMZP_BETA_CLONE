@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<effect id="editorshub.nova.9cfd664a819db86c6f57b142" name="Bokeh Lens Blur (Ultra Motion)" desc="Hexagonal disk blur — real lens iris shape." category="blur" tags="ultramotion,bokeh,lens,blur,disk,dof,blur,editorshub,nova-port" thumb="editorshub_nova/thumb/prontas_nova.effect.ultramotion.bokeh_lens_blur.webp">
+  <params>
+    <texture id="inputImg" srcType="content"/>
+    <slider id="radius" label="Radius" default="0.015" min="0.001" max="0.05" step="0.0005"/>
+    <slider id="samples" label="Samples" default="24.0" min="8.0" max="48.0" step="2.0"/>
+  </params>
+  <shader type="fragment" precision="high"><![CDATA[
+#define NV_LEVE 1
+
+vec4 ehNovaSample(sampler2D s, highp vec2 st) {
+    vec4 c = texture2DCv(s, st);
+    return c.a > 0.00001 ? vec4(c.rgb / c.a, c.a) : vec4(0.0);
+}
+vec4 ehNovaSample(sampler2D s, highp vec3 uvw) {
+    vec3 c = clamp(uvw, 0.0, 1.0) * 15.0;
+    float b0 = floor(c.b);
+    float b1 = min(b0 + 1.0, 15.0);
+    vec2 uv0 = vec2((b0 * 16.0 + c.r + 0.5) / 256.0, (c.g + 0.5) / 16.0);
+    vec2 uv1 = vec2((b1 * 16.0 + c.r + 0.5) / 256.0, (c.g + 0.5) / 16.0);
+    return mix(ehNovaSample(s, uv0), ehNovaSample(s, uv1), c.b - b0);
+}
+
+vec4 fragColor;
+
+void ehNovaMain() {
+    vec2 uv = acScreenNorm;
+    vec4 acc = vec4(0.0);
+    float wt = 0.0;
+    int n = int(samples);
+    for (int r = 0; r < 48; r++) {
+        if (r >= n) break;
+        float fr = float(r) / float(n - 1);
+        float ang = fr * 6.28318530718 * 6.0;
+        float rad = sqrt(fr) * radius;
+        vec2 off = vec2(cos(ang), sin(ang)) * rad;
+        acc += ehNovaSample(inputImg.texture, uv + off);
+        wt += 1.0;
+    }
+    fragColor = acc / wt;
+}
+    
+void main() {
+    
+    fragColor = vec4(0.0);
+    
+    ehNovaMain();
+    vec4 c = fragColor;
+    gl_FragColor = vec4(c.rgb * c.a, c.a);
+}
+
+  ]]></shader>
+</effect>

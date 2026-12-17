@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<effect id="editorshub.nova.a95dd47d413d07edede5c92e" name="Transform" desc="Can copy the setting like Transform, Angle, Scale" category="transform" tags="drawing,transform,editorshub,nova-port" thumb="editorshub_nova/thumb/thumb_SKEXNXX_trans.webp">
+  <params>
+    <spinner id="posz" label="Z Dist" default="1.0" min="0.001" max="30.0" step="0.005"/>
+    <spinner id="posx" label="Shift X" default="0.0" min="-8192.0" max="8192.0" step="0.5"/>
+    <spinner id="posy" label="Shift Y" default="0.0" min="-8192.0" max="8192.0" step="0.5"/>
+    <spinner id="angle" label="Rotate" default="0.0" min="-3600.0" max="3600.0" step="0.5" type="angle"/>
+    <switch id="zinv" label="Invert Z" default="false"/>
+    <switch id="xinv" label="Invert X" default="false"/>
+    <switch id="yinv" label="Invert Y" default="false"/>
+    <switch id="ainv" label="Invert Angle" default="false"/>
+  </params>
+  <script><![CDATA[
+
+
+        function animate(env,el,p) {
+            let t = env.time;
+            var xposition = p.posx;
+            if ( p.xinv ) {
+            xposition = xposition * -1;
+            }
+            var zposition = p.posz;
+            if ( p.zinv ) {
+            zposition = 1.0 + (1.0 - zposition);
+            }
+            var yposition = p.posy;
+            if ( p.yinv ) {
+            yposition = yposition * -1;
+            }
+            var aposition = p.angle;
+            if ( p.ainv ) {
+            aposition = aposition * -1;
+            }
+            el.transform.location.x += xposition;
+            el.transform.location.y += yposition;
+            el.transform.angle += aposition;
+            el.transform.scale.x += zposition-1;
+            el.transform.scale.y += zposition-1;
+            return el;
+        }
+
+    
+  ]]></script>
+</effect>

@@ -302,6 +302,12 @@
     move/from16 v17, v2
 
     :goto_1
+    # [AMZP v11] Force tx[config]=1 right at the TX hand-off: on device the
+    # settings instance is null when this state builds, so AM() never runs and
+    # A2.X() stays false -> the Upload-XML card and the Templates chip stay
+    # hidden (v9's w0 ctor force never reached this path). v16 = ctor param
+    # p4 -> TX.x = A2.X config. v17 (p5 -> TX.R6) left untouched.
+    const/16 v16, 0x1
     invoke-static {v2}, LN/xfY;->x(I)J
 
     move-result-wide v18

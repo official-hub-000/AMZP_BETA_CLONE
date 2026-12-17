@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<effect id="editorshub.nova.43c1e243560d280605ce7aea" name="Oscillate" desc="Moves the layer back and forth repeatedly." category="transform" tags="transform,auto,essentials,shake,propAdjust,transform,editorshub,nova-port" thumb="editorshub_nova/thumb/thumb_oscillate.webp" auto-transform="true">
+  <params>
+    <spinner id="angle" label="Angle" default="45.0" min="0.0" max="180.0" step="0.01" type="angle"/>
+    <spinner id="freq" label="Frequency" default="2.0" min="0.1" max="16.0" step="0.01"/>
+    <slider id="mag" label="Magnitude" default="25.0" min="1.0" max="500.0" step="0.01"/>
+    <selector id="type" label="Wave" style="radio" default="0">
+      <choice value="0" label="Sine"/>
+      <choice value="1" label="Triangle"/>
+    </selector>
+  </params>
+  <script><![CDATA[
+
+
+        function animate(env,el,p) {
+            let t = env.time;
+            var a = p.angle * (Math.PI / 180);
+            var dx = Math.sin(a);
+            var dy = Math.cos(a);
+            let m
+            if( p.type == 0 ) {
+                m = Math.sin(t * env.duration * p.freq * 3.14159)
+            } else {
+                m = AM.triangle(t * env.duration * p.freq / 2.0)
+            }
+            dx *= p.mag * m;
+            dy *= p.mag * m;
+            el.transform.location.x += dx;
+            el.transform.location.y += dy;
+            return el;
+        }
+
+    
+  ]]></script>
+</effect>

@@ -1,0 +1,1 @@
+package com.alightcreative.app.motion.scene; import java.util.List; public final class KeyableSolidColor implements Keyable<SolidColor> { public KeyableSolidColor(boolean k, List<Keyframe<SolidColor>> kf, List<Object> a) {} public boolean getKeyed(){return false;} public List<Keyframe<SolidColor>> getKeyframes(){return null;} }

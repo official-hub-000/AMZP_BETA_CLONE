@@ -1,0 +1,19 @@
+<effect id="amzp.vfx.mosaicart" name="Stained Glass" desc="Stained Glass video effect" category="vfx" thumb="thumb/gm_custom_welcome.webp" tags="amzp,vfx">
+<params>
+<texture id="inputImg" srcType="content"/>
+<section text="Stained Glass"/>
+<spinner id="strength" default="0.70" min="0" max="1" label="Strength" step="0.01"/>
+</params>
+<shader type="fragment" precision="high"><![CDATA[
+vec4 sampleLayer(vec2 uv){ return texture2DCv(inputImg.texture, uv); }
+void main(){
+ vec2 uv = acScreenNorm;
+ float px = mix(360.0, 46.0, strength);
+ vec2 cell = floor(uv * px);
+ vec2 uv2 = (cell + 0.5) / px;
+ vec3 c = sampleLayer(uv2).rgb;
+ vec2 g = fract(uv * px);
+ float line = max(step(0.93, g.x), step(0.93, g.y));
+ gl_FragColor = vec4(mix(c, vec3(0.1), line), 1.0);
+}]]></shader>
+</effect>

@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<effect id="editorshub.nova.light_ctrl" name="Scene Light" desc="Illuminates 3D model layers in the same composition from this layer's position, with optional 2D glow." category="3d" tags="light,luz,point,directional,spot,3d,lighting,glow,nova,editorshub">
+  <params>
+    <texture id="inputImg" srcType="content"/>
+    <selector id="lightType" label="Light Type" style="dropdown" default="0">
+      <choice value="0" label="Point Light"/>
+      <choice value="1" label="Directional Light"/>
+      <choice value="2" label="Spot Light"/>
+    </selector>
+    <color id="lightColor" label="Color" default="#FFFFF1DC" alpha="true"/>
+    <slider id="intensity" label="Intensity" default="2.0" min="0.0" max="12.0" step="0.05"/>
+    <slider id="range" label="Range" default="6.0" min="0.5" max="40.0" step="0.1"/>
+    <slider id="coneAngle" label="Spot Cone Angle" default="35.0" min="5.0" max="120.0" step="0.5"/>
+    <slider id="depthZ" label="Depth Z" default="2.6" min="-15.0" max="15.0" step="0.05"/>
+    <switch id="showGlow" label="2D Glow Halo" default="true"/>
+    <slider id="glowSize" label="Glow Size" default="0.45" min="0.05" max="1.5" step="0.01"/>
+    <slider id="glowOpacity" label="Glow Opacity" default="0.75" min="0.0" max="1.0" step="0.01"/>
+  </params>
+  <shader type="fragment" precision="high"><![CDATA[
+void main() {
+    if (!showGlow) {
+        gl_FragColor = vec4(0.0, 0.0, 0.0, 0.0);
+        return;
+    }
+    vec2 p = acLayerNorm - vec2(0.5, 0.5);
+    float d = length(p) / max(glowSize * 0.5, 0.01);
+    float core = exp(-d * d * 6.0);
+    float halo = exp(-d * 2.2) * 0.55;
+    float a = clamp((core + halo) * glowOpacity * min(intensity * 0.45, 1.4), 0.0, 1.0);
+    vec3 col = mix(lightColor.rgb, vec3(1.0), core * 0.55) * a;
+    gl_FragColor = vec4(col, a);
+}
+  ]]></shader>
+</effect>

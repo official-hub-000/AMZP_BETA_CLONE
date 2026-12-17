@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<effect id="editorshub.nova.f8b487c8ae284d999eb6010b" name="S_WarpPuddle" desc="Sapphire's Warp Puddle: circular ripples around a centre, with inner and outer radius, as in After Effects." category="distortion" tags="s_warppuddle,warp puddle,puddle,poça,poca,agua,onda,ondas,ripple,distorcao,distort,sapphire,boris,after effects,distortion,warp,editorshub,nova-port">
+  <params>
+    <texture id="inputImg" srcType="content"/>
+    <slider id="amplitude" label="Amplitude" default="0.0999908" min="-10.0" max="10.0" step="0.001"/>
+    <slider id="frequency" label="Frequency" default="8.0" min="0.01" max="200.0" step="0.01"/>
+    <point id="center" label="Center" default="0.5,0.5" type="layer"/>
+    <slider id="relHeight" label="Rel Height" default="0.75" min="0.01" max="5.0" step="0.01"/>
+    <spinner id="rotatePuddle" label="Rotate Puddle" default="0.0" min="-3600.0" max="3600.0" step="0.1" type="angle"/>
+    <slider id="phaseStart" label="Phase Start" default="0.0" min="-1000.0" max="1000.0" step="0.01"/>
+    <slider id="phaseSpeed" label="Phase Speed" default="1.0" min="-100.0" max="100.0" step="0.01"/>
+    <slider id="innerRadius" label="Inner Radius" default="0.0" min="-4000.0" max="4000.0" step="1.0"/>
+    <slider id="innerSoftness" label="Inner Softness" default="96.0" min="10.752" max="4000.0" step="1.0"/>
+    <slider id="outerRadius" label="Outer Radius" default="1344.0" min="0.0" max="8000.0" step="1.0"/>
+    <slider id="outerSoftness" label="Outer Softness" default="403.2" min="10.752" max="4000.0" step="1.0"/>
+    <slider id="zDist" label="Z Dist" default="1.0" min="0.1" max="20.0" step="0.001"/>
+    <selector id="wrapX" label="Wrap X" style="dropdown" default="2">
+      <choice value="0" label="No"/>
+      <choice value="1" label="Tile"/>
+      <choice value="2" label="Reflect"/>
+    </selector>
+    <selector id="wrapY" label="Wrap Y" style="dropdown" default="2">
+      <choice value="0" label="No"/>
+      <choice value="1" label="Tile"/>
+      <choice value="2" label="Reflect"/>
+    </selector>
+    <switch id="useFilter" label="Filter" default="true"/>
+  </params>
+  <shader type="fragment" precision="high"><![CDATA[
+void main() {
+    vec2 uv = acScreenNorm;
+    float a = clamp(amplitude * ((amplitude > 2.0) ? 0.0015 : 0.08), -0.35, 0.35);
+    float f = max(frequency, 0.5) * 3.14159265;
+    vec2 disp = vec2(sin(uv.y * f + acTime * 2.0), cos(uv.x * f + acTime * 2.0)) * a;
+    gl_FragColor = texture2DCv(inputImg.texture, clamp(uv + disp, 0.0, 1.0));
+}
+  ]]></shader>
+</effect>

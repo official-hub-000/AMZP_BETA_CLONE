@@ -1,0 +1,212 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<effect id="editorshub.nova.31044043bc7996856cd5a780" name="Heatmap" desc="A colorful procedural heatmap effect based on 3D Perlin noise" category="stylize" tags="noise,perlin,heatmap,abstract,shadertoy,drawing,editorshub,nova-port" thumb="editorshub_nova/thumb/thumb_heatmap.webp">
+  <params>
+    <texture id="inputImg" srcType="content"/>
+    <section text="General"/>
+    <spinner id="globalFreq" label="Global Frequency" default="16.42" min="0.1" max="50.0" step="0.01"/>
+    <spinner id="speed" label="Animation Speed" default="0.3" min="0.0" max="5.0" step="0.01"/>
+    <section text="Color Frequencies"/>
+    <spinner id="freqRed" label="Red Frequency" default="5.0" min="0.1" max="10.0" step="0.01"/>
+    <spinner id="freqGreen" label="Green Frequency" default="0.1" min="0.1" max="10.0" step="0.01"/>
+    <spinner id="freqBlue" label="Blue Frequency" default="0.1" min="0.1" max="10.0" step="0.01"/>
+    <section text="Color Phases"/>
+    <spinner id="phaseRed" label="Red Phase" default="0.0" min="0.0" max="6.28" step="0.01" type="angle"/>
+    <spinner id="phaseGreen" label="Green Phase" default="0.0" min="0.0" max="6.28" step="0.01" type="angle"/>
+    <spinner id="phaseBlue" label="Blue Phase" default="0.0" min="0.0" max="6.28" step="0.01" type="angle"/>
+    <section text="Appearance"/>
+    <slider id="saturation" label="Saturation" default="0.76" min="0.0" max="2.0" step="0.01"/>
+    <slider id="brightness" label="Brightness" default="0.94" min="0.0" max="2.0" step="0.01"/>
+    <section text="Mixing"/>
+    <slider id="blend" label="Blend" default="1.0" min="0.0" max="1.0" step="0.01" type="percent"/>
+  </params>
+  <passes>
+    <pass/>
+  </passes>
+  <shader type="fragment" precision="high"><![CDATA[
+#define NV_LEVE 1
+
+int _nv_min(int a, int b) { return a < b ? a : b; }
+ivec2 _nv_min(ivec2 a, ivec2 b) { return ivec2(a.x < b.x ? a.x : b.x, a.y < b.y ? a.y : b.y); }
+ivec2 _nv_min(ivec2 a, int b) { return ivec2(a.x < b ? a.x : b, a.y < b ? a.y : b); }
+ivec3 _nv_min(ivec3 a, ivec3 b) { return ivec3(a.x < b.x ? a.x : b.x, a.y < b.y ? a.y : b.y, a.z < b.z ? a.z : b.z); }
+ivec3 _nv_min(ivec3 a, int b) { return ivec3(a.x < b ? a.x : b, a.y < b ? a.y : b, a.z < b ? a.z : b); }
+ivec4 _nv_min(ivec4 a, ivec4 b) { return ivec4(a.x < b.x ? a.x : b.x, a.y < b.y ? a.y : b.y, a.z < b.z ? a.z : b.z, a.w < b.w ? a.w : b.w); }
+ivec4 _nv_min(ivec4 a, int b) { return ivec4(a.x < b ? a.x : b, a.y < b ? a.y : b, a.z < b ? a.z : b, a.w < b ? a.w : b); }
+float _nv_min(float a, float b) { return min(a, b); }
+vec2 _nv_min(vec2 a, vec2 b) { return min(a, b); }
+vec2 _nv_min(vec2 a, float b) { return min(a, b); }
+vec3 _nv_min(vec3 a, vec3 b) { return min(a, b); }
+vec3 _nv_min(vec3 a, float b) { return min(a, b); }
+vec4 _nv_min(vec4 a, vec4 b) { return min(a, b); }
+vec4 _nv_min(vec4 a, float b) { return min(a, b); }
+
+int _nv_max(int a, int b) { return a > b ? a : b; }
+ivec2 _nv_max(ivec2 a, ivec2 b) { return ivec2(a.x > b.x ? a.x : b.x, a.y > b.y ? a.y : b.y); }
+ivec2 _nv_max(ivec2 a, int b) { return ivec2(a.x > b ? a.x : b, a.y > b ? a.y : b); }
+ivec3 _nv_max(ivec3 a, ivec3 b) { return ivec3(a.x > b.x ? a.x : b.x, a.y > b.y ? a.y : b.y, a.z > b.z ? a.z : b.z); }
+ivec3 _nv_max(ivec3 a, int b) { return ivec3(a.x > b ? a.x : b, a.y > b ? a.y : b, a.z > b ? a.z : b); }
+ivec4 _nv_max(ivec4 a, ivec4 b) { return ivec4(a.x > b.x ? a.x : b.x, a.y > b.y ? a.y : b.y, a.z > b.z ? a.z : b.z, a.w > b.w ? a.w : b.w); }
+ivec4 _nv_max(ivec4 a, int b) { return ivec4(a.x > b ? a.x : b, a.y > b ? a.y : b, a.z > b ? a.z : b, a.w > b ? a.w : b); }
+float _nv_max(float a, float b) { return max(a, b); }
+vec2 _nv_max(vec2 a, vec2 b) { return max(a, b); }
+vec2 _nv_max(vec2 a, float b) { return max(a, b); }
+vec3 _nv_max(vec3 a, vec3 b) { return max(a, b); }
+vec3 _nv_max(vec3 a, float b) { return max(a, b); }
+vec4 _nv_max(vec4 a, vec4 b) { return max(a, b); }
+vec4 _nv_max(vec4 a, float b) { return max(a, b); }
+
+int _nv_clamp(int x, int lo, int hi) { return x < lo ? lo : (x > hi ? hi : x); }
+ivec2 _nv_clamp(ivec2 x, ivec2 lo, ivec2 hi) { return _nv_min(_nv_max(x, lo), hi); }
+ivec2 _nv_clamp(ivec2 x, int lo, int hi) { return _nv_min(_nv_max(x, lo), hi); }
+ivec3 _nv_clamp(ivec3 x, ivec3 lo, ivec3 hi) { return _nv_min(_nv_max(x, lo), hi); }
+ivec3 _nv_clamp(ivec3 x, int lo, int hi) { return _nv_min(_nv_max(x, lo), hi); }
+ivec4 _nv_clamp(ivec4 x, ivec4 lo, ivec4 hi) { return _nv_min(_nv_max(x, lo), hi); }
+ivec4 _nv_clamp(ivec4 x, int lo, int hi) { return _nv_min(_nv_max(x, lo), hi); }
+float _nv_clamp(float x, float lo, float hi) { return clamp(x, lo, hi); }
+vec2 _nv_clamp(vec2 x, vec2 lo, vec2 hi) { return clamp(x, lo, hi); }
+vec2 _nv_clamp(vec2 x, float lo, float hi) { return clamp(x, lo, hi); }
+vec3 _nv_clamp(vec3 x, vec3 lo, vec3 hi) { return clamp(x, lo, hi); }
+vec3 _nv_clamp(vec3 x, float lo, float hi) { return clamp(x, lo, hi); }
+vec4 _nv_clamp(vec4 x, vec4 lo, vec4 hi) { return clamp(x, lo, hi); }
+vec4 _nv_clamp(vec4 x, float lo, float hi) { return clamp(x, lo, hi); }
+
+int _nv_abs(int x) { return x < 0 ? -x : x; }
+ivec2 _nv_abs(ivec2 x) { return ivec2(_nv_abs(x.x), _nv_abs(x.y)); }
+ivec3 _nv_abs(ivec3 x) { return ivec3(_nv_abs(x.x), _nv_abs(x.y), _nv_abs(x.z)); }
+ivec4 _nv_abs(ivec4 x) { return ivec4(_nv_abs(x.x), _nv_abs(x.y), _nv_abs(x.z), _nv_abs(x.w)); }
+float _nv_abs(float x) { return abs(x); }
+vec2 _nv_abs(vec2 x) { return abs(x); }
+vec3 _nv_abs(vec3 x) { return abs(x); }
+vec4 _nv_abs(vec4 x) { return abs(x); }
+
+float _nv_mix(float a, float b, float t) { return mix(a, b, t); }
+float _nv_mix(float a, float b, bool t) { return t ? b : a; }
+int _nv_mix(int a, int b, bool t) { return t ? b : a; }
+bool _nv_mix(bool a, bool b, bool t) { return t ? b : a; }
+vec2 _nv_mix(vec2 a, vec2 b, float t) { return mix(a, b, t); }
+vec2 _nv_mix(vec2 a, vec2 b, vec2 t) { return mix(a, b, t); }
+vec2 _nv_mix(vec2 a, vec2 b, bvec2 t) { return vec2(t.x ? b.x : a.x, t.y ? b.y : a.y); }
+vec2 _nv_mix(vec2 a, vec2 b, bool t) { return t ? b : a; }
+ivec2 _nv_mix(ivec2 a, ivec2 b, bvec2 t) { return ivec2(t.x ? b.x : a.x, t.y ? b.y : a.y); }
+ivec2 _nv_mix(ivec2 a, ivec2 b, bool t) { return t ? b : a; }
+vec3 _nv_mix(vec3 a, vec3 b, float t) { return mix(a, b, t); }
+vec3 _nv_mix(vec3 a, vec3 b, vec3 t) { return mix(a, b, t); }
+vec3 _nv_mix(vec3 a, vec3 b, bvec3 t) { return vec3(t.x ? b.x : a.x, t.y ? b.y : a.y, t.z ? b.z : a.z); }
+vec3 _nv_mix(vec3 a, vec3 b, bool t) { return t ? b : a; }
+ivec3 _nv_mix(ivec3 a, ivec3 b, bvec3 t) { return ivec3(t.x ? b.x : a.x, t.y ? b.y : a.y, t.z ? b.z : a.z); }
+ivec3 _nv_mix(ivec3 a, ivec3 b, bool t) { return t ? b : a; }
+vec4 _nv_mix(vec4 a, vec4 b, float t) { return mix(a, b, t); }
+vec4 _nv_mix(vec4 a, vec4 b, vec4 t) { return mix(a, b, t); }
+vec4 _nv_mix(vec4 a, vec4 b, bvec4 t) { return vec4(t.x ? b.x : a.x, t.y ? b.y : a.y, t.z ? b.z : a.z, t.w ? b.w : a.w); }
+vec4 _nv_mix(vec4 a, vec4 b, bool t) { return t ? b : a; }
+ivec4 _nv_mix(ivec4 a, ivec4 b, bvec4 t) { return ivec4(t.x ? b.x : a.x, t.y ? b.y : a.y, t.z ? b.z : a.z, t.w ? b.w : a.w); }
+ivec4 _nv_mix(ivec4 a, ivec4 b, bool t) { return t ? b : a; }
+
+vec3 hash33(vec3 p) {
+            p = vec3(dot(p, vec3(127.1, 311.7, 74.7)),
+                     dot(p, vec3(269.5, 183.3, 246.1)),
+                     dot(p, vec3(113.5, 271.9, 124.6)));
+            return -1.0 + 2.0 * fract(sin(p) * 43758.5453123);
+        }
+
+         
+        float perlinNoise3D(vec3 p) {
+            vec3 pi = floor(p);
+            vec3 pf = p - pi;
+            
+             
+            vec3 g000 = hash33(pi + vec3(0.0, 0.0, 0.0));
+            vec3 g100 = hash33(pi + vec3(1.0, 0.0, 0.0));
+            vec3 g010 = hash33(pi + vec3(0.0, 1.0, 0.0));
+            vec3 g110 = hash33(pi + vec3(1.0, 1.0, 0.0));
+            vec3 g001 = hash33(pi + vec3(0.0, 0.0, 1.0));
+            vec3 g101 = hash33(pi + vec3(1.0, 0.0, 1.0));
+            vec3 g011 = hash33(pi + vec3(0.0, 1.0, 1.0));
+            vec3 g111 = hash33(pi + vec3(1.0, 1.0, 1.0));
+            
+             
+            float n000 = dot(g000, pf);
+            float n100 = dot(g100, pf - vec3(1.0, 0.0, 0.0));
+            float n010 = dot(g010, pf - vec3(0.0, 1.0, 0.0));
+            float n110 = dot(g110, pf - vec3(1.0, 1.0, 0.0));
+            float n001 = dot(g001, pf - vec3(0.0, 0.0, 1.0));
+            float n101 = dot(g101, pf - vec3(1.0, 0.0, 1.0));
+            float n011 = dot(g011, pf - vec3(0.0, 1.0, 1.0));
+            float n111 = dot(g111, pf - vec3(1.0, 1.0, 1.0));
+            
+             
+            vec3 u = pf * pf * (3.0 - 2.0 * pf);
+            
+             
+            float nx00 = _nv_mix(n000, n100, u.x);
+            float nx10 = _nv_mix(n010, n110, u.x);
+            float nx01 = _nv_mix(n001, n101, u.x);
+            float nx11 = _nv_mix(n011, n111, u.x);
+            
+            float nxy0 = _nv_mix(nx00, nx10, u.y);
+            float nxy1 = _nv_mix(nx01, nx11, u.y);
+            
+            return _nv_mix(nxy0, nxy1, u.z);
+        }
+
+         
+        float fbm3D(vec3 p, int octaves) {
+            float value = 0.0;
+            float amplitude = 0.8;
+            float frequency = 0.13;
+            
+            for (int i = 0; i < 4; i++) {  
+                if (i >= octaves) break;
+                value += amplitude * perlinNoise3D(p * frequency);
+                amplitude *= 0.5;
+                frequency *= 2.0;
+            }
+            
+            return value;
+        }
+
+        void main() {
+            vec2 suv = acScreenNorm.xy;
+            vec2 uv = acLayerNorm.xy;
+            
+             
+            float aspect = acLayerSize.x / acLayerSize.y;
+            uv = (uv - 0.5) * 2.0;
+            uv.x *= aspect;
+            
+             
+            vec3 p = vec3(uv * 3.0, acTime * speed);
+            
+             
+            float noise = fbm3D(p, 4);
+            
+             
+            noise = (noise + 1.0) * 0.5;
+            
+             
+            
+             
+            float wave = noise * 6.28318 * globalFreq;
+
+             
+            float rC = 0.5 + 0.5 * sin(wave * freqRed + phaseRed);
+            float gC = 0.5 + 0.5 * sin(wave * freqGreen + phaseGreen);
+            float bC = 0.5 + 0.5 * sin(wave * freqBlue + phaseBlue);
+            
+            vec3 col = vec3(rC, gC, bC);
+
+             
+            float gray = dot(col, vec3(0.299, 0.587, 0.114));
+            col = _nv_mix(vec3(gray), col, _nv_clamp(saturation, 0.0, 2.0));
+
+             
+            col *= brightness;
+            
+            vec4 base = texture2DCv(inputImg.texture, suv);
+            vec4 effectCol = vec4(col * base.a, base.a);
+
+            gl_FragColor = _nv_mix(base, effectCol, blend);
+        }
+
+  ]]></shader>
+</effect>

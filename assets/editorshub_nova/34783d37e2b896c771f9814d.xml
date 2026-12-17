@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<effect id="editorshub.nova.34783d37e2b896c771f9814d" name="Edge Glow (CapCut)" desc="Detected edges lit in color." category="color" tags="capcut,vfx,edge,contorno,sobel,glow,color,lighting,editorshub,nova-port" thumb="editorshub_nova/thumb/prontas_nova.effect.capcut.edge.glow.webp">
+  <params>
+    <texture id="inputImg" srcType="content"/>
+    <color id="edgeColor" label="Edge Color" default="#FF55F7FF" alpha="true"/>
+    <slider id="strength" label="Strength" default="1.2" min="0.0" max="3.0" step="0.01"/>
+    <slider id="dim" label="Escurecer original" default="0.5" min="0.0" max="1.0" step="0.01"/>
+  </params>
+  <shader type="fragment" precision="high"><![CDATA[
+#define NV_LEVE 1
+
+vec4 ehNovaSample(sampler2D s, highp vec2 st) {
+    vec4 c = texture2DCv(s, st);
+    return c.a > 0.00001 ? vec4(c.rgb / c.a, c.a) : vec4(0.0);
+}
+vec4 ehNovaSample(sampler2D s, highp vec3 uvw) {
+    vec3 c = clamp(uvw, 0.0, 1.0) * 15.0;
+    float b0 = floor(c.b);
+    float b1 = min(b0 + 1.0, 15.0);
+    vec2 uv0 = vec2((b0 * 16.0 + c.r + 0.5) / 256.0, (c.g + 0.5) / 16.0);
+    vec2 uv1 = vec2((b1 * 16.0 + c.r + 0.5) / 256.0, (c.g + 0.5) / 16.0);
+    return mix(ehNovaSample(s, uv0), ehNovaSample(s, uv1), c.b - b0);
+}
+
+#define acResolution max(acPreviewSize, vec2(1.0))
+
+#define acTexelSize (1.0 / max(acPreviewSize, vec2(1.0)))
+
+vec4 fragColor;
+
+float luma(vec3 c) { return dot(c, vec3(0.299, 0.587, 0.114)); }
+
+void ehNovaMain() {
+    vec2 uv = acScreenNorm;
+    vec4 src = ehNovaSample(inputImg.texture, uv);
+    vec2 ts = acTexelSize;
+
+    float tl = luma(ehNovaSample(inputImg.texture, uv + ts * vec2(-1, -1)).rgb);
+    float t  = luma(ehNovaSample(inputImg.texture, uv + ts * vec2( 0, -1)).rgb);
+    float tr = luma(ehNovaSample(inputImg.texture, uv + ts * vec2( 1, -1)).rgb);
+    float l  = luma(ehNovaSample(inputImg.texture, uv + ts * vec2(-1,  0)).rgb);
+    float r  = luma(ehNovaSample(inputImg.texture, uv + ts * vec2( 1,  0)).rgb);
+    float bl = luma(ehNovaSample(inputImg.texture, uv + ts * vec2(-1,  1)).rgb);
+    float bt = luma(ehNovaSample(inputImg.texture, uv + ts * vec2( 0,  1)).rgb);
+    float br = luma(ehNovaSample(inputImg.texture, uv + ts * vec2( 1,  1)).rgb);
+
+    float gx = -tl - 2.0*l - bl + tr + 2.0*r + br;
+    float gy = -tl - 2.0*t - tr + bl + 2.0*bt + br;
+    float g = sqrt(gx*gx + gy*gy) * strength;
+
+    vec3 base = src.rgb * (1.0 - dim);
+    vec3 col = base + edgeColor.rgb * g;
+    fragColor = vec4(col, src.a);
+}
+
+    
+void main() {
+    
+    fragColor = vec4(0.0);
+    
+    ehNovaMain();
+    vec4 c = fragColor;
+    gl_FragColor = vec4(c.rgb * c.a, c.a);
+}
+
+  ]]></shader>
+</effect>

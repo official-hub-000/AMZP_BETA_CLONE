@@ -3,7 +3,7 @@
 
 
 # instance fields
-.field private final cD:J
+.field public final cD:J
 
 .field private final x:I
 

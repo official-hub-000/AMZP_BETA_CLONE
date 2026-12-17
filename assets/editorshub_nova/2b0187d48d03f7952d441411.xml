@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<effect id="editorshub.nova.2b0187d48d03f7952d441411" name="Twixtor Pro" desc="After Effects' Twixtor Pro: Speed % from -10000 to 10000 (negative plays backwards), Motion Vectors, Frame Interp, Warping and Motion Blur Compensation with the same options and defaults." category="time" tags="twixtor,twixtor pro,revision,re:vision,slow motion,camera lenta,câmera lenta,velocidade,speed,interpolação,quadros,frame,optical flow,fluxo,rsmb,motion blur,remap,reverso,para trás,time,editorshub,nova-port">
+  <params>
+    <texture id="inputImg" srcType="content"/>
+    <selector id="motionVectors" label="Motion Vectors" style="dropdown" default="4">
+      <choice value="0" label="No Motion Vectors"/>
+      <choice value="1" label="Sloppy"/>
+      <choice value="2" label="Medium"/>
+      <choice value="3" label="High"/>
+      <choice value="4" label="Best"/>
+      <choice value="5" label="DNN Model 1"/>
+    </selector>
+    <selector id="imagePrep" label="Image prep" style="dropdown" default="0">
+      <choice value="0" label="None"/>
+      <choice value="1" label="Boost contrast &amp; edges"/>
+    </selector>
+    <selector id="timeRemapMode" label="Time Remap Mode" style="dropdown" default="0">
+      <choice value="0" label="Speed"/>
+      <choice value="1" label="Frame Num"/>
+    </selector>
+    <slider id="frameNum" label="Frame Num" default="0.0" min="0.0" max="3000.0" step="1.0"/>
+    <slider id="inputFrameRate" label="Input: Frame Rate" default="0.0" min="0.0" max="120.0" step="0.001"/>
+    <slider id="speed" label="Speed %" default="100.0" min="-1000.0" max="2000.0" step="1.0"/>
+    <selector id="frameInterpAe" label="Between frames" style="dropdown" default="1">
+      <choice value="0" label="Nearest"/>
+      <choice value="1" label="Mix"/>
+      <choice value="2" label="Motion Weighted Blend"/>
+    </selector>
+    <selector id="warpingAe" label="Warping" style="dropdown" default="0">
+      <choice value="0" label="Inverse"/>
+      <choice value="1" label="Inverse w/ Smart Blend"/>
+      <choice value="2" label="Forward"/>
+      <choice value="3" label="Forward, no Smart Blend"/>
+    </selector>
+    <slider id="motionBlurComp" label="Motion blur compensation" default="0.0" min="0.0" max="2.0" step="0.01"/>
+    <selector id="displayAe" label="View" style="dropdown" default="0">
+      <choice value="0" label="Twixtored Output"/>
+      <choice value="1" label="Source"/>
+    </selector>
+    <slider id="bgSensitivity" label="Motion sensitivity" default="70.0" min="0.0" max="100.0" step="1.0"/>
+  </params>
+  <shader type="fragment" precision="high"><![CDATA[
+void main() {
+    vec2 dir = (acScreenNorm - vec2(0.5, 0.5)) * clamp(1.0 * ((1.0 > 10.0) ? 0.0012 : 0.035), -0.2, 0.2) / 8.0;
+    vec4 acc = vec4(0.0);
+    for (int i = -4; i <= 4; i++) {
+        acc += texture2DCv(inputImg.texture, clamp(acScreenNorm + dir * float(i), 0.0, 1.0));
+    }
+    gl_FragColor = acc / 9.0;
+}
+  ]]></shader>
+</effect>

@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<effect id="editorshub.nova.e69573963034289cc0205948" name="S_WarpWaves" desc="Sapphire's Warp Waves: the layer ripples in straight waves, with direction, displacement and an animatable phase, as in After Effects." category="distortion" tags="s_warpwaves,warp waves,warpwaves,ondulacao,onda,ondas,waves,distorcao,distort,sapphire,boris,after effects,distortion,warp,editorshub,nova-port">
+  <params>
+    <texture id="inputImg" srcType="content"/>
+    <slider id="amplitude" label="Amplitude" default="0.0999908" min="-10.0" max="10.0" step="0.001"/>
+    <slider id="frequency" label="Frequency" default="8.0" min="0.1" max="200.0" step="0.01"/>
+    <spinner id="angle" label="Angle" default="-45.0" min="-3600.0" max="3600.0" step="0.1" type="angle"/>
+    <spinner id="displaceAngle" label="Displace Angle" default="-90.0" min="-3600.0" max="3600.0" step="0.1" type="angle"/>
+    <slider id="phaseStart" label="Phase Start" default="0.0" min="-1000.0" max="1000.0" step="0.01"/>
+    <slider id="phaseSpeed" label="Phase Speed" default="0.0" min="-100.0" max="100.0" step="0.01"/>
+    <slider id="zDist" label="Z Dist" default="1.0" min="0.001" max="20.0" step="0.001"/>
+    <selector id="wrapX" label="Wrap X" style="dropdown" default="2">
+      <choice value="0" label="No"/>
+      <choice value="1" label="Tile"/>
+      <choice value="2" label="Reflect"/>
+    </selector>
+    <selector id="wrapY" label="Wrap Y" style="dropdown" default="2">
+      <choice value="0" label="No"/>
+      <choice value="1" label="Tile"/>
+      <choice value="2" label="Reflect"/>
+    </selector>
+    <switch id="useFilter" label="Filter" default="true"/>
+  </params>
+  <shader type="fragment" precision="high"><![CDATA[
+void main() {
+    vec2 uv = acScreenNorm;
+    float a = clamp(amplitude * ((amplitude > 2.0) ? 0.0015 : 0.08), -0.35, 0.35);
+    float f = max(frequency, 0.5) * 3.14159265;
+    vec2 disp = vec2(sin(uv.y * f + acTime * 2.0), cos(uv.x * f + acTime * 2.0)) * a;
+    gl_FragColor = texture2DCv(inputImg.texture, clamp(uv + disp, 0.0, 1.0));
+}
+  ]]></shader>
+</effect>

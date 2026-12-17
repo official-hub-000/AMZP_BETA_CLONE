@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<effect id="editorshub.nova.7e456982d3e16a8fccf4f604" name="Zoom Blur" desc="Radial blur that samples outward from a centre point. Reads as a fast dolly or a punch-in." category="blur" tags="blur,zoom,radial,speed,blur,editorshub,nova-port" thumb="editorshub_nova/thumb/prontas_gm.custom.zoom_blur.webp">
+  <params>
+    <texture id="inputImg" srcType="content"/>
+    <section text="Zoom"/>
+    <spinner id="centerX" label="Centre X" default="0.5" min="0.0" max="1.0" step="0.01"/>
+    <spinner id="centerY" label="Centre Y" default="0.5" min="0.0" max="1.0" step="0.01"/>
+    <spinner id="amount" label="Amount" default="0.06" min="0.0" max="0.4" step="0.001"/>
+    <spinner id="mixAmt" label="Effect Strength" default="1.0" min="0.0" max="1.0" step="0.01"/>
+    <section text="GOLD MOTION - CUSTOM FX"/>
+  </params>
+  <shader type="fragment" precision="high"><![CDATA[
+#define NV_LEVE 1
+
+const int TAPS = 12;
+void main(){
+  vec2 uv = acScreenNorm;
+  vec2 c = vec2(centerX, centerY);
+  vec4 sum = vec4(0.0);
+  for (int i = 0; i < TAPS; i++){
+    float t = float(i) / float(TAPS - 1);
+    float sc = 1.0 - amount * t * mixAmt;
+    vec2 p = c + (uv - c) * sc;
+    sum += texture2DCv(inputImg.texture, p);
+  }
+  gl_FragColor = sum / float(TAPS);
+}
+
+  ]]></shader>
+</effect>

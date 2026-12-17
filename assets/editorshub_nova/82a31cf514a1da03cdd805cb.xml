@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<effect id="editorshub.nova.82a31cf514a1da03cdd805cb" name="Clarity (CapCut)" desc="Local contrast on textures." category="other" tags="capcut,filtro,clarity,contraste,detalhe,nitidez,utility,editorshub,nova-port" thumb="editorshub_nova/thumb/prontas_nova.effect.capcut.clarity.webp">
+  <params>
+    <texture id="inputImg" srcType="content"/>
+    <slider id="amount" label="Intensity" default="0.5" min="0.0" max="2.0" step="0.01"/>
+    <slider id="radius" label="Radius" default="3.0" min="1.0" max="10.0" step="0.5"/>
+  </params>
+  <shader type="fragment" precision="high"><![CDATA[
+#define NV_LEVE 1
+
+vec4 ehNovaSample(sampler2D s, highp vec2 st) {
+    vec4 c = texture2DCv(s, st);
+    return c.a > 0.00001 ? vec4(c.rgb / c.a, c.a) : vec4(0.0);
+}
+vec4 ehNovaSample(sampler2D s, highp vec3 uvw) {
+    vec3 c = clamp(uvw, 0.0, 1.0) * 15.0;
+    float b0 = floor(c.b);
+    float b1 = min(b0 + 1.0, 15.0);
+    vec2 uv0 = vec2((b0 * 16.0 + c.r + 0.5) / 256.0, (c.g + 0.5) / 16.0);
+    vec2 uv1 = vec2((b1 * 16.0 + c.r + 0.5) / 256.0, (c.g + 0.5) / 16.0);
+    return mix(ehNovaSample(s, uv0), ehNovaSample(s, uv1), c.b - b0);
+}
+
+#define acResolution max(acPreviewSize, vec2(1.0))
+
+#define acTexelSize (1.0 / max(acPreviewSize, vec2(1.0)))
+
+vec4 fragColor;
+
+void ehNovaMain() {
+    vec2 uv = acScreenNorm;
+    vec4 src = ehNovaSample(inputImg.texture, uv);
+    vec2 ts = acTexelSize * radius;
+
+    vec3 blur = vec3(0.0);
+    for (int x = -2; x <= 2; x++) {
+        for (int y = -2; y <= 2; y++) {
+            blur += ehNovaSample(inputImg.texture, uv + vec2(float(x), float(y)) * ts).rgb;
+        }
+    }
+    blur /= 25.0;
+
+    float yBase = dot(src.rgb, vec3(0.299, 0.587, 0.114));
+    float yBlur = dot(blur, vec3(0.299, 0.587, 0.114));
+    float detail = yBase - yBlur;
+    vec3 col = src.rgb + src.rgb * detail * amount;
+    fragColor = vec4(col, src.a);
+}
+
+    
+void main() {
+    
+    fragColor = vec4(0.0);
+    
+    ehNovaMain();
+    vec4 c = fragColor;
+    gl_FragColor = vec4(c.rgb * c.a, c.a);
+}
+
+  ]]></shader>
+</effect>

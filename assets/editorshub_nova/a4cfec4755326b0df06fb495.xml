@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<effect id="editorshub.nova.a4cfec4755326b0df06fb495" name="Anamorphic Streak (Ultra Motion)" desc="Horizontal blue streak on highlights — cinema lens." category="stylize" tags="ultramotion,anamorphic,streak,lens,flare,glow,drawing,editorshub,nova-port" thumb="editorshub_nova/thumb/prontas_nova.effect.ultramotion.anamorphic.webp">
+  <params>
+    <texture id="inputImg" srcType="content"/>
+    <texture id="hblur" srcType="buffer"/>
+    <slider id="reach" label="Length" default="0.25" min="0.0" max="0.6" step="0.005"/>
+    <slider id="threshold" label="Threshold" default="0.7" min="0.0" max="1.0" step="0.01"/>
+    <slider id="intensity" label="Intensity" default="1.4" min="0.0" max="4.0" step="0.05"/>
+    <color id="tint" label="Color" default="#FF80BFFF" alpha="true"/>
+  </params>
+  <passes>
+    <pass target="hblur"/>
+    <pass/>
+  </passes>
+  <shader type="fragment" precision="high"><![CDATA[
+#define NV_LEVE 1
+
+vec4 ehNovaSample(sampler2D s, highp vec2 st) {
+    vec4 c = texture2DCv(s, st);
+    return c.a > 0.00001 ? vec4(c.rgb / c.a, c.a) : vec4(0.0);
+}
+vec4 ehNovaSample(sampler2D s, highp vec3 uvw) {
+    vec3 c = clamp(uvw, 0.0, 1.0) * 15.0;
+    float b0 = floor(c.b);
+    float b1 = min(b0 + 1.0, 15.0);
+    vec2 uv0 = vec2((b0 * 16.0 + c.r + 0.5) / 256.0, (c.g + 0.5) / 16.0);
+    vec2 uv1 = vec2((b1 * 16.0 + c.r + 0.5) / 256.0, (c.g + 0.5) / 16.0);
+    return mix(ehNovaSample(s, uv0), ehNovaSample(s, uv1), c.b - b0);
+}
+
+#define acResolution max(acPreviewSize, vec2(1.0))
+
+#define acTexelSize (1.0 / max(acPreviewSize, vec2(1.0)))
+
+vec4 fragColor;
+
+const vec3 LUMA = vec3(0.2126, 0.7152, 0.0722);
+
+void ehNovaMain() {
+    if (acPass == 0) {
+        vec3 soma = vec3(0.0);
+        float pt = 0.0;
+        for (int i = -24; i <= 24; i++) {
+            float t = float(i) / 24.0;
+            vec2 off = vec2(t * reach, 0.0);
+            vec3 c = ehNovaSample(inputImg.texture, acScreenNorm + off).rgb;
+            float l = dot(c, LUMA);
+            float k = smoothstep(threshold, threshold + 0.1, l);
+            float w = exp(-t * t * 3.0);
+            soma += c * k * w;
+            pt += w;
+        }
+        fragColor = vec4(soma / pt, 1.0);
+    } else {
+         
+        vec3 soma = vec3(0.0);
+        float pt = 0.0;
+        for (int i = -3; i <= 3; i++) {
+            vec2 off = vec2(0.0, float(i) * acTexelSize.y * 2.0);
+            soma += ehNovaSample(hblur.texture, acScreenNorm + off).rgb;
+            pt += 1.0;
+        }
+        vec3 streak = (soma / pt) * tint.rgb * tint.a;
+        vec4 orig = ehNovaSample(inputImg.texture, acScreenNorm);
+        fragColor = vec4(orig.rgb + streak * intensity, orig.a);
+    }
+}
+    
+void main() {
+    
+    fragColor = vec4(0.0);
+    
+    ehNovaMain();
+    vec4 c = fragColor;
+    gl_FragColor = vec4(c.rgb * c.a, c.a);
+}
+
+  ]]></shader>
+</effect>
