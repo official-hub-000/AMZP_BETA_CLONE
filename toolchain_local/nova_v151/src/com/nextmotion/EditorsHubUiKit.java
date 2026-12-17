@@ -519,7 +519,7 @@ final class EditorsHubUiKit {
     }
 
     static SceneElement makeRectShape(Scene scene, int width, int height, int startTime, int endTime,
-                                      String label, FillType fillType, SolidColor fillColor, Uri fillVideo) {
+                                      String label, FillType fillType, com.alightcreative.app.motion.scene.SolidColor fillColor, Uri fillVideo) {
         float cx = (scene != null ? scene.getWidth() : width) / 2.0f;
         float cy = (scene != null ? scene.getHeight() : height) / 2.0f;
         KeyableTransform tr = new KeyableTransform(
