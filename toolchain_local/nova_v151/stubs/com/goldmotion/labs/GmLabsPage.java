@@ -1,1 +1,0 @@
-package com.goldmotion.labs; public final class GmLabsPage {public static void studioRoute(android.app.Activity owner,String route){} public static String[] studioPrimitives(){return null;} public static void studioAdd(android.app.Activity owner,String primitive){}}

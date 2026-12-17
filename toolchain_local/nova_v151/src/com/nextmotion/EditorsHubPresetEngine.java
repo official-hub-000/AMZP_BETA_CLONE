@@ -263,7 +263,7 @@ public final class EditorsHubPresetEngine {
                     for (KeySpec k : ps.keys) {
                         list.add(new Keyframe<Float>(Float.valueOf(parseFloat(k.value, 0f)), k.time, parseEasing(k.easing), null));
                     }
-                    return new KeyableUserParameterValue(new KeyableFloat(list.size() > 1, list, Collections.emptyList()));
+                    return new KeyableUserParameterValue(new KeyableFloat(list.size() > 1, list, Collections.<Object>emptyList()));
                 }
                 return new KeyableUserParameterValue(parseFloat(ps.value, 0f));
             } else if (dt == DataType.INT) {
@@ -279,7 +279,7 @@ public final class EditorsHubPresetEngine {
                     for (KeySpec k : ps.keys) {
                         list.add(new Keyframe<SolidColor>(parseColor(k.value), k.time, parseEasing(k.easing), null));
                     }
-                    return new KeyableUserParameterValue(new KeyableSolidColor(list.size() > 1, list, Collections.emptyList()));
+                    return new KeyableUserParameterValue(new KeyableSolidColor(list.size() > 1, list, Collections.<Object>emptyList()));
                 }
                 return new KeyableUserParameterValue(parseColor(ps.value));
             } else if (dt == DataType.VEC2) {
@@ -288,7 +288,7 @@ public final class EditorsHubPresetEngine {
                     for (KeySpec k : ps.keys) {
                         list.add(new Keyframe<Vector2D>(parseVec2(k.value), k.time, parseEasing(k.easing), null));
                     }
-                    return new KeyableUserParameterValue(new KeyableVector2D(list.size() > 1, list, Collections.emptyList()));
+                    return new KeyableUserParameterValue(new KeyableVector2D(list.size() > 1, list, Collections.<Object>emptyList()));
                 }
                 return new KeyableUserParameterValue(parseVec2(ps.value));
             }

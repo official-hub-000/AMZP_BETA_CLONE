@@ -211,7 +211,7 @@ final class EditorsHubUiKit {
         float hw = Math.max(1, width) / 2.0f;
         float hh = Math.max(1, height) / 2.0f;
         Map<String, KeyableUserParameterValue> shapeParams =
-                MapsKt.mapOf(TuplesKt.to("size", new KeyableUserParameterValue(new Vector2D(hw, hh))));
+                MapsKt.<String, KeyableUserParameterValue>mapOf(TuplesKt.to("size", new KeyableUserParameterValue(new Vector2D(hw, hh))));
         LiveShapeRef liveShape = new LiveShapeRef("com.alightcreative.shapes.rect", shapeParams);
         CompoundCubicBSpline spline = CubicBSplineKt.toCompound(xfY.hUw(-hw, -hh, hw, hh));
         int mask = fillVideo != null ? 0xd6d0 : 0xd6f0;

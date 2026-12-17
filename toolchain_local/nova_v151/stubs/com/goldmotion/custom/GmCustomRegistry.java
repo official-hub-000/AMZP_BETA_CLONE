@@ -1,1 +1,0 @@
-package com.goldmotion.custom; public final class GmCustomRegistry {public static com.alightcreative.app.motion.AlightMotionApplication app(android.content.Context c){return null;} public static Vbv.c iap(android.content.Context c){return null;}}

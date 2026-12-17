@@ -32,22 +32,57 @@ jobs:
         run: python3 toolchain_local/nova_v151/validate_repo.py
 
       - name: Compile Java features to smali
-        run: bash toolchain_local/nova_v151/build_nova_smali.sh
+        run: |
+          if ! bash toolchain_local/nova_v151/build_nova_smali.sh > /tmp/nova_build.log 2>&1; then
+            cat /tmp/nova_build.log
+            python3 -c '
+          lines = open("/tmp/nova_build.log", errors="replace").read().splitlines()
+          for i in range(0, min(len(lines), 40), 5):
+              chunk = " | ".join(l.replace("%","%25").replace("\r","").replace("\n"," ") for l in lines[i:i+5])
+              print(f"::error title=compile::{chunk}")
+          '
+            exit 1
+          fi
+          cat /tmp/nova_build.log
 
       - name: Run JVM unit tests (incl. real org.json)
         run: |
-          mkdir -p build_out/nova_tests
-          curl -fsSL "https://repo1.maven.org/maven2/org/json/json/20240303/json-20240303.jar" -o build_out/nova_tests/json.jar
-          ANDROID_JAR="$(ls -1 /usr/local/lib/android/sdk/platforms/android-*/android.jar | sort -V | tail -n 1)"
-          javac -source 8 -target 8 -Xlint:-options -encoding UTF-8 -cp "build_out/nova_tests/json.jar:build_out/nova_compile/classes:build_out/nova_compile/stubs:$ANDROID_JAR" \
-            -d build_out/nova_tests toolchain_local/nova_v151/tests/EditorsHubUnitTests.java
-          java -cp "build_out/nova_tests/json.jar:build_out/nova_compile/classes:build_out/nova_compile/stubs:build_out/nova_tests:$ANDROID_JAR" \
-            com.nextmotion.EditorsHubUnitTests assets/editorshub_native/importer_map.json
+          run_tests() {
+            mkdir -p build_out/nova_tests
+            curl -fsSL "https://repo1.maven.org/maven2/org/json/json/20240303/json-20240303.jar" -o build_out/nova_tests/json.jar
+            ANDROID_JAR="$(ls -1 /usr/local/lib/android/sdk/platforms/android-*/android.jar | sort -V | tail -n 1)"
+            javac -source 8 -target 8 -Xlint:-options -encoding UTF-8 -cp "build_out/nova_tests/json.jar:build_out/nova_compile/classes:build_out/nova_compile/stubs:$ANDROID_JAR" \
+              -d build_out/nova_tests toolchain_local/nova_v151/tests/EditorsHubUnitTests.java
+            java -cp "build_out/nova_tests/json.jar:build_out/nova_compile/classes:build_out/nova_compile/stubs:build_out/nova_tests:$ANDROID_JAR" \
+              com.nextmotion.EditorsHubUnitTests assets/editorshub_native/importer_map.json
+          }
+          if ! run_tests > /tmp/nova_test.log 2>&1; then
+            cat /tmp/nova_test.log
+            python3 -c '
+          lines = open("/tmp/nova_test.log", errors="replace").read().splitlines()
+          for i in range(0, min(len(lines), 40), 5):
+              chunk = " | ".join(l.replace("%","%25").replace("\r","").replace("\n"," ") for l in lines[i:i+5])
+              print(f"::error title=tests::{chunk}")
+          '
+            exit 1
+          fi
+          cat /tmp/nova_test.log
+          echo "::notice title=tests::$(tail -n 1 /tmp/nova_test.log)"
 
       - name: Build, align, and sign APK (v151-nova)
         run: |
           mkdir -p deliverables
-          sh toolchain_local/build_signed.sh "${VERSION_TAG}"
+          if ! sh toolchain_local/build_signed.sh "${VERSION_TAG}" > /tmp/nova_apk.log 2>&1; then
+            cat /tmp/nova_apk.log
+            python3 -c '
+          lines = open("/tmp/nova_apk.log", errors="replace").read().splitlines()[-40:]
+          for i in range(0, len(lines), 5):
+              chunk = " | ".join(l.replace("%","%25").replace("\r","").replace("\n"," ") for l in lines[i:i+5])
+              print(f"::error title=apktool::{chunk}")
+          '
+            exit 1
+          fi
+          tail -n 25 /tmp/nova_apk.log
 
       - name: Probe & verify final signed APK
         run: |
@@ -72,6 +107,9 @@ jobs:
           sha256sum "$APK" > "deliverables/AMZP_3dlabs_${VERSION_TAG}.sha256"
           cat "deliverables/AMZP_3dlabs_${VERSION_TAG}.sha256"
           ls -lh "$APK"
+          SZ=$(stat -c%s "$APK")
+          SHA=$(awk '{print $1}' "deliverables/AMZP_3dlabs_${VERSION_TAG}.sha256")
+          echo "::notice title=apk-verified::size=${SZ} sha256=${SHA}"
 
       - name: Publish GitHub Release
         env:
