@@ -1,0 +1,68 @@
+name: Publish AMZP 3D Labs v151 APK
+
+on:
+  push:
+    branches: [arena/bc0757e8-amzp-beta-clone]
+    paths:
+      - .github/workflows/publish-v151-apk.yml
+      - deliverables/AMZP_3dlabs_v151.apk
+      - release_notes_v151.md
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: amzp-v151-release
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/arena/bc0757e8-amzp-beta-clone'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: Verify AMZP_3dlabs_v151.apk
+        run: |
+          set -euo pipefail
+          APK="deliverables/AMZP_3dlabs_v151.apk"
+          EXPECTED_SIZE="92897252"
+          EXPECTED_SHA256="3a14107ec447aaea15db22cfa486428b737ec169a823cbd8d387a3acd9b4caba"
+          test -f "$APK"
+          test "$(stat -c%s "$APK")" = "$EXPECTED_SIZE"
+          echo "${EXPECTED_SHA256}  ${APK}" | sha256sum --check --strict
+          printf '%s  %s\n' "$EXPECTED_SHA256" "AMZP_3dlabs_v151.apk" > /tmp/AMZP_3dlabs_v151.sha256
+
+      - name: Publish GitHub Release (keep current Latest)
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          TAG="amzp-v151"
+          TITLE="AMZP v151 — Eight slots per slide, measured button heights, Object/Element tools"
+          if ! gh release view "$TAG" >/dev/null 2>&1; then
+            gh release create "$TAG" \
+              --target "$GITHUB_SHA" \
+              --draft \
+              --latest=false \
+              --title "$TITLE" \
+              --notes-file release_notes_v151.md
+          fi
+          gh release upload "$TAG" \
+            deliverables/AMZP_3dlabs_v151.apk \
+            /tmp/AMZP_3dlabs_v151.sha256 \
+            --clobber
+          gh release edit "$TAG" \
+            --draft=false \
+            --prerelease=false \
+            --latest=false \
+            --title "$TITLE" \
+            --notes-file release_notes_v151.md
+          gh release view "$TAG" --json tagName,name,isDraft,isPrerelease,url,assets
+          gh api "repos/${GH_REPO}/releases/latest" --jq '{latest_tag: .tag_name, latest_name: .name}'
