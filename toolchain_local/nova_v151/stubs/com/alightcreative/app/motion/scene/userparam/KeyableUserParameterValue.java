@@ -10,6 +10,8 @@ public final class KeyableUserParameterValue {
     public KeyableUserParameterValue(KeyableFloat v) {}
     public KeyableUserParameterValue(KeyableSolidColor v) {}
     public KeyableUserParameterValue(KeyableVector2D v) {}
+    public KeyableUserParameterValue(KeyableVector3D v) {}
+    public KeyableUserParameterValue(String v) {}
     public DataType getDataType() { return DataType.NONE; }
     public Keyable<Float> getFloatValue() { return null; }
     public int getIntValue() { return 0; }

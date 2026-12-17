@@ -1370,6 +1370,8 @@
     invoke-interface {p8, v1, v0}, Lcom/alightcreative/widget/et;->R6(ILkotlin/jvm/functions/Function1;)V
 
     :cond_1
+    invoke-static {p2, p1, p8}, Lcom/nextmotion/EditorsHubPreRender;->appendMenuItems(Landroid/content/Context;Lcom/alightcreative/app/motion/scene/SceneElement;Lcom/alightcreative/widget/et;)V
+
     invoke-virtual {p1}, Lcom/alightcreative/app/motion/scene/SceneElement;->getType()Lcom/alightcreative/app/motion/scene/SceneElementType;
 
     move-result-object v0
@@ -1608,8 +1610,6 @@
     invoke-interface {p8, p4, p0}, Lcom/alightcreative/widget/et;->R6(ILkotlin/jvm/functions/Function1;)V
 
     :cond_d
-    invoke-static {p2, p1, p8}, Lcom/nextmotion/EditorsHubPreRender;->appendMenuItems(Landroid/content/Context;Lcom/alightcreative/app/motion/scene/SceneElement;Lcom/alightcreative/widget/et;)V
-
     new-instance v0, Ljq8/h6w;
 
     move-object v1, p1

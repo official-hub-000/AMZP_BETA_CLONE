@@ -138,8 +138,7 @@ public final class EditorsHubNovaBrowser {
             @Override public void run() { dlg.dismiss(); }
         }, null);
         dlg.setContentView(view);
-        Window w = dlg.getWindow();
-        if (w != null) w.setLayout(WindowManager.LayoutParams.MATCH_PARENT, WindowManager.LayoutParams.MATCH_PARENT);
+        EditorsHubUiKit.styleDialogWindow(dlg.getWindow());
         dlg.show();
     }
 
@@ -357,9 +356,11 @@ public final class EditorsHubNovaBrowser {
         footer.setTextColor(EditorsHubUiKit.TEXT_MUTED);
         footer.setTextSize(11.5f);
         footer.setGravity(Gravity.CENTER);
-        footer.setPadding(hp, EditorsHubUiKit.dp(act, 7), hp, EditorsHubUiKit.dp(act, 9));
+        footer.setPadding(hp, EditorsHubUiKit.dp(act, 8), hp, EditorsHubUiKit.dp(act, 10));
         footer.setBackgroundColor(EditorsHubUiKit.BG_SURFACE);
         root.addView(footer);
+
+        EditorsHubUiKit.applyEdgeToEdgeInsets(root, top, footer);
 
         final Runnable[] renderRef = new Runnable[1];
         renderRef[0] = new Runnable() {
@@ -643,12 +644,8 @@ public final class EditorsHubNovaBrowser {
         rlp.bottomMargin = EditorsHubUiKit.dp(act, 8);
         row.setLayoutParams(rlp);
 
-        ImageView thumb = new ImageView(act);
-        thumb.setScaleType(ImageView.ScaleType.CENTER_CROP);
-        thumb.setBackground(EditorsHubUiKit.roundRect(act, EditorsHubUiKit.BG_CARD_ALT, 8f));
         int tsz = EditorsHubUiKit.dp(act, 48);
-        row.addView(thumb, new LinearLayout.LayoutParams(tsz, tsz));
-        loadThumbAsync(act.getApplicationContext(), thumb, e.thumb);
+        row.addView(makeThumbSlot(act, e, tsz, tsz, 8f, 14f));
 
         LinearLayout meta = new LinearLayout(act);
         meta.setOrientation(LinearLayout.VERTICAL);
@@ -736,11 +733,7 @@ public final class EditorsHubNovaBrowser {
                     return true;
                 }
             });
-            ImageView iv = new ImageView(act);
-            iv.setScaleType(ImageView.ScaleType.CENTER_CROP);
-            iv.setBackground(EditorsHubUiKit.roundRect(act, EditorsHubUiKit.BG_CARD_ALT, 8f));
-            card.addView(iv, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, EditorsHubUiKit.dp(act, 72)));
-            loadThumbAsync(act.getApplicationContext(), iv, e.thumb);
+            card.addView(makeThumbSlot(act, e, ViewGroup.LayoutParams.MATCH_PARENT, EditorsHubUiKit.dp(act, 72), 8f, 20f));
 
             TextView tv = new TextView(act);
             tv.setText(e.name);
@@ -838,18 +831,45 @@ public final class EditorsHubNovaBrowser {
         }
     }
 
+    private static View makeThumbSlot(Activity act, Entry e, int widthPx, int heightPx, float radiusDp, float glyphSp) {
+        FrameLayout box = new FrameLayout(act);
+        box.setLayoutParams(new LinearLayout.LayoutParams(widthPx, heightPx));
+        int accent = EditorsHubUiKit.accentForCategory(e.cat);
+        box.setBackground(EditorsHubUiKit.makeThumbPlaceholder(act, accent, radiusDp));
+        box.setClipToOutline(true);
+
+        TextView mono = new TextView(act);
+        mono.setText(EditorsHubUiKit.makeMonogram(e.name));
+        mono.setTextColor((accent & 0x00FFFFFF) | 0xDD000000);
+        mono.setTextSize(glyphSp);
+        mono.setTypeface(null, Typeface.BOLD);
+        mono.setGravity(Gravity.CENTER);
+        box.addView(mono, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
+
+        ImageView iv = new ImageView(act);
+        iv.setScaleType(ImageView.ScaleType.CENTER_CROP);
+        iv.setVisibility(View.GONE);
+        box.addView(iv, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
+
+        loadThumbAsync(act.getApplicationContext(), iv, e.thumb);
+        return box;
+    }
+
     private static void loadThumbAsync(final Context appCtx, final ImageView iv, final String assetPath) {
         iv.setTag(assetPath);
         if (assetPath == null || assetPath.length() == 0) {
             iv.setImageDrawable(null);
+            iv.setVisibility(View.GONE);
             return;
         }
         Bitmap cached = sThumbs.get(assetPath);
         if (cached != null && !cached.isRecycled()) {
             iv.setImageBitmap(cached);
+            iv.setVisibility(View.VISIBLE);
             return;
         }
         iv.setImageDrawable(null);
+        iv.setVisibility(View.GONE);
         EditorsHubUiKit.runIo(new Runnable() {
             @Override public void run() {
                 InputStream in = null;
@@ -863,7 +883,10 @@ public final class EditorsHubNovaBrowser {
                         sThumbs.put(assetPath, bmp);
                         EditorsHubUiKit.runMain(new Runnable() {
                             @Override public void run() {
-                                if (assetPath.equals(iv.getTag())) iv.setImageBitmap(bmp);
+                                if (assetPath.equals(iv.getTag())) {
+                                    iv.setImageBitmap(bmp);
+                                    iv.setVisibility(View.VISIBLE);
+                                }
                             }
                         });
                     }

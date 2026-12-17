@@ -693,13 +693,230 @@ public final class EditorsHubForeignImporter {
         return byNormName.get(n);
     }
 
+    private static final Map<String, String> AE_ALIASES = buildAeAliases();
+
+    private static Map<String, String> buildAeAliases() {
+        Map<String, String> m = new HashMap<String, String>();
+        // Plugin Everything
+        m.put("pedg", "deep glow");
+        m.put("pedg2", "deep glow");
+        m.put("pedeepglow", "deep glow");
+        m.put("plugineverythingdeepglow", "deep glow");
+        m.put("deepglow2", "deep glow");
+        m.put("peglow", "glow");
+        m.put("peqca", "chromatic aberration");
+        m.put("peqca2", "chromatic aberration");
+        m.put("peqca3", "chromatic aberration");
+        m.put("pechromatic", "chromatic aberration");
+        m.put("pequickchromaticaberration", "chromatic aberration");
+        // Boris FX Continuum (versioned BCC6/BCC7/.../BCC10/BCC2024 prefixes also stripped dynamically)
+        m.put("bcclensblur", "bcc lens blur");
+        m.put("bccfastlensblur", "bcc fast lens blur");
+        m.put("bcclensblurobs", "bcc lens blur");
+        m.put("bccdirectionalblur", "bcc directional blur");
+        m.put("bccradialblur", "bcc radial blur");
+        m.put("bccgaussianblur", "gaussian blur");
+        m.put("bccdropshadow", "bcc drop shadow");
+        m.put("bccdamagedtv", "damaged tv");
+        m.put("bccflickerfixer", "flicker");
+        m.put("bcclightwrap", "bcc light wrap");
+        m.put("bccglow", "glow");
+        m.put("bccfilmglow", "glow");
+        m.put("bccglint", "starglow");
+        m.put("bccrays", "rays");
+        m.put("bccvignette", "vignette");
+        m.put("bccbrightnesscontrast", "brightness contrast");
+        m.put("bccunsharpmask", "sharpen");
+        m.put("bccsharpen", "sharpen");
+        m.put("bccposterize", "posterize");
+        m.put("bccmosaic", "mosaic");
+        // RE:Vision Effects
+        m.put("rsmb", "rsmb");
+        m.put("rsmbpro", "rsmb pro");
+        m.put("revisionrsmb", "rsmb");
+        m.put("rerevisionrsmb", "rsmb");
+        m.put("twixtor", "twixtor");
+        m.put("twixtorpro", "twixtor pro");
+        m.put("revisiontwixtor", "twixtor");
+        m.put("revisiontwixtorpro", "twixtor pro");
+        // Video Copilot
+        m.put("vctwitch", "twitch");
+        m.put("videocopilottwitch", "twitch");
+        m.put("twitch", "twitch");
+        m.put("vcsaber", "saber");
+        m.put("videocopilotsaber", "saber");
+        m.put("vcheateffect", "heatwave");
+        m.put("vcheatdistortion", "heatwave");
+        m.put("videocopilotheatsource", "heatwave");
+        m.put("vcopticalflares", "lens flare");
+        m.put("vccolorvibrance", "vibrance");
+        // Red Giant / Magic Bullet / Universe / Trapcode
+        m.put("mbl", "magic bullet looks");
+        m.put("looks3", "magic bullet looks");
+        m.put("looks4", "magic bullet looks");
+        m.put("looks5", "magic bullet looks");
+        m.put("mblooks", "magic bullet looks");
+        m.put("rgcolorista", "colorista v");
+        m.put("rgcoloristaiv", "colorista v");
+        m.put("rgcoloristav", "colorista v");
+        m.put("coloristaiv", "colorista v");
+        m.put("rgopticalglow", "deep glow");
+        m.put("opticalglow", "deep glow");
+        m.put("rgvfxopticalglow", "deep glow");
+        m.put("rguniglow", "uni edge glow");
+        m.put("rguniedgeglow", "uni edge glow");
+        m.put("rgunichromaticaberration", "uni chromatic aberration");
+        m.put("rguniecro", "ecto");
+        m.put("rguniecto", "ecto");
+        m.put("rguniheatwave", "heatwave");
+        m.put("rgunivhs", "vhs");
+        m.put("rguniglitch", "glitch");
+        m.put("rgshine", "shine");
+        m.put("tcshine", "shine");
+        m.put("rgstarglow", "starglow");
+        m.put("tcstarglow", "starglow");
+        // Core ADBE matchNames that use abbreviated/legacy codes
+        m.put("adbeglo2", "glow");
+        m.put("adbeglo", "glow");
+        m.put("adbefastblur", "fast box blur");
+        m.put("adbeboxblur", "box blur");
+        m.put("adbeboxblur2", "box blur");
+        m.put("adbegaussianblur", "gaussian blur");
+        m.put("adbegaussianblur2", "gaussian blur");
+        m.put("adbecameralensblur", "camera lens blur");
+        m.put("adbedirectionalblur", "directional blur");
+        m.put("adberadialblur", "radial blur");
+        m.put("adbemotiontile", "motion tile");
+        m.put("adbeexposure2", "exposure");
+        m.put("adbeexposure", "exposure");
+        m.put("adbehuesaturation", "hue saturation");
+        m.put("adbecurvescustom", "curves");
+        m.put("adbeeasylevels2", "levels");
+        m.put("adbeprolevels2", "levels");
+        m.put("adbetint", "tint");
+        m.put("adbeinvert", "invert");
+        m.put("adbesharpen", "sharpen");
+        m.put("adbeunsharpmask2", "sharpen");
+        m.put("adbedropshadow", "drop shadow");
+        m.put("adbeturbulentdisplace", "turbulent displace");
+        m.put("adbedisplacementmap", "displacement map");
+        m.put("adbewavewarp", "wave warp");
+        m.put("adbetwirl", "twirl");
+        m.put("adbebulge", "bulge");
+        m.put("adbeopticscompensation", "optics compensation");
+        m.put("adbemosaic", "mosaic");
+        m.put("adbeposterize", "posterize");
+        m.put("adbeposterizetime", "posterize time");
+        m.put("adbefindedges", "find edges");
+        m.put("adbemirror", "mirror");
+        m.put("adbenoise", "add grain");
+        m.put("adbenoise2", "add grain");
+        m.put("adbeaddgrain", "add grain");
+        m.put("adbefractalnoise", "fractal noise");
+        m.put("adbethreshold2", "threshold");
+        m.put("adbestrobe", "strobe");
+        m.put("adbeextract", "extract");
+        m.put("adbelinearwipe", "linear wipe");
+        m.put("adberadialwipe", "radial wipe");
+        m.put("adbevenetianblinds", "venetian blinds");
+        m.put("adbegeometry2", "transform");
+        m.put("adbelumakey", "luma key");
+        m.put("adbecolorkey", "chroma key");
+        m.put("keylight906", "chroma key");
+        m.put("adbebrightnesscontrast2", "brightness contrast");
+        m.put("adbevibrance", "vibrance");
+        m.put("adbetritone", "tritone");
+        m.put("adbeshiftchannels", "shift channels");
+        m.put("adbeblackwhite", "black white");
+        // Common Sapphire / CC shortcuts
+        m.put("sblurmocurves", "s blurmocurves");
+        m.put("sshake", "s shake");
+        m.put("sflicker", "s flicker");
+        m.put("sglow", "s glow");
+        m.put("srays", "s rays");
+        m.put("sdigitaldamage", "s digitaldamage");
+        m.put("sdissolveshake", "s dissolveshake");
+        m.put("swarpchroma", "s warpchroma");
+        m.put("swarpbubble", "s warpbubble");
+        m.put("shalftone", "halftone");
+        m.put("ccradialblur", "cc radial blur");
+        m.put("ccradialfastblur", "cc radial blur");
+        m.put("ccvectorblur", "cc vector blur");
+        m.put("ccforcemotionblur", "cc force motion blur");
+        m.put("ccvignette", "cc vignette");
+        m.put("ccglass", "cc glass");
+        m.put("ccscalewipe", "cc scale wipe");
+        m.put("cctoner", "cc toner");
+        m.put("cclens", "fisheye");
+        m.put("ccwidetime", "cc wide time");
+        m.put("cclightburst25", "cc light burst 2 5");
+        m.put("ccparticleworld", "cc particle world");
+        m.put("ccparticlesystemsii", "cc particle systems ii");
+        return m;
+    }
+
+    private String lookupNormalized(String candidate) {
+        if (candidate == null || candidate.length() == 0) return null;
+        String n = norm(candidate);
+        if (n.length() == 0) return null;
+        String hit = byNormName.get(n);
+        if (hit != null) return hit;
+        String compact = n.replace(" ", "");
+        String alias = AE_ALIASES.get(compact);
+        if (alias != null) {
+            hit = byNormName.get(norm(alias));
+            if (hit != null) return hit;
+        }
+        return null;
+    }
+
     public String resolveAeMatch(String match) {
         if (match == null || match.trim().length() == 0) return null;
         String m = match.trim();
         if (aeMatch.containsKey(m)) return aeMatch.get(m);
-        String stripped = m.replaceFirst("^ADBE\\s+", "").replaceFirst("\\s*2$", "").trim();
-        if (byNormName.containsKey(norm(stripped))) return byNormName.get(norm(stripped));
-        return byNormName.get(norm(m));
+
+        // 1) Direct + alias lookup
+        String hit = lookupNormalized(m);
+        if (hit != null) return hit;
+
+        // 2) Split camelCase (e.g. "BCC6LensBlur" -> "BCC6 Lens Blur", "PEQuickChromatic" -> "PE Quick Chromatic")
+        String camel = m.replaceAll("([a-z])([A-Z])", "$1 $2")
+                .replaceAll("([A-Z]+)([A-Z][a-z])", "$1 $2")
+                .replaceAll("([A-Za-z])(\\d)", "$1 $2")
+                .replaceAll("(\\d)([A-Za-z])", "$1 $2");
+        hit = lookupNormalized(camel);
+        if (hit != null) return hit;
+
+        // 3) Versioned Boris FX: BCC6LensBlur / BCC10_FastLensBlur -> "BCC Lens Blur" or "Lens Blur"
+        if (m.matches("(?i)^BCC[\\s_\\-]*\\d+.*")) {
+            String rest = m.replaceFirst("(?i)^BCC[\\s_\\-]*\\d+[\\s_\\-]*", "");
+            String restCamel = rest.replaceAll("([a-z])([A-Z])", "$1 $2").trim();
+            hit = lookupNormalized("BCC " + restCamel);
+            if (hit != null) return hit;
+            hit = lookupNormalized("BCC" + rest);
+            if (hit != null) return hit;
+            hit = lookupNormalized(restCamel);
+            if (hit != null) return hit;
+        }
+
+        // 4) Strip known vendor prefixes and trailing version digits (" 2", " 2.5", " V2", " Pro", " (64-bit)")
+        String stripped = camel
+                .replaceFirst("(?i)^(ADBE|VIDEOCOPILOT|VC|GENARTS\\s+SAPPHIRE|BORISFX\\s+SAPPHIRE|SAPPHIRE|BORISFX|BORIS|REDGIANT|RED\\s+GIANT|RG\\s+UNIVERSE|RG\\s+VFX|RG|UNIVERSE|UNI|TRAPCODE|TC|MAGIC\\s+BULLET|MB|REVISION\\s*EFFECTS|REVISION|PLUGIN\\s+EVERYTHING|PE|OFX|FX|PRO|CC|BCC|S)[\\s_\\-\\.]+", "")
+                .replaceAll("(?i)\\s*\\((64[- ]?bit|AE|GPU|legacy|obsolete)\\)\\s*$", "")
+                .replaceFirst("\\s*(?i:v)?\\d+(\\.\\d+)?$", "")
+                .trim();
+        hit = lookupNormalized(stripped);
+        if (hit != null) return hit;
+
+        // 5) Retry with S_ / CC / BCC / uni. prefix stripped only from original compact string
+        String noVer = m.replaceFirst("\\s*2$", "").replaceFirst("\\s*\\(\\d+\\)$", "").trim();
+        hit = lookupNormalized(noVer);
+        if (hit != null) return hit;
+        if (noVer.startsWith("ADBE ")) {
+            hit = lookupNormalized(noVer.substring(5).trim());
+            if (hit != null) return hit;
+        }
+        return null;
     }
 
     public String resolveNodeVideo(String dataPath) {

@@ -45,6 +45,22 @@ jobs:
           fi
           cat /tmp/nova_build.log
 
+      - name: Verify Dalvik smali bytecode links
+        run: |
+          ANDROID_JAR="$(ls -1 /usr/local/lib/android/sdk/platforms/android-*/android.jar | sort -V | tail -n 1)"
+          if ! ANDROID_JAR="$ANDROID_JAR" python3 toolchain_local/nova_v151/verify_smali_links.py > /tmp/nova_links.log 2>&1; then
+            cat /tmp/nova_links.log
+            python3 -c '
+          lines = open("/tmp/nova_links.log", errors="replace").read().splitlines()
+          for i in range(0, min(len(lines), 60), 5):
+              chunk = " | ".join(l.replace("%","%25").replace("\r","").replace("\n"," ") for l in lines[i:i+5])
+              print(f"::error title=smali-links::{chunk}")
+          '
+            exit 1
+          fi
+          cat /tmp/nova_links.log
+          echo "::notice title=smali-links::$(head -n 1 /tmp/nova_links.log)"
+
       - name: Run JVM unit tests (incl. real org.json)
         run: |
           run_tests() {
@@ -121,6 +137,10 @@ jobs:
                   "Lcom/nextmotion/EditorsHubSafHost;",
                   "Lcom/nextmotion/EditorsHubNativeCatalog;",
                   "Lcom/nextmotion/EditorsHubNovaEffects;",
+                  "Lcom/nextmotion/EditorsHubAeImport;",
+                  "Lcom/nextmotion/EditorsHubAeScene;",
+                  "Lcom/nextmotion/EditorsHubAeFeatures;",
+                  "Lcom/nextmotion/EditorsHubProviderMethods;",
               ):
                   assert c in all_cls, f"missing DEX class {c}"
               bc = json.loads(z.read("assets/editorshub_native/browser_catalog.json"))

@@ -104,6 +104,11 @@ def main() -> None:
         errors.append("AndroidManifest.xml missing EditorsHubSafHost")
     if 'EditorsHubSafHost' in manifest_txt and 'noHistory="true"' in manifest_txt.split('EditorsHubSafHost')[1][:180]:
         errors.append("EditorsHubSafHost must not set noHistory=true")
+    if 'com.nextmotion.EditorsHubAeImport' not in manifest_txt:
+        errors.append("AndroidManifest.xml missing EditorsHubAeImport")
+    fp_txt = (ROOT / "res/xml/file_paths.xml").read_text(encoding="utf-8")
+    if 'ae_import/' not in fp_txt:
+        errors.append("res/xml/file_paths.xml missing ae_import/ path for FileProvider")
 
     # 7. Verify all 8 smali hook call sites exist
     hooks = [
@@ -122,10 +127,22 @@ def main() -> None:
         if needle not in (ROOT / rel).read_text(encoding="utf-8"):
             errors.append(f"Missing smali hook {needle} in {rel}")
 
-    # 8. Check EditorsHubPreRender.java doesn't capture non-final `act` inside inner classes
+    # 8. Regression checks for v151-nova bug fixes
     pr_txt = (ROOT / "toolchain_local/nova_v151/src/com/nextmotion/EditorsHubPreRender.java").read_text(encoding="utf-8")
     if re.search(r'\brunExport\(\s*final\s+Activity\s+act', pr_txt):
         errors.append("EditorsHubPreRender.runExport still has final Activity act")
+    shape_stub = (ROOT / "toolchain_local/nova_v151/stubs/com/alightcreative/app/motion/scene/ShapeElementKt.java").read_text(encoding="utf-8")
+    if "DefaultConstructorMarker" in shape_stub:
+        errors.append("ShapeElementKt.ShapeElement$default must take Object marker, not DefaultConstructorMarker")
+    cat_src = (ROOT / "toolchain_local/nova_v151/src/com/nextmotion/EditorsHubNativeCatalog.java").read_text(encoding="utf-8")
+    if "Function3<VisualEffect, Object, Boolean, Boolean>" not in cat_src:
+        errors.append("EditorsHubNativeCatalog predicate must be Function3<VisualEffect, Object, Boolean, Boolean>")
+    mhpb_txt = (ROOT / "smali_classes9/com/nextmotion/mhpb.smali").read_text(encoding="utf-8")
+    if mhpb_txt.index("rhdij;->room(") > mhpb_txt.index("EditorsHubElementAdd;->attach("):
+        errors.append("mhpb.smali must call rhdij.room before EditorsHubElementAdd.attach")
+    fiz_txt = (ROOT / "smali_classes2/jq8/Fiz.smali").read_text(encoding="utf-8")
+    if fiz_txt.index("EditorsHubPreRender;->appendMenuItems(") > fiz_txt.index("0x7f1407e0"):
+        errors.append("jq8/Fiz.smali must insert Pre-render items before Flip Horizontally (0x7f1407e0)")
 
     print(f"browser_catalog: {len(effs)} effects, missing_assets={missing_assets}, missing_thumbs={missing_thumbs}")
     print(f"importer_map: {len(params)} schemas, AE={len(im['aeMatch'])}, NV={len(im['nvPath'])}, bad_refs={bad_refs}")

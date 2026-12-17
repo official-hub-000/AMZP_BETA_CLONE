@@ -112,7 +112,7 @@ public final class EditorsHubPresetUi {
         impIcon.setTextSize(22f);
         impIcon.setGravity(Gravity.CENTER);
         int isz = EditorsHubUiKit.dp(act, 42);
-        impIcon.setBackground(EditorsHubUiKit.roundRect(act, 0x222DD4BF, 21f));
+        impIcon.setBackground(EditorsHubUiKit.roundRect(act, EditorsHubUiKit.ACCENT_SOFT, 21f));
         importCard.addView(impIcon, new LinearLayout.LayoutParams(isz, isz));
 
         TextView impTitle = new TextView(act);
@@ -159,6 +159,24 @@ public final class EditorsHubPresetUi {
         sbLp.topMargin = EditorsHubUiKit.dp(act, 12);
         body.addView(saveBtn, sbLp);
 
+        // Import full project (.aep / .xml / .amproj / .zip / .rar) button
+        TextView projBtn = new TextView(act);
+        projBtn.setText("Import full project (.aep, .xml, .amproj, .zip, .rar)");
+        projBtn.setTextColor(EditorsHubUiKit.ACCENT);
+        projBtn.setTextSize(13f);
+        projBtn.setGravity(Gravity.CENTER);
+        projBtn.setPadding(hp, EditorsHubUiKit.dp(act, 11), hp, EditorsHubUiKit.dp(act, 11));
+        projBtn.setBackground(EditorsHubUiKit.roundRectBorder(act, EditorsHubUiKit.BG_CARD, EditorsHubUiKit.BORDER, 1f, 12f));
+        projBtn.setOnClickListener(new View.OnClickListener() {
+            @Override public void onClick(View v) {
+                dlg.dismiss();
+                EditorsHubNovaApp.openProjectImporter(act, null);
+            }
+        });
+        LinearLayout.LayoutParams pbLp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        pbLp.topMargin = EditorsHubUiKit.dp(act, 8);
+        body.addView(projBtn, pbLp);
+
         // "Your presets" heading
         TextView secTitle = new TextView(act);
         secTitle.setText("Your presets");
@@ -172,11 +190,9 @@ public final class EditorsHubPresetUi {
 
         body.addView(listBox, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
 
+        EditorsHubUiKit.applyEdgeToEdgeInsets(root, header, body);
         dlg.setContentView(root);
-        Window w = dlg.getWindow();
-        if (w != null) {
-            w.setLayout(WindowManager.LayoutParams.MATCH_PARENT, WindowManager.LayoutParams.MATCH_PARENT);
-        }
+        EditorsHubUiKit.styleDialogWindow(dlg.getWindow());
         dlg.show();
         refresh.run();
     }
@@ -231,7 +247,7 @@ public final class EditorsHubPresetUi {
             badge.setTextColor(EditorsHubUiKit.ACCENT);
             badge.setTextSize(10.5f);
             badge.setPadding(EditorsHubUiKit.dp(act, 8), EditorsHubUiKit.dp(act, 3), EditorsHubUiKit.dp(act, 8), EditorsHubUiKit.dp(act, 3));
-            badge.setBackground(EditorsHubUiKit.roundRect(act, 0x222DD4BF, 8f));
+            badge.setBackground(EditorsHubUiKit.roundRect(act, EditorsHubUiKit.ACCENT_SOFT, 8f));
             top.addView(badge);
             card.addView(top);
 
@@ -306,6 +322,7 @@ public final class EditorsHubPresetUi {
                 EditorsHubUiKit.runIo(new Runnable() {
                     @Override public void run() {
                         final ImportReport report = new ImportReport();
+                        final Uri[] projectUri = new Uri[1];
                         try {
                             EditorsHubForeignImporter importer = EditorsHubPresetEngine.importer(act);
                             EditorsHubPresetStore store = new EditorsHubPresetStore(EditorsHubPresetStore.defaultDir(act));
@@ -313,6 +330,15 @@ public final class EditorsHubPresetUi {
                             for (int i = 0; i < count; i++) {
                                 Uri u = uris.get(i);
                                 String name = EditorsHubUiKit.queryDisplayName(act, u);
+                                String lower = name.toLowerCase(java.util.Locale.US);
+                                if (projectUri[0] == null && (lower.endsWith(".aep") || lower.endsWith(".amproj")
+                                        || (lower.endsWith(".xml") && !lower.endsWith(".ehpreset.xml")))) {
+                                    projectUri[0] = u;
+                                }
+                                if (lower.endsWith(".amproj")) {
+                                    report.errors.add(name + ": full AM project — tap Open as Project");
+                                    continue;
+                                }
                                 try {
                                     byte[] raw = EditorsHubUiKit.readUriBounded(act, u, MAX_PICK_BYTES);
                                     importer.importInto(name, raw, 0, report);
@@ -329,7 +355,7 @@ public final class EditorsHubPresetUi {
                         EditorsHubUiKit.runMain(new Runnable() {
                             @Override public void run() {
                                 if (onDone != null) onDone.run();
-                                showImportReport(act, report);
+                                showImportReport(act, report, projectUri[0]);
                             }
                         });
                     }
@@ -338,7 +364,7 @@ public final class EditorsHubPresetUi {
         });
     }
 
-    private static void showImportReport(Activity act, ImportReport report) {
+    private static void showImportReport(final Activity act, ImportReport report, final Uri projectUri) {
         StringBuilder sb = new StringBuilder();
         sb.append(report.summaryLine());
         if (!report.skippedEffects.isEmpty()) {
@@ -352,11 +378,18 @@ public final class EditorsHubPresetUi {
             int max = Math.min(8, report.errors.size());
             for (int i = 0; i < max; i++) sb.append("\n• ").append(report.errors.get(i));
         }
-        new AlertDialog.Builder(act, android.R.style.Theme_DeviceDefault_Dialog_Alert)
+        AlertDialog.Builder b = new AlertDialog.Builder(act, android.R.style.Theme_DeviceDefault_Dialog_Alert)
                 .setTitle("Import complete")
                 .setMessage(sb.toString())
-                .setPositiveButton("OK", null)
-                .show();
+                .setPositiveButton("OK", null);
+        if (projectUri != null) {
+            b.setNeutralButton("Open as Project", new DialogInterface.OnClickListener() {
+                @Override public void onClick(DialogInterface d, int w) {
+                    EditorsHubNovaApp.openProjectImporter(act, projectUri);
+                }
+            });
+        }
+        b.show();
     }
 
     private static void promptSaveCurrent(final Activity act, final Runnable onDone) {

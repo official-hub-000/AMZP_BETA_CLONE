@@ -8,10 +8,15 @@ import android.content.DialogInterface;
 import android.content.Intent;
 import android.net.Uri;
 import android.util.Log;
+import android.util.TypedValue;
 import android.view.Gravity;
 import android.view.View;
 import android.view.ViewGroup;
+import android.view.ViewParent;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
 import android.widget.LinearLayout;
+import android.widget.ScrollView;
 import android.widget.TextView;
 import com.alightcreative.app.motion.scene.FillType;
 import com.alightcreative.app.motion.scene.Scene;
@@ -47,72 +52,148 @@ public final class EditorsHubElementAdd {
 
     private EditorsHubElementAdd() {}
 
-    /** Called by mhpb.smali right after ezfmv.oo(ctx, container, views). */
+    /**
+     * Called by mhpb.smali right after ezfmv.oo + rhdij.room(container).
+     * container is a ConstraintLayout inside a ScrollView (activity_edit_addpopup.xml).
+     * Wrapping container in a vertical LinearLayout inside that ScrollView guarantees
+     * "3D model" and "Light" sit strictly below the existing 2x4 icon grid with zero overlap,
+     * aligned under "Empty Group" and "Element / Project" in EditorsHub's flat monochrome style.
+     */
     public static void attach(final Context ctx, ViewGroup container) {
         if (ctx == null || container == null) return;
         try {
             if (container.findViewWithTag(ROW_TAG) != null) return;
+            ViewParent vp = container.getParent();
+            if (vp instanceof ViewGroup && ((ViewGroup) vp).findViewWithTag(ROW_TAG) != null) return;
+
             LinearLayout row = new LinearLayout(ctx);
             row.setTag(ROW_TAG);
             row.setOrientation(LinearLayout.HORIZONTAL);
-            row.setGravity(Gravity.CENTER_VERTICAL);
-            int padH = EditorsHubUiKit.dp(ctx, 10);
-            int padV = EditorsHubUiKit.dp(ctx, 8);
-            row.setPadding(padH, padV, padH, padV);
+            row.setGravity(Gravity.CENTER_HORIZONTAL);
+            row.setPadding(0, 0, 0, EditorsHubUiKit.dp(ctx, 16));
 
-            View tile3d = makeTile(ctx, "3D", "3D model", 0xFF38BDF8, new View.OnClickListener() {
+            View tile3d = makeNativeTile(ctx, true, "3D model", new View.OnClickListener() {
                 @Override public void onClick(View v) {
                     open3dModelPicker(EditorsHubUiKit.findActivity(ctx));
                 }
             });
-            View tileLight = makeTile(ctx, "☀", "Light", 0xFFFBBF24, new View.OnClickListener() {
+            View tileLight = makeNativeTile(ctx, false, "Light", new View.OnClickListener() {
                 @Override public void onClick(View v) {
                     openLightPicker(EditorsHubUiKit.findActivity(ctx));
                 }
             });
 
-            LinearLayout.LayoutParams lp1 = new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f);
-            lp1.rightMargin = EditorsHubUiKit.dp(ctx, 8);
-            LinearLayout.LayoutParams lp2 = new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f);
-            row.addView(tile3d, lp1);
-            row.addView(tileLight, lp2);
+            int tileW = EditorsHubUiKit.dp(ctx, 64);
+            int tileH = EditorsHubUiKit.dp(ctx, 64);
+            int margin = EditorsHubUiKit.dp(ctx, 10);
+            int cols = Math.max(2, Math.min(4, countGridColumns(container)));
 
-            ViewGroup.MarginLayoutParams rlp = new ViewGroup.MarginLayoutParams(
-                    ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-            container.addView(row, rlp);
+            row.addView(tile3d, makeSlotLp(tileW, tileH, margin));
+            row.addView(tileLight, makeSlotLp(tileW, tileH, margin));
+            for (int i = 2; i < cols; i++) {
+                View spacer = new View(ctx);
+                spacer.setVisibility(View.INVISIBLE);
+                spacer.setClickable(false);
+                row.addView(spacer, makeSlotLp(tileW, tileH, margin));
+            }
+
+            if (vp instanceof ScrollView) {
+                ScrollView sv = (ScrollView) vp;
+                if (sv.getChildCount() == 1 && sv.getChildAt(0) == container) {
+                    ViewGroup.LayoutParams origLp = container.getLayoutParams();
+                    sv.removeViewAt(0);
+                    LinearLayout wrapper = new LinearLayout(ctx);
+                    wrapper.setOrientation(LinearLayout.VERTICAL);
+                    wrapper.setGravity(Gravity.CENTER_HORIZONTAL);
+                    LinearLayout.LayoutParams clp = new LinearLayout.LayoutParams(
+                            origLp != null ? origLp.width : ViewGroup.LayoutParams.WRAP_CONTENT,
+                            origLp != null ? origLp.height : ViewGroup.LayoutParams.WRAP_CONTENT);
+                    clp.gravity = Gravity.CENTER_HORIZONTAL;
+                    wrapper.addView(container, clp);
+                    LinearLayout.LayoutParams rlp = new LinearLayout.LayoutParams(
+                            ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+                    rlp.gravity = Gravity.CENTER_HORIZONTAL;
+                    wrapper.addView(row, rlp);
+                    sv.addView(wrapper, new FrameLayout.LayoutParams(
+                            ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+                    return;
+                }
+            }
+
+            if (container instanceof LinearLayout && ((LinearLayout) container).getOrientation() == LinearLayout.VERTICAL) {
+                LinearLayout.LayoutParams rlp = new LinearLayout.LayoutParams(
+                        ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+                rlp.gravity = Gravity.CENTER_HORIZONTAL;
+                container.addView(row, rlp);
+                return;
+            }
+
+            // Fallback: place via parent LinearLayout if present, otherwise avoid adding unconstrained
+            // child at (0,0) of a ConstraintLayout.
+            if (vp instanceof LinearLayout) {
+                LinearLayout pLin = (LinearLayout) vp;
+                int idx = pLin.indexOfChild(container);
+                LinearLayout.LayoutParams rlp = new LinearLayout.LayoutParams(
+                        ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+                rlp.gravity = Gravity.CENTER_HORIZONTAL;
+                pLin.addView(row, Math.min(idx + 1, pLin.getChildCount()), rlp);
+            }
         } catch (Throwable t) {
             Log.w(TAG, "Failed attaching 3D model / Light row", t);
         }
     }
 
-    private static View makeTile(Context ctx, String glyph, String label, int accent, View.OnClickListener onClick) {
-        LinearLayout card = new LinearLayout(ctx);
-        card.setOrientation(LinearLayout.VERTICAL);
-        card.setGravity(Gravity.CENTER);
-        int p = EditorsHubUiKit.dp(ctx, 12);
-        card.setPadding(p, p, p, p);
-        card.setBackground(EditorsHubUiKit.roundRectBorder(ctx, EditorsHubUiKit.BG_CARD, EditorsHubUiKit.BORDER, 1f, 12f));
-        card.setOnClickListener(onClick);
+    private static int countGridColumns(ViewGroup container) {
+        int visible = 0;
+        for (int i = 0; i < container.getChildCount(); i++) {
+            View c = container.getChildAt(i);
+            if (c != null && c.getVisibility() != View.GONE) visible++;
+        }
+        return visible >= 6 ? 4 : 2;
+    }
 
-        TextView icon = new TextView(ctx);
-        icon.setText(glyph);
-        icon.setTextColor(accent);
-        icon.setTextSize(18f);
-        icon.setGravity(Gravity.CENTER);
-        int sz = EditorsHubUiKit.dp(ctx, 36);
-        icon.setBackground(EditorsHubUiKit.roundRect(ctx, 0x22FFFFFF & (accent | 0xFF000000), 10f));
-        card.addView(icon, new LinearLayout.LayoutParams(sz, sz));
+    private static LinearLayout.LayoutParams makeSlotLp(int w, int h, int margin) {
+        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(w, h);
+        lp.setMargins(margin, margin, margin, margin);
+        return lp;
+    }
+
+    /** Matches activity_edit_addpopup.xml's addEmptyGroup / addElementsProjects tile verbatim. */
+    private static View makeNativeTile(Context ctx, boolean isCube, String label, View.OnClickListener onClick) {
+        LinearLayout tile = new LinearLayout(ctx);
+        tile.setOrientation(LinearLayout.VERTICAL);
+        tile.setGravity(Gravity.CENTER_HORIZONTAL | Gravity.CENTER_VERTICAL);
+        tile.setClickable(true);
+        tile.setFocusable(true);
+        try {
+            TypedValue tv = new TypedValue();
+            if (ctx.getTheme().resolveAttribute(android.R.attr.selectableItemBackgroundBorderless, tv, true)) {
+                tile.setBackgroundResource(tv.resourceId);
+            }
+        } catch (Throwable ignored) {}
+        tile.setOnClickListener(onClick);
+
+        ImageView icon = new ImageView(ctx);
+        icon.setScaleType(ImageView.ScaleType.CENTER_INSIDE);
+        icon.setImageDrawable(isCube
+                ? EditorsHubUiKit.makeCubeIcon(ctx, EditorsHubUiKit.TEXT_PRIMARY)
+                : EditorsHubUiKit.makeLightIcon(ctx, EditorsHubUiKit.TEXT_PRIMARY));
+        int isz = EditorsHubUiKit.dp(ctx, 26);
+        tile.addView(icon, new LinearLayout.LayoutParams(isz, isz));
 
         TextView tv = new TextView(ctx);
         tv.setText(label);
         tv.setTextColor(EditorsHubUiKit.TEXT_PRIMARY);
-        tv.setTextSize(12.5f);
+        tv.setTextSize(TypedValue.COMPLEX_UNIT_DIP, 10f);
+        tv.setMaxLines(2);
+        tv.setMaxWidth(EditorsHubUiKit.dp(ctx, 60));
         tv.setGravity(Gravity.CENTER);
+        tv.setTextAlignment(View.TEXT_ALIGNMENT_CENTER);
         LinearLayout.LayoutParams tlp = new LinearLayout.LayoutParams(
                 LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT);
-        tlp.topMargin = EditorsHubUiKit.dp(ctx, 6);
-        card.addView(tv, tlp);
-        return card;
+        tlp.topMargin = EditorsHubUiKit.dp(ctx, 8);
+        tile.addView(tv, tlp);
+        return tile;
     }
 
     public static void open3dModelPicker(final Activity act) {
@@ -294,11 +375,22 @@ public final class EditorsHubElementAdd {
         try {
             VisualEffect fx = VisualEffectKt.visualEffectById(fxId);
             if (fx == null) fx = EditorsHubNovaEffects.loadAndRegister(act, fxId, asset, null);
-            long instId = VisualEffectKt.nextEffectInstanceId();
-            KeyableVisualEffectRef ref = new KeyableVisualEffectRef(
-                    fxId, instId, params, 0, false, false, Collections.<Integer>emptySet());
+            if (fx == null) {
+                EditorsHubUiKit.toastLong(act, "Controller effect unavailable: " + fxId);
+                return;
+            }
+            // Populate every declared parameter with its native default before overlaying caller values.
+            Map<String, KeyableUserParameterValue> merged = EditorsHubUiKit.defaultParams(fx);
+            if (params != null) merged.putAll(params);
             Map<Long, KeyableVisualEffectRef> map = new HashMap<Long, KeyableVisualEffectRef>();
             if (el.getVisualEffects() != null) map.putAll(el.getVisualEffects());
+            long maxId = 0L;
+            for (Long existing : map.keySet()) {
+                if (existing != null && existing.longValue() > maxId) maxId = existing.longValue();
+            }
+            long instId = Math.max(maxId + 1L, VisualEffectKt.nextEffectInstanceId());
+            KeyableVisualEffectRef ref = new KeyableVisualEffectRef(
+                    fxId, instId, merged, 0, false, false, Collections.<Integer>emptySet());
             map.put(Long.valueOf(instId), ref);
             List<Long> order = new ArrayList<Long>();
             if (el.getVisualEffectOrder() != null) order.addAll(el.getVisualEffectOrder());

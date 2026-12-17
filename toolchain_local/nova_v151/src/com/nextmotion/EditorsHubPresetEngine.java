@@ -6,16 +6,20 @@ import android.graphics.Color;
 import android.util.Log;
 import com.alightcreative.app.motion.easing.Easing;
 import com.alightcreative.app.motion.easing.EasingUtilsKt;
+import com.alightcreative.app.motion.easing.LinearEasing;
 import com.alightcreative.app.motion.scene.Keyable;
 import com.alightcreative.app.motion.scene.KeyableFloat;
 import com.alightcreative.app.motion.scene.KeyableKt;
 import com.alightcreative.app.motion.scene.KeyableSolidColor;
 import com.alightcreative.app.motion.scene.KeyableVector2D;
+import com.alightcreative.app.motion.scene.KeyableVector3D;
 import com.alightcreative.app.motion.scene.Keyframe;
 import com.alightcreative.app.motion.scene.SceneElement;
 import com.alightcreative.app.motion.scene.SceneHolder;
+import com.alightcreative.app.motion.scene.Smoothing;
 import com.alightcreative.app.motion.scene.SolidColor;
 import com.alightcreative.app.motion.scene.Vector2D;
+import com.alightcreative.app.motion.scene.Vector3D;
 import com.alightcreative.app.motion.scene.userparam.DataType;
 import com.alightcreative.app.motion.scene.userparam.KeyableUserParameterValue;
 import com.alightcreative.app.motion.scene.userparam.UserParameter;
@@ -28,6 +32,7 @@ import com.nextmotion.EditorsHubPresetCodec.ParamSpec;
 import com.nextmotion.EditorsHubPresetCodec.PresetDoc;
 import java.util.ArrayList;
 import java.util.Collections;
+import java.util.Comparator;
 import java.util.HashMap;
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -38,6 +43,10 @@ import java.util.Map;
  * Applies single effects, multi-effect Creative collections, and imported PresetDocs
  * (including parameter values and keyframes) onto the currently selected SceneElement,
  * and captures a selected layer's current effect stack into a PresetDoc.
+ *
+ * Always pre-populates every declared UserParameter's native default value (matching ootd.kr)
+ * and supplies non-null Easing (LinearEasing.INSTANCE) and Smoothing (Smoothing.None) to
+ * Keyframe.<init> so the renderer never encounters missing parameters or null easing curves.
  */
 public final class EditorsHubPresetEngine {
     private static final String TAG = "EditorsHubPresetEng";
@@ -58,10 +67,10 @@ public final class EditorsHubPresetEngine {
         if (act == null || effectId == null) return false;
         Activity edit = act.getClass().getName().endsWith(".EditActivity")
                 ? act : EditorsHubNovaApp.currentEditActivity();
-        SceneHolder holder = EditorsHubUiKit.resolveHolder(edit != null ? edit : act);
-        SceneElement sel = EditorsHubUiKit.resolveSelected(edit != null ? edit : act, holder);
+        Activity target = edit != null ? edit : act;
+        SceneHolder holder = EditorsHubUiKit.resolveHolder(target);
+        SceneElement sel = EditorsHubUiKit.resolveSelected(target, holder);
         if (holder == null || sel == null) {
-            // Fallback to FxPack.apply if caller has an asset path
             if (assetPath != null && edit != null) {
                 try {
                     FxPack.apply(edit, assetPath, label != null ? label : effectId);
@@ -77,7 +86,7 @@ public final class EditorsHubPresetEngine {
         fx.id = effectId;
         fx.displayName = label != null ? label : effectId;
         one.effects.add(fx);
-        int applied = applyPreset(act, holder, sel, one, assetPath);
+        int applied = applyPreset(target, holder, sel, one, assetPath);
         if (applied > 0) {
             EditorsHubUiKit.toast(act, "Applied " + fx.displayName);
             return true;
@@ -86,17 +95,22 @@ public final class EditorsHubPresetEngine {
     }
 
     public static int applyPreset(Activity act, PresetDoc doc) {
-        SceneHolder holder = EditorsHubUiKit.resolveHolder(act);
-        SceneElement sel = EditorsHubUiKit.resolveSelected(act, holder);
+        Activity target = (act != null && act.getClass().getName().endsWith(".EditActivity"))
+                ? act : EditorsHubNovaApp.currentEditActivity();
+        if (target == null) target = act;
+        SceneHolder holder = EditorsHubUiKit.resolveHolder(target);
+        SceneElement sel = EditorsHubUiKit.resolveSelected(target, holder);
         if (holder == null || sel == null) {
-            EditorsHubUiKit.toast(act, "Select a layer first to apply this preset");
+            EditorsHubUiKit.toast(act != null ? act : target, "Select a layer first to apply this preset");
             return 0;
         }
-        int n = applyPreset(act, holder, sel, doc, null);
+        int n = applyPreset(target, holder, sel, doc, null);
         if (n > 0) {
-            EditorsHubUiKit.toast(act, "Applied " + doc.name + " (" + n + " effect" + (n == 1 ? "" : "s") + ")");
+            EditorsHubUiKit.toast(act != null ? act : target,
+                    "Applied " + doc.name + " (" + n + " effect" + (n == 1 ? "" : "s") + ")");
         } else {
-            EditorsHubUiKit.toastLong(act, "No effects from " + doc.name + " could be resolved");
+            EditorsHubUiKit.toastLong(act != null ? act : target,
+                    "No effects from " + doc.name + " could be resolved");
         }
         return n;
     }
@@ -108,6 +122,11 @@ public final class EditorsHubPresetEngine {
             if (el.getVisualEffects() != null) map.putAll(el.getVisualEffects());
             List<Long> order = new ArrayList<Long>();
             if (el.getVisualEffectOrder() != null) order.addAll(el.getVisualEffectOrder());
+
+            long nextId = 0L;
+            for (Long existing : map.keySet()) {
+                if (existing != null && existing.longValue() > nextId) nextId = existing.longValue();
+            }
 
             int applied = 0;
             for (EffectSpec spec : doc.effects) {
@@ -122,6 +141,9 @@ public final class EditorsHubPresetEngine {
                     continue;
                 }
                 String realId = fx.getId() != null ? fx.getId() : spec.id;
+
+                // 1) Pre-populate EVERY declared parameter with its native default (matching ootd.kr).
+                Map<String, KeyableUserParameterValue> kvMap = EditorsHubUiKit.defaultParams(fx);
                 Map<String, DataType> paramTypes = new HashMap<String, DataType>();
                 List<UserParameter> declared = fx.getParameters();
                 if (declared != null) {
@@ -131,18 +153,21 @@ public final class EditorsHubPresetEngine {
                         }
                     }
                 }
-                Map<String, KeyableUserParameterValue> kvMap = new HashMap<String, KeyableUserParameterValue>();
+
+                // 2) Overlay only known, type-matched parameters so no stray/mismatched keys enter the renderer.
                 for (ParamSpec ps : spec.params) {
+                    if (ps == null || ps.name == null) continue;
                     DataType dt = paramTypes.get(ps.name);
-                    if (dt == null) dt = guessType(ps.type);
+                    if (dt == null) continue;
                     KeyableUserParameterValue kv = buildParamValue(dt, ps);
                     if (kv != null) kvMap.put(ps.name, kv);
                 }
-                long instId = VisualEffectKt.nextEffectInstanceId();
+
+                nextId = Math.max(nextId + 1L, VisualEffectKt.nextEffectInstanceId());
                 KeyableVisualEffectRef ref = new KeyableVisualEffectRef(
-                        realId, instId, kvMap, 0, spec.hidden, false, Collections.<Integer>emptySet());
-                map.put(Long.valueOf(instId), ref);
-                order.add(Long.valueOf(instId));
+                        realId, nextId, kvMap, 0, spec.hidden, false, Collections.<Integer>emptySet());
+                map.put(Long.valueOf(nextId), ref);
+                order.add(Long.valueOf(nextId));
                 applied++;
             }
             if (applied > 0) {
@@ -160,8 +185,11 @@ public final class EditorsHubPresetEngine {
 
     /** Captures all visual effects on the currently selected layer into a PresetDoc. */
     public static PresetDoc captureSelected(Activity act, String name) {
-        SceneHolder holder = EditorsHubUiKit.resolveHolder(act);
-        SceneElement sel = EditorsHubUiKit.resolveSelected(act, holder);
+        Activity target = (act != null && act.getClass().getName().endsWith(".EditActivity"))
+                ? act : EditorsHubNovaApp.currentEditActivity();
+        if (target == null) target = act;
+        SceneHolder holder = EditorsHubUiKit.resolveHolder(target);
+        SceneElement sel = EditorsHubUiKit.resolveSelected(target, holder);
         if (sel == null) return null;
         Map<Long, KeyableVisualEffectRef> map = sel.getVisualEffects();
         List<Long> order = sel.getVisualEffectOrder();
@@ -254,72 +282,137 @@ public final class EditorsHubPresetEngine {
         return null;
     }
 
+    private static List<KeySpec> sortedKeys(List<KeySpec> raw) {
+        List<KeySpec> copy = new ArrayList<KeySpec>(raw);
+        Collections.sort(copy, new Comparator<KeySpec>() {
+            @Override public int compare(KeySpec a, KeySpec b) {
+                return Float.compare(sanitizeTime(a.time), sanitizeTime(b.time));
+            }
+        });
+        List<KeySpec> dedup = new ArrayList<KeySpec>(copy.size());
+        float lastT = -1f;
+        for (KeySpec k : copy) {
+            float t = sanitizeTime(k.time);
+            if (!dedup.isEmpty() && Math.abs(t - lastT) < 1e-5f) {
+                dedup.set(dedup.size() - 1, new KeySpec(t, k.value, k.easing));
+            } else {
+                dedup.add(new KeySpec(t, k.value, k.easing));
+                lastT = t;
+            }
+        }
+        return dedup;
+    }
+
+    private static float sanitizeTime(float t) {
+        if (Float.isNaN(t) || Float.isInfinite(t)) return 0f;
+        return Math.max(0f, Math.min(1f, t));
+    }
+
     private static KeyableUserParameterValue buildParamValue(DataType dt, ParamSpec ps) {
         if (dt == null || ps == null) return null;
         try {
             if (dt == DataType.FLOAT) {
                 if (!ps.keys.isEmpty()) {
-                    List<Keyframe<Float>> list = new ArrayList<Keyframe<Float>>();
-                    for (KeySpec k : ps.keys) {
-                        list.add(new Keyframe<Float>(Float.valueOf(parseFloat(k.value, 0f)), k.time, parseEasing(k.easing), null));
+                    List<KeySpec> keys = sortedKeys(ps.keys);
+                    List<Keyframe<Float>> list = new ArrayList<Keyframe<Float>>(keys.size());
+                    for (KeySpec k : keys) {
+                        list.add(new Keyframe<Float>(
+                                Float.valueOf(parseFloat(k.value, 0f)),
+                                k.time, parseEasing(k.easing), Smoothing.None));
                     }
                     return new KeyableUserParameterValue(new KeyableFloat(list.size() > 1, list, Collections.<Object>emptyList()));
                 }
+                if (ps.value == null || ps.value.length() == 0) return null;
                 return new KeyableUserParameterValue(parseFloat(ps.value, 0f));
             } else if (dt == DataType.INT) {
                 String raw = ps.keys.isEmpty() ? ps.value : ps.keys.get(0).value;
+                if (raw == null || raw.length() == 0) return null;
                 return new KeyableUserParameterValue(Math.round(parseFloat(raw, 0f)));
             } else if (dt == DataType.BOOLEAN) {
                 String raw = ps.keys.isEmpty() ? ps.value : ps.keys.get(0).value;
-                boolean b = "true".equalsIgnoreCase(raw) || "1".equals(raw);
+                if (raw == null || raw.length() == 0) return null;
+                boolean b = "true".equalsIgnoreCase(raw.trim()) || "1".equals(raw.trim());
                 return new KeyableUserParameterValue(b);
             } else if (dt == DataType.SOLID_COLOR) {
                 if (!ps.keys.isEmpty()) {
-                    List<Keyframe<SolidColor>> list = new ArrayList<Keyframe<SolidColor>>();
-                    for (KeySpec k : ps.keys) {
-                        list.add(new Keyframe<SolidColor>(parseColor(k.value), k.time, parseEasing(k.easing), null));
+                    List<KeySpec> keys = sortedKeys(ps.keys);
+                    List<Keyframe<SolidColor>> list = new ArrayList<Keyframe<SolidColor>>(keys.size());
+                    for (KeySpec k : keys) {
+                        list.add(new Keyframe<SolidColor>(
+                                parseColor(k.value), k.time, parseEasing(k.easing), Smoothing.None));
                     }
                     return new KeyableUserParameterValue(new KeyableSolidColor(list.size() > 1, list, Collections.<Object>emptyList()));
                 }
+                if (ps.value == null || ps.value.length() == 0) return null;
                 return new KeyableUserParameterValue(parseColor(ps.value));
             } else if (dt == DataType.VEC2) {
                 if (!ps.keys.isEmpty()) {
-                    List<Keyframe<Vector2D>> list = new ArrayList<Keyframe<Vector2D>>();
-                    for (KeySpec k : ps.keys) {
-                        list.add(new Keyframe<Vector2D>(parseVec2(k.value), k.time, parseEasing(k.easing), null));
+                    List<KeySpec> keys = sortedKeys(ps.keys);
+                    List<Keyframe<Vector2D>> list = new ArrayList<Keyframe<Vector2D>>(keys.size());
+                    for (KeySpec k : keys) {
+                        list.add(new Keyframe<Vector2D>(
+                                parseVec2(k.value), k.time, parseEasing(k.easing), Smoothing.None));
                     }
                     return new KeyableUserParameterValue(new KeyableVector2D(list.size() > 1, list, Collections.<Object>emptyList()));
                 }
+                if (ps.value == null || ps.value.length() == 0) return null;
                 return new KeyableUserParameterValue(parseVec2(ps.value));
+            } else if (dt == DataType.VEC3) {
+                if (!ps.keys.isEmpty()) {
+                    List<KeySpec> keys = sortedKeys(ps.keys);
+                    List<Keyframe<Vector3D>> list = new ArrayList<Keyframe<Vector3D>>(keys.size());
+                    for (KeySpec k : keys) {
+                        list.add(new Keyframe<Vector3D>(
+                                parseVec3(k.value), k.time, parseEasing(k.easing), Smoothing.None));
+                    }
+                    return new KeyableUserParameterValue(new KeyableVector3D(list.size() > 1, list, Collections.<Object>emptyList()));
+                }
+                if (ps.value == null || ps.value.length() == 0) return null;
+                return new KeyableUserParameterValue(parseVec3(ps.value));
+            } else if (dt == DataType.STRING) {
+                String raw = ps.keys.isEmpty() ? ps.value : ps.keys.get(0).value;
+                return raw != null ? new KeyableUserParameterValue(raw) : null;
             }
         } catch (Throwable ignored) {}
         return null;
     }
 
+    /** Always returns a non-null Easing because Keyframe.<init> enforces Intrinsics.checkNotNullParameter. */
     private static Easing parseEasing(String s) {
-        if (s == null || s.length() == 0) return null;
-        try { return EasingUtilsKt.easingFromSerializedString(s, true); } catch (Throwable t) { return null; }
-    }
-
-    private static DataType guessType(String t) {
-        if ("int".equals(t) || "integer".equals(t)) return DataType.INT;
-        if ("bool".equals(t) || "boolean".equals(t)) return DataType.BOOLEAN;
-        if ("color".equals(t)) return DataType.SOLID_COLOR;
-        if ("vec2".equals(t) || "point".equals(t)) return DataType.VEC2;
-        return DataType.FLOAT;
+        if (s != null && s.length() > 0) {
+            try {
+                Easing e = EasingUtilsKt.easingFromSerializedString(s, false);
+                if (e != null) return e;
+            } catch (Throwable ignored) {}
+        }
+        return LinearEasing.INSTANCE;
     }
 
     private static float parseFloat(String s, float def) {
         if (s == null || s.length() == 0) return def;
-        try { return Float.parseFloat(s.trim().replace("%", "")); } catch (Throwable t) { return def; }
+        try {
+            float v = Float.parseFloat(s.trim().replace("%", ""));
+            return (Float.isNaN(v) || Float.isInfinite(v)) ? def : v;
+        } catch (Throwable t) {
+            return def;
+        }
     }
 
     private static Vector2D parseVec2(String s) {
         if (s == null) return new Vector2D(0f, 0f);
-        String[] parts = s.split("[,\\s]+");
+        String[] parts = s.trim().split("[,\\s]+");
         float x = parts.length > 0 ? parseFloat(parts[0], 0f) : 0f;
         float y = parts.length > 1 ? parseFloat(parts[1], x) : x;
         return new Vector2D(x, y);
+    }
+
+    private static Vector3D parseVec3(String s) {
+        if (s == null) return new Vector3D(0f, 0f, 0f);
+        String[] parts = s.trim().split("[,\\s]+");
+        float x = parts.length > 0 ? parseFloat(parts[0], 0f) : 0f;
+        float y = parts.length > 1 ? parseFloat(parts[1], x) : x;
+        float z = parts.length > 2 ? parseFloat(parts[2], 0f) : 0f;
+        return new Vector3D(x, y, z);
     }
 
     private static SolidColor parseColor(String s) {

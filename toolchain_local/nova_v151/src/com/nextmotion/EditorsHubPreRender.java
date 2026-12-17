@@ -54,10 +54,12 @@ public final class EditorsHubPreRender {
     private static final String TAG = "EditorsHubPreRender";
     private static final int STR_PRERENDER_LAYER = 0x7f140d59;
     private static final int STR_PRERENDER_COMP = 0x7f140d5a;
+    private static final int ICON_PRERENDER_LAYER = 0x7f0803a4; // ic_camera
+    private static final int ICON_PRERENDER_COMP = 0x7f080446;  // ic_export_video
 
     private EditorsHubPreRender() {}
 
-    /** Called by jq8/Fiz.hsj when building the layer 3-dot overflow menu. */
+    /** Called by jq8/Fiz.hsj right above Flip Horizontally in the layer 3-dot overflow menu. */
     public static void appendMenuItems(final Context ctx, final SceneElement element, et menu) {
         if (ctx == null || menu == null) return;
         try {
@@ -66,6 +68,7 @@ public final class EditorsHubPreRender {
                     @Override public Unit invoke(x item) {
                         if (item != null) {
                             item.j("Pre-render");
+                            try { item.x(ICON_PRERENDER_LAYER); } catch (Throwable ignored) {}
                             item.cD(new Function0<Unit>() {
                                 @Override public Unit invoke() {
                                     preRenderLayer(EditorsHubUiKit.findActivity(ctx), element);
@@ -81,6 +84,7 @@ public final class EditorsHubPreRender {
                 @Override public Unit invoke(x item) {
                     if (item != null) {
                         item.j("Pre-render the composition");
+                        try { item.x(ICON_PRERENDER_COMP); } catch (Throwable ignored) {}
                         item.cD(new Function0<Unit>() {
                             @Override public Unit invoke() {
                                 preRenderComposition(EditorsHubUiKit.findActivity(ctx));

@@ -236,8 +236,23 @@ public final class EditorsHubUnitTests {
     private static void testCatalogResolutions(EditorsHubForeignImporter importer) {
         check(importer.resolveAeMatch("S_BlurMoCurves") != null, "S_BlurMoCurves resolves");
         check(importer.resolveAeMatch("ADBE Brightness & Contrast 2") != null, "ADBE Brightness resolves");
+        check(importer.resolveAeMatch("BCC6LensBlur") != null, "BCC6LensBlur resolves");
+        check(importer.resolveAeMatch("BCC10FastLensBlur") != null, "BCC10FastLensBlur resolves");
+        check(importer.resolveAeMatch("BCC10DirectionalBlur") != null, "BCC10DirectionalBlur resolves");
+        check(importer.resolveAeMatch("PEDG") != null, "PEDG (Deep Glow) resolves");
+        check(importer.resolveAeMatch("PEDG2") != null, "PEDG2 resolves");
+        check(importer.resolveAeMatch("RSMB") != null, "RSMB resolves");
+        check(importer.resolveAeMatch("VCTwitch") != null, "VCTwitch resolves");
+        check(importer.resolveAeMatch("TwixtorPRO") != null, "TwixtorPRO resolves");
+        check(importer.resolveAeMatch("ADBE Motion Tile") != null, "ADBE Motion Tile resolves");
+        check(importer.resolveAeMatch("ADBE Glo2") != null, "ADBE Glo2 resolves");
+        check(importer.resolveAeMatch("RGColoristaIV") != null, "RGColoristaIV resolves");
+        check(importer.resolveAeMatch("uni.Edge Glow") != null, "uni.Edge Glow resolves");
         check(importer.resolveNodeVideo("_Effect/_Stylize/_Glow") != null, "NV Glow resolves");
         check(importer.resolveNodeVideo("_Effect/_AssetStore/_Nature/_Rainy") != null, "NV Rainy resolves");
         check(importer.resolveNodeVideo("NodeVideo.Data.DataColorGrading") != null, "NV ColorGrading resolves");
+
+        String rewritten = EditorsHubNativeCatalog.attribute("<effect id=\"x\" category=\"old\"", "category", "stylize");
+        check(rewritten.contains("category=\"stylize\"") && !rewritten.contains("category=\"old\""), "attribute rewrite");
     }
 }
