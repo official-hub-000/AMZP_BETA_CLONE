@@ -2,7 +2,7 @@
 <effect id="editorshub.nova.model3d_ctrl" name="3D Model Renderer" desc="Renders a lit 3D mesh (OBJ/GLB/GLTF or primitive) with depth buffering and scene Light layers." category="3d" tags="3d,model,mesh,obj,glb,gltf,cube,sphere,light,nova,editorshub">
   <params>
     <texture id="inputImg" srcType="content"/>
-    <slider id="meshSlot" label="Mesh ID" default="1" min="1" max="9999999" step="1" type="integer"/>
+    <slider id="meshSlot" label="Mesh ID" default="1" min="1" max="100" step="1" type="integer"/>
     <color id="modelColor" label="Base Color" default="#FF4DA3FF" alpha="true"/>
     <slider id="scale3d" label="Model Scale" default="1.0" min="0.05" max="10.0" step="0.01"/>
     <spinner id="rotX" label="Rotation X" default="20.0" min="-3600.0" max="3600.0" step="0.5" type="angle"/>

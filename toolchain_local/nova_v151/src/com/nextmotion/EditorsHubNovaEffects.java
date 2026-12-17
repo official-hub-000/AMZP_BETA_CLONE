@@ -4,6 +4,8 @@ import android.content.Context;
 import android.net.Uri;
 import android.opengl.GLES20;
 import android.util.Log;
+import com.alightcreative.app.motion.scene.userparam.TextureSrcType;
+import com.alightcreative.app.motion.scene.userparam.UserParameter;
 import com.alightcreative.app.motion.scene.visualeffect.VisualEffect;
 import com.alightcreative.app.motion.scene.visualeffect.VisualEffectKt;
 import com.alightcreative.app.motion.scene.visualeffect.VisualEffectParserKt;
@@ -100,6 +102,9 @@ public final class EditorsHubNovaEffects {
         } catch (Throwable ignored) {}
     }
 
+    private static final int MAX_SAFE_BUFFERS = 16;
+    private static final long MAX_BUFFER_VRAM_BYTES = 128L * 1024L * 1024L;
+
     /** Fast check called from oEu/PA.e0E before compiling or rendering an effect shader. */
     public static boolean isShaderFailed(VisualEffect fx) {
         if (fx == null) return false;
@@ -113,20 +118,109 @@ public final class EditorsHubNovaEffects {
         sToastedShaders.clear();
     }
 
+    private static String effectLabel(VisualEffect fx) {
+        String id = (fx != null && fx.getId() != null) ? fx.getId() : "unknown";
+        String name = null;
+        if (fx != null) {
+            try { name = fx.getName(); } catch (Throwable ignored) {}
+        }
+        return (name != null && name.length() > 0) ? name : id;
+    }
+
+    private static void toastOnce(String id, final String toastMsg) {
+        if (id != null && sToastedShaders.add(id)) {
+            EditorsHubUiKit.runMain(new Runnable() {
+                @Override public void run() {
+                    Context c = appContext();
+                    if (c != null) EditorsHubUiKit.toastLong(c, toastMsg);
+                }
+            });
+        }
+    }
+
+    /**
+     * Early pre-flight check at the top of oEu/PA.e0E (before allocating any layerEffectBuffer
+     * textures). Bypasses effects that previously failed to compile/render, have zero render
+     * passes, or would allocate excessive full-resolution offscreen GPU FBOs (e.g. 18-76 buffer
+     * packs that cause GL_OUT_OF_MEMORY and black frames on mobile GPUs).
+     */
+    public static boolean shouldBypassEffect(VisualEffect fx, fV.eEN env) {
+        if (fx == null) return false;
+        String id = fx.getId();
+        if (id != null && sFailedShaders.contains(id)) return true;
+        try {
+            List<Object> passes = fx.getPasses();
+            if (passes == null || passes.isEmpty()) {
+                return true;
+            }
+            List<UserParameter> params = fx.getParameters();
+            if (params != null && !params.isEmpty()) {
+                int bufs = 0;
+                for (int i = 0; i < params.size(); i++) {
+                    UserParameter p = params.get(i);
+                    if (p instanceof UserParameter.Texture) {
+                        if (((UserParameter.Texture) p).getSrcType() == TextureSrcType.BUFFER) {
+                            bufs++;
+                        }
+                    }
+                }
+                if (bufs > MAX_SAFE_BUFFERS) {
+                    if (id != null) sFailedShaders.add(id);
+                    String name = effectLabel(fx);
+                    String line = "Effect bypassed (buffers=" + bufs + " > " + MAX_SAFE_BUFFERS + "): " + name + " / " + id;
+                    Log.w(TAG, line);
+                    try { CrashReport.mark(line); } catch (Throwable ignored) {}
+                    toastOnce(id, "Skipped heavy effect (" + bufs + " GPU buffers): " + name);
+                    return true;
+                }
+                if (bufs > 6 && env != null) {
+                    int w = 0, h = 0;
+                    try { w = env.IB(); h = env.pM1(); } catch (Throwable ignored) {}
+                    if (w > 0 && h > 0) {
+                        long est = (long) bufs * (long) w * (long) h * 4L;
+                        if (est > MAX_BUFFER_VRAM_BYTES) {
+                            if (id != null) sFailedShaders.add(id);
+                            String name = effectLabel(fx);
+                            String line = "Effect bypassed (est VRAM=" + (est / (1024 * 1024)) + "MB): " + name + " / " + id;
+                            Log.w(TAG, line);
+                            try { CrashReport.mark(line); } catch (Throwable ignored) {}
+                            toastOnce(id, "Skipped heavy effect (high GPU memory): " + name);
+                            return true;
+                        }
+                    }
+                }
+            }
+        } catch (Throwable ignored) {}
+        return false;
+    }
+
+    /**
+     * Called from oEu/PA.e0E when shouldBypassEffect(fx, env) returned true.
+     * On the final (or only) effect of a layer, blits the unmodified input texture onto the active
+     * scene FBO with clean premultiplied-alpha blending. On earlier effects in a chain, returns
+     * immediately so the caller passes the unmodified input texture straight to the next effect.
+     */
+    public static void bypassEffect(fV.eEN env, fV.vh vh, fV.s input, int index, int count) {
+        drainGlErrors();
+        if (index >= count - 1) {
+            safePassthroughBlit(env, vh, input, true);
+        }
+        drainGlErrors();
+    }
+
     /**
      * Called from oEu/PA.e0E catchall blocks when eEN.T(...) or OuM.render(...) throws, or when
      * isShaderFailed(fx) returned true. Records the failing ID so it is never recompiled on every
-     * frame, drains GL errors, reports once to the user, and draws an unmodified passthrough frame.
+     * frame, drains GL errors, reports once to the user, and on the final pass (passTarget == null)
+     * draws the unmodified original layer input texture (never a blank/intermediate buffer) with
+     * clean saved/restored GL state.
      */
-    public static void recoverShader(Throwable err, fV.vh vh, fV.s input, VisualEffect fx, fV.eEN env) {
+    public static void recoverShader(Throwable err, fV.vh vh, fV.s origInput, VisualEffect fx,
+                                     fV.eEN env, fV.s passTarget, boolean blendOver) {
         drainGlErrors();
         if (err != null) {
             String id = (fx != null && fx.getId() != null) ? fx.getId() : "unknown";
-            String name = null;
-            if (fx != null) {
-                try { name = fx.getName(); } catch (Throwable ignored) {}
-            }
-            if (name == null || name.length() == 0) name = id;
+            String name = effectLabel(fx);
             sFailedShaders.add(id);
             String msg = err.getMessage();
             if (msg != null && msg.length() > 160) msg = msg.substring(0, 160);
@@ -134,39 +228,106 @@ public final class EditorsHubNovaEffects {
                     + err.getClass().getSimpleName() + (msg != null ? " - " + msg : "");
             Log.e(TAG, line, err);
             try { CrashReport.mark(line); } catch (Throwable ignored) {}
-            if (sToastedShaders.add(id)) {
-                final String toastMsg = "Skipped unsupported GPU shader: " + name;
-                EditorsHubUiKit.runMain(new Runnable() {
-                    @Override public void run() {
-                        Context c = appContext();
-                        if (c != null) EditorsHubUiKit.toastLong(c, toastMsg);
-                    }
-                });
-            }
+            toastOnce(id, "Skipped unsupported GPU shader: " + name);
         }
-        if (env != null && vh != null && input != null) {
-            try {
-                fV.MfS copy = fV.Mp.cD(env);
-                if (copy != null) copy.render(vh, input, 1.0f);
-            } catch (Throwable ignored) {
-                drainGlErrors();
-            }
+        if (passTarget == null) {
+            safePassthroughBlit(env, vh, origInput, blendOver);
         }
         drainGlErrors();
+    }
+
+    private static void safePassthroughBlit(fV.eEN env, fV.vh vh, fV.s input, boolean blendOver) {
+        if (env == null || vh == null || input == null) return;
+        int[] prevProg = new int[1];
+        int[] prevActive = new int[1];
+        int[] prevTex = new int[1];
+        int[] prevVbo = new int[1];
+        int[] prevBlend = new int[4];
+        int[] prevEq = new int[2];
+        float[] prevClear = new float[4];
+        boolean[] prevMask = new boolean[4];
+        boolean prevBlendOn = false;
+        boolean prevScissor = false;
+        boolean prevDepth = false;
+        boolean prevCull = false;
+        boolean prevStencil = false;
+        try {
+            GLES20.glGetIntegerv(GLES20.GL_CURRENT_PROGRAM, prevProg, 0);
+            GLES20.glGetIntegerv(GLES20.GL_ACTIVE_TEXTURE, prevActive, 0);
+            GLES20.glGetIntegerv(GLES20.GL_TEXTURE_BINDING_2D, prevTex, 0);
+            GLES20.glGetIntegerv(GLES20.GL_ARRAY_BUFFER_BINDING, prevVbo, 0);
+            GLES20.glGetIntegerv(GLES20.GL_BLEND_SRC_RGB, prevBlend, 0);
+            GLES20.glGetIntegerv(GLES20.GL_BLEND_DST_RGB, prevBlend, 1);
+            GLES20.glGetIntegerv(GLES20.GL_BLEND_SRC_ALPHA, prevBlend, 2);
+            GLES20.glGetIntegerv(GLES20.GL_BLEND_DST_ALPHA, prevBlend, 3);
+            GLES20.glGetIntegerv(GLES20.GL_BLEND_EQUATION_RGB, prevEq, 0);
+            GLES20.glGetIntegerv(GLES20.GL_BLEND_EQUATION_ALPHA, prevEq, 1);
+            GLES20.glGetFloatv(GLES20.GL_COLOR_CLEAR_VALUE, prevClear, 0);
+            GLES20.glGetBooleanv(GLES20.GL_COLOR_WRITEMASK, prevMask, 0);
+            prevBlendOn = GLES20.glIsEnabled(GLES20.GL_BLEND);
+            prevScissor = GLES20.glIsEnabled(GLES20.GL_SCISSOR_TEST);
+            prevDepth = GLES20.glIsEnabled(GLES20.GL_DEPTH_TEST);
+            prevCull = GLES20.glIsEnabled(GLES20.GL_CULL_FACE);
+            prevStencil = GLES20.glIsEnabled(GLES20.GL_STENCIL_TEST);
+
+            try { env.X(); } catch (Throwable ignored) {}
+            GLES20.glColorMask(true, true, true, true);
+            GLES20.glDisable(GLES20.GL_SCISSOR_TEST);
+            GLES20.glDisable(GLES20.GL_DEPTH_TEST);
+            GLES20.glDisable(GLES20.GL_CULL_FACE);
+            GLES20.glDisable(GLES20.GL_STENCIL_TEST);
+            GLES20.glBindBuffer(GLES20.GL_ARRAY_BUFFER, 0);
+            GLES20.glActiveTexture(GLES20.GL_TEXTURE0);
+            if (blendOver) {
+                GLES20.glEnable(GLES20.GL_BLEND);
+                GLES20.glBlendEquation(GLES20.GL_FUNC_ADD);
+                GLES20.glBlendFunc(GLES20.GL_ONE, GLES20.GL_ONE_MINUS_SRC_ALPHA);
+            } else {
+                GLES20.glDisable(GLES20.GL_BLEND);
+                GLES20.glClearColor(0f, 0f, 0f, 0f);
+                GLES20.glClear(GLES20.GL_COLOR_BUFFER_BIT);
+            }
+            fV.MfS copy = fV.Mp.cD(env);
+            if (copy != null) copy.render(vh, input, 1.0f);
+        } catch (Throwable ignored) {
+            drainGlErrors();
+        } finally {
+            try {
+                GLES20.glColorMask(prevMask[0], prevMask[1], prevMask[2], prevMask[3]);
+                GLES20.glClearColor(prevClear[0], prevClear[1], prevClear[2], prevClear[3]);
+                if (prevScissor) GLES20.glEnable(GLES20.GL_SCISSOR_TEST); else GLES20.glDisable(GLES20.GL_SCISSOR_TEST);
+                if (prevDepth) GLES20.glEnable(GLES20.GL_DEPTH_TEST); else GLES20.glDisable(GLES20.GL_DEPTH_TEST);
+                if (prevCull) GLES20.glEnable(GLES20.GL_CULL_FACE); else GLES20.glDisable(GLES20.GL_CULL_FACE);
+                if (prevStencil) GLES20.glEnable(GLES20.GL_STENCIL_TEST); else GLES20.glDisable(GLES20.GL_STENCIL_TEST);
+                if (prevBlendOn) GLES20.glEnable(GLES20.GL_BLEND); else GLES20.glDisable(GLES20.GL_BLEND);
+                if (prevEq[0] != 0 && prevEq[1] != 0) GLES20.glBlendEquationSeparate(prevEq[0], prevEq[1]);
+                if (prevBlend[0] != 0 || prevBlend[1] != 0) {
+                    GLES20.glBlendFuncSeparate(prevBlend[0], prevBlend[1], prevBlend[2], prevBlend[3]);
+                }
+                GLES20.glActiveTexture(prevActive[0] >= GLES20.GL_TEXTURE0 ? prevActive[0] : GLES20.GL_TEXTURE0);
+                GLES20.glBindTexture(GLES20.GL_TEXTURE_2D, prevTex[0]);
+                GLES20.glBindBuffer(GLES20.GL_ARRAY_BUFFER, prevVbo[0]);
+                GLES20.glUseProgram(prevProg[0]);
+            } catch (Throwable ignored) {}
+        }
     }
 
     private static int queryMaxTexUnits() {
         int cached = sMaxTexUnits;
         if (cached >= 8) return cached;
         try {
-            int[] buf = new int[1];
-            GLES20.glGetIntegerv(GLES20.GL_MAX_COMBINED_TEXTURE_IMAGE_UNITS, buf, 0);
-            if (buf[0] >= 8) {
-                sMaxTexUnits = buf[0];
-                return buf[0];
+            int[] frag = new int[1];
+            int[] comb = new int[1];
+            GLES20.glGetIntegerv(GLES20.GL_MAX_TEXTURE_IMAGE_UNITS, frag, 0);
+            GLES20.glGetIntegerv(GLES20.GL_MAX_COMBINED_TEXTURE_IMAGE_UNITS, comb, 0);
+            int limit = frag[0];
+            if (comb[0] >= 8 && (limit < 8 || comb[0] < limit)) limit = comb[0];
+            if (limit >= 8) {
+                sMaxTexUnits = limit;
+                return limit;
             }
         } catch (Throwable ignored) {}
-        return 32;
+        return 16;
     }
 
     /** Called by fV/OuM.render: maps sampler slot index into a valid GLES2 texture unit, preserving units 0 and 1. */

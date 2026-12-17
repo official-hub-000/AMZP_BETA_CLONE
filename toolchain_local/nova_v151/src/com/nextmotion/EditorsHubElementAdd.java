@@ -292,7 +292,7 @@ public final class EditorsHubElementAdd {
 
                             File meta = new File(dir, "slots.json");
                             JSONObject obj = new JSONObject();
-                            int nextSlot = 1000;
+                            int nextSlot = 7;
                             if (meta.exists()) {
                                 try {
                                     java.io.FileInputStream fis = new java.io.FileInputStream(meta);
@@ -302,13 +302,8 @@ public final class EditorsHubElementAdd {
                                     while ((mn = fis.read(mb)) >= 0) baos.write(mb, 0, mn);
                                     fis.close();
                                     obj = new JSONObject(new String(baos.toByteArray(), "UTF-8"));
-                                    java.util.Iterator<String> it = obj.keys();
-                                    while (it.hasNext()) {
-                                        try {
-                                            int v = Integer.parseInt(it.next());
-                                            if (v >= nextSlot) nextSlot = v + 1;
-                                        } catch (Throwable ignored) {}
-                                    }
+                                    while (nextSlot <= 100 && obj.has(String.valueOf(nextSlot))) nextSlot++;
+                                    if (nextSlot > 100) nextSlot = 7;
                                 } catch (Throwable ignored) {}
                             }
                             obj.put(String.valueOf(nextSlot), stored);

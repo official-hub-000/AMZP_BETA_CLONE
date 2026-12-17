@@ -67,6 +67,11 @@ public final class EditorsHubAeImport extends Activity {
     private File directory;
     private File mediaDir;
     private long remainingBudget;
+    public static final String EXTRA_STAGED_FILE = "eh_staged_file";
+    public static final String EXTRA_DISPLAY_NAME = "eh_display_name";
+    private File stagedSource;
+    private Uri stagedUri;
+    private String stagedDisplayName;
     private boolean handedOff;
     private volatile Thread worker;
     private AlertDialog dialog;
@@ -98,7 +103,20 @@ public final class EditorsHubAeImport extends Activity {
         }
         remainingBudget = Math.min(usable - STORAGE_RESERVE, usable - usable / 4);
         Uri selected = getIntent() != null ? getIntent().getData() : null;
-        if (selected != null && !"content".equalsIgnoreCase(selected.getScheme())) {
+        String stagedPath = getIntent() != null ? getIntent().getStringExtra(EXTRA_STAGED_FILE) : null;
+        if (stagedPath != null && stagedPath.length() > 0) {
+            try {
+                File root = new File(getFilesDir(), "ae_import/staged").getCanonicalFile();
+                File cand = new File(stagedPath).getCanonicalFile();
+                if (cand.isFile() && cand.getPath().startsWith(root.getPath() + File.separator)) {
+                    stagedSource = cand;
+                    stagedDisplayName = getIntent().getStringExtra(EXTRA_DISPLAY_NAME);
+                    stagedUri = Uri.fromFile(cand);
+                    selected = stagedUri;
+                }
+            } catch (Throwable ignored) {}
+        }
+        if (selected != null && stagedSource == null && !"content".equalsIgnoreCase(selected.getScheme())) {
             error("Choose a document using the file picker.");
             return;
         }
@@ -186,6 +204,12 @@ public final class EditorsHubAeImport extends Activity {
     }
 
     private String name(Uri uri) {
+        if (stagedSource != null && stagedUri != null && stagedUri.equals(uri)) {
+            if (stagedDisplayName != null && stagedDisplayName.trim().length() > 0) {
+                return EditorsHubAeScene.basename(stagedDisplayName);
+            }
+            return EditorsHubAeScene.basename(stagedSource.getName());
+        }
         Cursor cursor = null;
         try {
             cursor = getContentResolver().query(uri, new String[]{OpenableColumns.DISPLAY_NAME}, null, null, null);
@@ -306,8 +330,16 @@ public final class EditorsHubAeImport extends Activity {
         return new File(mediaDir, "ae_" + importId + "_" + UUID.randomUUID().toString().replace("-", "").substring(0, 12) + safeExt(name));
     }
 
+    private InputStream openSourceStream(Uri uri) throws Exception {
+        if (stagedSource != null && stagedUri != null && stagedUri.equals(uri)) {
+            if (!stagedSource.isFile()) throw new IOException("Staged import file is no longer available.");
+            return new FileInputStream(stagedSource);
+        }
+        return getContentResolver().openInputStream(uri);
+    }
+
     private void copyUri(Uri uri, File file, long limit) throws Exception {
-        InputStream in = getContentResolver().openInputStream(uri);
+        InputStream in = openSourceStream(uri);
         if (in == null) throw new IOException("Cannot read selected document.");
         try { copy(in, file, limit); } finally { in.close(); }
     }
@@ -584,12 +616,12 @@ public final class EditorsHubAeImport extends Activity {
             copyUri(uri, out, 512L * 1024L * 1024L);
             try { return importAmprojOrZipFallback(out, display); } finally { out.delete(); }
         }
-        InputStream stream = getContentResolver().openInputStream(uri);
+        InputStream stream = openSourceStream(uri);
         String kind;
         try { kind = EditorsHubAeProjectReader.sourceKind(stream); } finally { if (stream != null) stream.close(); }
         if ("aep".equals(kind)) { loadDetectedAep(uri); return false; }
         if (!"zip".equals(kind) && !"rar".equals(kind)) {
-            throw new IOException("Choose a .aep, .xml, .amproj, .zip, or .rar project file. No project was imported.");
+            throw new IOException("Choose a .aep, .xml, .amproj, .zip, .rar, or .nova project file. No project was imported.");
         }
         File source = newTempFile("selected." + kind);
         copyUri(uri, source, Long.MAX_VALUE);
@@ -601,6 +633,9 @@ public final class EditorsHubAeImport extends Activity {
         }
         if (!projects.isEmpty()) return false;
         if (!amXmlFiles.isEmpty()) return importDirectXmlFile(amXmlFiles.get(0), amXmlNames.get(0));
+        if (lower.endsWith(".nova")) {
+            throw new IOException("This .nova bundle has no embedded .aep/.xml/.amproj timeline. Import its effects via the Presets → Import button.");
+        }
         throw new IOException("The selected archive contains no .aep, .xml, or .amproj project.");
     }
 
@@ -628,7 +663,7 @@ public final class EditorsHubAeImport extends Activity {
             loadDetectedAep(uri);
             return false;
         }
-        if (lower.endsWith(".zip")) {
+        if (lower.endsWith(".zip") || lower.endsWith(".nova")) {
             File source = newTempFile(display);
             copyUri(uri, source, Long.MAX_VALUE);
             try { return importAmprojOrZipFallback(source, display); } finally { source.delete(); }
@@ -881,6 +916,9 @@ public final class EditorsHubAeImport extends Activity {
         } catch (Throwable ignored) {}
         if (!handedOff && (t == null || !t.isAlive())) cleanupUncommitted();
         else if (handedOff) remove(directory);
+        if (stagedSource != null && (t == null || !t.isAlive())) {
+            try { stagedSource.delete(); } catch (Throwable ignored) {}
+        }
         super.onDestroy();
     }
 

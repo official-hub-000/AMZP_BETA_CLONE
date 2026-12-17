@@ -27,7 +27,10 @@ import java.util.List;
  *   - Managing "Your presets" (Apply, Export .ehpreset.xml, Delete)
  */
 public final class EditorsHubPresetUi {
-    private static final int MAX_PICK_BYTES = 48 * 1024 * 1024;
+    private static final int MAX_PICK_BYTES = 64 * 1024 * 1024;
+    private static final long MAX_STAGE_BYTES = 512L * 1024L * 1024L;
+    private static final long STAGE_KEEP_RESERVE = 64L * 1024L * 1024L;
+    private static final long STAGE_TTL_MS = 2L * 60L * 60L * 1000L;
     private static final int MAX_FILES = 32;
     private static final String PREFS = "eh_nova_preset_prefs";
     private static final String KEY_FAVS = "fav_presets";
@@ -547,15 +550,87 @@ public final class EditorsHubPresetUi {
         return v;
     }
 
+    private static boolean isZipHeader(Activity act, Uri uri) {
+        java.io.InputStream in = null;
+        try {
+            in = act.getContentResolver().openInputStream(uri);
+            if (in == null) return false;
+            byte[] h = new byte[4];
+            int got = 0;
+            while (got < 4) {
+                int r = in.read(h, got, 4 - got);
+                if (r < 0) break;
+                got += r;
+            }
+            return got >= 4 && h[0] == 'P' && h[1] == 'K'
+                    && ((h[2] == 3 && h[3] == 4) || (h[2] == 5 && h[3] == 6) || (h[2] == 7 && h[3] == 8));
+        } catch (Throwable ignored) {
+            return false;
+        } finally {
+            if (in != null) try { in.close(); } catch (Throwable ignored) {}
+        }
+    }
+
+    private static java.io.File stageProjectUri(Activity act, Uri uri, String displayName) {
+        try {
+            java.io.File dir = new java.io.File(act.getFilesDir(), "ae_import/staged");
+            if (!dir.exists() && !dir.mkdirs()) return null;
+            long now = System.currentTimeMillis();
+            java.io.File[] old = dir.listFiles();
+            if (old != null) {
+                for (java.io.File f : old) {
+                    if (now - f.lastModified() > STAGE_TTL_MS) {
+                        try { f.delete(); } catch (Throwable ignored) {}
+                    }
+                }
+            }
+            long usable = dir.getUsableSpace();
+            if (usable <= STAGE_KEEP_RESERVE) return null;
+            long cap = Math.min(MAX_STAGE_BYTES, usable - STAGE_KEEP_RESERVE);
+            String safe = (displayName != null ? displayName : "project").replaceAll("[^A-Za-z0-9._-]", "_");
+            if (safe.length() > 64) safe = safe.substring(safe.length() - 64);
+            java.io.File out = new java.io.File(dir, java.util.UUID.randomUUID().toString().replace("-", "").substring(0, 10) + "_" + safe);
+            java.io.InputStream in = act.getContentResolver().openInputStream(uri);
+            if (in == null) return null;
+            java.io.FileOutputStream fos = new java.io.FileOutputStream(out);
+            boolean ok = false;
+            try {
+                byte[] buf = new byte[32768];
+                long total = 0;
+                int n;
+                while ((n = in.read(buf)) >= 0) {
+                    if (n > 0) {
+                        total += n;
+                        if (total > cap) return null;
+                        fos.write(buf, 0, n);
+                    }
+                }
+                ok = total > 0;
+                return ok ? out : null;
+            } finally {
+                try { fos.close(); } catch (Throwable ignored) {}
+                try { in.close(); } catch (Throwable ignored) {}
+                if (!ok) try { out.delete(); } catch (Throwable ignored) {}
+            }
+        } catch (Throwable ignored) {
+            return null;
+        }
+    }
+
     private static void startImport(final Activity act, final Runnable onDone) {
-        EditorsHubSafHost.openMultiple(act, "*/*", new EditorsHubSafHost.Callback() {
-            @Override public void onResult(final List<Uri> uris) {
-                if (uris == null || uris.isEmpty()) return;
+        EditorsHubSafHost.openMultipleAsync(act, "*/*", new EditorsHubSafHost.AsyncCallback() {
+            @Override public void onResult(final List<Uri> uris, final Runnable releaseHost) {
+                if (uris == null || uris.isEmpty()) {
+                    if (releaseHost != null) releaseHost.run();
+                    return;
+                }
                 EditorsHubUiKit.toast(act, "Importing " + uris.size() + " file" + (uris.size() == 1 ? "" : "s") + "…");
                 EditorsHubUiKit.runIo(new Runnable() {
                     @Override public void run() {
                         final ImportReport report = new ImportReport();
                         final Uri[] projectUri = new Uri[1];
+                        final java.io.File[] stagedProject = new java.io.File[1];
+                        final String[] projectName = new String[1];
                         try {
                             EditorsHubForeignImporter importer = EditorsHubPresetEngine.importer(act);
                             EditorsHubPresetStore store = new EditorsHubPresetStore(EditorsHubPresetStore.defaultDir(act));
@@ -564,19 +639,37 @@ public final class EditorsHubPresetUi {
                                 Uri u = uris.get(i);
                                 String name = EditorsHubUiKit.queryDisplayName(act, u);
                                 String lower = name.toLowerCase(java.util.Locale.US);
-                                if (projectUri[0] == null && (lower.endsWith(".aep") || lower.endsWith(".amproj")
-                                        || (lower.endsWith(".xml") && !lower.endsWith(".ehpreset.xml")))) {
+                                boolean isZip = lower.endsWith(".zip") || lower.endsWith(".amproj") || isZipHeader(act, u);
+                                boolean projectCandidate = lower.endsWith(".aep") || lower.endsWith(".amproj")
+                                        || (lower.endsWith(".xml") && !lower.endsWith(".ehpreset.xml"))
+                                        || lower.endsWith(".zip") || (lower.endsWith(".nova") && isZip);
+                                if (projectUri[0] == null && projectCandidate) {
                                     projectUri[0] = u;
+                                    projectName[0] = name;
+                                    // Stage immediately while EditorsHubSafHost still holds the live SAF grant,
+                                    // preventing SecurityException when the user later taps "Open as Project".
+                                    stagedProject[0] = stageProjectUri(act, u, name);
                                 }
                                 if (lower.endsWith(".amproj")) {
                                     report.errors.add(name + ": full AM project — tap Open as Project");
                                     continue;
                                 }
                                 try {
-                                    byte[] raw = EditorsHubUiKit.readUriBounded(act, u, MAX_PICK_BYTES);
-                                    importer.importInto(name, raw, 0, report);
+                                    if (isZip) {
+                                        java.io.InputStream zin = act.getContentResolver().openInputStream(u);
+                                        if (zin == null) throw new Exception("Unable to open selected archive");
+                                        importer.importZipStream(name, zin, 0, report);
+                                    } else {
+                                        byte[] raw = EditorsHubUiKit.readUriBounded(act, u, MAX_PICK_BYTES);
+                                        importer.importInto(name, raw, 0, report);
+                                    }
                                 } catch (Throwable t) {
-                                    report.errors.add(name + ": " + t.getMessage());
+                                    String msg = t.getMessage();
+                                    if (msg != null && msg.contains("File exceeds limit") && lower.endsWith(".nova")) {
+                                        report.errors.add(name + ": large .nova bundle (>64 MB non-ZIP) — open it via the Project Importer or export as .novapreset/.json");
+                                    } else {
+                                        report.errors.add(name + ": " + (msg != null ? msg : t.getClass().getSimpleName()));
+                                    }
                                 }
                             }
                             for (PresetDoc doc : report.presets) {
@@ -584,11 +677,13 @@ public final class EditorsHubPresetUi {
                             }
                         } catch (Throwable t) {
                             report.errors.add("Importer init error: " + t.getMessage());
+                        } finally {
+                            if (releaseHost != null) releaseHost.run();
                         }
                         EditorsHubUiKit.runMain(new Runnable() {
                             @Override public void run() {
                                 if (onDone != null) onDone.run();
-                                showImportReport(act, report, projectUri[0]);
+                                showImportReport(act, report, projectUri[0], stagedProject[0], projectName[0]);
                             }
                         });
                     }
@@ -597,31 +692,61 @@ public final class EditorsHubPresetUi {
         });
     }
 
-    private static void showImportReport(final Activity act, ImportReport report, final Uri projectUri) {
+    private static void showImportReport(final Activity act, ImportReport report, final Uri projectUri,
+                                         final java.io.File stagedProject, final String projectName) {
         StringBuilder sb = new StringBuilder();
         sb.append(report.summaryLine());
         if (!report.skippedEffects.isEmpty()) {
+            java.util.LinkedHashMap<String, Integer> grouped = new java.util.LinkedHashMap<String, Integer>();
+            int pseudoCount = 0;
+            for (String raw : report.skippedEffects) {
+                if (raw == null || raw.length() == 0) continue;
+                if (raw.contains("Pseudo/")) {
+                    pseudoCount++;
+                    continue;
+                }
+                Integer prev = grouped.get(raw);
+                grouped.put(raw, Integer.valueOf(prev == null ? 1 : prev.intValue() + 1));
+            }
+            if (pseudoCount > 0) {
+                grouped.put("AE custom expression controls (Pseudo/*)", Integer.valueOf(pseudoCount));
+            }
             sb.append("\n\nUnmapped effects (skipped):");
-            int max = Math.min(12, report.skippedEffects.size());
-            for (int i = 0; i < max; i++) sb.append("\n• ").append(report.skippedEffects.get(i));
-            if (report.skippedEffects.size() > max) sb.append("\n… +").append(report.skippedEffects.size() - max).append(" more");
+            int shown = 0;
+            for (java.util.Map.Entry<String, Integer> e : grouped.entrySet()) {
+                if (shown >= 12) break;
+                sb.append("\n• ").append(e.getKey());
+                if (e.getValue().intValue() > 1) sb.append(" (×").append(e.getValue()).append(')');
+                shown++;
+            }
+            if (grouped.size() > shown) sb.append("\n… +").append(grouped.size() - shown).append(" more");
         }
         if (!report.errors.isEmpty()) {
             sb.append("\n\nNotes / Errors:");
             int max = Math.min(8, report.errors.size());
             for (int i = 0; i < max; i++) sb.append("\n• ").append(report.errors.get(i));
+            if (report.errors.size() > max) sb.append("\n… +").append(report.errors.size() - max).append(" more");
         }
+        final boolean[] handedToImporter = new boolean[1];
         AlertDialog.Builder b = new AlertDialog.Builder(act, android.R.style.Theme_DeviceDefault_Dialog_Alert)
                 .setTitle("Import complete")
                 .setMessage(sb.toString())
                 .setPositiveButton("OK", null);
-        if (projectUri != null) {
+        if (projectUri != null || (stagedProject != null && stagedProject.isFile())) {
             b.setNeutralButton("Open as Project", new DialogInterface.OnClickListener() {
                 @Override public void onClick(DialogInterface d, int w) {
-                    EditorsHubNovaApp.openProjectImporter(act, projectUri);
+                    handedToImporter[0] = true;
+                    EditorsHubNovaApp.openStagedProjectImporter(act, stagedProject, projectName, projectUri);
                 }
             });
         }
+        b.setOnDismissListener(new DialogInterface.OnDismissListener() {
+            @Override public void onDismiss(DialogInterface d) {
+                if (!handedToImporter[0] && stagedProject != null) {
+                    try { stagedProject.delete(); } catch (Throwable ignored) {}
+                }
+            }
+        });
         b.show();
     }
 

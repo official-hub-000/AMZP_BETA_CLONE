@@ -199,7 +199,9 @@ public final class EditorsHub3dRenderer {
             int[] prevVbo = new int[1];
             GLES20.glGetIntegerv(GLES20.GL_VIEWPORT, prevVp, 0);
             int[] prevBlend = new int[4];
+            int[] prevEq = new int[2];
             float[] prevClear = new float[4];
+            boolean[] prevMask = new boolean[4];
             GLES20.glGetIntegerv(GLES20.GL_FRAMEBUFFER_BINDING, prevFbo, 0);
             GLES20.glGetIntegerv(GLES20.GL_CURRENT_PROGRAM, prevProg, 0);
             GLES20.glGetIntegerv(GLES20.GL_ACTIVE_TEXTURE, prevActiveTex, 0);
@@ -209,11 +211,15 @@ public final class EditorsHub3dRenderer {
             GLES20.glGetIntegerv(GLES20.GL_BLEND_DST_RGB, prevBlend, 1);
             GLES20.glGetIntegerv(GLES20.GL_BLEND_SRC_ALPHA, prevBlend, 2);
             GLES20.glGetIntegerv(GLES20.GL_BLEND_DST_ALPHA, prevBlend, 3);
+            GLES20.glGetIntegerv(GLES20.GL_BLEND_EQUATION_RGB, prevEq, 0);
+            GLES20.glGetIntegerv(GLES20.GL_BLEND_EQUATION_ALPHA, prevEq, 1);
             GLES20.glGetFloatv(GLES20.GL_COLOR_CLEAR_VALUE, prevClear, 0);
+            GLES20.glGetBooleanv(GLES20.GL_COLOR_WRITEMASK, prevMask, 0);
             boolean prevDepth = GLES20.glIsEnabled(GLES20.GL_DEPTH_TEST);
             boolean prevCull = GLES20.glIsEnabled(GLES20.GL_CULL_FACE);
             boolean prevBlendOn = GLES20.glIsEnabled(GLES20.GL_BLEND);
             boolean prevScissor = GLES20.glIsEnabled(GLES20.GL_SCISSOR_TEST);
+            boolean prevStencil = GLES20.glIsEnabled(GLES20.GL_STENCIL_TEST);
 
             try {
             int rw = Math.max(64, Math.min(2048, prevVp[2] > 0 ? prevVp[2] : (viewSize != null ? Math.round(viewSize.getX()) : 512)));
@@ -266,8 +272,11 @@ public final class EditorsHub3dRenderer {
             android.opengl.Matrix.multiplyMM(mv, 0, view, 0, model, 0);
             android.opengl.Matrix.multiplyMM(mvp, 0, proj, 0, mv, 0);
 
-            // 1) Draw depth-buffered mesh into offscreen FBO (disable scissor so parent clip can't mask FBO)
+            // 1) Draw depth-buffered mesh into offscreen FBO (disable scissor/stencil so parent clip can't mask FBO)
+            GLES20.glColorMask(true, true, true, true);
+            GLES20.glDepthMask(true);
             GLES20.glDisable(GLES20.GL_SCISSOR_TEST);
+            GLES20.glDisable(GLES20.GL_STENCIL_TEST);
             GLES20.glBindBuffer(GLES20.GL_ARRAY_BUFFER, 0);
             GLES20.glBindFramebuffer(GLES20.GL_FRAMEBUFFER, st.fbo);
             if (GLES20.glCheckFramebufferStatus(GLES20.GL_FRAMEBUFFER) != GLES20.GL_FRAMEBUFFER_COMPLETE) return false;
@@ -323,14 +332,17 @@ public final class EditorsHub3dRenderer {
             GLES20.glDisableVertexAttribArray(aPos);
             if (aNor >= 0) GLES20.glDisableVertexAttribArray(aNor);
 
-            // 2) Replace the target effect FBO cleanly with the premultiplied 3D render
+            // 2) Composite premultiplied 3D render onto prevFbo without clearing lower layers
+            //    (on oEu/PA Site 2, prevFbo is the live scene canvas when this is the layer's last/only effect).
             GLES20.glBindFramebuffer(GLES20.GL_FRAMEBUFFER, prevFbo[0]);
             GLES20.glViewport(prevVp[0], prevVp[1], prevVp[2], prevVp[3]);
+            GLES20.glColorMask(true, true, true, true);
             GLES20.glDisable(GLES20.GL_DEPTH_TEST);
             GLES20.glDisable(GLES20.GL_SCISSOR_TEST);
-            GLES20.glClearColor(0f, 0f, 0f, 0f);
-            GLES20.glClear(GLES20.GL_COLOR_BUFFER_BIT);
-            GLES20.glDisable(GLES20.GL_BLEND);
+            GLES20.glDisable(GLES20.GL_STENCIL_TEST);
+            GLES20.glEnable(GLES20.GL_BLEND);
+            GLES20.glBlendEquation(GLES20.GL_FUNC_ADD);
+            GLES20.glBlendFunc(GLES20.GL_ONE, GLES20.GL_ONE_MINUS_SRC_ALPHA);
             GLES20.glUseProgram(st.blitProg);
             GLES20.glActiveTexture(GLES20.GL_TEXTURE0);
             GLES20.glBindTexture(GLES20.GL_TEXTURE_2D, st.colorTex);
@@ -347,13 +359,16 @@ public final class EditorsHub3dRenderer {
                 // 3) Always restore GL state cleanly even on early exit or error
                 GLES20.glBindFramebuffer(GLES20.GL_FRAMEBUFFER, prevFbo[0]);
                 GLES20.glViewport(prevVp[0], prevVp[1], prevVp[2], prevVp[3]);
+                GLES20.glColorMask(prevMask[0], prevMask[1], prevMask[2], prevMask[3]);
                 GLES20.glClearColor(prevClear[0], prevClear[1], prevClear[2], prevClear[3]);
                 if (prevDepth) GLES20.glEnable(GLES20.GL_DEPTH_TEST); else GLES20.glDisable(GLES20.GL_DEPTH_TEST);
                 if (prevCull) GLES20.glEnable(GLES20.GL_CULL_FACE); else GLES20.glDisable(GLES20.GL_CULL_FACE);
                 if (prevBlendOn) GLES20.glEnable(GLES20.GL_BLEND); else GLES20.glDisable(GLES20.GL_BLEND);
                 if (prevScissor) GLES20.glEnable(GLES20.GL_SCISSOR_TEST); else GLES20.glDisable(GLES20.GL_SCISSOR_TEST);
+                if (prevStencil) GLES20.glEnable(GLES20.GL_STENCIL_TEST); else GLES20.glDisable(GLES20.GL_STENCIL_TEST);
+                if (prevEq[0] != 0 && prevEq[1] != 0) GLES20.glBlendEquationSeparate(prevEq[0], prevEq[1]);
                 GLES20.glBlendFuncSeparate(prevBlend[0], prevBlend[1], prevBlend[2], prevBlend[3]);
-                GLES20.glActiveTexture(prevActiveTex[0]);
+                GLES20.glActiveTexture(prevActiveTex[0] >= GLES20.GL_TEXTURE0 ? prevActiveTex[0] : GLES20.GL_TEXTURE0);
                 GLES20.glBindTexture(GLES20.GL_TEXTURE_2D, prevTex[0]);
                 GLES20.glBindBuffer(GLES20.GL_ARRAY_BUFFER, prevVbo[0]);
                 GLES20.glUseProgram(prevProg[0]);
@@ -404,7 +419,12 @@ public final class EditorsHub3dRenderer {
         } catch (Throwable t) {
             Log.w(TAG, "Mesh load failed for slot " + slot + ": " + t.getMessage());
         }
-        if (loaded == null || loaded.length < 18) return null;
+        if (loaded == null || loaded.length < 18) {
+            // If a layer points at an empty/legacy out-of-range slot (e.g. from the old 9999999 slider),
+            // render the default cube in-memory without caching under the missing slot ID.
+            if (slot != 1) return getMesh(1);
+            return null;
+        }
         float[] norm = normalizeMesh(loaded);
         sMeshCache.put(Integer.valueOf(slot), norm);
         return norm;

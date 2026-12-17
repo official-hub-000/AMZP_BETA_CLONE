@@ -48,6 +48,7 @@ public final class EditorsHubAeScene {
         String s=value.replace('\\','/');return s.substring(s.lastIndexOf('/')+1);
     }
     public static String mediaKey(String name){return basename(name).toLowerCase(Locale.US);}
+    public static String sceneBgColor(int depth){return depth==0?"#ff000000":"#00000000";}
     private String scene(EditorsHubAeProjectReader.Composition comp,Set<Long> ancestors,int depth) throws IOException {
         if(Thread.currentThread().isInterrupted())throw new IOException("Conversion cancelled");
         if(depth>12||!ancestors.add(Long.valueOf(comp.id)))throw new IOException("Cyclic or deeply nested composition");
@@ -56,7 +57,7 @@ public final class EditorsHubAeScene {
         StringBuilder out=new StringBuilder("<scene title=\"").append(xml(comp.name+" (AE import)"))
             .append("\" width=\"").append(comp.width).append("\" height=\"").append(comp.height)
             .append("\" fps=\"").append(num(comp.fps)).append("\" totalTime=\"").append(ms(comp.durationSeconds))
-            .append("\" bgcolor=\"#ff000000\" ffver=\"106\" type=\"project\" retime=\"off\">");
+            .append("\" bgcolor=\"").append(sceneBgColor(depth)).append("\" ffver=\"106\" type=\"project\" retime=\"off\">");
         // AE and AM lists are topmost-first in their scene serializers.
         for(EditorsHubAeProjectReader.Layer layer:comp.layers) {
             if(++expanded>2000)throw new IOException("Expanded layer limit (2000) exceeded");

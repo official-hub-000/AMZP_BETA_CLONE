@@ -268,7 +268,7 @@ public final class EditorsHubUnitTests {
         check(EditorsHubAeScene.isImageName("Spotlight.PNG"), "isImageName PNG");
         check(!EditorsHubAeScene.isImageName("Solid_TV OFF.mp4"), "isImageName MP4 false");
 
-        // Aurea bundled presets JSON integrity
+        // Aurea bundled presets JSON integrity + v4 safe targets
         File apFile = new File("assets/editorshub_native/aurea_presets.json");
         check(apFile.exists(), "aurea_presets.json exists");
         try {
@@ -276,8 +276,77 @@ public final class EditorsHubUnitTests {
             org.json.JSONObject apObj = new org.json.JSONObject(apRaw);
             check(apObj.getJSONArray("presets").length() == 14, "aurea_presets has 14 presets");
             check(apObj.getJSONObject("keyMap").length() == 11, "aurea_presets has 11 mapped keys");
+            check(!apRaw.contains("3d0977892af04bb44fc2e853"), "aurea_presets no longer uses scripted Gaussian Blur");
+            check(!apRaw.contains("dfe2b9a37f79393a98739efe"), "aurea_presets no longer uses while-loop Turbulent Displace");
         } catch (Exception ex) {
             throw new AssertionError("FAIL: aurea_presets.json parse: " + ex.getMessage(), ex);
         }
+
+        // v4: PresetCodec serialize/parse round-trip (direct StringBuilder XML) & DOCTYPE rejection
+        try {
+            EditorsHubPresetCodec.PresetDoc pdoc = new EditorsHubPresetCodec.PresetDoc();
+            pdoc.name = "Glow & <Test> \"1\"";
+            pdoc.source = "Nova";
+            EditorsHubPresetCodec.EffectSpec efx = new EditorsHubPresetCodec.EffectSpec();
+            efx.id = "editorshub.nova.ab4602cc991fb635e6f2d6b6";
+            efx.displayName = "Gaussian Blur";
+            EditorsHubPresetCodec.ParamSpec eps = new EditorsHubPresetCodec.ParamSpec();
+            eps.name = "radius";
+            eps.type = "float";
+            eps.value = "12.5";
+            efx.params.add(eps);
+            EditorsHubPresetCodec.ParamSpec kps = new EditorsHubPresetCodec.ParamSpec();
+            kps.name = "strength";
+            kps.type = "float";
+            kps.keys.add(new EditorsHubPresetCodec.KeySpec(0f, "0.0", "cubicBezier 0 0 1 1"));
+            kps.keys.add(new EditorsHubPresetCodec.KeySpec(1f, "1.0", ""));
+            efx.params.add(kps);
+            pdoc.effects.add(efx);
+            pdoc.notes.add("Note & <check>");
+            String ser = EditorsHubPresetCodec.serialize(pdoc);
+            EditorsHubPresetCodec.PresetDoc parsed = EditorsHubPresetCodec.parseXml(ser.getBytes(StandardCharsets.UTF_8), "fallback");
+            check("Glow & <Test> \"1\"".equals(parsed.name), "PresetCodec round-trip name escaping");
+            check(parsed.effects.size() == 1 && "12.5".equals(parsed.effects.get(0).params.get(0).value), "PresetCodec round-trip param");
+            check(parsed.effects.get(0).params.get(1).keys.size() == 2, "PresetCodec round-trip keyframes");
+            check(parsed.notes.size() == 1 && "Note & <check>".equals(parsed.notes.get(0)), "PresetCodec round-trip note");
+            boolean rejected = false;
+            try {
+                EditorsHubPresetCodec.parseXmlSafe("<?xml version=\"1.0\"?><!DOCTYPE x><x/>".getBytes(StandardCharsets.UTF_8));
+            } catch (Exception expected) {
+                rejected = true;
+            }
+            check(rejected, "PresetCodec rejects DOCTYPE");
+        } catch (Exception ex) {
+            throw new AssertionError("FAIL: PresetCodec v4 test: " + ex.getMessage(), ex);
+        }
+
+        // v4: Streaming ZIP-backed .nova bundle skips media entries without buffering into RAM
+        try {
+            java.io.ByteArrayOutputStream zbaos = new java.io.ByteArrayOutputStream();
+            java.util.zip.ZipOutputStream zos = new java.util.zip.ZipOutputStream(zbaos);
+            zos.putNextEntry(new java.util.zip.ZipEntry("media/clip.mp4"));
+            zos.write(new byte[1024 * 64]);
+            zos.closeEntry();
+            zos.putNextEntry(new java.util.zip.ZipEntry("project.json"));
+            String novaJson = "{\"title\":\"Test Nova\",\"layers\":[{\"name\":\"L1\",\"effects\":[{\"matchName\":\"ADBE Gaussian Blur 2\",\"params\":{\"radius\":8}}]}]}";
+            zos.write(novaJson.getBytes(StandardCharsets.UTF_8));
+            zos.closeEntry();
+            zos.close();
+            byte[] zipBytes = zbaos.toByteArray();
+            EditorsHubForeignImporter.ImportReport rep = new EditorsHubForeignImporter.ImportReport();
+            importer.importZipStream("Inwe Childhood Edit.nova", new java.io.ByteArrayInputStream(zipBytes), 0, rep);
+            check(rep.presets.size() == 1, "streaming .nova ZIP extracts nested layer preset (got " + rep.presets.size() + ")");
+            check(rep.presets.get(0).effects.size() == 1, "streaming .nova ZIP extracts mapped effect");
+            check(rep.errors.isEmpty(), "streaming .nova ZIP has no errors: " + rep.errors);
+            EditorsHubForeignImporter.ImportReport rep2 = new EditorsHubForeignImporter.ImportReport();
+            importer.importInto("Inwe Childhood Edit.nova", zipBytes, 0, rep2);
+            check(rep2.presets.size() == 1, "importInto .nova detects ZIP magic and extracts preset");
+        } catch (Exception ex) {
+            throw new AssertionError("FAIL: streaming .nova ZIP test: " + ex.getMessage(), ex);
+        }
+
+        // v4: AE scene nested comp bgcolor helper + fixed Gaussian/Turbulent XML checks
+        check("#ff000000".equals(EditorsHubAeScene.sceneBgColor(0)), "AE root comp keeps #ff000000");
+        check("#00000000".equals(EditorsHubAeScene.sceneBgColor(1)), "AE nested comp uses transparent #00000000");
     }
 }

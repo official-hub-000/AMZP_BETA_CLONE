@@ -1,21 +1,20 @@
 package com.nextmotion;
 
 import java.io.ByteArrayInputStream;
-import java.io.StringWriter;
+import java.io.StringReader;
+import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Locale;
 import javax.xml.XMLConstants;
 import javax.xml.parsers.DocumentBuilder;
 import javax.xml.parsers.DocumentBuilderFactory;
-import javax.xml.transform.OutputKeys;
-import javax.xml.transform.Transformer;
-import javax.xml.transform.TransformerFactory;
-import javax.xml.transform.dom.DOMSource;
-import javax.xml.transform.stream.StreamResult;
 import org.w3c.dom.Document;
 import org.w3c.dom.Element;
 import org.w3c.dom.Node;
 import org.w3c.dom.NodeList;
+import org.xml.sax.EntityResolver;
+import org.xml.sax.InputSource;
 
 /**
  * Pure-Java XXE-safe preset model and XML codec for .ehpreset.xml and Alight Motion XML.
@@ -80,15 +79,29 @@ public final class EditorsHubPresetCodec {
     public static Document parseXmlSafe(byte[] bytes) throws Exception {
         if (bytes == null || bytes.length == 0) throw new Exception("Empty XML");
         if (bytes.length > MAX_XML_BYTES) throw new Exception("XML exceeds 12 MB limit");
+        // Reject DOCTYPE/ENTITY declarations directly because Android's DocumentBuilderFactoryImpl
+        // ignores some Apache Xerces features and throws UnsupportedOperationException on XInclude.
+        String head = new String(bytes, 0, Math.min(bytes.length, 65536), StandardCharsets.UTF_8).toUpperCase(Locale.US);
+        if (head.contains("<!DOCTYPE") || head.contains("<!ENTITY")) {
+            throw new Exception("XML DOCTYPE/ENTITY declarations are not allowed");
+        }
         DocumentBuilderFactory dbf = DocumentBuilderFactory.newInstance();
+        try { dbf.setNamespaceAware(false); } catch (Throwable ignored) {}
         trySetFeature(dbf, XMLConstants.FEATURE_SECURE_PROCESSING, true);
         trySetFeature(dbf, "http://apache.org/xml/features/disallow-doctype-decl", true);
         trySetFeature(dbf, "http://xml.org/sax/features/external-general-entities", false);
         trySetFeature(dbf, "http://xml.org/sax/features/external-parameter-entities", false);
         trySetFeature(dbf, "http://apache.org/xml/features/nonvalidating/load-external-dtd", false);
-        dbf.setXIncludeAware(false);
-        dbf.setExpandEntityReferences(false);
+        try { dbf.setXIncludeAware(false); } catch (Throwable ignored) {}
+        try { dbf.setExpandEntityReferences(false); } catch (Throwable ignored) {}
         DocumentBuilder db = dbf.newDocumentBuilder();
+        try {
+            db.setEntityResolver(new EntityResolver() {
+                @Override public InputSource resolveEntity(String publicId, String systemId) {
+                    return new InputSource(new StringReader(""));
+                }
+            });
+        } catch (Throwable ignored) {}
         return db.parse(new ByteArrayInputStream(bytes));
     }
 
@@ -96,57 +109,66 @@ public final class EditorsHubPresetCodec {
         try { dbf.setFeature(name, val); } catch (Throwable ignored) {}
     }
 
+    private static String escapeXml(String s, boolean attr) {
+        if (s == null || s.length() == 0) return "";
+        StringBuilder sb = new StringBuilder(s.length() + 8);
+        for (int i = 0; i < s.length(); i++) {
+            char c = s.charAt(i);
+            if (c == '&') sb.append("&amp;");
+            else if (c == '<') sb.append("&lt;");
+            else if (c == '>') sb.append("&gt;");
+            else if (attr && c == '"') sb.append("&quot;");
+            else if (attr && c == '\'') sb.append("&apos;");
+            else if (c == '\t' || c == '\n' || c == '\r' || c >= 0x20) sb.append(c);
+        }
+        return sb.toString();
+    }
+
     public static String serialize(PresetDoc doc) throws Exception {
-        DocumentBuilderFactory dbf = DocumentBuilderFactory.newInstance();
-        Document xml = dbf.newDocumentBuilder().newDocument();
-        Element root = xml.createElement("editorshub-preset");
-        root.setAttribute("schema", "1");
-        root.setAttribute("name", safe(doc.name, "Preset"));
-        root.setAttribute("source", safe(doc.source, "EditorsHub"));
-        root.setAttribute("createdAt", String.valueOf(doc.createdAt > 0 ? doc.createdAt : System.currentTimeMillis()));
-        xml.appendChild(root);
+        StringBuilder sb = new StringBuilder(1024);
+        sb.append("<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n");
+        sb.append("<editorshub-preset schema=\"1\"")
+                .append(" name=\"").append(escapeXml(safe(doc.name, "Preset"), true)).append('"')
+                .append(" source=\"").append(escapeXml(safe(doc.source, "EditorsHub"), true)).append('"')
+                .append(" createdAt=\"").append(doc.createdAt > 0 ? doc.createdAt : System.currentTimeMillis()).append("\">\n");
 
         for (EffectSpec fx : doc.effects) {
             if (fx == null || fx.id == null || fx.id.length() == 0) continue;
-            Element fe = xml.createElement("effect");
-            fe.setAttribute("id", fx.id);
-            if (fx.displayName != null && fx.displayName.length() > 0) fe.setAttribute("label", fx.displayName);
-            if (fx.hidden) fe.setAttribute("hidden", "true");
+            sb.append("  <effect id=\"").append(escapeXml(fx.id, true)).append('"');
+            if (fx.displayName != null && fx.displayName.length() > 0) {
+                sb.append(" label=\"").append(escapeXml(fx.displayName, true)).append('"');
+            }
+            if (fx.hidden) sb.append(" hidden=\"true\"");
+            sb.append(">\n");
             for (ParamSpec p : fx.params) {
                 if (p == null || p.name == null || p.name.length() == 0) continue;
-                Element pe = xml.createElement("param");
-                pe.setAttribute("name", p.name);
-                pe.setAttribute("type", safe(p.type, "float"));
+                sb.append("    <param name=\"").append(escapeXml(p.name, true)).append('"')
+                        .append(" type=\"").append(escapeXml(safe(p.type, "float"), true)).append('"');
                 if (p.keys.isEmpty()) {
-                    pe.setAttribute("value", safe(p.value, ""));
+                    sb.append(" value=\"").append(escapeXml(safe(p.value, ""), true)).append("\"/>\n");
                 } else {
+                    sb.append(">\n");
                     for (KeySpec k : p.keys) {
-                        Element ke = xml.createElement("kf");
-                        ke.setAttribute("t", String.format(java.util.Locale.US, "%.6f", clamp01(k.time)));
-                        ke.setAttribute("v", safe(k.value, ""));
-                        if (k.easing != null && k.easing.length() > 0) ke.setAttribute("e", k.easing);
-                        pe.appendChild(ke);
+                        sb.append("      <kf t=\"").append(String.format(Locale.US, "%.6f", clamp01(k.time))).append('"')
+                                .append(" v=\"").append(escapeXml(safe(k.value, ""), true)).append('"');
+                        if (k.easing != null && k.easing.length() > 0) {
+                            sb.append(" e=\"").append(escapeXml(k.easing, true)).append('"');
+                        }
+                        sb.append("/>\n");
                     }
+                    sb.append("    </param>\n");
                 }
-                fe.appendChild(pe);
             }
-            root.appendChild(fe);
+            sb.append("  </effect>\n");
         }
 
         for (String note : doc.notes) {
             if (note == null || note.length() == 0) continue;
-            Element ne = xml.createElement("note");
-            ne.setTextContent(note);
-            root.appendChild(ne);
+            sb.append("  <note>").append(escapeXml(note, false)).append("</note>\n");
         }
 
-        TransformerFactory tf = TransformerFactory.newInstance();
-        Transformer tr = tf.newTransformer();
-        tr.setOutputProperty(OutputKeys.INDENT, "yes");
-        tr.setOutputProperty(OutputKeys.ENCODING, "UTF-8");
-        StringWriter sw = new StringWriter();
-        tr.transform(new DOMSource(xml), new StreamResult(sw));
-        return sw.toString();
+        sb.append("</editorshub-preset>\n");
+        return sb.toString();
     }
 
     /** Parses either .ehpreset.xml or Alight Motion XML (&lt;scene&gt;, &lt;shape&gt;, &lt;effect&gt;). */

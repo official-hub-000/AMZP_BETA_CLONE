@@ -133,7 +133,9 @@ vec4 blurInternal(sampler2D texture, vec2 texOffset, vec2 st, float numBlurPixel
             avgValue += (texture2DCv(texture,st).rgba * incrementalGaussian.x);
             coefficientSum += incrementalGaussian.x;
 
-            for (float i = 1.0; i <= numBlurPixelsPerSide; i += 2.0) {
+            for (int _eh_i = 0; _eh_i < 128; _eh_i++) {
+                float i = 1.0 + float(_eh_i) * 2.0;
+                if (i > numBlurPixelsPerSide) break;
 
                 float offset0 = i;
                 float offset1 = i + 1.0;

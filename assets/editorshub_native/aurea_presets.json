@@ -3,7 +3,7 @@
   "sourceCommit": "c2f71dbb6",
   "note": "Mapped from decompile-aurea-editor presets/efeitos.json onto verified GLSL ES 1.00-safe bundled effects.",
   "keyMap": {
-    "aurea.blur.gaussian": "editorshub.nova.3d0977892af04bb44fc2e853",
+    "aurea.blur.gaussian": "editorshub.nova.ab4602cc991fb635e6f2d6b6",
     "aurea.blur.sharpen": "editorshub.nova.4951fef53f89cbce42935eab",
     "aurea.blur.unsharp": "editorshub.nova.a000a16954db9c72cd102ee1",
     "aurea.light.glow": "editorshub.nova.52d890388243249a16f20f85",
@@ -11,7 +11,7 @@
     "aurea.color.brightness_contrast": "editorshub.nova.63d58abea96bfb5c5ed0426d",
     "aurea.color.tint": "editorshub.nova.a131c4934e953c9b31a5c5cd",
     "aurea.color.exposure": "editorshub.nova.7f532e7f8b37ea35aeaa7a08",
-    "aurea.distort.turbulent_displace_reference": "editorshub.nova.dfe2b9a37f79393a98739efe",
+    "aurea.distort.turbulent_displace_reference": "editorshub.nova.0b7ccac99311fb0697c1f37e",
     "aurea.stylize.omino_diffusion": "editorshub.nova.1970320b1150111a88d9e35f",
     "aurea.transition.luma_dissolve": "editorshub.nova.3083b07c0be47a1e7866b509"
   },
@@ -23,11 +23,12 @@
       "source": "Aurea Editor",
       "effects": [
         {
-          "id": "editorshub.nova.3d0977892af04bb44fc2e853",
+          "id": "editorshub.nova.ab4602cc991fb635e6f2d6b6",
           "sourceKey": "aurea.blur.gaussian",
           "name": "Gaussian Blur",
           "params": {
-            "strength": 0.25
+            "radius": 8.0,
+            "iterations": 2
           }
         }
       ]
@@ -39,11 +40,12 @@
       "source": "Aurea Editor",
       "effects": [
         {
-          "id": "editorshub.nova.3d0977892af04bb44fc2e853",
+          "id": "editorshub.nova.ab4602cc991fb635e6f2d6b6",
           "sourceKey": "aurea.blur.gaussian",
           "name": "Gaussian Blur",
           "params": {
-            "strength": 0.25
+            "radius": 14.0,
+            "iterations": 2
           }
         }
       ]
@@ -61,7 +63,8 @@
           "params": {
             "brightness": 1.6,
             "threshold": 0.55,
-            "glowWidth": 0.45
+            "glowWidth": 0.45,
+            "quality": 48.0
           }
         }
       ]
@@ -77,7 +80,7 @@
           "sourceKey": "aurea.color.saturation",
           "name": "Hue and Saturation",
           "params": {
-            "saturation": 0.0
+            "saturation": -1.0
           }
         }
       ]
@@ -94,7 +97,7 @@
           "name": "Brightness & Contrast (AE)",
           "params": {
             "brightness": 0.0,
-            "contrast": 0.25
+            "contrast": 35.0
           }
         }
       ]
@@ -136,7 +139,8 @@
           "params": {
             "brightness": 1.6,
             "threshold": 0.55,
-            "glowWidth": 0.45
+            "glowWidth": 0.45,
+            "quality": 48.0
           }
         }
       ]
@@ -148,12 +152,13 @@
       "source": "Aurea Editor",
       "effects": [
         {
-          "id": "editorshub.nova.dfe2b9a37f79393a98739efe",
+          "id": "editorshub.nova.0b7ccac99311fb0697c1f37e",
           "sourceKey": "aurea.distort.turbulent_displace_reference",
           "name": "Turbulent Displace",
           "params": {
-            "quantidade": 50.0,
-            "tamanho": 100.0
+            "intensity": 0.35,
+            "scale": 2.5,
+            "octaves": 5
           }
         }
       ]
@@ -169,7 +174,7 @@
           "sourceKey": "aurea.blur.sharpen",
           "name": "Sharpen",
           "params": {
-            "sharpenAmount": 0.35
+            "sharpenAmount": 0.45
           }
         },
         {
@@ -196,7 +201,7 @@
           "name": "Brightness & Contrast (AE)",
           "params": {
             "brightness": 0.0,
-            "contrast": 0.25
+            "contrast": 16.0
           }
         },
         {
@@ -204,7 +209,7 @@
           "sourceKey": "aurea.color.saturation",
           "name": "Hue and Saturation",
           "params": {
-            "saturation": 0.0
+            "saturation": 0.08
           }
         }
       ]
@@ -220,7 +225,7 @@
           "sourceKey": "aurea.blur.sharpen",
           "name": "Sharpen",
           "params": {
-            "sharpenAmount": 0.35
+            "sharpenAmount": 0.22
           }
         },
         {
@@ -246,8 +251,8 @@
           "sourceKey": "aurea.color.brightness_contrast",
           "name": "Brightness & Contrast (AE)",
           "params": {
-            "brightness": 0.0,
-            "contrast": 0.25
+            "brightness": -4.0,
+            "contrast": 28.0
           }
         },
         {
@@ -255,7 +260,7 @@
           "sourceKey": "aurea.color.saturation",
           "name": "Hue and Saturation",
           "params": {
-            "saturation": 0.0
+            "saturation": -0.14
           }
         }
       ]
@@ -271,7 +276,7 @@
           "sourceKey": "aurea.blur.sharpen",
           "name": "Sharpen",
           "params": {
-            "sharpenAmount": 0.35
+            "sharpenAmount": 0.18
           }
         },
         {
@@ -297,8 +302,8 @@
           "sourceKey": "aurea.color.brightness_contrast",
           "name": "Brightness & Contrast (AE)",
           "params": {
-            "brightness": 0.0,
-            "contrast": 0.25
+            "brightness": 4.0,
+            "contrast": 10.0
           }
         },
         {
@@ -306,7 +311,7 @@
           "sourceKey": "aurea.color.saturation",
           "name": "Hue and Saturation",
           "params": {
-            "saturation": 0.0
+            "saturation": 0.05
           }
         }
       ]

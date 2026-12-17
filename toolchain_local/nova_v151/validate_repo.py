@@ -122,6 +122,8 @@ def main() -> None:
         ("smali/com/alightcreative/app/motion/scene/rendering/SceneRenderingKt.smali", "EditorsHub3dRenderer;->beginScene("),
         ("smali_classes2/jq8/Fiz.smali", "EditorsHubPreRender;->appendMenuItems("),
         ("smali_classes9/com/nextmotion/mhpb.smali", "EditorsHubElementAdd;->attach("),
+        ("smali_classes2/oEu/PA.smali", "EditorsHubNovaEffects;->shouldBypassEffect("),
+        ("smali_classes2/oEu/PA.smali", "EditorsHubNovaEffects;->bypassEffect("),
         ("smali_classes2/oEu/PA.smali", "EditorsHubNovaEffects;->isShaderFailed("),
         ("smali_classes2/oEu/PA.smali", "EditorsHubNovaEffects;->recoverShader("),
     ]
@@ -133,6 +135,25 @@ def main() -> None:
     pa_txt = (ROOT / "smali_classes2/oEu/PA.smali").read_text(encoding="utf-8")
     if pa_txt.count("EditorsHubNovaEffects;->recoverShader(") != 2:
         errors.append("oEu/PA.smali must wrap both eEN.T/OuM.render call sites with recoverShader")
+    if "LfV/s;Z)V" not in pa_txt or "EditorsHubNovaEffects;->shouldBypassEffect(" not in pa_txt:
+        errors.append("oEu/PA.smali must use v4 shouldBypassEffect and 7-arg recoverShader")
+    codec_txt = (ROOT / "toolchain_local/nova_v151/src/com/nextmotion/EditorsHubPresetCodec.java").read_text(encoding="utf-8")
+    if "try { dbf.setXIncludeAware(false); }" not in codec_txt or "try { dbf.setExpandEntityReferences(false); }" not in codec_txt:
+        errors.append("EditorsHubPresetCodec must guard setXIncludeAware/setExpandEntityReferences for Android")
+    if "TransformerFactory" in codec_txt:
+        errors.append("EditorsHubPresetCodec.serialize should use direct StringBuilder XML writer")
+    r3d_txt = (ROOT / "toolchain_local/nova_v151/src/com/nextmotion/EditorsHub3dRenderer.java").read_text(encoding="utf-8")
+    if "glClear(GLES20.GL_COLOR_BUFFER_BIT);" in r3d_txt.split("Composite premultiplied")[1][:400] if "Composite premultiplied" in r3d_txt else True:
+        errors.append("EditorsHub3dRenderer must not clear prevFbo when compositing 3D render")
+    m3d_txt = (NATIVE / "model3d_ctrl.xml").read_text(encoding="utf-8")
+    if 'max="9999999"' in m3d_txt:
+        errors.append("model3d_ctrl.xml meshSlot max must be bounded (not 9999999)")
+    aesc_txt = (ROOT / "toolchain_local/nova_v151/src/com/nextmotion/EditorsHubAeScene.java").read_text(encoding="utf-8")
+    if '"#00000000"' not in aesc_txt:
+        errors.append("EditorsHubAeScene must emit transparent bgcolor (#00000000) for nested embedScene comps")
+    ne_txt = (ROOT / "toolchain_local/nova_v151/src/com/nextmotion/EditorsHubNovaEffects.java").read_text(encoding="utf-8")
+    if "GL_MAX_TEXTURE_IMAGE_UNITS" not in ne_txt or "MAX_SAFE_BUFFERS" not in ne_txt:
+        errors.append("EditorsHubNovaEffects must query GL_MAX_TEXTURE_IMAGE_UNITS and enforce MAX_SAFE_BUFFERS")
     ve_txt = (ROOT / "smali_classes7/com/alightcreative/app/motion/scene/visualeffect/VisualEffectKt.smali").read_text(encoding="utf-8")
     if "java/util/concurrent/ConcurrentHashMap" not in ve_txt:
         errors.append("VisualEffectKt.loadedVisualEffects must use ConcurrentHashMap for thread safety")
@@ -155,6 +176,10 @@ def main() -> None:
             for fx in p.get("effects", []):
                 if fx.get("id") not in idx_ids:
                     errors.append(f"aurea_presets.json unknown effect id: {fx.get('id')}")
+    for fixed_xml in ("3d0977892af04bb44fc2e853.xml", "e1ffc48087026724ad79f1bb.xml", "0b7ccac99311fb0697c1f37e.xml"):
+        fx_txt = (ASSETS / "editorshub_nova" / fixed_xml).read_text(encoding="utf-8")
+        if "i <= numBlurPixelsPerSide" in fx_txt or "i < OCTAVES" in fx_txt:
+            errors.append(f"{fixed_xml} still contains non-constant GLSL ES 1.00 loop bound")
     aef_txt = (ROOT / "toolchain_local/nova_v151/src/com/nextmotion/EditorsHubAeFeatures.java").read_text(encoding="utf-8")
     for eid in sorted(set(re.findall(r'"((?:editorshub\.nova|amzp\.vfx)\.[a-z0-9_]+)"', aef_txt))):
         if eid not in idx_ids:

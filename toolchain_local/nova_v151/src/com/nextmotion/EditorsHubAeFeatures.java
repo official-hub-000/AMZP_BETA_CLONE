@@ -21,10 +21,10 @@ public final class EditorsHubAeFeatures {
     private static final Map<String, String> SAFE_MATCH_MAP = buildSafeMap();
     private static Map<String, String> buildSafeMap() {
         HashMap<String, String> m = new HashMap<String, String>();
-        m.put("ADBE Gaussian Blur 2", "editorshub.nova.3d0977892af04bb44fc2e853");
-        m.put("ADBE Gaussian Blur", "editorshub.nova.3d0977892af04bb44fc2e853");
-        m.put("ADBE Fast Blur", "editorshub.nova.3d0977892af04bb44fc2e853");
-        m.put("ADBE Box Blur2", "editorshub.nova.3d0977892af04bb44fc2e853");
+        m.put("ADBE Gaussian Blur 2", "editorshub.nova.ab4602cc991fb635e6f2d6b6");
+        m.put("ADBE Gaussian Blur", "editorshub.nova.ab4602cc991fb635e6f2d6b6");
+        m.put("ADBE Fast Blur", "editorshub.nova.ab4602cc991fb635e6f2d6b6");
+        m.put("ADBE Box Blur2", "editorshub.nova.ab4602cc991fb635e6f2d6b6");
         m.put("ADBE Brightness & Contrast 2", "editorshub.nova.63d58abea96bfb5c5ed0426d");
         m.put("ADBE Brightness & Contrast", "editorshub.nova.63d58abea96bfb5c5ed0426d");
         m.put("ADBE Exposure2", "editorshub.nova.7f532e7f8b37ea35aeaa7a08");
@@ -47,7 +47,7 @@ public final class EditorsHubAeFeatures {
         m.put("ADBE Tritone", "editorshub.nova.b698ad56d1c9030895d3c677");
         m.put("ADBE Easy Levels2", "editorshub.nova.d6a8c674a072abec0a1f102f");
         m.put("ADBE Pro Levels2", "editorshub.nova.d6a8c674a072abec0a1f102f");
-        m.put("ADBE Turbulent Displace", "editorshub.nova.dfe2b9a37f79393a98739efe");
+        m.put("ADBE Turbulent Displace", "editorshub.nova.0b7ccac99311fb0697c1f37e");
         m.put("ADBE Color Key", CHROMA_KEY_ID);
         m.put("ADBE Linear Color Key2", CHROMA_KEY_ID);
         m.put("CC Vignette", "editorshub.nova.e30cffb8f0c22871f618ca0d");
@@ -237,7 +237,7 @@ public final class EditorsHubAeFeatures {
             else if (low.contains("lensblur") || low.contains("lens blur")) target = LENS_BLUR_ID;
             else if (low.contains("deep glow") || low.equals("pedg")) target = DEEP_GLOW_ID;
             else if (low.contains("timecode")) target = TIMECODE_ID;
-            else if (low.contains("gaussian blur")) target = "editorshub.nova.3d0977892af04bb44fc2e853";
+            else if (low.contains("gaussian blur")) target = "editorshub.nova.ab4602cc991fb635e6f2d6b6";
             else if (low.contains("glow")) target = "editorshub.nova.52d890388243249a16f20f85";
         }
         if (target == null) throw new IOException("no verified parameter mapping");
@@ -261,9 +261,9 @@ public final class EditorsHubAeFeatures {
             out.append("<property name=\"radius\" type=\"float\" value=\"").append(rad / 100.0).append("\"/>");
             out.append("<property name=\"exposure\" type=\"float\" value=\"").append(exp).append("\"/>");
             out.append("<property name=\"threshold\" type=\"float\" value=\"").append(thr).append("\"/>");
-        } else if ("editorshub.nova.3d0977892af04bb44fc2e853".equals(target)) {
+        } else if ("editorshub.nova.ab4602cc991fb635e6f2d6b6".equals(target)) {
             double blur = Math.max(0.0, optScalar(effect, "-0001", 10.0));
-            out.append("<property name=\"strength\" type=\"float\" value=\"").append(Math.min(2.0, blur / 100.0)).append("\"/>");
+            out.append("<property name=\"radius\" type=\"float\" value=\"").append(Math.min(64.0, blur * 0.5)).append("\"/>");
         } else if ("editorshub.nova.63d58abea96bfb5c5ed0426d".equals(target)) {
             out.append("<property name=\"brightness\" type=\"float\" value=\"").append(optScalar(effect, "-0001", 0.0)).append("\"/>");
             out.append("<property name=\"contrast\" type=\"float\" value=\"").append(optScalar(effect, "-0002", 0.0)).append("\"/>");

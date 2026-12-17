@@ -177,12 +177,10 @@ public final class EditorsHubNovaApp implements Application.ActivityLifecycleCal
                 @Override public void onClick(View v) { openHomeImportMenu(act); }
             });
 
-            View topBar = sTopBarId > 0 ? host.findViewById(sTopBarId) : null;
-            int topOffset = (topBar != null && topBar.getTop() > 0 ? topBar.getTop() : statusH) + Math.max(0, (topBarH - btnH) / 2);
             FrameLayout.LayoutParams lp = new FrameLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, btnH);
-            lp.gravity = Gravity.TOP | Gravity.END;
-            lp.topMargin = topOffset;
-            lp.rightMargin = EditorsHubUiKit.dp(act, 52);
+            lp.gravity = Gravity.BOTTOM | Gravity.END;
+            lp.bottomMargin = EditorsHubUiKit.dp(act, 86);
+            lp.rightMargin = EditorsHubUiKit.dp(act, 16);
             host.addView(btn, lp);
         } catch (Throwable t) {
             Log.w(TAG, "attachHomeImportButton warning: " + t.getMessage());
@@ -194,7 +192,7 @@ public final class EditorsHubNovaApp implements Application.ActivityLifecycleCal
         final String[] items = new String[]{
                 "Alight Motion project (.xml, .amproj, .zip)",
                 "After Effects project (.aep, .zip, .rar)",
-                "Import effect presets (.ffx, .json, .nv, .xml)"
+                "Import effect presets (.ffx, .json, .nv, .nova, .xml)"
         };
         new AlertDialog.Builder(act, android.R.style.Theme_DeviceDefault_Dialog_Alert)
                 .setTitle("Import")
@@ -329,6 +327,25 @@ public final class EditorsHubNovaApp implements Application.ActivityLifecycleCal
             if (direct) i.putExtra("direct", true);
             if (uri != null) {
                 i.setData(uri);
+                i.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
+            }
+            act.startActivity(i);
+        } catch (Throwable t) {
+            EditorsHubUiKit.toastLong(act, "Could not open project importer: " + t.getMessage());
+        }
+    }
+
+    public static void openStagedProjectImporter(Activity act, java.io.File stagedFile, String displayName, Uri fallbackUri) {
+        if (act == null) return;
+        try {
+            Intent i = new Intent(act, EditorsHubAeImport.class);
+            if (stagedFile != null && stagedFile.isFile()) {
+                i.putExtra(EditorsHubAeImport.EXTRA_STAGED_FILE, stagedFile.getAbsolutePath());
+                if (displayName != null && displayName.length() > 0) {
+                    i.putExtra(EditorsHubAeImport.EXTRA_DISPLAY_NAME, displayName);
+                }
+            } else if (fallbackUri != null) {
+                i.setData(fallbackUri);
                 i.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
             }
             act.startActivity(i);

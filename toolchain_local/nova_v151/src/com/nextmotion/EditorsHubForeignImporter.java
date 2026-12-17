@@ -6,6 +6,7 @@ import com.nextmotion.EditorsHubPresetCodec.ParamSpec;
 import com.nextmotion.EditorsHubPresetCodec.PresetDoc;
 import java.io.ByteArrayInputStream;
 import java.io.ByteArrayOutputStream;
+import java.io.InputStream;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Iterator;
@@ -30,9 +31,9 @@ import org.json.JSONObject;
  * fabricated — they are reported explicitly in ImportReport.skippedEffects.
  */
 public final class EditorsHubForeignImporter {
-    public static final int MAX_ZIP_ENTRIES = 128;
-    public static final int MAX_ENTRY_BYTES = 16 * 1024 * 1024;
-    public static final int MAX_ZIP_TOTAL_BYTES = 48 * 1024 * 1024;
+    public static final int MAX_ZIP_ENTRIES = 512;
+    public static final int MAX_ENTRY_BYTES = 32 * 1024 * 1024;
+    public static final int MAX_ZIP_TOTAL_BYTES = 96 * 1024 * 1024;
 
     public static final class ParamSchema {
         public String id;
@@ -125,9 +126,9 @@ public final class EditorsHubForeignImporter {
         String lower = fileName.toLowerCase(Locale.US);
         String baseName = stripExt(baseLeaf(fileName));
         try {
-            if (lower.endsWith(".zip")) {
-                if (depth > 2) { report.errors.add(fileName + ": nested zip too deep"); return; }
-                importZip(fileName, bytes, depth + 1, report);
+            if (lower.endsWith(".zip") || looksLikeZip(bytes)) {
+                if (depth > 2) { report.errors.add(fileName + ": nested archive too deep"); return; }
+                importZipStream(fileName, new ByteArrayInputStream(bytes), depth + 1, report);
             } else if (lower.endsWith(".ehpreset.xml") || lower.endsWith(".xml")) {
                 importXml(baseName, bytes, report);
             } else if (lower.endsWith(".ffx")) {
@@ -153,12 +154,32 @@ public final class EditorsHubForeignImporter {
         }
     }
 
-    private void importZip(String zipName, byte[] bytes, int depth, ImportReport report) throws Exception {
-        ZipInputStream zis = new ZipInputStream(new ByteArrayInputStream(bytes));
+    private static boolean isPresetEntryName(String ename) {
+        String el = ename.toLowerCase(Locale.US);
+        return el.endsWith(".ffx") || el.endsWith(".aep") || el.endsWith(".json")
+                || el.endsWith(".xml") || el.endsWith(".nv") || el.endsWith(".nova")
+                || el.endsWith(".novapreset") || el.endsWith(".zip") || el.endsWith(".amproj");
+    }
+
+    /**
+     * Streams a ZIP-backed archive (.zip, .nova, .novapreset, .amproj) and reads ONLY preset/project
+     * metadata entries. Embedded media (.mp4, .mov, .wav, .png, .jpg, etc.) are skipped immediately
+     * via closeEntry() without buffering into RAM, so multi-hundred-MB .nova project bundles work.
+     */
+    public void importZipStream(String zipName, InputStream rawStream, int depth, ImportReport report) throws Exception {
+        if (depth > 3) {
+            report.errors.add(zipName + ": nested archive too deep");
+            return;
+        }
+        ZipInputStream zis = new ZipInputStream(rawStream);
         int entries = 0;
         int totalRead = 0;
+        int presetEntries = 0;
+        int mediaSkipped = 0;
+        int presetsBefore = report.presets.size();
         try {
             ZipEntry entry;
+            byte[] buf = new byte[16384];
             while ((entry = zis.getNextEntry()) != null) {
                 entries++;
                 if (entries > MAX_ZIP_ENTRIES) {
@@ -172,8 +193,13 @@ public final class EditorsHubForeignImporter {
                     continue;
                 }
                 if (ename.startsWith("__MACOSX/") || baseLeaf(ename).startsWith("._")) continue;
+                if (!isPresetEntryName(ename)) {
+                    mediaSkipped++;
+                    try { zis.closeEntry(); } catch (Throwable ignored) {}
+                    continue;
+                }
+                presetEntries++;
                 ByteArrayOutputStream out = new ByteArrayOutputStream(8192);
-                byte[] buf = new byte[8192];
                 int n;
                 int entryBytes = 0;
                 boolean overflow = false;
@@ -188,16 +214,18 @@ public final class EditorsHubForeignImporter {
                         out.write(buf, 0, n);
                     }
                 }
+                try { zis.closeEntry(); } catch (Throwable ignored) {}
                 if (overflow) {
-                    report.errors.add(zipName + ": skipped oversized entry " + ename);
+                    report.errors.add(zipName + ": skipped oversized metadata entry " + baseLeaf(ename));
                     continue;
                 }
-                String el = ename.toLowerCase(Locale.US);
-                if (el.endsWith(".ffx") || el.endsWith(".aep") || el.endsWith(".json")
-                        || el.endsWith(".xml") || el.endsWith(".nv") || el.endsWith(".nova")
-                        || el.endsWith(".novapreset") || el.endsWith(".zip")) {
-                    importInto(baseLeaf(ename), out.toByteArray(), depth, report);
-                }
+                importInto(baseLeaf(ename), out.toByteArray(), depth, report);
+            }
+            if (presetEntries == 0) {
+                report.errors.add(zipName + ": no preset or project metadata found"
+                        + (mediaSkipped > 0 ? " (skipped " + mediaSkipped + " media files)" : ""));
+            } else if (report.presets.size() == presetsBefore && zipName.toLowerCase(Locale.US).endsWith(".nova")) {
+                report.errors.add(zipName + ": scanned " + presetEntries + " metadata file(s) — no compatible effect presets found");
             }
         } finally {
             try { zis.close(); } catch (Throwable ignored) {}
@@ -512,15 +540,50 @@ public final class EditorsHubForeignImporter {
         JSONArray effects = root.optJSONArray("effects");
         if (effects != null) {
             parseJsonEffectArray(effects, doc, report);
-        } else if (root.has("matchName") || root.has("id") || root.has("effectId")) {
-            JSONArray one = new JSONArray();
-            one.put(root);
-            parseJsonEffectArray(one, doc, report);
+        } else {
+            int before = report.presets.size();
+            extractNestedJsonEffects(root, doc.name, doc.source, 0, report);
+            if (report.presets.size() > before) return;
+            if ((root.has("matchName") || root.has("effectId")
+                    || (root.has("id") && (root.has("params") || root.has("parameters") || root.has("properties"))))) {
+                JSONArray one = new JSONArray();
+                one.put(root);
+                parseJsonEffectArray(one, doc, report);
+            }
         }
         if (doc.effects.isEmpty()) {
             report.errors.add(baseName + ": no supported effects found in JSON");
         } else {
             addPreset(doc, report);
+        }
+    }
+
+    private void extractNestedJsonEffects(JSONObject node, String prefix, String source, int depth, ImportReport report) {
+        if (node == null || depth > 5 || report.presets.size() >= 64) return;
+        JSONArray effects = node.optJSONArray("effects");
+        if (effects != null && effects.length() > 0 && depth > 0) {
+            PresetDoc doc = new PresetDoc();
+            String label = node.optString("name", node.optString("title", node.optString("label", "")));
+            doc.name = (label != null && label.trim().length() > 0 && !label.equals(prefix))
+                    ? (prefix + " · " + label.trim()) : prefix;
+            doc.source = source;
+            doc.createdAt = System.currentTimeMillis();
+            parseJsonEffectArray(effects, doc, report);
+            if (!doc.effects.isEmpty()) addPreset(doc, report);
+        }
+        String[] listKeys = new String[]{"presets", "layers", "tracks", "clips", "elements", "items", "nodes", "children", "compositions", "comps"};
+        for (String key : listKeys) {
+            JSONArray arr = node.optJSONArray(key);
+            if (arr == null) continue;
+            for (int i = 0; i < arr.length() && i < 256; i++) {
+                JSONObject child = arr.optJSONObject(i);
+                if (child != null) extractNestedJsonEffects(child, prefix, source, depth + 1, report);
+            }
+        }
+        String[] objKeys = new String[]{"scene", "project", "timeline", "data", "root", "composition"};
+        for (String key : objKeys) {
+            JSONObject child = node.optJSONObject(key);
+            if (child != null) extractNestedJsonEffects(child, prefix, source, depth + 1, report);
         }
     }
 
@@ -992,6 +1055,11 @@ public final class EditorsHubForeignImporter {
         int i = 0;
         while (i < b.length && i < 64 && (b[i] == ' ' || b[i] == '\n' || b[i] == '\r' || b[i] == '\t' || (b[i] & 0xFF) == 0xEF || (b[i] & 0xFF) == 0xBB || (b[i] & 0xFF) == 0xBF)) i++;
         return i < b.length && (b[i] == '{' || b[i] == '[');
+    }
+
+    private static boolean looksLikeZip(byte[] b) {
+        return b != null && b.length >= 4 && b[0] == 'P' && b[1] == 'K'
+                && ((b[2] == 3 && b[3] == 4) || (b[2] == 5 && b[3] == 6) || (b[2] == 7 && b[3] == 8));
     }
 
     private static boolean looksLikeRifx(byte[] b) {
