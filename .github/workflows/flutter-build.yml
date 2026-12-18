@@ -9,7 +9,6 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: write
-      releases: write
     steps:
       - uses: actions/checkout@v4
 
@@ -33,10 +32,9 @@ jobs:
           path: amzp_flutter_rebuild/build/app/outputs/flutter-apps/release/app-release.apk
 
       - name: Create Release
-        uses: softprops/action-gh-release@v2
+        uses: actions/create-release@v1
         with:
           tag_name: v151-flutter-rebuild
-          name: AMZP v151 Flutter Rebuild
-          files: amzp_flutter_rebuild/build/app/outputs/flutter-apps/release/app-release.apk
+          release_name: AMZP v151 Flutter Rebuild
           draft: false
           prerelease: false
