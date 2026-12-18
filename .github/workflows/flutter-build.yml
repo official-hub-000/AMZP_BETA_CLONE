@@ -1,0 +1,42 @@
+name: Build Flutter APK
+
+on:
+  push:
+    branches: [ flutter-rebuild-v151 ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      releases: write
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+
+      - name: Install dependencies
+        working-directory: ./amzp_flutter_rebuild
+        run: flutter pub get
+
+      - name: Build APK
+        working-directory: ./amzp_flutter_rebuild
+        run: flutter build apk --release
+
+      - name: Upload APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: amzp-flapk
+          path: amzp_flutter_rebuild/build/app/outputs/flutter-apps/release/app-release.apk
+
+      - name: Create Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v151-flutter-rebuild
+          name: AMZP v151 Flutter Rebuild
+          files: amzp_flutter_rebuild/build/app/outputs/flutter-apps/release/app-release.apk
+          draft: false
+          prerelease: false
