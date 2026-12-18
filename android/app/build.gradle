@@ -1,0 +1,36 @@
+android {
+    compileSdk 36
+
+    defaultConfig {
+        applicationId "com.alightcreative.motioo"
+        minSdk 24
+        targetSdk 36
+        versionCode 151
+        versionName "10.0.1.1-v151"
+
+        externalNativeBuild {
+            cmpt {
+                path "src/main/jniLibs/arm64-v8a/libnative_engine.so"
+            }
+        }
+    }
+
+    splits {
+        abi {
+            enable true
+            reset()
+            include "armeabi-v7a", "arm64-v8a"
+            universalApk false
+        }
+    }
+
+    buildTypes {
+        release {
+            signingConfig = signingConfigs.debug
+        }
+    }
+}
+
+dependencies {
+    implementation "org.jetbrains.kotlin:kotlin-stdlib-jdk7:$kotlin_version"
+}

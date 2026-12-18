@@ -1,0 +1,14 @@
+name: amzp_flutter_rebuild
+description: Flutter shell that reproduces the AMZP v151 UI (2x4 grid + Object/Element panel).
+publish_to: "none"
+version: 151.0.0+151
+
+environment:
+  sdk: ">=3.0.0 <4.0.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+flutter:
+  uses-material-design: true
